@@ -11,6 +11,7 @@ import PracticalPaperReader from "@/components/PracticalPaperReader";
 import { studyScope } from "@/services/study/navigation";
 import styles from "@/components/MaterialLayout.module.css";
 import { subjectMaterials } from '@/services/materials/catalog';
+import { mathematicsStoreUnavailable } from '@/services/materials/mathematicsAvailability';
 import MaterialList from '@/components/MaterialList';
 import Link from 'next/link';
 import { hsscPhysicsSyllabus } from '@/lib/hsscPhysicsSyllabus';
@@ -42,6 +43,7 @@ export default async function Page({
   const view = (await searchParams)?.view === 'original' ? 'original' : undefined;
   const readerScope = { subject: scope.meta.title, subjectCode: scope.meta.code, grade: scope.classDef.level, roman: scope.classDef.roman };
   const documents = await subjectMaterials(raw.board, raw.class, raw.subject, 'practical_paper').catch(error => {
+    if (seniorBiology && mathematicsStoreUnavailable(error)) return [];
     if ((hssc || seniorBiology || syllabusPracticals) && error.name === "PrismaClientInitializationError") return [];
     throw error;
   });

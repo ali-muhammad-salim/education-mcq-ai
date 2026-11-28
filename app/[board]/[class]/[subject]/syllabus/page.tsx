@@ -37,7 +37,7 @@ export default async function Page({
   const seniorBiology = hsscBiologySyllabus(scope.board.id, scope.classDef.level, scope.meta.slug);
   const isMathematics = isBundledMathematics(scope.board.id, scope.classDef.level, scope.meta.slug);
   const compiled = await publishedCurriculum(scope.board.shortCode,scope.classDef.level,scope.meta.title, seniorBiology?.id).catch(error => {
-    if (isMathematics && mathematicsStoreUnavailable(error)) return null;
+    if ((isMathematics || seniorBiology) && mathematicsStoreUnavailable(error)) return null;
     if ((hssc || biology || seniorBiology || computerScience) && error.name === "PrismaClientInitializationError") return null;
     throw error;
   });
@@ -47,7 +47,7 @@ export default async function Page({
     raw.subject,
     "syllabus",
   ).catch(error => {
-    if (isMathematics && mathematicsStoreUnavailable(error)) return [];
+    if ((isMathematics || seniorBiology) && mathematicsStoreUnavailable(error)) return [];
     if ((hssc || biology || seniorBiology || computerScience) && error.name === "PrismaClientInitializationError") return [];
     throw error;
   });
