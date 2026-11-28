@@ -30,7 +30,9 @@ export async function subjectPaperListings(
     orderBy: { examYear: 'desc' },
     take: 100,
   }).catch(error => {
-    if (includeStandard && isBundledMathematics(scope.board.id, scope.classDef.level, scope.meta.slug) && mathematicsStoreUnavailable(error)) return [];
+    const { board, classDef, meta } = scope;
+    const seniorBiology = board.id === 'akueb' && meta.slug === 'biology' && [11, 12].includes(classDef.level);
+    if (includeStandard && (seniorBiology || isBundledMathematics(board.id, classDef.level, meta.slug)) && mathematicsStoreUnavailable(error)) return [];
     if (includeStandard && error.name === 'PrismaClientInitializationError') return [];
     throw error;
   });

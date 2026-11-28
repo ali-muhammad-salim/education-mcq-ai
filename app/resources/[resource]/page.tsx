@@ -90,6 +90,10 @@ import { publishedAnswerDecisions } from '@/services/materials/legacy-answer-rev
 import StructuredContent from '@/components/StructuredContent';
 import { hsscXiAnnualPapers, hsscXiAnnualResources } from '@/lib/hsscXiAnnualPhysics';
 import { biologyXi2021AnswerReview, biologyXi2022VerificationReport, biologyXiAnnualArchives } from '@/lib/hsscXiAnnualBiology';
+import { biologyAnnualOriginal } from '@/lib/hsscBiologyAnnualResources';
+import biologyXiiAnnualKeys from '@/data/biology/hssc_xii_annual_keys.json';
+import biologyXii2026Written from '@/data/biology/hssc_xii_2026_written.json';
+import biologyXi2026Written from '@/data/biology/hssc_xi_2026_written.json';
 import { biologyIx2026Notes, biologyIx2026ResponseImage, biologyIx2026Tabs } from '@/lib/biologyIx2026';
 import { biologyIx2021Key, biologyIx2021Tabs } from '@/lib/biologyIx2021';
 import { biologyIxAnnualArchives } from '@/lib/biologyPapers';
@@ -327,6 +331,40 @@ export default async function Page({params, searchParams}:{params:Promise<{resou
   }
   const study = hsscBiologyStudyResources.find(item => item.href === '/resources/' + resource);
   if (study) return <BiologyStudyResource resource={study} original={(await searchParams)?.view === 'original'} />;
+  const seniorBiologyOriginal = biologyAnnualOriginal(resource);
+  if (seniorBiologyOriginal) {
+    const { document, tabs } = seniorBiologyOriginal;
+    const keyYears: Record<number, { number: number; slo: string | null; key: string; level: string }[]> = biologyXiiAnnualKeys;
+    const key = document.slug.endsWith('-key') ? keyYears[document.year] : undefined;
+    const roman = document.grade === 11 ? 'XI' : 'XII';
+    const notes = document.year === 2026 ? (document.grade === 11 ? biologyXi2026Written : biologyXii2026Written) : undefined;
+    return <section className={styles.page}>
+      <p><Link href={`/akueb/${roman}/biology/pastpapers`}>Class {roman} Biology past papers</Link></p>
+      <h1>{document.title}</h1>
+      <DocumentViews title={document.title} original={document.fileUrl} continuousPdf
+        initialView={(await searchParams)?.view === 'original' ? 'original' : undefined}
+        digitalLabel={key ? 'Digital Answer Key' : 'Question Index'}
+        resourceLinks={<PaperResourceNav tabs={tabs} current={document.href} inline />}>
+        {key ? <div style={{ overflowX: 'auto' }} tabIndex={0} aria-label="Official answer key table">
+          {key.length === 65 && <p>Questions 1–50 are Theory. Questions 51–65 are Alternate to Practical.</p>}
+          {key.some(row => row.key === '*') && <p>An asterisk is reproduced from the original answer key.</p>}
+          <table className={styles.table}>
+            <thead><tr><th scope="col">Question</th>{key.some(row => row.slo) && <th scope="col">Original SLO</th>}
+              <th scope="col">Board answer</th><th scope="col">Cognitive level</th></tr></thead>
+            <tbody>{key.map(row => <tr key={row.number}>
+              <th scope="row">Q{row.number}</th>{row.slo && <td>{row.slo}</td>}
+              <td>{row.key}</td><td>{row.level}</td>
+            </tr>)}</tbody>
+          </table>
+        </div> : notes && <div className={styles.digital}>
+          <ul>{notes.map(row => <li key={row.number}>
+            <Link href={`/past-papers/BIO-${roman}-2026-P2?view=solved#question-${row.number}`}>Question {row.number}</Link>
+            {' · '}<a href={`${document.fileUrl}#page=${row.notesPage}`}>Board notes, page {row.notesPage}</a>
+          </li>)}</ul>
+        </div>}
+      </DocumentViews>
+    </section>;
+  }
   const xiBiology = biologyXiAnnualArchives.find(archive => archive.resources.some(item => item.href === '/resources/' + resource));
   if (xiBiology) {
     const { year, root, resources, key, marking, papers: [mcqPaper] } = xiBiology;

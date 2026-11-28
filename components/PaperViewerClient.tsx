@@ -173,6 +173,7 @@ export default function PaperViewerClient({ paper, questions: sourceQuestions, b
   const isGrade9 = className.includes('IX') || paper.academicClass?.level === 9;
   const hsscAnnual = /^PHY-XI-(?:201[7-9]|202[1-5])-P[12]$/.test(paper.paperCode || '');
   const hsscPhysics = hsscAnnual || /^PHY-XII?-P[12]$/.test(paper.paperCode || '');
+  const seniorBiology2026 = /^BIO-XII?-2026-P[12]$/.test(paper.paperCode || '');
   const hsscComputerScience = /^CS-XII?(?:-20\d{2})?-P[12]$/.test(paper.paperCode || '');
   const hsscBiologyAnnual = /^BIO-XI-(?:201[7-9]|202[1-5])-P[12]$/.test(paper.paperCode || '');
   const isHssc = hsscPhysics || hsscComputerScience || (paper.academicClass?.level ?? 0) >= 11;
@@ -448,7 +449,7 @@ export default function PaperViewerClient({ paper, questions: sourceQuestions, b
               <span style={{ fontSize: '0.88rem', fontWeight: 700, color: '#334155' }}>
                 📄 {paper.paperCode?.startsWith('CS-') ? 'Digital study version of Paper II — compare with the original document' : 'Exact Digital Copy of Official Paper II Question Booklet (Unanswered Exam Format • 2025 Syllabus Mapped)'}
               </span>
-              {(paper.markingGuideUrl || hsscAnnual || /^MTH-(?:IX|X)-(?:201[789]|202[345])-P2$/.test(paper.paperCode || '') || !paper.paperCode?.includes('-P2') || paper.paperCode?.includes('2024') || paper.paperCode?.includes('2025')) && !(paper.paperCode?.startsWith('CHM-') && (paper.examYear === 2021 || paper.examYear === 2022)) ? (
+              {(paper.markingGuideUrl || hsscAnnual || /^MTH-(?:IX|X)-(?:201[789]|202[345])-P2$/.test(paper.paperCode || '') || (!seniorBiology2026 && !paper.paperCode?.includes('-P2')) || paper.paperCode?.includes('2024') || paper.paperCode?.includes('2025')) && !(paper.paperCode?.startsWith('CHM-') && (paper.examYear === 2021 || paper.examYear === 2022)) ? (
                 <Link
                   href={paper.markingGuideUrl ?? (/^CS-XI-2019-P[12]$/.test(paper.paperCode || '') ? '/resources/computer-science-xi-2019-emarking' : /^CS-XI-2023-P[12]$/.test(paper.paperCode || '') ? '/resources/computer-science-xi-2023-emarking' : /^CS-XI-2024-P[12]$/.test(paper.paperCode || '') ? '/resources/computer-science-xi-2024-marking' : hsscAnnual ? `/resources/physics-xi-${paper.examYear}-emarking` : `/resources/${paper.paperCode?.startsWith('MTH-') ? 'mathematics' : paper.paperCode?.startsWith('CS-') ? 'computer-science' : paper.paperCode?.startsWith('CHM-') ? 'chemistry' : paper.paperCode?.startsWith('BIO-') ? 'biology' : 'physics'}-${isGrade9 ? 'ix' : 'x'}-${paper.examYear}-emarking`)}
                   style={{

@@ -60,7 +60,7 @@ export default async function SubjectMaterials({
   const includeStandard = scope.board.id === "akueb";
   const [documents, chapters, models, pastPapers] = await Promise.all([
     subjectMaterialTypes(params.board, params.class, params.subject).catch(error => {
-      if (mathematics && mathematicsStoreUnavailable(error)) return new Set<string>();
+      if ((mathematics || seniorBiology) && mathematicsStoreUnavailable(error)) return new Set<string>();
       if ((hssc || biology || seniorBiology) && error.name === "PrismaClientInitializationError") return new Set<string>();
       throw error;
     }),
@@ -107,7 +107,7 @@ export default async function SubjectMaterials({
     {
       label: "Books & resource guides",
       href: scope.baseUrl + "/books",
-      pending: !senior && !legacy && !chemistry && !available("textbook"),
+      pending: !senior && !seniorBiology && !legacy && !chemistry && !available("textbook"),
       group: "papers",
     },
     ...(hssc || biology || seniorBiology ? [{
@@ -236,6 +236,7 @@ export default async function SubjectMaterials({
           { label: 'Extra resources · Magnetism and Electromagnetism', href: physicsUnit17Resource.href, group: 'support' as Group },
         ]
       : []),
+    ...(seniorBiology ? [{ label: 'Other resources', href: scope.baseUrl + '/resources/other', group: 'support' as Group }] : []),
     ...(seniorBiology && scope.classDef.level === 11 ? hsscBiologyStudyResources.map(resource => ({
       label: resource.title, href: resource.href, group: 'support' as Group, pending: false,
     })) : []),
