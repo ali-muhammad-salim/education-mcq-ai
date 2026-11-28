@@ -1,0 +1,752 @@
+[
+  {
+    "page": 2,
+    "number": "1",
+    "unit": 20,
+    "stem": "A polypeptide chain contains 120 amino acids. The number of DNA nucleotides that would be required to code for this polypeptide chain are",
+    "choices": {
+      "A": "40",
+      "B": "120",
+      "C": "360",
+      "D": "480"
+    },
+    "answer": "C",
+    "explanation": "Each amino acid is specified by a triplet, so the coding region for 120 residues uses 360 nucleotides on one strand. The stop triplet does not encode an amino acid.",
+    "figure": null
+  },
+  {
+    "page": 2,
+    "number": "2",
+    "unit": 1,
+    "stem": "Sucrose is formed as a result of condensation reaction between α-glucose and β-fructose, forming bond X. Bond X is identified as",
+    "choices": {
+      "A": "β-1, 3-glycosidic bond.",
+      "B": "β-1, 4-glycosidic bond.",
+      "C": "α-1, 4-glycosidic bond.",
+      "D": "α-1, 2-glycosidic bond."
+    },
+    "answer": "D",
+    "explanation": "Sucrose connects carbon 1 of glucose to carbon 2 of fructose. The full linkage is α(1→2)β.",
+    "figure": null
+  },
+  {
+    "page": 2,
+    "number": "3",
+    "unit": 1,
+    "stem": "Consider the molecular structure shown. What type of nucleotide is shown?",
+    "choices": {
+      "A": "dinucleotide.",
+      "B": "polynucleotide.",
+      "C": "tetranucleotide.",
+      "D": "mononucleotide."
+    },
+    "answer": "A",
+    "explanation": "The structure contains two nucleotides linked through their phosphate groups.",
+    "figure": 3
+  },
+  {
+    "page": 3,
+    "number": "4",
+    "unit": 1,
+    "stem": "Consider the following characteristics of a globular protein. • Spherical in shape • Can be crystallised • Soluble in aqueous medium Based on the given characteristics, the protein is identified as",
+    "choices": {
+      "A": "keratin.",
+      "B": "collagen.",
+      "C": "fibrinogen.",
+      "D": "haemoglobin."
+    },
+    "answer": "D",
+    "explanation": "Haemoglobin is the oxygen-carrying globular protein among the choices.",
+    "figure": null
+  },
+  {
+    "page": 3,
+    "number": "5",
+    "unit": 1,
+    "stem": "Insulin is made up of linear chain of primary protein. The bonds between the amino acids in the chain are",
+    "choices": {
+      "A": "ester bonds.",
+      "B": "ionic bonds.",
+      "C": "peptide bonds.",
+      "D": "hydrogen bonds."
+    },
+    "answer": "C",
+    "explanation": "Peptide bonds join adjacent amino acids in a polypeptide.",
+    "figure": null
+  },
+  {
+    "page": 3,
+    "number": "6",
+    "unit": 1,
+    "stem": "In the structure of α-D-glucose, the hydroxyl group (−OH) is attached",
+    "choices": {
+      "A": "upward on C-4.",
+      "B": "upward on C-6.",
+      "C": "downward on C-1.",
+      "D": "downward on C-5."
+    },
+    "answer": "C",
+    "explanation": "In the Haworth projection of α-D-glucose, the anomeric hydroxyl at C-1 points downward.",
+    "figure": null
+  },
+  {
+    "page": 3,
+    "number": "7",
+    "unit": 3,
+    "stem": "Which row correctly describes the roles of the cis face and trans face of the Golgi apparatus, in that order?",
+    "choices": {
+      "A": "Packages molecules into outgoing vesicles | Forms glycoprotein",
+      "B": "Receives vesicles from the endoplasmic reticulum | Packages molecules into outgoing vesicles",
+      "C": "Receives vesicles from the endoplasmic reticulum | Forms lysosomes",
+      "D": "Forms glycoprotein | Forms lysosomes"
+    },
+    "answer": "B",
+    "explanation": "The cis face receives ER-derived vesicles. The trans face sorts and packages cargo into outgoing vesicles.",
+    "figure": null
+  },
+  {
+    "page": 3,
+    "number": "8",
+    "unit": 3,
+    "stem": "The group of enzymes that is found in the membrane of mitochondria is",
+    "choices": {
+      "A": "lipases.",
+      "B": "ATPases.",
+      "C": "proteases.",
+      "D": "nucleases."
+    },
+    "answer": "B",
+    "explanation": "ATP synthase, an ATPase complex, is embedded in the inner mitochondrial membrane.",
+    "figure": null
+  },
+  {
+    "page": 4,
+    "number": "9",
+    "unit": 3,
+    "stem": "The process in which the lysosomes play a vital role is",
+    "choices": {
+      "A": "autophagy.",
+      "B": "photosynthesis.",
+      "C": "DNA replication.",
+      "D": "protein synthesis."
+    },
+    "answer": "A",
+    "explanation": "Lysosomes digest cellular components delivered by the autophagy pathway.",
+    "figure": null
+  },
+  {
+    "page": 4,
+    "number": "10",
+    "unit": 3,
+    "stem": "The similarity between mitochondria and chloroplast is that both of them",
+    "choices": {
+      "A": "packages and transport proteins.",
+      "B": "break down worn out cell organelles.",
+      "C": "have double membranes and their own DNA.",
+      "D": "have single membranes and synthesis proteins."
+    },
+    "answer": "C",
+    "explanation": "Both organelles have inner and outer membranes and contain their own DNA.",
+    "figure": null
+  },
+  {
+    "page": 4,
+    "number": "11",
+    "unit": 3,
+    "stem": "The actual size of the specimen is 0.4 mm and the image size is 80 mm. The magnification of the image is",
+    "choices": {
+      "A": "0.005 mm.",
+      "B": "32.00 mm.",
+      "C": "80.40 mm.",
+      "D": "200.00 mm."
+    },
+    "answer": "D",
+    "explanation": "Divide 80 mm by 0.4 mm to get 200×. The printed options attach “mm” incorrectly, so D matches the numerical value only.",
+    "figure": null
+  },
+  {
+    "page": 4,
+    "number": "12",
+    "unit": 3,
+    "stem": "In eukaryotic cells, the plasma membrane",
+    "choices": {
+      "A": "helps in protein synthesis.",
+      "B": "envelope the hydrolytic enzymes.",
+      "C": "serves as a site for respiratory enzymes.",
+      "D": "protects the cell from the outer environment."
+    },
+    "answer": "D",
+    "explanation": "The plasma membrane forms a selective boundary between the cell and its surroundings.",
+    "figure": null
+  },
+  {
+    "page": 4,
+    "number": "13",
+    "unit": 2,
+    "stem": "The labelled point X on the graph is inferred as a point at which the maximum number of",
+    "choices": {
+      "A": "products are formed.",
+      "B": "cofactors are required.",
+      "C": "enzymes are denatured.",
+      "D": "substrates are denatured."
+    },
+    "answer": "A",
+    "explanation": "X marks the maximum reaction rate, so the same time interval yields the most product there.",
+    "figure": 13
+  },
+  {
+    "page": 5,
+    "number": "14",
+    "unit": 2,
+    "stem": "In metabolic reaction II, product is not formed because malonate acts as what type of inhibitor?",
+    "choices": {
+      "A": "allosteric inhibitor.",
+      "B": "irreversible inhibitor.",
+      "C": "competitive inhibitor.",
+      "D": "non-competitive inhibitor."
+    },
+    "answer": "C",
+    "explanation": "Malonate resembles succinate and competes for the active site.",
+    "figure": 14
+  },
+  {
+    "page": 6,
+    "number": "15",
+    "unit": 2,
+    "stem": "Which illustration represents the holoenzyme?",
+    "choices": {
+      "A": "Diagram A",
+      "B": "Diagram B",
+      "C": "Diagram C",
+      "D": "Diagram D"
+    },
+    "answer": "C",
+    "explanation": "The holoenzyme consists of the enzyme protein and its cofactor, shown bound together in C.",
+    "figure": 15
+  },
+  {
+    "page": 6,
+    "number": "16",
+    "unit": 4,
+    "stem": "Which row correctly represents the first three steps of the bacteriophage life cycle?",
+    "choices": {
+      "A": "Adsorption → genome injection → penetration",
+      "B": "Genome injection → adsorption → penetration",
+      "C": "Adsorption → penetration → genome injection",
+      "D": "Penetration → adsorption → genome injection"
+    },
+    "answer": null,
+    "explanation": "Adsorption occurs first. Penetration and genome injection can name the same step, so the options do not establish a unique order for those two labels.",
+    "figure": null
+  },
+  {
+    "page": 6,
+    "number": "17",
+    "unit": 4,
+    "stem": "With the development of modern research methods, viruses are now recognised as",
+    "choices": {
+      "A": "cellular organisms with nucleic acid.",
+      "B": "cellular organisms without nucleic acid.",
+      "C": "particles of nucleic acid with a protein coat.",
+      "D": "particles of nucleic acid without a protein coat."
+    },
+    "answer": "C",
+    "explanation": "A virion contains DNA or RNA surrounded by a protein capsid. Some virions also have a lipid envelope.",
+    "figure": null
+  },
+  {
+    "page": 7,
+    "number": "18",
+    "unit": 4,
+    "stem": "The lynx belongs to the family Felidae (genus Lynx, species lynx). Based on the tree and this classification, which species shares the most recent common ancestor with the lynx?",
+    "choices": {
+      "A": "Lutra lutra",
+      "B": "Canis latrans",
+      "C": "Taxidea taxus",
+      "D": "Panthera pardus"
+    },
+    "answer": "D",
+    "explanation": "Panthera pardus and the lynx share the family Felidae, unlike the other animals shown.",
+    "figure": 18
+  },
+  {
+    "page": 7,
+    "number": "19",
+    "unit": 4,
+    "stem": "The fact that is TRUE about the two-kingdom classification system is that",
+    "choices": {
+      "A": "fungi and algae were placed with plants.",
+      "B": "euglena and paramecium were placed with animals.",
+      "C": "organisms were classified as prokaryotes and eukaryotes.",
+      "D": "organisms were classified as unicellular and multicellular."
+    },
+    "answer": "A",
+    "explanation": "The classical two-kingdom scheme grouped fungi and algae with plants.",
+    "figure": null
+  },
+  {
+    "page": 8,
+    "number": "20",
+    "unit": 5,
+    "stem": "A doctor prescribes 7-day course of antibiotics, but the patient stops after 3 days when he feels better. The consequence of the patient’s action will be that",
+    "choices": {
+      "A": "the bacteria will become weaker.",
+      "B": "the immune system will become stronger.",
+      "C": "the infection may return with resistant bacteria.",
+      "D": "all the bacteria will be engulfed by the phagocytes."
+    },
+    "answer": "C",
+    "explanation": "The question asks for a possible consequence. Surviving bacteria can cause recurrence, and resistant organisms may persist.",
+    "figure": null
+  },
+  {
+    "page": 8,
+    "number": "21",
+    "unit": 5,
+    "stem": "Which of the following is TRUE about the DNA component of the nucleoid of bacteria?",
+    "choices": {
+      "A": "It is single stranded and linear.",
+      "B": "It is double stranded and linear.",
+      "C": "It is single stranded and circular.",
+      "D": "It is double stranded and circular."
+    },
+    "answer": "D",
+    "explanation": "A typical bacterial nucleoid contains a circular double-stranded DNA chromosome.",
+    "figure": null
+  },
+  {
+    "page": 8,
+    "number": "22",
+    "unit": 6,
+    "stem": "In fresh water ciliates, water regulation is controlled through",
+    "choices": {
+      "A": "cilia.",
+      "B": "pellicle.",
+      "C": "oral groove.",
+      "D": "contractile vacuole."
+    },
+    "answer": "D",
+    "explanation": "The contractile vacuole expels excess water entering by osmosis.",
+    "figure": null
+  },
+  {
+    "page": 8,
+    "number": "23",
+    "unit": 6,
+    "stem": "Spirogyra, a green algae, belongs to the phylum",
+    "choices": {
+      "A": "pyrrophyta.",
+      "B": "phaeophyta.",
+      "C": "rhodophyta.",
+      "D": "chlorophyta."
+    },
+    "answer": "D",
+    "explanation": "Spirogyra is a green alga placed with Chlorophyta in the classification used by this paper.",
+    "figure": null
+  },
+  {
+    "page": 8,
+    "number": "24",
+    "unit": 6,
+    "stem": "The parasitic flagellate, trypanosoma, is transmitted in humans by",
+    "choices": {
+      "A": "sand fly.",
+      "B": "fruit fly.",
+      "C": "house fly.",
+      "D": "tsetse fly."
+    },
+    "answer": "D",
+    "explanation": "The tsetse fly transmits the trypanosomes that cause African sleeping sickness.",
+    "figure": null
+  },
+  {
+    "page": 8,
+    "number": "25",
+    "unit": 7,
+    "stem": "All of the following methods of asexual reproduction are found in fungi EXCEPT",
+    "choices": {
+      "A": "budding.",
+      "B": "fragmentation.",
+      "C": "spore formation.",
+      "D": "parthenogenesis."
+    },
+    "answer": "D",
+    "explanation": "Parthenogenesis is development from an unfertilised egg. Budding, fragmentation and asexual spores occur in fungi.",
+    "figure": null
+  },
+  {
+    "page": 8,
+    "number": "26",
+    "unit": 7,
+    "stem": "The asexual spores of ascomycota are",
+    "choices": {
+      "A": "ascus.",
+      "B": "conidia.",
+      "C": "zygospores.",
+      "D": "sporangiophores."
+    },
+    "answer": "B",
+    "explanation": "Conidia are asexual spores. Asci produce sexual ascospores.",
+    "figure": null
+  },
+  {
+    "page": 9,
+    "number": "27",
+    "unit": 7,
+    "stem": "Consider the given characteristics of a group of fungi. • Non-motile spores form in sporangia • Non-septate hyphae • Multinucleated mycelium Based on the given characteristics, this group of fungi is identified as",
+    "choices": {
+      "A": "ascomycota.",
+      "B": "zygomycota.",
+      "C": "basidiomycota.",
+      "D": "deuteromycota."
+    },
+    "answer": "B",
+    "explanation": "This description matches the traditional textbook group Zygomycota.",
+    "figure": null
+  },
+  {
+    "page": 9,
+    "number": "28",
+    "unit": 8,
+    "stem": "Which feature of the life cycle shown identifies this plant as a tracheophyte?",
+    "choices": {
+      "A": "haploid spores.",
+      "B": "dominant sporophyte.",
+      "C": "independent gametophyte.",
+      "D": "antheridium and archegonium."
+    },
+    "answer": "B",
+    "explanation": "Vascular plants have a dominant sporophyte, unlike bryophytes.",
+    "figure": 28
+  },
+  {
+    "page": 10,
+    "number": "29",
+    "unit": 8,
+    "stem": "Which row correctly matches a subdivision of vascular plants, the presence of rhizoids and an example?",
+    "choices": {
+      "A": "Hepaticopsida | Rhizoids present | Marchantia",
+      "B": "Bryopsida | Rhizoids absent | Funaria",
+      "C": "Anthoceropsida | Rhizoids absent | Anthoceros",
+      "D": "Psilopsida | Rhizoids present | Psilophyton"
+    },
+    "answer": null,
+    "explanation": "A describes a liverwort, which is nonvascular. D is the intended vascular-plant choice, but Psilophyton is not a sound example for the claimed rhizoids. Use this item for review.",
+    "figure": null
+  },
+  {
+    "page": 10,
+    "number": "30",
+    "unit": 9,
+    "stem": "The adaptations that allow birds to fly are the presence of",
+    "choices": {
+      "A": "notochord and nerve cord.",
+      "B": "tail feathers and webbed feet.",
+      "C": "pointed beak and sharp teeth.",
+      "D": "hollow bones and keel-shaped sternum."
+    },
+    "answer": "D",
+    "explanation": "Hollow bones reduce mass and a keeled sternum provides attachment for flight muscles.",
+    "figure": null
+  },
+  {
+    "page": 10,
+    "number": "31",
+    "unit": 9,
+    "stem": "Which animal shown belongs to the phylum Chordata?",
+    "choices": {
+      "A": "Diagram A",
+      "B": "Diagram B",
+      "C": "Diagram C",
+      "D": "Diagram D"
+    },
+    "answer": "C",
+    "explanation": "A seahorse is a vertebrate and belongs to Chordata.",
+    "figure": 31
+  },
+  {
+    "page": 11,
+    "number": "32",
+    "unit": 10,
+    "stem": "The diagram summarises anaerobic respiration. During which step would ATP be released?",
+    "choices": {
+      "A": "breakdown of pyruvic acid into ethanol.",
+      "B": "formation of pyruvic acid from glucose.",
+      "C": "breakdown of pyruvic acid into lactic acid.",
+      "D": "release of carbon dioxide gas from pyruvic acid."
+    },
+    "answer": "B",
+    "explanation": "Glycolysis yields net ATP as glucose is converted to pyruvate. The fermentation reactions regenerate NAD⁺.",
+    "figure": 32
+  },
+  {
+    "page": 11,
+    "number": "33",
+    "unit": 10,
+    "stem": "In the given Krebs cycle, the total number of NADH molecules collectively produced at step III, IV, and VIII are",
+    "choices": {
+      "A": "3",
+      "B": "4",
+      "C": "6",
+      "D": "8"
+    },
+    "answer": "C",
+    "explanation": "Three NADH form per turn at the indicated steps. The two acetyl-CoA shown account for two turns and six NADH.",
+    "figure": 33
+  },
+  {
+    "page": 11,
+    "number": "34",
+    "unit": 10,
+    "stem": "The step of Krebs cycle during which production of FADH2 occurs is",
+    "choices": {
+      "A": "II.",
+      "B": "VI.",
+      "C": "VII.",
+      "D": "VIII."
+    },
+    "answer": "B",
+    "explanation": "Succinate oxidation to fumarate at step VI reduces FAD to FADH₂.",
+    "figure": 33
+  },
+  {
+    "page": 12,
+    "number": "35",
+    "unit": 10,
+    "stem": "During glycolysis substrate-level phosphorylation occurs during the conversion of",
+    "choices": {
+      "A": "fructose 6-phosphate → fructose-1,6-bisphosphate.",
+      "B": "1,3-bisphosphoglycerate → 3-phosphoglycerate.",
+      "C": "2-phosphoglycerate → phosphoenolpyruvate.",
+      "D": "glucose → glucose 6-phosphate."
+    },
+    "answer": "B",
+    "explanation": "Phosphoglycerate kinase transfers phosphate from 1,3-bisphosphoglycerate to ADP.",
+    "figure": null
+  },
+  {
+    "page": 12,
+    "number": "36",
+    "unit": 10,
+    "stem": "In chloroplast, light-dependent reactions occur in",
+    "choices": {
+      "A": "stroma.",
+      "B": "thylakoid.",
+      "C": "outer membrane.",
+      "D": "intergranum space."
+    },
+    "answer": "B",
+    "explanation": "The light-dependent reactions take place in the thylakoid membrane.",
+    "figure": null
+  },
+  {
+    "page": 12,
+    "number": "37",
+    "unit": 10,
+    "stem": "The molecule(s) produced during cyclic photophosphorylation is/ are I. ATP II. NADPH III. Oxygen",
+    "choices": {
+      "A": "I only.",
+      "B": "II only.",
+      "C": "I and III.",
+      "D": "II and III."
+    },
+    "answer": "A",
+    "explanation": "Cyclic electron flow produces ATP. It neither splits water nor reduces NADP⁺.",
+    "figure": null
+  },
+  {
+    "page": 12,
+    "number": "38",
+    "unit": 13,
+    "stem": "The diagram shows three plant cells. Along which path would water movement from cell 1 to cell 3 be interrupted?",
+    "choices": {
+      "A": "apoplast pathway.",
+      "B": "symplast pathway.",
+      "C": "vacuolar pathway.",
+      "D": "trans membrane pathway."
+    },
+    "answer": "A",
+    "explanation": "The Casparian strip blocks passive movement along cell walls in the apoplast.",
+    "figure": 38
+  },
+  {
+    "page": 12,
+    "number": "39",
+    "unit": 13,
+    "stem": "In human heart, the valve that prevents the backflow of blood from right ventricle to right atrium is",
+    "choices": {
+      "A": "aortic valve.",
+      "B": "bicuspid valve.",
+      "C": "tricuspid valve.",
+      "D": "pulmonary valve."
+    },
+    "answer": "C",
+    "explanation": "The tricuspid valve closes between the right atrium and right ventricle.",
+    "figure": null
+  },
+  {
+    "page": 13,
+    "number": "40",
+    "unit": 13,
+    "stem": "The solute potential of a plant cell is −1000 KPa and the pressure potential is 600 KPa, the water potential of this plant cell is",
+    "choices": {
+      "A": "−1.67 KPa.",
+      "B": "−400 KPa.",
+      "C": "+400 KPa.",
+      "D": "+1600 KPa."
+    },
+    "answer": "B",
+    "explanation": "Water potential is solute potential plus pressure potential, so −1000 + 600 = −400 kPa.",
+    "figure": null
+  },
+  {
+    "page": 13,
+    "number": "41",
+    "unit": 13,
+    "stem": "During a heart beats, a LUB-DUB sound is produced. The DUB sound is produced due to the closure of",
+    "choices": {
+      "A": "aortic and bicuspid valve.",
+      "B": "aortic and pulmonary valve.",
+      "C": "bicuspid and tricuspid valve.",
+      "D": "pulmonary and tricuspid valve."
+    },
+    "answer": "B",
+    "explanation": "Closure of the aortic and pulmonary semilunar valves produces the second heart sound.",
+    "figure": null
+  },
+  {
+    "page": 13,
+    "number": "42",
+    "unit": 13,
+    "stem": "In the human circulatory system, the major vein that carries blood from iliac veins of legs to the heart for oxygenation is",
+    "choices": {
+      "A": "renal vein.",
+      "B": "hepatic vein.",
+      "C": "inferior vena cava.",
+      "D": "superior vena cava."
+    },
+    "answer": "C",
+    "explanation": "The iliac veins drain into the inferior vena cava, which returns blood to the right atrium.",
+    "figure": null
+  },
+  {
+    "page": 13,
+    "number": "43",
+    "unit": 13,
+    "stem": "If the bicuspid valve fails, blood flows back into the left atrium during ventricular systole. How would pressure change in the left atrium and left ventricle, in that order?",
+    "choices": {
+      "A": "Increases | Decreases",
+      "B": "Decreases | Increases",
+      "C": "Increases | Increases",
+      "D": "Decreases | Decreases"
+    },
+    "answer": null,
+    "explanation": "Regurgitation raises left atrial pressure during systole. Its effect on left ventricular pressure depends on timing, severity and loading, so the second direction is not determined.",
+    "figure": null
+  },
+  {
+    "page": 13,
+    "number": "44",
+    "unit": 13,
+    "stem": "Due to stress, Shaheer’s heart rate rises to 120 beats per minutes (bpm) and his stroke volume reaches 90 cm3. In the given condition, the cardiac output of Shaheer is",
+    "choices": {
+      "A": "1.33 cm³/min.",
+      "B": "30 cm³/min.",
+      "C": "210 cm³/min.",
+      "D": "10800 cm³/min."
+    },
+    "answer": "D",
+    "explanation": "Cardiac output = 120 beats/min × 90 cm³/beat = 10,800 cm³/min.",
+    "figure": null
+  },
+  {
+    "page": 14,
+    "number": "45",
+    "unit": 11,
+    "stem": "Which of the following symptoms shows that a plant has been grown in soil deficient in phosphorus ions?",
+    "choices": {
+      "A": "Yellow-white wilted leaves with white margins",
+      "B": "Pale green leaves with brittle petioles and dead terminal buds",
+      "C": "Dark green leaves with purple margins and restricted root growth",
+      "D": "Dark green leaf veins with blackish brown tints and early leaf fall"
+    },
+    "answer": "C",
+    "explanation": "Phosphorus deficiency can stunt growth and yield dark green leaves with purple margins.",
+    "figure": null
+  },
+  {
+    "page": 14,
+    "number": "46",
+    "unit": 11,
+    "stem": "In the human digestive system, ileocolic sphincter is located between the ileum and",
+    "choices": {
+      "A": "rectum.",
+      "B": "caecum.",
+      "C": "transverse colon.",
+      "D": "descending colon."
+    },
+    "answer": "B",
+    "explanation": "The ileocaecal valve is at the junction of the terminal ileum and caecum.",
+    "figure": null
+  },
+  {
+    "page": 14,
+    "number": "47",
+    "unit": 12,
+    "stem": "Considering long-term health impact, the individual that experiences the GREATEST reduction in respiratory efficiency is a/ an",
+    "choices": {
+      "A": "non-smoker living at sea level.",
+      "B": "athlete training at moderate altitude.",
+      "C": "chain smoker living in a polluted city.",
+      "D": "tourist who frequently visits the mountains."
+    },
+    "answer": "C",
+    "explanation": "Long-term smoking and heavy pollution both impair respiratory function.",
+    "figure": null
+  },
+  {
+    "page": 14,
+    "number": "48",
+    "unit": 12,
+    "stem": "Which row correctly matches the direction of the oxygen dissociation curve shift, the change in pH and the change in temperature?",
+    "choices": {
+      "A": "Left | Decreases | Increases",
+      "B": "Right | Increases | Increases",
+      "C": "Left | Increases | Decreases",
+      "D": "Right | Decreases | Decreases"
+    },
+    "answer": "C",
+    "explanation": "Higher pH and lower temperature increase haemoglobin’s oxygen affinity and shift the curve left.",
+    "figure": 48
+  },
+  {
+    "page": 15,
+    "number": "49",
+    "unit": 14,
+    "stem": "In the human immune system, the function of macrophages is to",
+    "choices": {
+      "A": "present antigens.",
+      "B": "produce antibodies.",
+      "C": "recruit immune cells.",
+      "D": "produce memory cells."
+    },
+    "answer": null,
+    "explanation": "Macrophages present antigens and can also recruit immune cells through signalling molecules, so A and C describe real functions.",
+    "figure": null
+  },
+  {
+    "page": 15,
+    "number": "50",
+    "unit": 14,
+    "stem": "Antibodies against rabies are injected in a person, bitten by a stray dog. In the given scenario, the type of immunity provided to this individual is",
+    "choices": {
+      "A": "active natural immunity.",
+      "B": "passive natural immunity.",
+      "C": "active artificial immunity.",
+      "D": "passive artificial immunity."
+    },
+    "answer": "D",
+    "explanation": "Injected antibodies provide immediate passive immunity. It is artificial because they are administered.",
+    "figure": null
+  }
+]

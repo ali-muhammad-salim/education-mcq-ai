@@ -1,0 +1,752 @@
+[
+  {
+    "page": 2,
+    "number": "1",
+    "unit": 15,
+    "stem": "A cell is placed in a hypotonic condition. The hypotonic environment will cause",
+    "choices": {
+      "A": "no movement of water.",
+      "B": "water to leave the cell.",
+      "C": "water to enter the cell.",
+      "D": "salt to enter the cell."
+    },
+    "answer": "C",
+    "explanation": "A hypotonic environment has lower solute concentration, so water moves into the cell by osmosis.",
+    "figure": null
+  },
+  {
+    "page": 2,
+    "number": "2",
+    "unit": 15,
+    "stem": "In the human nephron, the process that occurs in the thin segment of the ascending limb of the loop of Henle is the",
+    "choices": {
+      "A": "diffusion of water from the filtrate into the blood.",
+      "B": "loss of water from the filtrate into the interstitial fluid.",
+      "C": "active transport of NH3 from the filtrate into the blood.",
+      "D": "diffusion of NaCl from the filtrate into the interstitial fluid."
+    },
+    "answer": "D",
+    "explanation": "NaCl can diffuse out of the thin ascending limb, while this limb is relatively impermeable to water.",
+    "figure": null
+  },
+  {
+    "page": 2,
+    "number": "3",
+    "unit": 15,
+    "stem": "Terrestrial insects excrete uric acid whereas mammals excrete urea. In the context of insects’ habitat, the reason for the difference in the excretory products is that",
+    "choices": {
+      "A": "uric acid is a more complex molecule than urea.",
+      "B": "uric acid requires less water for excretion than urea.",
+      "C": "excretion of uric acid removes fewer solutes compared to urea.",
+      "D": "it requires more energy to synthesise uric acid compared to urea."
+    },
+    "answer": "B",
+    "explanation": "Uric acid can be excreted with little water, an advantage on land.",
+    "figure": null
+  },
+  {
+    "page": 2,
+    "number": "4",
+    "unit": 15,
+    "stem": "In human kidney nephron, aldosterone hormone maintains proper water balance of tubular fluid by enhancing the reabsorption of",
+    "choices": {
+      "A": "H+ and secretion of Na+.",
+      "B": "Na+ and secretion of K+.",
+      "C": "water and secretion of H+.",
+      "D": "water and secretion of K+."
+    },
+    "answer": "B",
+    "explanation": "Aldosterone increases sodium reabsorption and potassium secretion in the distal nephron.",
+    "figure": null
+  },
+  {
+    "page": 2,
+    "number": "5",
+    "unit": 15,
+    "stem": "Dialysate is a fluid used in dialysis to remove waste and excess water from the blood when kidneys fail. The molecule that is lacking in the dialysate but present in the blood is",
+    "choices": {
+      "A": "urea.",
+      "B": "glucose.",
+      "C": "amino acid.",
+      "D": "sodium chloride."
+    },
+    "answer": "A",
+    "explanation": "Urea is absent from fresh dialysate so that it can diffuse out of the blood.",
+    "figure": null
+  },
+  {
+    "page": 3,
+    "number": "6",
+    "unit": 16,
+    "stem": "The cells observed under the microscope have evenly thick walls and lack a nucleus and cytoplasm. Which plant tissue is shown?",
+    "choices": {
+      "A": "parenchyma.",
+      "B": "aerenchyma.",
+      "C": "collenchyma.",
+      "D": "sclerenchyma."
+    },
+    "answer": "D",
+    "explanation": "Mature sclerenchyma cells have thick, lignified walls and generally lack living contents.",
+    "figure": null
+  },
+  {
+    "page": 3,
+    "number": "7",
+    "unit": 16,
+    "stem": "An example of thermonastic movement is",
+    "choices": {
+      "A": "blooming of tulip flowers at high temperature during daytime.",
+      "B": "moving of chlamydomonas from a colder to a warmer place.",
+      "C": "folding of the leaflets of mimosa plant when touched.",
+      "D": "spirally growing of stem apex in tendrils."
+    },
+    "answer": "A",
+    "explanation": "In thermonasty, a temperature change triggers a movement whose direction is independent of the stimulus direction.",
+    "figure": null
+  },
+  {
+    "page": 3,
+    "number": "8",
+    "unit": 16,
+    "stem": "Which animal shown possesses an exoskeleton?",
+    "choices": {
+      "A": "Diagram A",
+      "B": "Diagram B",
+      "C": "Diagram C",
+      "D": "Diagram D"
+    },
+    "answer": "A",
+    "explanation": "The cockroach has a chitinous external skeleton.",
+    "figure": 8
+  },
+  {
+    "page": 3,
+    "number": "9",
+    "unit": 16,
+    "stem": "In a sarcomere, H-zone is found at the centre of each dark band as a lighter region because in this region",
+    "choices": {
+      "A": "only actin filaments are present.",
+      "B": "only myosin filaments are present.",
+      "C": "Z-lines are distant from each other.",
+      "D": "myosin heads are detached from actin."
+    },
+    "answer": "B",
+    "explanation": "The H zone contains thick myosin filaments without overlapping thin actin filaments.",
+    "figure": null
+  },
+  {
+    "page": 3,
+    "number": "10",
+    "unit": 16,
+    "stem": "The animal that moves through jet propulsion is",
+    "choices": {
+      "A": "earthworm.",
+      "B": "jellyfish.",
+      "C": "amoeba.",
+      "D": "starfish."
+    },
+    "answer": "B",
+    "explanation": "A jellyfish expels water by contracting its bell and moves in the opposite direction.",
+    "figure": null
+  },
+  {
+    "page": 4,
+    "number": "11",
+    "unit": 17,
+    "stem": "In plants, high auxin concentration inhibits the process of",
+    "choices": {
+      "A": "root growth.",
+      "B": "fruit ripening.",
+      "C": "stem elongation.",
+      "D": "seed germination."
+    },
+    "answer": "A",
+    "explanation": "Root elongation is inhibited by high auxin concentrations.",
+    "figure": null
+  },
+  {
+    "page": 4,
+    "number": "12",
+    "unit": 17,
+    "stem": "Which label in the reflex arc represents the axons of sensory neurons?",
+    "choices": {
+      "A": "Label A",
+      "B": "Label B",
+      "C": "Label C",
+      "D": "Label D"
+    },
+    "answer": "A",
+    "explanation": "Label A points to the incoming sensory axon. B marks the dorsal root ganglion.",
+    "figure": 12
+  },
+  {
+    "page": 4,
+    "number": "13",
+    "unit": 17,
+    "stem": "The resting potential of a neuron depends on all of the following factors EXCEPT the",
+    "choices": {
+      "A": "variances in membrane permeability to specific ions.",
+      "B": "arrangement of ion channels in the neural membrane.",
+      "C": "variances in ion concentrations across the membrane.",
+      "D": "arrangement of sodium-potassium pumps in the neural membrane."
+    },
+    "answer": null,
+    "explanation": "Resting potential depends directly on ion gradients and selective permeability. Both listed arrangements describe distributions rather than these direct determinants, so the item is ambiguous.",
+    "figure": null
+  },
+  {
+    "page": 4,
+    "number": "14",
+    "unit": 17,
+    "stem": "Alpha cells in the pancreas secrete a hormone called",
+    "choices": {
+      "A": "insulin.",
+      "B": "prolactin.",
+      "C": "oxytocin.",
+      "D": "glucagon."
+    },
+    "answer": "D",
+    "explanation": "Alpha cells of the pancreatic islets secrete glucagon.",
+    "figure": null
+  },
+  {
+    "page": 4,
+    "number": "15",
+    "unit": 17,
+    "stem": "Hyperthyroidism causes Graves’ disease in humans. The PRIMARY symptom of this disease is",
+    "choices": {
+      "A": "weight gain.",
+      "B": "constipation.",
+      "C": "bulging eyes.",
+      "D": "increased thirst."
+    },
+    "answer": "C",
+    "explanation": "Bulging eyes, or proptosis, is the characteristic Graves’ finding among the listed options.",
+    "figure": null
+  },
+  {
+    "page": 4,
+    "number": "16",
+    "unit": 22,
+    "stem": "The genotype that does NOT occur amongst the children of a mother with A and father with B blood group is",
+    "choices": {
+      "A": "IA IA.",
+      "B": "IA IB.",
+      "C": "IA i.",
+      "D": "ii."
+    },
+    "answer": "A",
+    "explanation": "A type-B parent supplies an Iᴮ or i allele, so the child cannot be IᴬIᴬ.",
+    "figure": null
+  },
+  {
+    "page": 5,
+    "number": "17",
+    "unit": 22,
+    "stem": "In some chickens, the gene for feather colour is controlled by codominance. (Note: The allele for black feather colour is FB and the allele for white feather colour is FW. The heterozygous (FBFW) phenotype is black and white spotted feather.) If two chickens with black and white spotted feathers are crossed, then the probability of chickens with black feather colour will be",
+    "choices": {
+      "A": "25%.",
+      "B": "50%.",
+      "C": "75%.",
+      "D": "100%."
+    },
+    "answer": "A",
+    "explanation": "A heterozygote cross gives one homozygous black offspring in four on average.",
+    "figure": null
+  },
+  {
+    "page": 5,
+    "number": "18",
+    "unit": 22,
+    "stem": "A mother is the carrier for the recessive allele of colour blindness, but the father is not colour blind (normal). The probability of their offspring being phenotypically normal is",
+    "choices": {
+      "A": "25%.",
+      "B": "50%.",
+      "C": "75%.",
+      "D": "100%."
+    },
+    "answer": "C",
+    "explanation": "All daughters and half of the sons are expected to have normal colour vision, giving 75% overall under the usual equal-sex assumption.",
+    "figure": null
+  },
+  {
+    "page": 5,
+    "number": "19",
+    "unit": 22,
+    "stem": "Which row correctly pairs the usual onset of type 2 diabetes mellitus with its cause?",
+    "choices": {
+      "A": "Usually begins in childhood | Cells cannot produce insulin",
+      "B": "Usually begins in childhood | Cells are less sensitive to insulin",
+      "C": "Usually begins after age 40 | Cells cannot produce insulin",
+      "D": "Usually begins after age 40 | Cells are less sensitive to insulin"
+    },
+    "answer": "D",
+    "explanation": "D combines the traditional adult-onset pattern with insulin resistance. Type 2 diabetes can also occur before age 40.",
+    "figure": null
+  },
+  {
+    "page": 5,
+    "number": "20",
+    "unit": 22,
+    "stem": "In a flowering plant, tall (T) is dominant over short (t), and blue flowers (B) is dominant over white flowers (b). When a tall plant with white flowers (Ttbb) is crossed with a short plant with blue flowers (ttBb), the total number of offspring produced is 3600. How many offspring are short with white flowers?",
+    "choices": {
+      "A": "225",
+      "B": "450",
+      "C": "900",
+      "D": "1800"
+    },
+    "answer": "C",
+    "explanation": "The probability of tt is ½ and that of bb is ½. Their joint probability is ¼, giving 900 offspring.",
+    "figure": null
+  },
+  {
+    "page": 6,
+    "number": "21",
+    "unit": 8,
+    "stem": "The diagram shows the female gametophyte of an angiosperm before fertilisation. Which label points to the structure with a diploid nucleus?",
+    "choices": {
+      "A": "Label A",
+      "B": "Label B",
+      "C": "Label C",
+      "D": "Label D"
+    },
+    "answer": "C",
+    "explanation": "The central cell is labelled C. Its two haploid polar nuclei can fuse to form the diploid secondary nucleus before fertilisation.",
+    "figure": 21
+  },
+  {
+    "page": 6,
+    "number": "22",
+    "unit": 18,
+    "stem": "Menopause, in women aged 47-50, occurs as a result of a decline in the levels of estrogen and progesterone hormones. This is due to the fact that as age progresses,",
+    "choices": {
+      "A": "the rate of blood flow to ovaries becomes slower.",
+      "B": "the number of functional ovarian follicles decreases.",
+      "C": "nutrient supply to the ovary follicles stops completely.",
+      "D": "corpus luteum occupies the cortical space of the ovary."
+    },
+    "answer": "B",
+    "explanation": "The pool of functional follicles declines as the ovaries age.",
+    "figure": null
+  },
+  {
+    "page": 6,
+    "number": "23",
+    "unit": 18,
+    "stem": "During epigeal germination, the cotyledons emerge out of the soil due to the",
+    "choices": {
+      "A": "extension of epicotyl.",
+      "B": "rapid growth of radicle.",
+      "C": "large size of cotyledons.",
+      "D": "elongation of hypocotyl."
+    },
+    "answer": "D",
+    "explanation": "In epigeal germination the elongating hypocotyl lifts the cotyledons above ground.",
+    "figure": null
+  },
+  {
+    "page": 6,
+    "number": "24",
+    "unit": 19,
+    "stem": "A pregnant woman is exposed to a mutagen that prevents differentiation of cells of the foetus. The process that will be prevented in the development of the foetus is",
+    "choices": {
+      "A": "organogenesis.",
+      "B": "implantation.",
+      "C": "fertilisation.",
+      "D": "cleavage."
+    },
+    "answer": "A",
+    "explanation": "Organ formation depends on cells differentiating and organising into tissues.",
+    "figure": null
+  },
+  {
+    "page": 7,
+    "number": "25",
+    "unit": 19,
+    "stem": "Which row correctly pairs the contribution of primary plant growth (X) with the meristem responsible (Y)?",
+    "choices": {
+      "A": "Increased length of stem and root | Apical meristem",
+      "B": "Increased girth | Apical meristem",
+      "C": "Increased length of stem and root | Lateral meristem",
+      "D": "Increased girth | Lateral meristem"
+    },
+    "answer": "A",
+    "explanation": "Apical meristems increase length at shoot and root tips. Lateral meristems increase girth.",
+    "figure": null
+  },
+  {
+    "page": 7,
+    "number": "26",
+    "unit": 19,
+    "stem": "Which stage shown is the one in which the zygote divides and forms blastomeres?",
+    "choices": {
+      "A": "Q.",
+      "B": "R.",
+      "C": "S.",
+      "D": "T."
+    },
+    "answer": "B",
+    "explanation": "R represents cleavage, the mitotic divisions of the zygote that produce blastomeres.",
+    "figure": 26
+  },
+  {
+    "page": 7,
+    "number": "27",
+    "unit": 20,
+    "stem": "During DNA replication, enzyme DNA polymerase III adds a nucleotide to",
+    "choices": {
+      "A": "the 5′ end of template strand for extending the growing strand in the 3′ to 5′ direction.",
+      "B": "the 3′ end of template strand for extending the growing strand in the 5′ to 3′ direction.",
+      "C": "either end of template strand depending on the direction of RNA primer.",
+      "D": "any free phosphate end of the adjacent nucleotide of the template strand."
+    },
+    "answer": null,
+    "explanation": "DNA polymerase III adds a nucleotide to the 3′ end of the growing strand. B gives the correct growth direction but incorrectly says the nucleotide is added to the template strand.",
+    "figure": null
+  },
+  {
+    "page": 7,
+    "number": "28",
+    "unit": 20,
+    "stem": "Given is a sequence of nitrogenous bases along the template strand of DNA. ATGCAAGTCCAT How many amino acids does this sequence code?",
+    "choices": {
+      "A": "3",
+      "B": "4",
+      "C": "6",
+      "D": "12"
+    },
+    "answer": "B",
+    "explanation": "Twelve bases form four triplets. In either reading orientation shown by the question, these four triplets do not encode a stop.",
+    "figure": null
+  },
+  {
+    "page": 8,
+    "number": "29",
+    "unit": 20,
+    "stem": "Which row describes, in order, the relationship of the non-template DNA strand to mRNA and of the template strand to mRNA?",
+    "choices": {
+      "A": "Complementary | Identical",
+      "B": "Identical | Complementary",
+      "C": "Complementary | Complementary",
+      "D": "Identical | Identical"
+    },
+    "answer": "B",
+    "explanation": "The mRNA sequence is complementary to the template and matches the coding strand, with U in place of T.",
+    "figure": null
+  },
+  {
+    "page": 8,
+    "number": "30",
+    "unit": 20,
+    "stem": "A ribosome has three binding sites for tRNA: A site, P site and E site. During translation, the P site holds the tRNA that",
+    "choices": {
+      "A": "carries the growing polypeptide chain.",
+      "B": "has to be discharged from the ribosome.",
+      "C": "holds the release factors to terminate the process.",
+      "D": "carries the next amino acid to be added to the chain."
+    },
+    "answer": "A",
+    "explanation": "The P site holds the tRNA attached to the growing polypeptide.",
+    "figure": null
+  },
+  {
+    "page": 8,
+    "number": "31",
+    "unit": 21,
+    "stem": "The process that does NOT depend on mitosis is",
+    "choices": {
+      "A": "growth in mammals.",
+      "B": "asexual reproduction.",
+      "C": "production of gametes.",
+      "D": "repair of worn-out cells."
+    },
+    "answer": "C",
+    "explanation": "The usual process that makes animal gametes is meiosis.",
+    "figure": null
+  },
+  {
+    "page": 8,
+    "number": "32",
+    "unit": 21,
+    "stem": "The event that occurs during the anaphase of mitosis is the",
+    "choices": {
+      "A": "reformation of nuclear envelope.",
+      "B": "unfolding of chromosomes into chromatids.",
+      "C": "movement of sister chromatids at opposite poles.",
+      "D": "formation of cleavage furrow by a contractile ring."
+    },
+    "answer": "C",
+    "explanation": "Sister chromatids separate and move to opposite poles in anaphase.",
+    "figure": null
+  },
+  {
+    "page": 8,
+    "number": "33",
+    "unit": 21,
+    "stem": "The given diagram shows two fused middle toes of a person. This condition occurs due to",
+    "choices": {
+      "A": "a fungal infection.",
+      "B": "lack of programmed cell death.",
+      "C": "failure of blood supply to the toes.",
+      "D": "deficiency of oxygen in muscle tissues."
+    },
+    "answer": "B",
+    "explanation": "Programmed cell death normally helps remove tissue between developing digits.",
+    "figure": 33
+  },
+  {
+    "page": 9,
+    "number": "34",
+    "unit": 21,
+    "stem": "Which row matches the substage of prophase I shown with its distinguishing feature?",
+    "choices": {
+      "A": "Zygotene | Synapsis terminates",
+      "B": "Pachytene | Synapsis terminates",
+      "C": "Zygotene | Crossing over",
+      "D": "Pachytene | Crossing over"
+    },
+    "answer": "D",
+    "explanation": "Crossing over between nonsister chromatids occurs during pachytene.",
+    "figure": 34
+  },
+  {
+    "page": 9,
+    "number": "35",
+    "unit": 23,
+    "stem": "The use of bacteria is preferred in genetic engineering for insulin production because",
+    "choices": {
+      "A": "bacterial cell acts as a catalyst for insulin production.",
+      "B": "each bacterial cell is capable of producing insulin itself.",
+      "C": "a simpler version of human insulin molecule is produced.",
+      "D": "bacteria grow rapidly to produce large amounts of insulin."
+    },
+    "answer": "D",
+    "explanation": "Rapid bacterial growth is the relevant advantage among the options.",
+    "figure": null
+  },
+  {
+    "page": 9,
+    "number": "36",
+    "unit": 23,
+    "stem": "The PRIMARY goal of the Human Genome Project (HGP) is to",
+    "choices": {
+      "A": "clone human organs for regenerative medical research.",
+      "B": "create eco-friendly and genetically modified organisms.",
+      "C": "discover new species for disease control and prevention.",
+      "D": "sequence and map all the genes in the human chromosomes."
+    },
+    "answer": "D",
+    "explanation": "The project mapped and sequenced the human genome.",
+    "figure": null
+  },
+  {
+    "page": 9,
+    "number": "37",
+    "unit": 23,
+    "stem": "The purpose of conducting Polymerase Chain Reaction (PCR) is to accomplish the",
+    "choices": {
+      "A": "amplification and replication of DNA sequences.",
+      "B": "synthesis and analysis of protein structures.",
+      "C": "experiment related to cell culturing.",
+      "D": "creation of new DNA sequences."
+    },
+    "answer": "A",
+    "explanation": "PCR amplifies copies of a selected DNA region.",
+    "figure": null
+  },
+  {
+    "page": 10,
+    "number": "38",
+    "unit": 23,
+    "stem": "A genetic researcher wants to study the entire genetic makeup of bacteria. He/ She needs a resource that contains representative DNA fragments from the bacteria’s genome. The suitable resource for his/ her research is a",
+    "choices": {
+      "A": "genome library containing bacterial DNA fragments.",
+      "B": "database of protein structures synthesised by bacteria.",
+      "C": "compilation of environmental data from the bacteria’s habitat.",
+      "D": "collection of published research articles about bacterial genome."
+    },
+    "answer": "A",
+    "explanation": "A genomic library contains representative fragments of an organism’s genomic DNA.",
+    "figure": null
+  },
+  {
+    "page": 10,
+    "number": "39",
+    "unit": 24,
+    "stem": "All of the following provide evidence of evolution EXCEPT",
+    "choices": {
+      "A": "fossil record.",
+      "B": "biogeography.",
+      "C": "endangered species.",
+      "D": "comparative anatomy."
+    },
+    "answer": "C",
+    "explanation": "Endangered status is not one of the listed categories of evidence supporting evolution.",
+    "figure": null
+  },
+  {
+    "page": 10,
+    "number": "40",
+    "unit": 24,
+    "stem": "In an evolving population, natural selection causes the frequency of DNA sequences to",
+    "choices": {
+      "A": "randomly increase that increases survival.",
+      "B": "randomly decrease that decreases survival.",
+      "C": "non-randomly increase that increases survival.",
+      "D": "non-randomly decrease that decreases survival."
+    },
+    "answer": null,
+    "explanation": "Selection can raise the frequency of advantageous variants and lower the frequency of disadvantageous ones. Both C and D state outcomes consistent with selection.",
+    "figure": null
+  },
+  {
+    "page": 10,
+    "number": "41",
+    "unit": 24,
+    "stem": "The gene pool of a population is composed of all the",
+    "choices": {
+      "A": "native species in an ecosystem.",
+      "B": "copies of genes in the population.",
+      "C": "competitive individuals in the population.",
+      "D": "copies of mutated genes in the population."
+    },
+    "answer": "B",
+    "explanation": "The gene pool includes all copies of genes and their alleles in a population.",
+    "figure": null
+  },
+  {
+    "page": 10,
+    "number": "42",
+    "unit": 24,
+    "stem": "In a sample population, the frequency of the homozygous recessive genotype (rr) is 0.36. The frequency of recessive allele ‘r’ in this population will be",
+    "choices": {
+      "A": "1.8",
+      "B": "0.6",
+      "C": "0.18",
+      "D": "0.03"
+    },
+    "answer": "B",
+    "explanation": "Assuming Hardy–Weinberg proportions, q² = 0.36 and q = 0.60.",
+    "figure": null
+  },
+  {
+    "page": 10,
+    "number": "43",
+    "unit": 25,
+    "stem": "During a research, a student collects some soil samples from different places and examines their organic content, texture and pH. The factor that he/ she is studying in this research is",
+    "choices": {
+      "A": "biotic.",
+      "B": "edaphic.",
+      "C": "climatic.",
+      "D": "topographic."
+    },
+    "answer": "B",
+    "explanation": "Edaphic factors are physical and chemical properties of soil.",
+    "figure": null
+  },
+  {
+    "page": 11,
+    "number": "44",
+    "unit": 25,
+    "stem": "Which statement describes the relationship between the predator and prey populations shown in the graph?",
+    "choices": {
+      "A": "predators avoid the prey population until it reaches a certain size.",
+      "B": "predators reproduce more when prey is abundant to control the prey population.",
+      "C": "predators and prey have direct communication and coordinate their populations.",
+      "D": "predators and prey populations inhabit the same ecosystem without affecting each other."
+    },
+    "answer": "B",
+    "explanation": "B describes the graph’s prey-abundance and predator-growth relationship. Predator numbers lag behind the prey peak, and this need not imply intentional control.",
+    "figure": 44
+  },
+  {
+    "page": 11,
+    "number": "45",
+    "unit": 25,
+    "stem": "Which row matches process X with the type of productivity Y shown?",
+    "choices": {
+      "A": "Respiration | Net primary productivity",
+      "B": "Photosynthesis | Net primary productivity",
+      "C": "Respiration | Net secondary productivity",
+      "D": "Photosynthesis | Net secondary productivity"
+    },
+    "answer": "A",
+    "explanation": "Plant respiration subtracts from gross primary production. The remainder is net primary productivity.",
+    "figure": 45
+  },
+  {
+    "page": 12,
+    "number": "46",
+    "unit": 26,
+    "stem": "Which combination of precipitation and evaporation can limit soil moisture in a grassland?",
+    "choices": {
+      "A": "Low | High",
+      "B": "Low | Low",
+      "C": "High | Low",
+      "D": "High | High"
+    },
+    "answer": "A",
+    "explanation": "Low precipitation and high evaporative demand can limit soil moisture.",
+    "figure": null
+  },
+  {
+    "page": 12,
+    "number": "47",
+    "unit": 26,
+    "stem": "The PRIMARY characteristic of a tropical rainforest biome is",
+    "choices": {
+      "A": "abundance of halophytic plants.",
+      "B": "sparse and low vegetation cover.",
+      "C": "extreme temperature fluctuations.",
+      "D": "high annual precipitation and humidity."
+    },
+    "answer": "D",
+    "explanation": "High rainfall and humidity characterise tropical rainforests.",
+    "figure": null
+  },
+  {
+    "page": 12,
+    "number": "48",
+    "unit": 26,
+    "stem": "Which row correctly contrasts taiga (first column) and tundra (second column)?",
+    "choices": {
+      "A": "It has trees | It has treeless regions",
+      "B": "It has an extremely hot climate | It has an extremely cold climate",
+      "C": "It has nutrient-deficient soil | It has nutrient-rich soil",
+      "D": "It has a short growing season | It has a long growing season"
+    },
+    "answer": "A",
+    "explanation": "Taiga includes coniferous forests, while Arctic tundra is generally treeless.",
+    "figure": null
+  },
+  {
+    "page": 12,
+    "number": "49",
+    "unit": 27,
+    "stem": "The factor that increases the vulnerability of species to extinction is",
+    "choices": {
+      "A": "high genetic diversity.",
+      "B": "rapid change in climate.",
+      "C": "increased reproductive rates.",
+      "D": "development of national parks."
+    },
+    "answer": "B",
+    "explanation": "Rapid climatic shifts can outpace adaptation or migration and raise extinction risk.",
+    "figure": null
+  },
+  {
+    "page": 12,
+    "number": "50",
+    "unit": 27,
+    "stem": "Methane is a greenhouse gas that is PRIMARILY produced by",
+    "choices": {
+      "A": "spraying insecticides on crops.",
+      "B": "burning of fossil fuels and trees.",
+      "C": "accidental leakages from nuclear power plants.",
+      "D": "decomposition of rice fields and cattle farming."
+    },
+    "answer": "D",
+    "explanation": "Flooded rice fields and ruminant livestock release methane.",
+    "figure": null
+  }
+]

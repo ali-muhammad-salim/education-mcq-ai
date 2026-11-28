@@ -55,6 +55,7 @@ import { hsscComputerScienceResources } from '@/lib/hsscComputerScienceResources
 import { hsscXiAnnualResources } from '@/lib/hsscXiAnnualPhysics';
 import { computerScienceXi2025Resources } from '@/lib/hsscXiAnnualComputerScience';
 import { biologyXiAnnualArchives } from '@/lib/hsscXiAnnualBiology';
+import { biology2026Tabs } from '@/lib/hsscBiologyAnnualResources';
 import { biologyIx2026Tabs } from '@/lib/biologyIx2026';
 import { biologyIx2021Tabs } from '@/lib/biologyIx2021';
 import { biologyIxAnnualArchives } from '@/lib/biologyPapers';
@@ -110,6 +111,8 @@ export default async function PastPaperDetailPage({ params }: PageProps) {
     .find(tabs => tabs.some(tab => tab.href === '/past-papers/' + fallback?.paperCode));
   const combinedChemistry = combinedChemistryXArchives.find(archive => archive.paper.paperCode === fallback?.paperCode);
   const xiBiologyArchive = biologyXiAnnualArchives.find(archive => archive.papers.some(item => item.paperCode === fallback?.paperCode));
+  const seniorBiology2026Tabs = ([11, 12] as const).map(biology2026Tabs)
+    .find(tabs => tabs.some(tab => tab.href === '/past-papers/' + fallback?.paperCode));
   const physics2026Tabs = [physicsIx2026Tabs, physicsX2026Tabs]
     .find(tabs => tabs.some(tab => tab.href === '/past-papers/' + fallback?.paperCode));
   const physicsTabs = /^PHY-IX-2017-P[12]$/.test(fallback?.paperCode || '') ? physicsIx2017Tabs
@@ -125,7 +128,7 @@ export default async function PastPaperDetailPage({ params }: PageProps) {
     : fallback?.paperCode === 'PHY-IX-2022-P1' ? physicsIx2022Tabs
     : fallback?.paperCode === 'PHY-X-2022-P1' ? physicsX2022Tabs
     : fallback?.paperCode === 'PHY-X-2021-P1' ? physicsX2021Tabs : undefined;
-  if (fallback && (chemistryModel || mathematicsXModel || mathematics2026Tabs || chemistry2026Tabs || earlyChemistryTabs || combinedChemistry || biologyIx2026 || classX2026Subject || biologyIx2021 || biologyIxArchive || xiBiologyArchive || physics2026Tabs || physicsTabs || combinedPhysicsTabs) && !paper?.sourceDocumentId) {
+  if (fallback && (chemistryModel || mathematicsXModel || mathematics2026Tabs || chemistry2026Tabs || earlyChemistryTabs || combinedChemistry || biologyIx2026 || classX2026Subject || biologyIx2021 || biologyIxArchive || xiBiologyArchive || seniorBiology2026Tabs || physics2026Tabs || physicsTabs || combinedPhysicsTabs) && !paper?.sourceDocumentId) {
     paper = fallback;
   } else if (!paper) {
     if (fallback) {
@@ -359,6 +362,10 @@ export default async function PastPaperDetailPage({ params }: PageProps) {
       {/^PHY-XI-(?:201[7-9]|202[1-5])-P[12]$/.test(paper.paperCode || '') && <PaperResourceNav tabs={hsscXiAnnualResources.filter(item => item.year === paper.examYear)} />}
       {/^CS-XI-(?:201[7-9]|202[1-5])-P[12]$/.test(paper.paperCode || '') && <PaperResourceNav tabs={computerScienceXi2025Resources.filter(item => item.year === paper.examYear)} />}
       {xiBiologyArchive && <PaperResourceNav tabs={xiBiologyArchive.resources} current={'/past-papers/' + paper.paperCode} />}
+      {seniorBiology2026Tabs && <>
+        <PaperResourceNav tabs={seniorBiology2026Tabs} current={'/past-papers/' + paper.paperCode} />
+        {paper.paperCode.endsWith('-P1') && <p>Answers are independently worked. Questions with ambiguous choices are excluded from scoring.</p>}
+      </>}
       {csAnnual && <><PaperResourceNav tabs={csAnnual.papers.map(p=>({label:p.label,href:p.href}))} /><p>Historical {csAnnual.year} paper. Some topics have no direct outcome in the current syllabus. {csAnnual.year === 2024 ? "The marking guide is project-authored." : (csAnnual.year === 2023 || csAnnual.year === 2019) ? "Official e-marking examples accompany reviewed typed questions and worked answers." : "This combined paper includes 50 theory and 15 alternate-to-practical MCQs. Only the paper and key were supplied."}</p></>}
       {csResources && <PaperResourceNav tabs={csResources.papers.map(item => ({label: item.label, href: item.href}))} />}
       {biology2024 && <PaperResourceNav tabs={biology2024Archive} current={'/past-papers/' + paper.paperCode} />}

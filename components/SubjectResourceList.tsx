@@ -36,10 +36,13 @@ import rg10 from '@/data/physics/ssc2_resource_guide.json';
 import { hsscPhysicsResources } from '@/lib/hsscPhysicsResources';
 import { hsscPhysicsSyllabus } from '@/lib/hsscPhysicsSyllabus';
 import { hsscBiologyPractical } from '@/lib/hsscBiologyPractical';
+import { hsscBiologyLearningResources } from '@/lib/hsscBiologyLearningResources';
+import { hsscBiologySyllabus } from '@/lib/hsscBiologySyllabus';
 import { hsscBiologyModelPapers } from '@/lib/hsscBiologyModelPapers';
 import { hsscXiAnnualResources } from '@/lib/hsscXiAnnualPhysics';
 import { computerScienceXi2025Resources } from '@/lib/hsscXiAnnualComputerScience';
 import { biologyXiAnnualArchives } from '@/lib/hsscXiAnnualBiology';
+import { biologyAnnualResources } from '@/lib/hsscBiologyAnnualResources';
 import { biologyIx2026Notes } from '@/lib/biologyIx2026';
 import { chemistryX2026Notes } from '@/lib/chemistryX2026';
 import { chemistryIx2026Notes } from '@/lib/chemistryIx2026';
@@ -78,7 +81,9 @@ export default async function SubjectResourceList({
   };
   const mathematics = scope.board.id === 'akueb' && scope.meta.slug === 'mathematics';
   const biology = scope.board.id === 'akueb' && scope.meta.slug === 'biology';
-  const biologyXiAnnual = biology && scope.classDef.level === 11 && type === 'past_paper';
+  const grade = scope.classDef.level;
+  const seniorBiology = biology && (grade === 11 || grade === 12);
+  const biologyLearning = seniorBiology ? hsscBiologyLearningResources(grade) : undefined;
   const sscPhysicsAnnual = scope.board.id === 'akueb' && scope.meta.slug === 'physics' &&
     [9, 10].includes(scope.classDef.level) && type === 'past_paper';
   const documents = await subjectMaterials(
@@ -88,7 +93,7 @@ export default async function SubjectResourceList({
     type==='past_paper'?['past_paper','answer_key','e_marking']:type,
     after,
   ).catch(error => {
-    if (mathematics && mathematicsStoreUnavailable(error)) return [];
+    if ((mathematics || seniorBiology) && mathematicsStoreUnavailable(error)) return [];
     if ((hssc || computerScience || (biology && type !== "textbook") || sscPhysicsAnnual) && error.name === "PrismaClientInitializationError") return [];
     throw error;
   });
@@ -124,7 +129,10 @@ export default async function SubjectResourceList({
   if (legacy && scope.classDef.level === 9 && type === "past_paper" && !after) items.push(...physicsIx2023References, physicsIx2022Key, physicsIx2021Key, ...physicsIx2019References, ...physicsIx2018References, ...physicsIx2017References);
   if (legacy && type==='past_paper' && !after) items.push(...(scope.classDef.level===9 ? physics2025Resources : [...physicsX2025Resources, ...physicsX2024References, ...physicsX2023References, physicsX2022Key, physicsX2021Key, ...physicsX2019References, ...physicsX2018References, ...physicsX2017References]));
   if (hssc?.grade === 11 && type === "past_paper" && !after) items.push(...hsscXiAnnualResources);
-  if (biologyXiAnnual && !after) items.push(...biologyXiAnnualArchives.flatMap(archive => archive.resources));
+  if (seniorBiology && type === 'past_paper' && !after) {
+    items.push(...biologyAnnualResources(grade));
+    if (grade === 11) items.push(...biologyXiAnnualArchives.flatMap(archive => archive.resources));
+  }
   if (biology && scope.classDef.level === 9 && type === 'past_paper' && !after) {
     items.push(biologyIx2026Notes, biologyIx2021Tabs[1], ...biologyIxAnnualArchives.flatMap(archive => archive.tabs.slice(2)));
   }
@@ -166,6 +174,8 @@ export default async function SubjectResourceList({
         label: "Practical paper",
         href: scope.baseUrl + "/practicals",
       });
+  } else if (biologyLearning && type === 'textbook' && !after) {
+    items.push({ label: 'Teaching & learning resource guide', href: biologyLearning.guideHref });
   } else if (hssc && type === "textbook" && !after) {
     items.push(
       { label: "Teaching & learning resource guide", href: hssc.base + "/books?view=guide" },
@@ -190,7 +200,7 @@ export default async function SubjectResourceList({
       where: { subject: { equals: mathematics ? 'Mathematics' : 'Biology', mode: 'insensitive' }, className: scope.classDef.name, boardAssociation: 'AKU-EB' },
       select: { sourceFile: true, publicationYear: true, metadata: true },
     }).catch(error => {
-      if (mathematics && mathematicsStoreUnavailable(error)) return [];
+      if ((mathematics || seniorBiology) && mathematicsStoreUnavailable(error)) return [];
       throw error;
     });
     for (const reference of references) {
@@ -244,7 +254,21 @@ export default async function SubjectResourceList({
         ]}
       />
       <h1>{titles[type]}</h1>
-      {hssc && type === "textbook" && (guide || pacing) ? (
+      {biologyLearning && type === 'textbook' && guide ? (
+        <DocumentViews title={`Class ${biologyLearning.roman} Biology resource guide`} original={biologyLearning.guidePath} continuousPdf>
+          <div className={styles.digital}>
+            <h2>Teaching & learning resource guide</h2>
+            <p>Open a chapter to find the reference books and learning materials recommended by AKU-EB.</p>
+            <ol start={grade === 11 ? 1 : 15}>
+              {hsscBiologySyllabus(scope.board.id, grade, scope.meta.slug)!.units.map((unit, index) => (
+                <li key={unit.unitNumber}>
+                  <a href={`${biologyLearning.guidePath}#page=${biologyLearning.guidePages[index]}`}>{unit.name}</a>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </DocumentViews>
+      ) : hssc && type === "textbook" && (guide || pacing) ? (
         <DocumentViews title={pacing ? "28-week pacing guide" : "Teaching & learning resource guide"} original={pacing ? hssc.pacing : hssc.guide} continuousPdf>
           <div className={styles.digital}>
             <h2>{pacing ? "28-week instructional pacing guide" : "Teaching & learning resource guide"}</h2>

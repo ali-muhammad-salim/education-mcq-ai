@@ -4,11 +4,37 @@ import MaterialList from '@/components/MaterialList';
 import styles from '@/components/MaterialLayout.module.css';
 import { physicsIxWorkshop as workshop } from '@/lib/physicsIxWorkshop';
 import { mathematicsXResources, mathematicsXSubjectHref } from '@/lib/mathematicsSupplementary';
+import { hsscBiologyLearningResources } from '@/lib/hsscBiologyLearningResources';
+import { hsscBiologyStudyResources } from '@/lib/hsscBiologyStudyResources';
+import { studyScope } from '@/services/study/navigation';
 
 export default async function Page({ params }: {
   params: Promise<{ board: string; class: string; subject: string }>;
 }) {
   const scope = await params;
+  const resolved = studyScope(scope.board, scope.class, scope.subject);
+  const grade = resolved?.classDef.level;
+  if (resolved?.board.id === 'akueb' && resolved.meta.slug === 'biology' && (grade === 11 || grade === 12)) {
+    const { roman, base, guideHref, earlierGuide, conceptMap } = hsscBiologyLearningResources(grade);
+    const items = [
+      { label: 'Teaching & learning resource guide · 2025 syllabus', href: guideHref },
+      { label: 'Official concept map', href: conceptMap },
+      ...(grade === 11 ? hsscBiologyStudyResources.map(resource => ({ label: resource.title, href: resource.href })) : [
+        { label: 'Teaching & learning resource guide · 2022 syllabus', href: earlierGuide },
+      ]),
+      { label: 'Sample practical paper and notes', href: base + '/practicals' },
+    ];
+    return <section className={styles.page}>
+      <Breadcrumbs items={[
+        { label: 'AKU-EB', href: '/akueb' },
+        { label: `Class ${roman}`, href: `/akueb/${roman}` },
+        { label: 'Biology', href: base },
+        { label: 'Other resources', active: true },
+      ]} />
+      <h1>Biology other resources</h1>
+      <MaterialList items={items} />
+    </section>;
+  }
   const path = '/' + [scope.board, scope.class, scope.subject].join('/');
   const maths = path === mathematicsXSubjectHref;
   if (!maths && path !== workshop.subjectHref) notFound();

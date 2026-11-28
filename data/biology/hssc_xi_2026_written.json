@@ -1,0 +1,128 @@
+[
+  {
+    "number": "1",
+    "page": 2,
+    "marks": 3,
+    "slos": [
+      "2.5.1",
+      "2.3.1"
+    ],
+    "stem": "A detergent contains an enzyme that efficiently removes lipid stains.\na. Identify the enzyme. (1 mark)\nb. What is its optimum temperature range? (1 mark)\nc. What happens to its structure above the optimum temperature? (1 mark)",
+    "solution": "a. Lipase hydrolyses fats and oils.\nb. The board’s marking notes cite 30–50 °C for the lipase in this question. Actual optima depend on the enzyme and detergent formulation.\nc. Sufficient heating disrupts interactions that maintain the folded protein. The active site changes shape and the lipase loses activity.",
+    "notesPage": 2
+  },
+  {
+    "number": "2",
+    "page": 2,
+    "marks": 3,
+    "slos": [
+      "5.2.2"
+    ],
+    "stem": "Describe one habitat feature for each group of archaea: methanogens, halophiles and thermophiles.",
+    "solution": "Methanogens live in oxygen-free habitats. Halophiles grow in very salty environments. Thermophiles thrive in hot environments, such as hot springs.",
+    "notesPage": 3
+  },
+  {
+    "number": "3",
+    "page": 3,
+    "marks": 3,
+    "slos": [
+      "8.2.2"
+    ],
+    "stem": "The diagram shows the life cycle of moss.\na. Identify structures X and Y. (2 marks)\nb. Which structure develops into the protonema? (1 mark)",
+    "solution": "a. X is the archegonium, which produces the egg. Y is the antheridium, which produces sperm.\nb. A haploid spore germinates to form the protonema.",
+    "figure": 3,
+    "notesPage": 5
+  },
+  {
+    "number": "4",
+    "page": 4,
+    "marks": 3,
+    "slos": [
+      "9.3.3"
+    ],
+    "stem": "The diagram shows a flatworm.\na. Name the worm. (1 mark)\nb. Describe two adaptations for its parasitic lifestyle. (2 marks)",
+    "solution": "a. It is a tapeworm (Taenia).\nb. Suckers and, in the species shown, hooks on the scolex anchor it to its host’s intestine. Its body surface absorbs nutrients directly from the contents of the intestine.",
+    "figure": 4,
+    "notesPage": 6
+  },
+  {
+    "number": "5",
+    "page": 4,
+    "marks": 3,
+    "slos": [
+      "11.5.3"
+    ],
+    "stem": "How does excessive hydrochloric acid production by the gastric glands affect the functioning of the cardiac sphincter?",
+    "solution": "The lower oesophageal (cardiac) sphincter normally closes to limit backflow. The board’s marking notes describe a weakened sphincter that allows stomach acid to reflux, where the acid can irritate or damage the oesophageal lining. Excess acidity increases the damage from reflux but does not by itself establish why the sphincter relaxed or failed to close.",
+    "notesPage": 8
+  },
+  {
+    "number": "6",
+    "page": 5,
+    "marks": 3,
+    "slos": [
+      "12.1.1"
+    ],
+    "stem": "The diagram shows the bark of a tree.\na. Identify pore X. (1 mark)\nb. How does X differ structurally from a stoma? (1 mark)\nc. How does X contribute to gaseous exchange? (1 mark)",
+    "solution": "a. X is a lenticel.\nb. It consists of loosely arranged cells with air spaces and has no pair of guard cells. A stoma has two guard cells.\nc. Oxygen and carbon dioxide diffuse through the air spaces between the atmosphere and living tissues below the bark.",
+    "figure": 6,
+    "notesPage": 9
+  },
+  {
+    "number": "7",
+    "page": 6,
+    "marks": 3,
+    "slos": [
+      "14.2.1"
+    ],
+    "stem": "The diagram shows the lining of the trachea.\na. Identify X. (1 mark)\nb. Which line of innate defence includes X? (1 mark)\nc. Give one way X contributes to defence. (1 mark)",
+    "solution": "a. X indicates cilia.\nb. Ciliated epithelium is part of the first line of innate defence.\nc. Cilia move mucus containing trapped particles and microbes towards the throat, where it can be swallowed or expelled.",
+    "figure": 7,
+    "notesPage": 11
+  },
+  {
+    "number": "8a",
+    "page": 7,
+    "marks": 7,
+    "slos": [
+      "1.3.2"
+    ],
+    "stem": "Explain how the sustainability of life would be affected if water lacked (i) cohesion and adhesion (4 marks) and (ii) high specific heat (3 marks).",
+    "solution": "i. Cohesion keeps water molecules together in continuous columns. Adhesion holds water against xylem walls. Without these properties, transpiration would be less able to draw water and dissolved minerals to leaves. Plants could become water stressed and photosynthesise less.\nii. Water absorbs or releases a large amount of heat for a small temperature change. Without this buffering, bodies and aquatic habitats would heat and cool more rapidly. Larger temperature swings would disrupt enzyme activity and make survival harder.",
+    "notesPage": 12
+  },
+  {
+    "number": "8b",
+    "page": 7,
+    "marks": 7,
+    "slos": [
+      "3.3.2"
+    ],
+    "stem": "A toxin damages the endoplasmic reticulum and peroxisomes of a human liver cell. Explain (i) four effects of ER malfunction (4 marks) and (ii) three effects of peroxisome malfunction (3 marks).",
+    "solution": "i. Rough ER damage impairs synthesis and processing of proteins destined for secretion or membranes. Smooth ER damage reduces lipid production, chemical detoxification and control of intracellular calcium.\nii. Peroxisome damage impairs breakdown of very-long-chain fatty acids, limits breakdown of hydrogen peroxide by catalase, and reduces synthesis of specialised lipids such as plasmalogens. The resulting oxidative stress and metabolic disruption can threaten cell survival.",
+    "notesPage": 15
+  },
+  {
+    "number": "9a",
+    "page": 9,
+    "marks": 7,
+    "slos": [
+      "10.2.9"
+    ],
+    "stem": "i. Explain two reactions in each of these Calvin cycle stages: formation of 3-phosphoglycerate, reduction of 1,3-bisphosphoglycerate and regeneration of ribulose bisphosphate. (6 marks)\nii. How many carbon dioxide molecules are used to regenerate six molecules of ribulose bisphosphate? (1 mark)",
+    "solution": "i. Rubisco attaches CO₂ to RuBP. The unstable six-carbon intermediate splits into two 3-phosphoglycerate molecules. ATP then phosphorylates 3-phosphoglycerate into 1,3-bisphosphoglycerate, which NADPH reduces to glyceraldehyde 3-phosphate. Most of that product is rearranged into ribulose 5-phosphate, and ATP adds a phosphate to regenerate RuBP.\nii. Six CO₂ molecules enter during the fixation of carbon that regenerates six RuBP molecules.",
+    "notesPage": 17
+  },
+  {
+    "number": "9b",
+    "page": 9,
+    "marks": 7,
+    "slos": [
+      "13.6.11"
+    ],
+    "stem": "Explain the two main heart defects causing blue baby disease.",
+    "solution": "The syllabus asks about septal defects and the ductus arteriosus. A septal defect leaves a hole between the atria or ventricles. A patent ductus arteriosus leaves an open connection between the pulmonary artery and aorta after birth. These openings usually carry blood from the higher-pressure systemic side to the pulmonary side at first. If pressure on the pulmonary or right side is high enough to reverse the shunt, or if the opening allows mixing in a complex heart defect, oxygen-poor blood can reach the systemic circulation. Low oxygen saturation can make the skin appear blue.",
+    "notesPage": 19
+  }
+]
