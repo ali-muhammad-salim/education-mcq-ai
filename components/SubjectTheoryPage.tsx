@@ -35,7 +35,7 @@ export default async function SubjectTheoryPage({ params, mode }: PageProps) {
   const meta = getSubjectMeta(rawSubject);
   const baseUrl = `/${board.id}/${classRoman}/${meta.slug}`;
 
-  const seniorBiology = mode === 'crqs' || mode === 'erqs' ? hsscBiologyChapterTheory(boardId, classDef.level, meta.slug) : null;
+  const seniorBiology = mode === 'notes' ? null : hsscBiologyChapterTheory(boardId, classDef.level, meta.slug);
   const isSupportedSubject = seniorBiology || (
     board.id === 'akueb' &&
     (['IX', 'X'].includes(classRoman) || (meta.slug === 'computer-science' && ['XI', 'XII'].includes(classRoman) && mode !== 'notes')) &&
