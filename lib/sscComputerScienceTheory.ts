@@ -1,6 +1,7 @@
 import chapterBank from '@/data/computer-science/chapter_wise_theory_bank.json';
 import type { ChapterUnitData } from '@/components/ChapterTheoryPracticeClient';
-import { getFallbackPaper } from '@/lib/paperDataService';
+import { getAllStandardPapers, getFallbackPaper } from '@/lib/paperDataService';
+import { paperQuestionNumber } from '@/lib/paperPresentation';
 import { sscComputerScienceOutcomes } from '@/lib/sscComputerScienceSyllabus';
 
 const bank = chapterBank as unknown as Record<9 | 10, ChapterUnitData[]>;
@@ -22,14 +23,64 @@ function reviewedItems<T extends { sourceHref: string; id: string; currentSlo?: 
   });
 }
 
+function reviewedWrittenItems(grade: 9 | 10) {
+  return getAllStandardPapers()
+    .filter(paper => paper.paperCode === 'CS-X-2026-P2' || (grade === 9 && /^CS-IX-(?:\d{4}-)?P2$/.test(paper.paperCode)))
+    .flatMap(reference => {
+      const paper = getFallbackPaper(reference.paperCode);
+      if (!paper) return [];
+
+      return paper.questions.flatMap(question => {
+        const meta = question.sourceRegion;
+        const modelAnswer = meta.model_answer;
+        if (!modelAnswer || !meta.current_syllabus_reviewed) return [];
+
+        const outcomesByUnit = new Map<number, NonNullable<ReturnType<typeof sscComputerScienceOutcomes.get>>>();
+        for (const entry of meta.current_mapping ?? []) {
+          const outcome = sscComputerScienceOutcomes.get(entry.code);
+          if (outcome?.grade === grade && !outcomesByUnit.has(outcome.unitNumber)) {
+            outcomesByUnit.set(outcome.unitNumber, outcome);
+          }
+        }
+
+        return [...outcomesByUnit.values()].map(outcome => ({
+          unitNumber: outcome.unitNumber,
+          extended: question.questionType === 'EXTENDED_RESPONSE',
+          item: {
+            id: question.id,
+            questionNumber: question.questionNumber,
+            sourceTitle: paper.examType === 'MODEL_EXAM' ? 'Class IX Model Paper II' : `${paper.academicClass.name} ${paper.examYear} Paper II`,
+            sourceHref: `/past-papers/${paper.paperCode}#question-${paperQuestionNumber(question.questionNumber)}`,
+            examYear: paper.examYear,
+            questionText: question.questionText,
+            marks: question.marks,
+            cognitiveLevel: question.difficulty,
+            originalSlo: meta.slo,
+            currentSlo: outcome.code,
+            currentSloDescription: outcome.description,
+            currentTopic: outcome.topic,
+            diagramUrl: meta.diagramUrl,
+            choiceInstruction: meta.choice_instruction,
+            rubric: meta.rubric,
+            modelAnswer,
+            betterResponse: meta.better_response,
+            weakerResponse: meta.weaker_response,
+            solutionOrigin: 'project_worked_solution',
+          },
+        }));
+      });
+    });
+}
+
 export function sscComputerScienceTheory(grade: 9 | 10): ChapterUnitData[] {
-  const crqs = units.flatMap(unit => unit.crqs);
-  const erqs = units.flatMap(unit => unit.erqs);
   const numericals = units.flatMap(unit => unit.numericals);
+  const writtenItems = reviewedWrittenItems(grade);
+  const crqs = grade === 10 ? units.flatMap(unit => unit.crqs) : [];
+  const erqs = grade === 10 ? units.flatMap(unit => unit.erqs) : [];
   return bank[grade].map(unit => ({
     ...unit,
-    crqs: reviewedItems(crqs, unit.unitNumber),
-    erqs: reviewedItems(erqs, unit.unitNumber),
+    crqs: [...reviewedItems(crqs, unit.unitNumber), ...writtenItems.filter(row => row.unitNumber === unit.unitNumber && !row.extended).map(row => row.item)],
+    erqs: [...reviewedItems(erqs, unit.unitNumber), ...writtenItems.filter(row => row.unitNumber === unit.unitNumber && row.extended).map(row => row.item)],
     numericals: reviewedItems(numericals, unit.unitNumber),
   }));
 }

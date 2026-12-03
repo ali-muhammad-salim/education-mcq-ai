@@ -45,7 +45,7 @@ export default async function Page({
   const view = (await searchParams)?.view === 'original' ? 'original' : undefined;
   const readerScope = { subject: scope.meta.title, subjectCode: scope.meta.code, grade: scope.classDef.level, roman: scope.classDef.roman };
   const documents = await subjectMaterials(raw.board, raw.class, raw.subject, 'practical_paper').catch(error => {
-    if (seniorChemistry && mathematicsStoreUnavailable(error)) return [];
+    if ((seniorChemistry || seniorBiology) && mathematicsStoreUnavailable(error)) return [];
     if ((hssc || seniorBiology || syllabusPracticals) && error.name === "PrismaClientInitializationError") return [];
     throw error;
   });

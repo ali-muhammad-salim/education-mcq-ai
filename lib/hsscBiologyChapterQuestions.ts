@@ -5,6 +5,7 @@ import { hsscBiologySyllabus } from '@/lib/hsscBiologySyllabus';
 import { biologyStudyResourceQuiz, hsscBiologyStudyResources } from '@/lib/hsscBiologyStudyResources';
 import { biologyXiAnnualArchives, biologyXiAnnualChapter, biologyXiAnnualYears } from '@/lib/hsscXiAnnualBiology';
 import { presentPaperQuestion } from '@/lib/paperPresentation';
+import { hsscBiology2026Papers } from '@/lib/hsscBiology2026';
 
 // Match each printed question to the current chapter it assesses. Paper II
 // alternatives are indexed independently because they assess different chapters.
@@ -96,6 +97,17 @@ export function hsscBiologyChapterMcqs(board: string, grade: number, subject: st
       }];
     }),
     })).filter(paper => !paper.chapterOnly || paper.questions.length > 0));
+  for (const paper of hsscBiology2026Papers.filter(item => item.paperCode.endsWith('-P1'))) {
+    const chapterOnly = paper.academicClass.level !== grade;
+    const questions = paper.questions
+      .filter(question => !chapterOnly || question.sourceRegion.mapping_scope?.grade === grade)
+      .map(question => ({ ...presentPaperQuestion(question), marks: question.marks }));
+    if (!questions.length) continue;
+    papers.push({
+      code: paper.paperCode, title: '2026 Annual Paper I', session: '2026', year: 2026, paper: 'I',
+      href: `/past-papers/${paper.paperCode}`, chapterOnly, questions,
+    });
+  }
   for (const { year, papers: [first] } of biologyXiAnnualArchives) {
     papers.push({
       code: first.paperCode, title: `${year} Annual Paper I`, session: String(year), year, paper: 'I',
@@ -114,7 +126,11 @@ export function hsscBiologyChapterMcqs(board: string, grade: number, subject: st
   }
   for (const paper of papers) {
     paper.questions = paper.questions.map(question => {
-      const duplicateKey = reviewedBiologyRepeats.get(question.id);
+      // 2026 questions use lowercase canonical ids while older archives use
+      // uppercase, so normalise the paper code before looking up reviewed repeats.
+      const match = /^(.*)-q(.+)$/i.exec(question.id);
+      const duplicateKey = reviewedBiologyRepeats.get(question.id)
+        ?? reviewedBiologyRepeats.get(match ? `${match[1].toUpperCase()}-q${match[2]}` : question.id.toUpperCase());
       return duplicateKey ? {
         ...question,
         sourceRegion: { ...question.sourceRegion, current_syllabus_reviewed: true, reviewed_duplicate_key: duplicateKey },
@@ -122,12 +138,15 @@ export function hsscBiologyChapterMcqs(board: string, grade: number, subject: st
     });
   }
   return {
-    papers, totalQuestions: papers.filter(paper => !paper.chapterOnly || paper.studyResource).reduce((count, paper) => count + paper.questions.length, 0),
+    papers,
+    totalQuestions: papers.filter(paper => !paper.chapterOnly || paper.studyResource).reduce((count, paper) => count + paper.questions.length, 0),
     units: syllabus.units.map(unit => ({
       unitNumber: unit.unitNumber, name: unit.name, topics: unit.subtopics.map(topic => topic.name),
       href: `${baseUrl}/mcqs/chapter-wise/${unit.unitNumber}`,
       groups: papers.map(paper => ({ paperCode: paper.code, questionIds: paper.questions
-        .filter(question => (paper.studyResource ? Number(String(question.sourceRegion.current_slo).split('.')[0]) : paper.year === null
+        .filter(question => (paper.year === 2026
+          ? question.sourceRegion.single_answer_review_required ? undefined : Number(question.topics?.[0]?.topic.topicNumber)
+          : paper.studyResource ? Number(String(question.sourceRegion.current_slo).split('.')[0]) : paper.year === null
           ? hsscBiologyQuestionChapter(paper.code.startsWith('BIO-XII-') ? 12 : 11, 1, Number(question.questionNumber))
           : biologyXiAnnualChapter(biologyXiAnnualYears.find(year => year === paper.year), question.questionNumber)?.unitNumber) === unit.unitNumber).map(question => question.id) })),
     })),
@@ -159,6 +178,38 @@ export function hsscBiologyChapterTheory(board: string, grade: number, subject: 
     } else if ('text' in question) {
       const unit = hsscBiologyQuestionChapter(grade, 2, question.number);
       byNumber.get(unit)!.crqs.push(item(String(question.number), question.text));
+    }
+  }
+  for (const paper of hsscBiology2026Papers) {
+    const isMcqPaper = paper.paperCode.endsWith('-P1');
+    const calculationNumbers = paper.academicClass.level === 11 ? ['1', '11', '40', '44'] : ['17', '18', '20', '28', '42'];
+    for (const question of paper.questions) {
+      const unit = byNumber.get(Number(question.topics?.[0]?.topic.topicNumber));
+      if (!unit) continue;
+      const metadata = question.sourceRegion;
+      const sourceHref = `/past-papers/${paper.paperCode}?view=solved#question-${question.questionNumber}`;
+      if (isMcqPaper) {
+        if (calculationNumbers.includes(question.questionNumber)) unit.numericals.push({
+          id: question.id,
+          questionNumber: `Q.${question.questionNumber}`,
+          sourceTitle: '2026 Annual Paper I',
+          sourceHref, examYear: 2026, marks: question.marks,
+          problem: question.questionText, options: metadata.choices,
+          correctOption: metadata.correct_answer, solution: metadata.explanation ?? '',
+        });
+        continue;
+      }
+      const isExtended = question.questionType === 'EXTENDED_RESPONSE';
+      unit[isExtended ? 'erqs' : 'crqs'].push({
+        id: question.id, questionNumber: `Q.${question.questionNumber}`,
+        sourceTitle: '2026 Annual Paper II', sourceHref,
+        examYear: 2026, marks: question.marks, questionText: question.questionText,
+        currentSlo: metadata.current_slo ?? undefined,
+        currentSloDescription: metadata.current_mapping?.[0]?.description,
+        currentTopic: unit.name, diagramUrl: metadata.diagramUrl,
+        modelAnswer: metadata.model_answer ?? '',
+        choiceInstruction: metadata.choice_instruction,
+      });
     }
   }
   if (grade === 11) for (const { year, papers: [, second] } of biologyXiAnnualArchives) {

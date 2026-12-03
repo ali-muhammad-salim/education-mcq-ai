@@ -15,6 +15,7 @@ import styles from "./rise/discovery.module.css";
 import { studyScope, studyChapters } from "@/services/study/navigation";
 import { physicsUnit16Resource } from "@/lib/physicsUnit16Resource";
 import { physicsIxWorkshop } from '@/lib/physicsIxWorkshop';
+import { mathematicsXResourcesHref, mathematicsXSubjectHref } from '@/lib/mathematicsSupplementary';
 import { physicsUnit17Resource } from "@/lib/physicsUnit17Resources";
 import { subjectMaterialTypes, subjectPaperListings } from "@/services/materials/catalog";
 import { supportingMaterialLabels } from '@/lib/materialTypes';
@@ -66,7 +67,7 @@ export default async function SubjectMaterials({
   const [documents, chapters, models, pastPapers] = await Promise.all([
     subjectMaterialTypes(params.board, params.class, params.subject).catch(error => {
       if ((mathematics || seniorMathematics || seniorChemistry || seniorBiology) && mathematicsStoreUnavailable(error)) return new Set<string>();
-      if ((hssc || biology) && error.name === "PrismaClientInitializationError") return new Set<string>();
+      if ((hssc || biology || seniorBiology) && error.name === "PrismaClientInitializationError") return new Set<string>();
       throw error;
     }),
     studyChapters(scope),
@@ -114,7 +115,7 @@ export default async function SubjectMaterials({
     {
       label: "Books & resource guides",
       href: scope.baseUrl + "/books",
-      pending: !senior && !seniorChemistry && !legacy && !chemistry && !available("textbook"),
+      pending: !senior && !seniorChemistry && !seniorBiology && !legacy && !chemistry && !available("textbook"),
       group: "papers",
     },
     ...(hssc || biology || seniorBiology || seniorMathematics || seniorChemistry ? [{
@@ -232,6 +233,7 @@ export default async function SubjectMaterials({
       pending: !biology && !seniorBiology && !seniorChemistry && !hssc && !legacy && !sscComputerScience && !chemistry && !available('practical_paper'),
       group: "lab",
     },
+    ...(scope.baseUrl === mathematicsXSubjectHref ? [{ label: 'Other resources', href: mathematicsXResourcesHref, group: 'support' as Group }] : []),
     ...(scope.baseUrl === physicsIxWorkshop.subjectHref
       ? [{ label: 'Other resources', href: physicsIxWorkshop.resourcesHref, group: 'support' as Group }]
       : []),
@@ -242,6 +244,7 @@ export default async function SubjectMaterials({
           { label: 'Extra resources · Magnetism and Electromagnetism', href: physicsUnit17Resource.href, group: 'support' as Group },
         ]
       : []),
+    ...(seniorBiology ? [{ label: 'Other resources', href: scope.baseUrl + '/resources/other', group: 'support' as Group }] : []),
     ...(seniorBiology && scope.classDef.level === 11 ? hsscBiologyStudyResources.map(resource => ({
       label: resource.title, href: resource.href, group: 'support' as Group, pending: false,
     })) : []),

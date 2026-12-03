@@ -1,5 +1,6 @@
 'use client';
 
+import { paperCropUrl } from '@/lib/paperCropUrl';
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import {
@@ -173,6 +174,7 @@ export default function PaperViewerClient({ paper, questions: sourceQuestions, b
   const isGrade9 = className.includes('IX') || paper.academicClass?.level === 9;
   const hsscAnnual = /^PHY-XI-(?:201[7-9]|202[1-5])-P[12]$/.test(paper.paperCode || '');
   const hsscPhysics = hsscAnnual || /^PHY-XII?-P[12]$/.test(paper.paperCode || '');
+  const seniorBiology2026 = /^BIO-XII?-2026-P[12]$/.test(paper.paperCode || '');
   const hsscComputerScience = /^CS-XII?(?:-20\d{2})?-P[12]$/.test(paper.paperCode || '');
   const hsscBiologyAnnual = /^BIO-XI-(?:201[7-9]|202[1-5])-P[12]$/.test(paper.paperCode || '');
   const isHssc = hsscPhysics || hsscComputerScience || (paper.academicClass?.level ?? 0) >= 11;
@@ -189,7 +191,7 @@ export default function PaperViewerClient({ paper, questions: sourceQuestions, b
     };
   }).filter(item => item.correctKeys.length);
   const practiceTotal = practiceItems.length;
-  const useScorableQuizItems = isHssc || (!isPaper2 && paper.paperCode?.startsWith('MTH-'));
+  const useScorableQuizItems = isHssc || (!isPaper2 && /^(?:MTH-|CS-(?:IX|X)-|BIO-X-2026-)/.test(paper.paperCode || ''));
   const practiceAnswered = practiceItems.filter(item => userAnswers[item.qNum]).length;
   const practiceCorrect = practiceItems.filter(item => item.correctKeys.includes(userAnswers[item.qNum])).length;
 
@@ -448,7 +450,7 @@ export default function PaperViewerClient({ paper, questions: sourceQuestions, b
               <span style={{ fontSize: '0.88rem', fontWeight: 700, color: '#334155' }}>
                 📄 {paper.paperCode?.startsWith('CS-') || /^CHM-XII?-/.test(paper.paperCode || '') || /^MTH-XII?-MODEL-/.test(paper.paperCode || '') ? 'Digital study version of Paper II. The original PDF includes the full exam booklet.' : 'Exact Digital Copy of Official Paper II Question Booklet (Unanswered Exam Format • 2025 Syllabus Mapped)'}
               </span>
-              {(paper.markingGuideUrl || hsscAnnual || /^MTH-(?:IX|X)-(?:201[789]|202[345])-P2$/.test(paper.paperCode || '') || !paper.paperCode?.includes('-P2') || paper.paperCode?.includes('2024') || paper.paperCode?.includes('2025')) && !(paper.paperCode?.startsWith('CHM-') && (paper.examYear === 2021 || paper.examYear === 2022)) ? (
+              {(paper.markingGuideUrl || hsscAnnual || /^MTH-(?:IX|X)-(?:201[789]|202[345])-P2$/.test(paper.paperCode || '') || (!seniorBiology2026 && !paper.paperCode?.includes('-P2')) || paper.paperCode?.includes('2024') || paper.paperCode?.includes('2025')) && !(paper.paperCode?.startsWith('CHM-') && (paper.examYear === 2021 || paper.examYear === 2022)) ? (
                 <Link
                   href={paper.markingGuideUrl ?? (/^CS-XI-2019-P[12]$/.test(paper.paperCode || '') ? '/resources/computer-science-xi-2019-emarking' : /^CS-XI-2023-P[12]$/.test(paper.paperCode || '') ? '/resources/computer-science-xi-2023-emarking' : /^CS-XI-2024-P[12]$/.test(paper.paperCode || '') ? '/resources/computer-science-xi-2024-marking' : hsscAnnual ? `/resources/physics-xi-${paper.examYear}-emarking` : `/resources/${paper.paperCode?.startsWith('MTH-') ? 'mathematics' : paper.paperCode?.startsWith('CS-') ? 'computer-science' : paper.paperCode?.startsWith('CHM-') ? 'chemistry' : paper.paperCode?.startsWith('BIO-') ? 'biology' : 'physics'}-${isGrade9 ? 'ix' : 'x'}-${paper.examYear}-emarking`)}
                   style={{
@@ -644,7 +646,7 @@ export default function PaperViewerClient({ paper, questions: sourceQuestions, b
                   ? 'Any option earns practice credit'
                   : sourceAcceptedOptions.length > 0
                   ? `${optionLabel}${!hasBoardAlternates && sourceAcceptedOptions.length > 1 ? 's' : ''}: ${sourceAcceptedOptions.join(', ')}`
-                  : correctKey ? `${independentlyWorked ? 'Independently worked answer' : 'Correct Option'}: ${correctKey}`
+                  : correctKey ? `${independentlyWorked ? 'Independently worked answer' : meta.answer_origin === 'PROJECT_SOLVED' ? 'Worked answer' : 'Correct Option'}: ${correctKey}`
                     : meta.single_answer_review_required ? 'Excluded from single-answer scoring'
                       : meta.answer_status === 'KEY_CONFLICT' ? 'No unique valid answer' : 'Review pending';
                 const answerLabel = independentlyWorked ? 'Independently worked answer'
@@ -711,7 +713,7 @@ export default function PaperViewerClient({ paper, questions: sourceQuestions, b
                         </div>
                       </div>
                       {isPaper2 && (
-                        <span style={{ fontSize: '0.85rem', fontWeight: 800, color: '#111827', background: '#f3f4f6', padding: '3px 8px', borderRadius: '4px', whiteSpace: 'nowrap', marginLeft: '1rem' }}>
+                        <span data-question-marks style={{ fontSize: '0.85rem', fontWeight: 800, color: '#111827', background: '#f3f4f6', padding: '3px 8px', borderRadius: '4px', whiteSpace: 'nowrap', marginLeft: '1rem' }}>
                           (Total {marks} Marks)
                         </span>
                       )}
@@ -794,7 +796,7 @@ export default function PaperViewerClient({ paper, questions: sourceQuestions, b
                       return (secondDiagram ? [diagramSrc, secondDiagram] : [diagramSrc]).map((src, index) => (
                         <div key={src} data-question-block style={{ textAlign: 'center', margin: '1.25rem 0', marginLeft: '2.5rem' }}>
                           <QuestionDiagram
-                            src={src}
+                            src={paperCropUrl(src)}
                             alt={`Diagram for Question ${qNum}${secondDiagram ? (index === 0 ? 'a' : 'b') : ''}`}
                           />
                         </div>
@@ -876,7 +878,7 @@ export default function PaperViewerClient({ paper, questions: sourceQuestions, b
                                       marginLeft: 'auto',
                                       whiteSpace: 'nowrap'
                                     }}>
-                                      {sourceAcceptedOptions.length > 0 ? `✓ ${optionLabel}` : '✓ Correct Key'}
+                                      {sourceAcceptedOptions.length > 0 ? `✓ ${optionLabel}` : meta.answer_origin === 'PROJECT_SOLVED' ? '✓ Worked answer' : '✓ Correct Key'}
                                     </span>
                                   )}
                                 </div>

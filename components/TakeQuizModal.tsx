@@ -17,6 +17,8 @@ import StructuredContent, { QuestionOptionContent } from '@/components/Structure
 import styles from '@/components/rise/quiz.module.css';
 import { resolveQuestionDiagram } from '@/lib/diagramResolver';
 import QuestionDiagram from '@/components/QuestionDiagram';
+import { quizQuestionDiagram } from '@/lib/guest-attempts';
+import { paperCropUrl } from '@/lib/paperCropUrl';
 import { decryptQuestionReveal } from '@/lib/quiz-crypto';
 import { paperScoringAnswers, paperChoices, paperMetadata } from '@/lib/paperPresentation';
 import {
@@ -347,9 +349,8 @@ export default function TakeQuizModal({
     const sourceList = activeQuestions.length > 0 ? activeQuestions : questions || [];
     const urls: string[] = [];
     for (const q of sourceList) {
-      const qNum = (q as ShuffledQuestion).originalQuestionNumber || (q as Question).questionNumber || (q as ShuffledQuestion).displayNumber;
-      const url = resolveQuestionDiagram(paperCode, qNum, q);
-      if (url) urls.push(url);
+      const url = quizQuestionDiagram(q);
+      if (url) urls.push(paperCropUrl(url));
     }
     void preloadAllPaperDiagramsOffline(
       urls,
@@ -357,7 +358,7 @@ export default function TakeQuizModal({
       controller.signal
     );
     return () => controller.abort();
-  }, [isOpen, paperCode, questions, activeQuestions.length]);
+  }, [isOpen, questions, activeQuestions.length]);
 
   // Auto-retry any failed diagram immediately when the browser comes back online
   useEffect(() => {
@@ -2001,12 +2002,13 @@ export default function TakeQuizModal({
                 {/* Cropped Diagram / Graph / Circuit with Offline Cache & Retry Fallback */}
                 {(() => {
                   if (currentQ.diagramBased === false || (currentQ as any).isDiagram === false) return null;
-                  const rawDiagramSrc = resolveQuestionDiagram(
+                  const resolvedDiagram = resolveQuestionDiagram(
                     paperCode,
                     currentQ.originalQuestionNumber || currentQ.displayNumber,
                     currentQ
-                  );
-                  if (!rawDiagramSrc) return null;
+                  ) ?? quizQuestionDiagram(currentQ);
+                  if (!resolvedDiagram) return null;
+                  const rawDiagramSrc = paperCropUrl(resolvedDiagram);
                   const cachedSrc = getCachedDiagramSrc(rawDiagramSrc) ?? rawDiagramSrc;
                   const failKey = `${currentQ.displayNumber}:${rawDiagramSrc}`;
                   const hasFailed = Boolean(diagramLoadFailed[failKey]);

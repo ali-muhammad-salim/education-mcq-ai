@@ -42,7 +42,7 @@ export default async function Page({
   const isMathematics = isBundledMathematics(scope.board.id, scope.classDef.level, scope.meta.slug);
   const compiled = await publishedCurriculum(scope.board.shortCode,scope.classDef.level,scope.meta.title, seniorBiology?.id).catch(error => {
     if ((isMathematics || seniorMathematics || seniorChemistry || seniorBiology) && mathematicsStoreUnavailable(error)) return null;
-    if ((hssc || biology || computerScience) && error.name === "PrismaClientInitializationError") return null;
+    if ((hssc || biology || seniorBiology || computerScience) && error.name === "PrismaClientInitializationError") return null;
     throw error;
   });
   const docs = await subjectMaterials(
@@ -52,7 +52,7 @@ export default async function Page({
     "syllabus",
   ).catch(error => {
     if ((isMathematics || seniorMathematics || seniorChemistry || seniorBiology) && mathematicsStoreUnavailable(error)) return [];
-    if ((hssc || biology || computerScience) && error.name === "PrismaClientInitializationError") return [];
+    if ((hssc || biology || seniorBiology || computerScience) && error.name === "PrismaClientInitializationError") return [];
     throw error;
   });
   const isPhysics =

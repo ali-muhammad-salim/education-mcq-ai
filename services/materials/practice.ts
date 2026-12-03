@@ -1,4 +1,6 @@
+import { mathematicsSupplementarySourceHref } from '@/lib/mathematicsSupplementary';
 import prisma from '@/lib/prisma';
+import { normalizeBoardId } from '@/lib/boardCatalog';
 import { publicMaterialWhere } from '@/lib/materialVisibility';
 import { paperMetadata, paperChoices, paperAnswer, paperQuestionNumber, paperScoringAnswers } from '@/lib/paperPresentation';
 import { combinedChemistryXArchives, getFallbackPaper } from '@/lib/paperDataService';
@@ -11,6 +13,7 @@ import { chemistryX2019PaperII } from '@/lib/chemistryX2019';
 import { chemistryX2018PaperII } from '@/lib/chemistryX2018';
 import { chemistryX2017PaperII } from '@/lib/chemistryX2017';
 import { biologyIxAnnualArchives } from '@/lib/biologyPapers';
+import { classX2026DuplicateKey } from '@/lib/classX2026Papers';
 import { syllabusLevel } from '@/lib/syllabusPresentation';
 import { normalizeQuestion } from '@/services/assessment/scoring';
 import { ApiError } from '@/lib/api';
@@ -54,7 +57,11 @@ async function chapterSourceQuestions(topicId: string, questionTypes: string[], 
   ]
     : !version.sourceDocumentId && (grade === 9 || grade === 10) && version.subject.name === 'Biology'
       && version.fileUrl === '/materials/ssc/biology/biology-ssc-syllabus-2025.pdf'
-      ? [...biologyIxAnnualArchives.flatMap(archive => archive.papers.map(paper => paper.paperCode)), 'BIO-IX-2021-P1', 'BIO-IX-2026-P1', 'BIO-IX-2026-P2']
+      ? [
+        ...biologyIxAnnualArchives.flatMap(archive => archive.papers.map(paper => paper.paperCode)),
+        'BIO-IX-2021-P1', 'BIO-IX-2026-P1', 'BIO-IX-2026-P2',
+        ...(grade === 10 ? ['BIO-X-2026-P1', 'BIO-X-2026-P2'] : []),
+      ]
       : [];
   if (version.sourceDocumentId && !await prisma.knowledgeDocument.findFirst({ where: { ...publicMaterialWhere, id: version.sourceDocumentId }, select: { id: true } })) throw new ApiError(404, 'CURRICULUM_WITHDRAWN', 'This curriculum source is awaiting review.');
   const paperWhere = supplementalMathematics ? {
@@ -73,7 +80,8 @@ async function chapterSourceQuestions(topicId: string, questionTypes: string[], 
     return q.pastPaper.sourceDocumentId || (meta.current_syllabus_reviewed === true && meta.current_slo && meta.mapping_scope?.grade === version.subject.academicClass.level && String(meta.mapping_scope?.subject).toLowerCase() === version.subject.name.toLowerCase());
   }).map(q => {
     const duplicateKey = chemistryIx2026DuplicateKey(q.pastPaper.paperCode, q.questionNumber)
-      ?? mathematicsIx2026DuplicateKey(q.pastPaper.paperCode, q.questionNumber);
+      ?? mathematicsIx2026DuplicateKey(q.pastPaper.paperCode, q.questionNumber)
+      ?? classX2026DuplicateKey(q.pastPaper.paperCode, q.questionNumber);
     return {
       id: q.id, questionNumber: q.questionNumber, questionText: q.questionText, questionType: q.questionType,
       marks: q.marks, syllabusVersionId: q.syllabusVersionId, numericalOrConceptual: q.numericalOrConceptual,
@@ -113,13 +121,14 @@ export async function mappedChapterQuestions(topicId: string, filter = 'ALL') {
 }
 export async function mappedChapterGroups(board: string, grade: number, subject: string) {
   if (isBundledMathematics(board, grade, subject)) {
-    const published = await optionalMathematicsImports(databaseChapterGroups(board, grade, subject, true));
+    const published = await optionalPublishedMaterials(databaseChapterGroups(board, grade, subject, true));
     const sources = mathematicsChapterSourcesFor(getFallbackPaper, grade);
     return mathematicsChapterSyllabus[grade].flatMap(unit => {
       const bundled = sources.filter(entry => entry.unit === unit.unitNumber && entry.question.questionType === 'MULTIPLE_CHOICE' && entry.answers.length)
         .map(({ paper, question, mapping, options }) => ({
           id: question.id, originalQuestionNumber: question.questionNumber, rawQuestionNumber: question.questionNumber,
           paperCode: paper.paperCode, sourceTitle: paper.title, sourcePaperId: paper.paperCode,
+          sourceHref: mathematicsSupplementarySourceHref(paper.paperCode, question.questionNumber),
           sourceYear: paper.examYear, examYear: paper.examType === 'ANNUAL' ? paper.examYear : undefined, examType: paper.examType ?? null,
           sourceGrade: paper.academicClass.level, unitNumber: unit.unitNumber, unitName: unit.name,
           current_slo: mapping.code, stem: question.questionText, options, correctOption: paperAnswer(question.sourceRegion, options),
@@ -134,7 +143,11 @@ export async function mappedChapterGroups(board: string, grade: number, subject:
       return questions.length ? [{ id: `mathematics-${grade}-${unit.unitNumber}`, name: unit.name, questions }] : [];
     });
   }
-  return databaseChapterGroups(board, grade, subject);
+  const chapters = databaseChapterGroups(board, grade, subject);
+  if (normalizeBoardId(board) === 'akueb' && (grade === 9 || grade === 10) && subject.toLowerCase() === 'computer science') {
+    return optionalPublishedMaterials(chapters);
+  }
+  return chapters;
 }
 
 async function databaseChapterGroups(board: string, grade: number, subject: string, supplemental = false) {
@@ -145,7 +158,8 @@ async function databaseChapterGroups(board: string, grade: number, subject: stri
     const questions = result?.questions.filter(q => {
       const meta = paperMetadata(q.sourceRegion);
       return paperAnswer(meta, paperChoices(meta.choices))
-        || (q.pastPaper.paperCode === 'CHM-IX-P1' && meta.single_answer_review_required === true && meta.answer_review_note);
+        || (q.pastPaper.paperCode === 'CHM-IX-P1' && meta.single_answer_review_required === true && meta.answer_review_note)
+        || (q.pastPaper.paperCode === 'BIO-X-2026-P1' && meta.single_answer_review_required === true);
     });
     if (!questions?.length) continue;
     groups.push({ id: topic.id, name: topic.name, questions: questions.map((q, i) => {
@@ -170,7 +184,7 @@ async function databaseChapterGroups(board: string, grade: number, subject: stri
 
 const mathematicsLevelLabels: Record<string, string> = { R: 'Remembering', U: 'Understanding', A: 'Application' };
 
-async function optionalMathematicsImports<T>(work: Promise<T[]>): Promise<T[]> {
+async function optionalPublishedMaterials<T>(work: Promise<T[]>): Promise<T[]> {
   try {
     return await work;
   } catch (error) {
@@ -182,7 +196,7 @@ async function optionalMathematicsImports<T>(work: Promise<T[]>): Promise<T[]> {
 /** Build the theory directory from reviewed syllabus mappings. */
 export async function mappedTheoryUnits(board: string, grade: number, subject: string): Promise<ChapterUnitData[]> {
   if (isBundledMathematics(board, grade, subject)) {
-    const published = await optionalMathematicsImports(databaseTheoryUnits(board, grade, subject, true));
+    const published = await optionalPublishedMaterials(databaseTheoryUnits(board, grade, subject, true));
     const sources = mathematicsChapterSourcesFor(getFallbackPaper, grade);
     return mathematicsChapterSyllabus[grade].map(unit => {
       const added = published.find(entry => entry.unitNumber === unit.unitNumber);
@@ -196,7 +210,8 @@ export async function mappedTheoryUnits(board: string, grade: number, subject: s
         const meta = question.sourceRegion;
         const item = {
           id: question.id, questionNumber: question.questionNumber, sourceTitle: paper.title,
-          sourceHref: `/past-papers/${paper.paperCode}#question-${paperQuestionNumber(question.questionNumber)}`,
+          sourceHref: mathematicsSupplementarySourceHref(paper.paperCode, question.questionNumber)
+            ?? `/past-papers/${paper.paperCode}#question-${paperQuestionNumber(question.questionNumber)}`,
           examYear: paper.examType === 'ANNUAL' ? paper.examYear : undefined,
           questionText: question.questionText, marks: question.marks, cognitiveLevel: meta.cognitive_level,
           originalSlo: meta.slo, currentSlo: mapping.code, currentSloDescription: mapping.description,

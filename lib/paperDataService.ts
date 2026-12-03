@@ -22,8 +22,10 @@ import ssc1Past2024Crqs from '@/data/physics/ssc1_2024_past_crqs.json';
 import ssc2Past2025Mcqs from '@/data/physics/ssc2_2025_past_mcqs.json';
 import ssc2Past2025Crqs from '@/data/physics/ssc2_2025_past_crqs.json';
 import cs1ModelMcqs from '@/data/computer-science/ssc1_model_mcqs.json';
-import { sscComputerScienceMcqReview } from '@/lib/sscComputerScienceMcqReview';
+import { sscComputerScienceChapterDuplicateKey, sscComputerScienceMcqReview } from '@/lib/sscComputerScienceMcqReview';
 import { sscComputerScienceMapping } from '@/lib/sscComputerScienceSyllabus';
+import { computerScienceIx2026PaperI, computerScienceIx2026PaperII } from '@/lib/computerScienceIx2026';
+import { classX2026DuplicateKey, computerScienceX2026Papers } from '@/lib/classX2026Papers';
 import cs1ModelCrqs from '@/data/computer-science/ssc1_model_crqs.json';
 import cs2ModelMcqs from '@/data/computer-science/ssc2_model_mcqs.json';
 import cs2ModelCrqs from '@/data/computer-science/ssc2_model_crqs.json';
@@ -78,6 +80,7 @@ import chem2Past2023Crqs from '@/data/chemistry/ssc2_2023_past_crqs.json';
 import mth1ModelMcqs from '@/data/mathematics/ssc1_model_mcqs.json';
 import mth1ModelCrqs from '@/data/mathematics/ssc1_model_crqs.json';
 import { reviewedMathematicsPapers } from '@/lib/mathematicsPapers';
+import { mathematicsSupplementaryPapers } from '@/lib/mathematicsSupplementary';
 import { mathematicsIx2026DuplicateKey } from '@/lib/mathematicsIx2026';
 import { reviewedBiologyPapers } from '@/lib/biologyPapers';
 import { additionalBiologyPapers } from '@/lib/biologyFallbackPapers';
@@ -88,6 +91,7 @@ import { hsscPhysicsPapers } from '@/lib/hsscPhysicsResources';
 import { hsscXiAnnualPapers } from '@/lib/hsscXiAnnualPhysics';
 import { hsscMathematicsPapers } from '@/lib/hsscMathematicsAnnual';
 import { biologyXiAnnualPapers } from '@/lib/hsscXiAnnualBiology';
+import { hsscBiology2026Papers } from '@/lib/hsscBiology2026';
 import { physicsIx2026Papers } from '@/lib/physicsIx2026Papers';
 import { physicsX2017Papers } from '@/lib/physicsX2017Papers';
 import { physicsX2018Papers } from '@/lib/physicsX2018Papers';
@@ -405,10 +409,16 @@ export function getFallbackPaper(paperCodeOrId: string): PaperData | null {
     ...raw,
     questions: raw.questions.map(q => {
       const review = sscComputerScienceMcqReview(raw.paperCode, q.questionNumber);
+      const duplicateKey = sscComputerScienceChapterDuplicateKey(raw.paperCode, q.questionNumber)
+        ?? classX2026DuplicateKey(raw.paperCode, q.questionNumber);
       const meta = q.sourceRegion;
       const mapping = sscComputerScienceMapping(raw.paperCode, q.questionNumber, meta.out_of_syllabus ? null : meta.current_slo, q.questionText);
       if (!mapping) return q;
       const outcomes = mapping.current_mapping;
+      const gradeNineWritten = /^CS-IX-(?:\d{4}-)?P2$/.test(raw.paperCode);
+      const markingNotes = gradeNineWritten && raw.examType === 'ANNUAL' && raw.paperCode !== computerScienceIx2026PaperII.paperCode
+        ? `/materials/ssc/computer-science/ssc-1/computer-science-ix-${raw.examYear}-emarking.pdf`
+        : undefined;
       return {
         ...q,
         topics: [...new Map(outcomes.map(outcome => [outcome.unitNumber, {
@@ -419,6 +429,11 @@ export function getFallbackPaper(paperCodeOrId: string): PaperData | null {
           ...meta,
           ...mapping,
           slo_text: outcomes[0]?.description,
+          ...(duplicateKey ? { reviewed_duplicate_key: duplicateKey } : {}),
+          ...(gradeNineWritten && meta.model_answer ? {
+            model_answer_origin: 'RiseLearner worked solution',
+            original_reference_source: markingNotes,
+          } : {}),
           ...(review ? { ...review, single_answer_review_required: true } : {}),
         },
       };
@@ -832,6 +847,10 @@ function computeSpecPaper(code: string): PaperData | null {
 export const combinedChemistryXArchives = [chemistryX2017, chemistryX2018, chemistryX2019, chemistryX2021, chemistryX2022];
 
 function computeFallbackPaper(code: string): PaperData | null {
+  const computerScienceX2026 = computerScienceX2026Papers.find(paper => paper.paperCode === code);
+  if (computerScienceX2026) return computerScienceX2026;
+  if (code === computerScienceIx2026PaperI.paperCode) return computerScienceIx2026PaperI;
+  if (code === computerScienceIx2026PaperII.paperCode) return computerScienceIx2026PaperII;
   if (code === chemistryX2019PaperII.paperCode) return chemistryX2019PaperII;
   if (code === chemistryX2018PaperII.paperCode) return chemistryX2018PaperII;
   if (code === chemistryX2017PaperII.paperCode) return chemistryX2017PaperII;
@@ -843,18 +862,23 @@ function computeFallbackPaper(code: string): PaperData | null {
   if (reviewedSscPhysics) return reviewedSscPhysics;
   const hssc = [...hsscPhysicsPapers, ...hsscComputerSciencePapers, ...hsscComputerScience2024Papers, ...hsscComputerScience2023Papers, ...hsscComputerScience2022Papers, ...hsscComputerScience2021Papers, ...hsscComputerScience2019Papers, ...hsscXiAnnualPapers].find(paper => paper.paperCode === code);
   if (hssc) return hssc;
-  const mathematics = reviewedMathematicsPapers.find(paper => paper.paperCode === code);
+  const mathematics = reviewedMathematicsPapers.find(paper => paper.paperCode === code)
+    ?? mathematicsSupplementaryPapers.find(paper => paper.paperCode === code);
   if (mathematics) return { ...mathematics, questions: mathematics.questions.map(question => {
     const key = mathematicsIx2026DuplicateKey(code, question.questionNumber);
     return key ? { ...question, sourceRegion: { ...question.sourceRegion, reviewed_duplicate_key: key } } : question;
   }) };
   const biology = allBiologyPapers.find(paper => paper.paperCode === code);
-  if (biology) return biology;
+  if (biology) return { ...biology, questions: biology.questions.map(question => {
+    const key = classX2026DuplicateKey(code, question.questionNumber);
+    return key ? { ...question, sourceRegion: { ...question.sourceRegion, reviewed_duplicate_key: key } } : question;
+  }) };
   const seniorChemistry = hsscChemistryPapers.find(paper => paper.paperCode === code);
   if (seniorChemistry) return seniorChemistry;
   const annualMathematics = hsscMathematicsPapers.find(paper => paper.paperCode === code);
   if (annualMathematics) return annualMathematics;
-  const annualBiology = biologyXiAnnualPapers.find(paper => paper.paperCode === code);
+  const annualBiology = hsscBiology2026Papers.find(paper => paper.paperCode === code)
+    ?? biologyXiAnnualPapers.find(paper => paper.paperCode === code);
   if (annualBiology) return annualBiology;
   if (code.startsWith('BIO-')) return null;
   const specPaper = computeSpecPaper(code);
@@ -3356,7 +3380,13 @@ export function getAllStandardPapers(): Array<{
   _count: { questions: number };
 }> {
   const basePapers = [
-    ...[...chemistryIx2026Papers, ...chemistryX2026Papers, chemistryX2019PaperII, chemistryX2018PaperII, chemistryX2017PaperII, ...combinedChemistryXArchives.map(archive => archive.paper), ...physicsX2026Papers, ...physicsX2024Papers, ...physicsX2023Papers, physicsX2022Paper, physicsX2021Paper, ...physicsX2019Papers, ...physicsX2018Papers, ...physicsX2017Papers, ...physicsIx2026Papers, ...physicsIx2023Papers, physicsIx2022Paper, physicsIx2021Paper, ...physicsIx2019Papers, ...physicsIx2018Papers, ...physicsIx2017Papers, ...allBiologyPapers, ...biologyXiAnnualPapers, ...hsscMathematicsPapers, ...hsscChemistryPapers, ...reviewedMathematicsPapers, ...hsscPhysicsPapers, ...hsscComputerSciencePapers, ...hsscComputerScience2024Papers, ...hsscComputerScience2023Papers, ...hsscComputerScience2022Papers, ...hsscComputerScience2021Papers, ...hsscComputerScience2019Papers, ...hsscXiAnnualPapers].map(paper => ({
+    ...[computerScienceIx2026PaperI, computerScienceIx2026PaperII, ...computerScienceX2026Papers].map(paper => ({
+      id: paper.id, paperCode: paper.paperCode, title: paper.title,
+      examSession: paper.examSession!, examYear: paper.examYear,
+      fileUrl: paper.fileUrl!, academicClass: paper.academicClass,
+      subject: { name: paper.subject.name }, _count: { questions: paper.questionCount! },
+    })),
+    ...[...chemistryIx2026Papers, ...chemistryX2026Papers, chemistryX2019PaperII, chemistryX2018PaperII, chemistryX2017PaperII, ...combinedChemistryXArchives.map(archive => archive.paper), ...physicsX2026Papers, ...physicsX2024Papers, ...physicsX2023Papers, physicsX2022Paper, physicsX2021Paper, ...physicsX2019Papers, ...physicsX2018Papers, ...physicsX2017Papers, ...physicsIx2026Papers, ...physicsIx2023Papers, physicsIx2022Paper, physicsIx2021Paper, ...physicsIx2019Papers, ...physicsIx2018Papers, ...physicsIx2017Papers, ...allBiologyPapers, ...hsscBiology2026Papers, ...biologyXiAnnualPapers, ...hsscMathematicsPapers, ...hsscChemistryPapers, ...reviewedMathematicsPapers, ...hsscPhysicsPapers, ...hsscComputerSciencePapers, ...hsscComputerScience2024Papers, ...hsscComputerScience2023Papers, ...hsscComputerScience2022Papers, ...hsscComputerScience2021Papers, ...hsscComputerScience2019Papers, ...hsscXiAnnualPapers].map(paper => ({
       id: paper.id, paperCode: paper.paperCode, title: paper.title,
       examSession: paper.examSession!, examYear: paper.examYear,
       fileUrl: paper.fileUrl!, academicClass: paper.academicClass,

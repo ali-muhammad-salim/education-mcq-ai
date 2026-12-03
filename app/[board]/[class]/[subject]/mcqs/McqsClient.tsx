@@ -728,6 +728,9 @@ export default function McqsClient({ board, classDef, meta, baseUrl, questions,m
     const rawQNum = q.rawQuestionNumber || q.questionNumber || idx + 1;
     const correctKey = q.correctOption || q.correctAnswer;
     const qMeta = q.sourceRegion || q;
+    const repeatReview = qMeta.single_answer_review_required && qMeta.reviewed_duplicate_key
+      ? qMeta.answer_review_note
+      : undefined;
     const activeOutcome = isCs && selectedUnit
       ? qMeta.current_mapping?.find((outcome: { unitNumber?: number }) => outcome.unitNumber === selectedUnit.unitNumber)
       : undefined;
@@ -757,7 +760,7 @@ export default function McqsClient({ board, classDef, meta, baseUrl, questions,m
       correct: correctKey,
       unscored: qMeta.single_answer_review_required === true,
       correctOptions: qMeta.score_accepted_options === true ? paperScoringAnswers(qMeta, paperChoices(q.options || q.choices)) : undefined,
-      solution: qMeta.explanation || q.explanation || qMeta.better_response || qMeta.model_answer || (correctKey ? `Answer key: ${correctKey}.` : 'A reviewed answer key is not available for this question.'),
+      solution: repeatReview || qMeta.explanation || q.explanation || qMeta.better_response || qMeta.model_answer || (correctKey ? `Answer key: ${correctKey}.` : 'A reviewed answer key is not available for this question.'),
       optionFeedback: qMeta.option_feedback,
       diagram,
       meta: (
@@ -838,9 +841,10 @@ export default function McqsClient({ board, classDef, meta, baseUrl, questions,m
             >
               <UnitBrowser
                 units={unitsList.map((unit): UnitEntry => {
-                  const model = countQuestions((isMath ? currentMappedQuestions.filter(q => !q.examYear) : mappedModelPool).filter(q => belongsToUnit(q, unit, false)));
+                  const model = countQuestions((isMath ? currentMappedQuestions.filter(q => !q.examYear && q.examType !== 'SUPPLEMENTARY') : mappedModelPool).filter(q => belongsToUnit(q, unit, false)));
                   const past = countQuestions(combinedAnnualPool.filter(q => belongsToUnit(q, unit, true)));
-                  const extra = countQuestions(extraChapterQuestions.filter(q => belongsToUnit(q, unit, false)));
+                  const extraPool = isMath ? currentMappedQuestions.filter(q => q.examType === 'SUPPLEMENTARY') : extraChapterQuestions;
+                  const extra = countQuestions(extraPool.filter(q => belongsToUnit(q, unit, false)));
                   return {
                     id: `unit-${unit.unitNumber}`,
                     number: unit.unitNumber,
@@ -850,7 +854,7 @@ export default function McqsClient({ board, classDef, meta, baseUrl, questions,m
                     breakdown: [
                       { label: 'model', value: model, tone: 'model' },
                       { label: 'past-paper', value: past, tone: 'past' },
-                      { label: 'from notes', value: extra, tone: 'model' },
+                      { label: isMath ? 'other resources' : 'from notes', value: extra, tone: 'model' },
                     ],
                     action: { label: 'Start quiz', href: `${baseUrl}/mcqs/chapter-wise/${unit.slug}?quiz=1`, icon: 'play' },
                     secondary: { label: `Open chapter ${unit.unitNumber}`, href: `${baseUrl}/mcqs/chapter-wise/${unit.slug}`, icon: 'arrow' },
@@ -890,7 +894,7 @@ export default function McqsClient({ board, classDef, meta, baseUrl, questions,m
                   />
                 </HubSection>
               ) : combinedAnnualPool.length > 0 ? (
-                <HubSection title="Past-paper MCQs by unit" note="Original annual-examination MCQs with the official keys, grouped by their reviewed 2025 syllabus mappings.">
+                <HubSection title="Past-paper MCQs by unit" note="Annual examination MCQs with reviewed answers, grouped by the current syllabus.">
                   <UnitBrowser
                     noun="past MCQs"
                     units={unitsList.map((unit): UnitEntry => {
