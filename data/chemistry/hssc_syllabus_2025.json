@@ -1,0 +1,3106 @@
+{
+  "11": {
+    "units": [
+      {
+        "unitNumber": 1,
+        "name": "Stoichiometry",
+        "subtopics": [
+          {
+            "subtopicNumber": "1.1",
+            "name": "1.1 Nature of Science and Technology",
+            "slos": [
+              {
+                "code": "1.1.1",
+                "description": "compare the fields of STEAM, i.e., ‘science’, ‘technology’,\n‘engineering’, ‘arts’ and ‘mathematics’ by giving examples\nfrom the physical sciences.",
+                "cognitiveLevel": "FA",
+                "sourcePage": 10
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "1.2",
+            "name": "1.2 Chemistry as a Quantitative Science",
+            "slos": [
+              {
+                "code": "1.2.1",
+                "description": "explain the significance of stoichiometry in the following\nareas:\na. pharmaceuticals,\nb. food and beverage industries;",
+                "cognitiveLevel": "U",
+                "sourcePage": 10
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "1.3",
+            "name": "1.3 Mole and Avogadro’s Number",
+            "slos": [
+              {
+                "code": "1.3.1",
+                "description": "relate the concept of mole with Avogadro’s number;",
+                "cognitiveLevel": "U",
+                "sourcePage": 10
+              },
+              {
+                "code": "1.3.2",
+                "description": "apply the rules for rounding a number to a given number of\nsignificant figures to solve stoichiometric problems;",
+                "cognitiveLevel": "A",
+                "sourcePage": 10
+              },
+              {
+                "code": "1.3.3",
+                "description": "calculate the number of following chemical species/ particles:\na. atoms,\nb. molecules,\nc. moles,\nd. ions,\ne. protons,\nf. neutrons,\ng. electrons;\nA), Analyse (An), Evaluate (E), Create (C)]\nn conditions",
+                "cognitiveLevel": "A",
+                "sourcePage": 10
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "1.4",
+            "name": "1.4 Reacting Masses and Volumes",
+            "slos": [
+              {
+                "code": "1.4.1",
+                "description": "calculate, using a balanced chemical equation, the\na. interacting moles,\nb. representative particles,\nc. masses and volume of gases at STP (22.4 L) and RTP\n(24 L);",
+                "cognitiveLevel": "A",
+                "sourcePage": 11
+              },
+              {
+                "code": "1.4.2",
+                "description": "solve problems based on stoichiometric relationships using\nmole ratios as conversion factor (up to 3 significant figures);",
+                "cognitiveLevel": "A",
+                "sourcePage": 11
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "1.5",
+            "name": "1.5 Formulae and Percentage Composition",
+            "slos": [
+              {
+                "code": "1.5.1",
+                "description": "calculate the percentage (by mass) of:\na. elements in compounds,\nb. water of crystallisation in hydrated salts;",
+                "cognitiveLevel": "A",
+                "sourcePage": 11
+              },
+              {
+                "code": "1.5.2",
+                "description": "calculate empirical and molecular formulae of compounds;",
+                "cognitiveLevel": "A",
+                "sourcePage": 11
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "1.6",
+            "name": "1.6 Excess and Limiting Reagent",
+            "slos": [
+              {
+                "code": "1.6.1",
+                "description": "deduce the limiting reagent in chemical reactions;",
+                "cognitiveLevel": "E",
+                "sourcePage": 11
+              },
+              {
+                "code": "1.6.2",
+                "description": "calculate the maximum amount of product produced and the\namount of any unreacted excess reagent, using the concept of\nthe limiting reagent in a chemical reaction;",
+                "cognitiveLevel": "A",
+                "sourcePage": 11
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "1.7",
+            "name": "1.7 Theoretical, Actual and Percentage Yield",
+            "slos": [
+              {
+                "code": "1.7.1",
+                "description": "distinguish among theoretical yield, actual yield and\npercentage yield;",
+                "cognitiveLevel": "U",
+                "sourcePage": 11
+              },
+              {
+                "code": "1.7.2",
+                "description": "calculate the percentage yield of a product in a chemical\nreaction.",
+                "cognitiveLevel": "A",
+                "sourcePage": 11
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 2,
+        "name": "Atomic Structure",
+        "subtopics": [
+          {
+            "subtopicNumber": "2.1",
+            "name": "2.1 Discharge Tube Experiment",
+            "slos": [
+              {
+                "code": "2.1.1",
+                "description": "explain the construction and working of the discharge tube\nwith reference to the discovery of electron and proton;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 12
+              },
+              {
+                "code": "2.1.2",
+                "description": "explain the properties of:\na. cathode rays,\nb. positive/ anode/ canal rays;",
+                "cognitiveLevel": "U",
+                "sourcePage": 12
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "2.2",
+            "name": "2.2 Planck’s Quantum Theory",
+            "slos": [
+              {
+                "code": "2.2.1",
+                "description": "explain the relationship among energy, frequency, wavelength\nand wave number using Planck’s quantum theory;",
+                "cognitiveLevel": "U",
+                "sourcePage": 12
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "2.3",
+            "name": "2.3 Bohr’s Atomic Theory",
+            "slos": [
+              {
+                "code": "2.3.1",
+                "description": "explain Bohr’s atomic theory and its defects;",
+                "cognitiveLevel": "U",
+                "sourcePage": 12
+              },
+              {
+                "code": "2.3.2",
+                "description": "calculate the radius and energy of revolving electrons in orbits\nwith reference to Bohr’s atomic theory;",
+                "cognitiveLevel": "A",
+                "sourcePage": 12
+              },
+              {
+                "code": "2.3.3",
+                "description": "explain spectral lines of hydrogen atom;",
+                "cognitiveLevel": "U",
+                "sourcePage": 12
+              },
+              {
+                "code": "2.3.4",
+                "description": "calculate wave numbers of photons of various spectral series\nwith reference to Bohr’s atomic theory;",
+                "cognitiveLevel": "A",
+                "sourcePage": 12
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "2.4",
+            "name": "2.4 X-Rays and Atomic Numbers",
+            "slos": [
+              {
+                "code": "2.4.1",
+                "description": "explain the production and uses of X-rays;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 12
+              },
+              {
+                "code": "2.4.2",
+                "description": "relate the X-ray frequency to the atomic number of different\nelements, with reference to Moseley’s experiment;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 12
+              },
+              {
+                "code": "2.4.3",
+                "description": "state Moseley’s law and its significance;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 12
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "2.5",
+            "name": "2.5 Heisenberg’s Uncertainty Principle and Quantum Numbers",
+            "slos": [
+              {
+                "code": "2.5.1",
+                "description": "explain the concept of an orbital based on Heisenberg’s\nuncertainty principle;",
+                "cognitiveLevel": "U",
+                "sourcePage": 13
+              },
+              {
+                "code": "2.5.2",
+                "description": "compare orbit and orbital;",
+                "cognitiveLevel": "U",
+                "sourcePage": 13
+              },
+              {
+                "code": "2.5.3",
+                "description": "describe the principal quantum number, Azimuthal quantum\nnumber, magnetic quantum number and spin quantum number;",
+                "cognitiveLevel": "U",
+                "sourcePage": 13
+              },
+              {
+                "code": "2.5.4",
+                "description": "draw the shapes of degenerate orbitals (p and d);",
+                "cognitiveLevel": "A",
+                "sourcePage": 13
+              },
+              {
+                "code": "2.5.5",
+                "description": "deduce the position and distribution of electrons using the\nconcept of quantum numbers;",
+                "cognitiveLevel": "E",
+                "sourcePage": 13
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "2.6",
+            "name": "2.6 Dual Nature of Electron",
+            "slos": [
+              {
+                "code": "2.6.1",
+                "description": "explain the dual nature of an electron with reference to\nde-Broglie equation;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 13
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "2.7",
+            "name": "2.7 Ionisation Energy",
+            "slos": [
+              {
+                "code": "2.7.1",
+                "description": "explain the variation in successive ionisation energies of an\nelement;",
+                "cognitiveLevel": "U",
+                "sourcePage": 13
+              },
+              {
+                "code": "2.7.2",
+                "description": "deduce the electronic configuration and position of\nrepresentative elements using successive ionisation energy\ndata;",
+                "cognitiveLevel": "E",
+                "sourcePage": 13
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "2.8",
+            "name": "2.8 Energy Levels and Electronic Configuration",
+            "slos": [
+              {
+                "code": "2.8.1",
+                "description": "describe the rules of electronic configuration, i.e., Aufbau\nprinciple, Hund’s rule, Pauli’s exclusion principle;",
+                "cognitiveLevel": "U",
+                "sourcePage": 13
+              },
+              {
+                "code": "2.8.2",
+                "description": "explain the electronic configurations in terms of electron’s\nenergy and inter-electron repulsion;",
+                "cognitiveLevel": "U",
+                "sourcePage": 13
+              },
+              {
+                "code": "2.8.3",
+                "description": "determine electronic configuration of elements based on\nAufbau principle, Hund’s rule and Pauli’s exclusion principle;",
+                "cognitiveLevel": "A",
+                "sourcePage": 13
+              },
+              {
+                "code": "2.8.4",
+                "description": "explain the properties of silicon, including its electronic\nconfiguration, energy band gap, and doping ability, that make\nit suitable for use as a semiconductor in electronic devices.",
+                "cognitiveLevel": "FA",
+                "sourcePage": 13
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 3,
+        "name": "Theories of Covalent Bonding and Shape of Molecules",
+        "subtopics": [
+          {
+            "subtopicNumber": "3.1",
+            "name": "3.1 Electronegativity and Bonding",
+            "slos": [
+              {
+                "code": "3.1.1",
+                "description": "relate bond energy, bond strength, and bond length to the\nstability of chemical bonds in molecules;",
+                "cognitiveLevel": "U",
+                "sourcePage": 14
+              },
+              {
+                "code": "3.1.2",
+                "description": "compare the reactivity of covalent molecules using bond length\nand bond energy values;",
+                "cognitiveLevel": "U",
+                "sourcePage": 14
+              },
+              {
+                "code": "3.1.3",
+                "description": "define the term ‘electronegativity’;",
+                "cognitiveLevel": "R",
+                "sourcePage": 14
+              },
+              {
+                "code": "3.1.4",
+                "description": "explain the factors influencing the electronegativities of\nelements in terms of nuclear charge, atomic radius and\nshielding effect;",
+                "cognitiveLevel": "U",
+                "sourcePage": 14
+              },
+              {
+                "code": "3.1.5",
+                "description": "explain the change in bond length of heteronuclear molecules\ndue to the difference in electronegativity values of bonded\natoms;",
+                "cognitiveLevel": "U",
+                "sourcePage": 14
+              },
+              {
+                "code": "3.1.6",
+                "description": "predict the nature of bonding based on the electronegativity\ndifference of bonded atoms using Linus Pauling scale;",
+                "cognitiveLevel": "E",
+                "sourcePage": 14
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "3.2",
+            "name": "3.2 Effect of Bonding on Physical and Chemical Properties",
+            "slos": [
+              {
+                "code": "3.2.1",
+                "description": "explain the ionic character of covalent bond;",
+                "cognitiveLevel": "U",
+                "sourcePage": 14
+              },
+              {
+                "code": "3.2.2",
+                "description": "explain the solubility of ionic and covalent compounds on the\nbasis of the nature of bonding;",
+                "cognitiveLevel": "U",
+                "sourcePage": 14
+              },
+              {
+                "code": "3.2.3",
+                "description": "explain the chemical properties of ionic and covalent\ncompounds;",
+                "cognitiveLevel": "U",
+                "sourcePage": 14
+              },
+              {
+                "code": "3.2.4",
+                "description": "compare the directional and non-directional nature of ionic and\ncovalent bonds;",
+                "cognitiveLevel": "U",
+                "sourcePage": 14
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "3.3",
+            "name": "3.3 Shape of Molecules using VSEPR Theory",
+            "slos": [
+              {
+                "code": "3.3.1",
+                "description": "explain valence shell electron pair repulsion (VSEPR) theory;",
+                "cognitiveLevel": "U",
+                "sourcePage": 15
+              },
+              {
+                "code": "3.3.2",
+                "description": "illustrate the shapes and bond angles of simple covalent\nmolecules and ions using VSEPR theory;",
+                "cognitiveLevel": "A",
+                "sourcePage": 15
+              },
+              {
+                "code": "3.3.3",
+                "description": "explain the expanded octets in polyatomic ions, for example,\nsulphate and nitrate;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 15
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "3.4",
+            "name": "3.4 Covalent Bonding, VBT, MOT and Hybridisation",
+            "slos": [
+              {
+                "code": "3.4.1",
+                "description": "explain valence bond theory (VBT);",
+                "cognitiveLevel": "U",
+                "sourcePage": 15
+              },
+              {
+                "code": "3.4.2",
+                "description": "explain the formation and characteristics of sigma (σ) and pi\n(π) bonds;",
+                "cognitiveLevel": "U",
+                "sourcePage": 15
+              },
+              {
+                "code": "3.4.3",
+                "description": "explain hybridisation and its types;",
+                "cognitiveLevel": "U",
+                "sourcePage": 15
+              },
+              {
+                "code": "3.4.4",
+                "description": "illustrate the shapes of simple molecules using the concept of",
+                "cognitiveLevel": "A",
+                "sourcePage": 15,
+                "sourceImage": "/materials/hssc/chemistry/syllabus-rows/3.4.4.png"
+              },
+              {
+                "code": "3.4.5",
+                "description": "explain molecular orbital theory (MOT);",
+                "cognitiveLevel": "U",
+                "sourcePage": 15
+              },
+              {
+                "code": "3.4.6",
+                "description": "deduce the electronic configuration, bond order and magnetic\nproperties of homonuclear diatomic molecules with the help of\nMOT;",
+                "cognitiveLevel": "E",
+                "sourcePage": 15
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "3.5",
+            "name": "3.5 Dipole Moment",
+            "slos": [
+              {
+                "code": "3.5.1",
+                "description": "exemplify dipole moment;",
+                "cognitiveLevel": "U",
+                "sourcePage": 15
+              },
+              {
+                "code": "3.5.2",
+                "description": "predict the molecular polarity from the shapes of molecules.",
+                "cognitiveLevel": "E",
+                "sourcePage": 15
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 4,
+        "name": "States of Matter: Gases, Liquids and Solids",
+        "subtopics": [
+          {
+            "subtopicNumber": "4.1",
+            "name": "4.1 lids Kinetic Molecular Interpretation of Gases, Liquids and Solids",
+            "slos": [
+              {
+                "code": "4.1.1",
+                "description": "compare the following physical properties of gases, liquids and\nsolids with reference to kinetic molecular theory:\na. diffusion,\nb. compression,\nc. expansion,\nd. motion of molecules,\ne. intermolecular forces,\nf. kinetic energy;",
+                "cognitiveLevel": "U",
+                "sourcePage": 16
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "4.2",
+            "name": "4.2 Gas laws, Ideal Gas Equation and Deviation from Ideal Behaviour",
+            "slos": [
+              {
+                "code": "4.2.1",
+                "description": "explain the following gas laws:\na. Dalton’s law of partial pressure,\nb. Graham’s law of diffusion/ effusion;",
+                "cognitiveLevel": "U",
+                "sourcePage": 16
+              },
+              {
+                "code": "4.2.2",
+                "description": "explain Boyle’s law, Charles’s law and Avogadro’s law;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 16
+              },
+              {
+                "code": "4.2.3",
+                "description": "derive ideal gas equation using Boyle’s, Charles’s and\nAvogadro’s law;",
+                "cognitiveLevel": "A",
+                "sourcePage": 16
+              },
+              {
+                "code": "4.2.4",
+                "description": "calculate the values of ideal gas constant if",
+                "cognitiveLevel": "A",
+                "sourcePage": 16,
+                "sourceImage": "/materials/hssc/chemistry/syllabus-rows/4.2.4.png"
+              },
+              {
+                "code": "4.2.5",
+                "description": "calculate mass, pressure, volume, temperature and density of a\ngas using the ideal gas equation;",
+                "cognitiveLevel": "A",
+                "sourcePage": 16
+              },
+              {
+                "code": "4.2.6",
+                "description": "calculate the molar mass of a gas from density measurement of\ngases at STP;",
+                "cognitiveLevel": "A",
+                "sourcePage": 16
+              },
+              {
+                "code": "4.2.7",
+                "description": "explain the deviation of gases from their ideal behaviour;",
+                "cognitiveLevel": "U",
+                "sourcePage": 16
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "4.3",
+            "name": "4.3 Intermolecular Forces and Their Impact on the Physical Properties of Liquids",
+            "slos": [
+              {
+                "code": "4.3.1",
+                "description": "describe the types of intermolecular forces;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 17
+              },
+              {
+                "code": "4.3.2",
+                "description": "compare the strength and applications of Van der Waals forces\n(London dispersion forces and dipole-dipole interactions) and\nhydrogen bonding;",
+                "cognitiveLevel": "U",
+                "sourcePage": 17
+              },
+              {
+                "code": "4.3.3",
+                "description": "explain the following physical properties of liquids:\na. evaporation,\nb. vapour pressure,\nc. boiling point,\nd. viscosity,\ne. surface tension;",
+                "cognitiveLevel": "U",
+                "sourcePage": 17
+              },
+              {
+                "code": "4.3.4",
+                "description": "analyse the anomalous behaviour of H2O (ice and water) using\nthe concept of hydrogen bonding, including the following\nspecific properties:\na. surface tension,\nb. specific heat,\nc. vapour pressure,\nd. heat of vaporisation,\ne. melting and boiling points,\nf.\ndensity of solid ice compared with liquid water;",
+                "cognitiveLevel": "An",
+                "sourcePage": 17
+              },
+              {
+                "code": "4.3.5",
+                "description": "compare the volatility of different liquids at the same\ntemperature based on intermolecular forces;",
+                "cognitiveLevel": "U",
+                "sourcePage": 17
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "4.4",
+            "name": "4.4 Energetics of Phase Changes",
+            "slos": [
+              {
+                "code": "4.4.1",
+                "description": "define the following terms:\na. molar heat of fusion,\nb. heat of vaporisation,\nc. molar heat of sublimation;",
+                "cognitiveLevel": "R",
+                "sourcePage": 17
+              },
+              {
+                "code": "4.4.2",
+                "description": "explain the importance of the heat of fusion in studying glaciers\nand ice sheets, particularly in the context of polar ice caps;",
+                "cognitiveLevel": "U",
+                "sourcePage": 17
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "4.5",
+            "name": "4.5 Liquid Crystals",
+            "slos": [
+              {
+                "code": "4.5.1",
+                "description": "describe the formation of liquid crystals;",
+                "cognitiveLevel": "U",
+                "sourcePage": 18
+              },
+              {
+                "code": "4.5.2",
+                "description": "differentiate liquid crystals from pure liquids and crystalline\nsolids;",
+                "cognitiveLevel": "U",
+                "sourcePage": 18
+              },
+              {
+                "code": "4.5.3",
+                "description": "explain the various applications of liquid crystals, including\ntemperature sensors, thermometers, skin thermography,\nelectrical circuits, chromatographic separations, calculator\nscreens and display screens;",
+                "cognitiveLevel": "U",
+                "sourcePage": 18
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "4.6",
+            "name": "4.6 Types and Properties of Solids",
+            "slos": [
+              {
+                "code": "4.6.1",
+                "description": "explain the following characteristics of crystalline solids:\na. symmetry,\nb. melting point,\nc. anisotropy,\nd. cleavage plane,\ne. crystal growth,\nf.\ngeometrical shape,\ng. habit of crystals;",
+                "cognitiveLevel": "U",
+                "sourcePage": 18
+              },
+              {
+                "code": "4.6.2",
+                "description": "distinguish between crystalline and amorphous solids;",
+                "cognitiveLevel": "U",
+                "sourcePage": 18
+              },
+              {
+                "code": "4.6.3",
+                "description": "differentiate between isomorphism and polymorphism;",
+                "cognitiveLevel": "U",
+                "sourcePage": 18
+              },
+              {
+                "code": "4.6.4",
+                "description": "relate polymorphism with allotropy;",
+                "cognitiveLevel": "U",
+                "sourcePage": 18
+              },
+              {
+                "code": "4.6.5",
+                "description": "exemplify transition temperature;",
+                "cognitiveLevel": "U",
+                "sourcePage": 18
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "4.7",
+            "name": "4.7 Types of Crystalline Solid",
+            "slos": [
+              {
+                "code": "4.7.1",
+                "description": "differentiate among the following types of crystalline solids:\na. ionic,\nb. molecular,\nc. metallic,\nd. covalent;",
+                "cognitiveLevel": "U",
+                "sourcePage": 18
+              },
+              {
+                "code": "4.7.2",
+                "description": "exemplify the use of crystalline and amorphous solids in daily\nlife.",
+                "cognitiveLevel": "U",
+                "sourcePage": 18
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 5,
+        "name": "Chemical Equilibrium",
+        "subtopics": [
+          {
+            "subtopicNumber": "5.1",
+            "name": "5.1 Reversible Reaction and Dynamic Equilibrium",
+            "slos": [
+              {
+                "code": "5.1.1",
+                "description": "describe ‘dynamic equilibrium’ in terms of reversible reaction;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 19
+              },
+              {
+                "code": "5.1.2",
+                "description": "explain the necessary conditions for equilibrium and the ways\nthrough which equilibrium can be recognised;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 19
+              },
+              {
+                "code": "5.1.3",
+                "description": "explain dynamic equilibrium between different physical states\nof matter;",
+                "cognitiveLevel": "U",
+                "sourcePage": 19
+              },
+              {
+                "code": "5.1.4",
+                "description": "differentiate between microscopic and macroscopic events in a\nreversible reaction with examples;",
+                "cognitiveLevel": "U",
+                "sourcePage": 19
+              },
+              {
+                "code": "5.1.5",
+                "description": "determine the equilibrium constant expression (Kc) for the\ngiven reactions;",
+                "cognitiveLevel": "A",
+                "sourcePage": 19
+              },
+              {
+                "code": "5.1.6",
+                "description": "calculate the equilibrium constant expression in terms of\nconcentration, partial pressure, number of moles and mole\nfraction;",
+                "cognitiveLevel": "A",
+                "sourcePage": 19
+              },
+              {
+                "code": "5.1.7",
+                "description": "determine expression for reaction quotient of given reactions;",
+                "cognitiveLevel": "A",
+                "sourcePage": 19
+              },
+              {
+                "code": "5.1.8",
+                "description": "predict the direction of a reaction by relating equilibrium\nconstant with the ratio between concentration of products and\nreactants;",
+                "cognitiveLevel": "E",
+                "sourcePage": 19
+              },
+              {
+                "code": "5.1.9",
+                "description": "predict the extent of chemical reaction from the given value of\nKc;",
+                "cognitiveLevel": "E",
+                "sourcePage": 19
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "5.2",
+            "name": "5.2 Le-Chatelier’s Principle and Its Application",
+            "slos": [
+              {
+                "code": "5.2.1",
+                "description": "explain Le-Chatelier’s principle;",
+                "cognitiveLevel": "U",
+                "sourcePage": 19
+              },
+              {
+                "code": "5.2.2",
+                "description": "deduce the effect of catalyst, temperature, pressure, volume\nand concentration on the equilibrium state and yield of\nindustrial products using Le-Chatelier’s principle;",
+                "cognitiveLevel": "E",
+                "sourcePage": 19
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "5.3",
+            "name": "5.3 Solubility Product and Common Ion Effect",
+            "slos": [
+              {
+                "code": "5.3.1",
+                "description": "describe the term ‘solubility product’;",
+                "cognitiveLevel": "U",
+                "sourcePage": 20
+              },
+              {
+                "code": "5.3.2",
+                "description": "distinguish between solubility and solubility product;",
+                "cognitiveLevel": "U",
+                "sourcePage": 20
+              },
+              {
+                "code": "5.3.3",
+                "description": "determine the solubility product (Ksp) expression for the given\nreactions;",
+                "cognitiveLevel": "A",
+                "sourcePage": 20
+              },
+              {
+                "code": "5.3.4",
+                "description": "determine the solubility product (Ksp) from the given solubility\nof compounds;",
+                "cognitiveLevel": "A",
+                "sourcePage": 20
+              },
+              {
+                "code": "5.3.5",
+                "description": "calculate the concentration of ions present in slightly soluble\nsalts;",
+                "cognitiveLevel": "A",
+                "sourcePage": 20
+              },
+              {
+                "code": "5.3.6",
+                "description": "describe the term ‘common ion effect’;",
+                "cognitiveLevel": "U",
+                "sourcePage": 20
+              },
+              {
+                "code": "5.3.7",
+                "description": "analyse the impact of common ions on the solubility of\nsubstances in a solution.",
+                "cognitiveLevel": "An",
+                "sourcePage": 20
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 6,
+        "name": "Acids, Bases and Salts",
+        "subtopics": [
+          {
+            "subtopicNumber": "6.1",
+            "name": "6.1 Acid-Base Titration",
+            "slos": [
+              {
+                "code": "6.1.1",
+                "description": "compare Arrhenius and Brønsted-Lowry’s concept of acids\nand bases;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 21
+              },
+              {
+                "code": "6.1.2",
+                "description": "explain amphoteric compounds;",
+                "cognitiveLevel": "U",
+                "sourcePage": 21
+              },
+              {
+                "code": "6.1.3",
+                "description": "explain the significance of acid-base reactions in daily life\n(food preservation, allergic reactions, gastric acidity, curdling\nof milk);",
+                "cognitiveLevel": "U",
+                "sourcePage": 21
+              },
+              {
+                "code": "6.1.4",
+                "description": "calculate molarity, molality and strength of sample solutions\nbased on acid-base titration;",
+                "cognitiveLevel": "A",
+                "sourcePage": 21
+              },
+              {
+                "code": "6.1.5",
+                "description": "determine suitable indicators for acid-base titrations based on\nthe given data;",
+                "cognitiveLevel": "A",
+                "sourcePage": 21
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "6.2",
+            "name": "6.2 Conjugate Acids and Bases",
+            "slos": [
+              {
+                "code": "6.2.1",
+                "description": "define the terms ‘conjugate acid’ and ‘conjugate base’;",
+                "cognitiveLevel": "R",
+                "sourcePage": 21
+              },
+              {
+                "code": "6.2.2",
+                "description": "identify conjugate acid-base pairs in the given reaction;",
+                "cognitiveLevel": "U",
+                "sourcePage": 21
+              },
+              {
+                "code": "6.2.3",
+                "description": "compare the strength of conjugate acids and bases;",
+                "cognitiveLevel": "U",
+                "sourcePage": 21
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "6.3",
+            "name": "6.3 Strengths of Acids and Bases",
+            "slos": [
+              {
+                "code": "6.3.1",
+                "description": "derive the ionisation constant of water (Kw);",
+                "cognitiveLevel": "A",
+                "sourcePage": 21
+              },
+              {
+                "code": "6.3.2",
+                "description": "calculate the pH and pOH of solutions by using the given\nhydrogen or hydroxide ion concentration;",
+                "cognitiveLevel": "A",
+                "sourcePage": 21
+              },
+              {
+                "code": "6.3.3",
+                "description": "compare the strength of acids and bases using pH and pOH;",
+                "cognitiveLevel": "U",
+                "sourcePage": 21
+              },
+              {
+                "code": "6.3.4",
+                "description": "derive the ionisation constants of an acid (Ka) and a base (Kb);",
+                "cognitiveLevel": "A",
+                "sourcePage": 21
+              },
+              {
+                "code": "6.3.5",
+                "description": "determine the relationship between Ka and Kb;\n+",
+                "cognitiveLevel": "A",
+                "sourcePage": 21
+              },
+              {
+                "code": "6.3.6",
+                "description": "calculate the H",
+                "cognitiveLevel": "A",
+                "sourcePage": 21,
+                "sourceImage": "/materials/hssc/chemistry/syllabus-rows/6.3.6.png"
+              },
+              {
+                "code": "6.3.7",
+                "description": "explain the ‘levelling effect’ with reference to the strength of\nacids;",
+                "cognitiveLevel": "U",
+                "sourcePage": 21
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "6.4",
+            "name": "6.4 Lewis Concept of Acids and Bases",
+            "slos": [
+              {
+                "code": "6.4.1",
+                "description": "explain ‘Lewis acids’ and ‘Lewis bases’;",
+                "cognitiveLevel": "U",
+                "sourcePage": 21
+              },
+              {
+                "code": "6.4.2",
+                "description": "classify compounds as Lewis acids or bases;",
+                "cognitiveLevel": "U",
+                "sourcePage": 21
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "6.5",
+            "name": "6.5 Buffer Solution",
+            "slos": [
+              {
+                "code": "6.5.1",
+                "description": "describe ‘buffer solution’;",
+                "cognitiveLevel": "U",
+                "sourcePage": 22
+              },
+              {
+                "code": "6.5.2",
+                "description": "explain the significance of buffers to maintain the pH of",
+                "cognitiveLevel": "FA",
+                "sourcePage": 22,
+                "sourceImage": "/materials/hssc/chemistry/syllabus-rows/6.5.2.png"
+              },
+              {
+                "code": "6.5.3",
+                "description": "illustrate the preparation of different types of buffer;",
+                "cognitiveLevel": "A",
+                "sourcePage": 22
+              },
+              {
+                "code": "6.5.4",
+                "description": "calculate the pH of buffer solutions using Henderson\nHasselbalch equation;",
+                "cognitiveLevel": "A",
+                "sourcePage": 22
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "6.6",
+            "name": "6.6 Hydrolysis and Hydration",
+            "slos": [
+              {
+                "code": "6.6.1",
+                "description": "define the following terms:\na. hydrolysis,\nb. hydration;",
+                "cognitiveLevel": "R",
+                "sourcePage": 22
+              },
+              {
+                "code": "6.6.2",
+                "description": "explain the types of salts on the basis of hydrolysis;",
+                "cognitiveLevel": "U",
+                "sourcePage": 22
+              },
+              {
+                "code": "6.6.3",
+                "description": "differentiate between hydrolysis and hydration;",
+                "cognitiveLevel": "U",
+                "sourcePage": 22
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 7,
+        "name": "Chemical Kinetics",
+        "subtopics": [
+          {
+            "subtopicNumber": "7.1",
+            "name": "7.1 Rate and Order of Reaction",
+            "slos": [
+              {
+                "code": "7.1.1",
+                "description": "describe the terms:\na. chemical kinetics,\nb. rate of reaction,\nc. rate law,\nd. order of reaction,\ne. rate constant,\nf.\nrate-determining step;",
+                "cognitiveLevel": "U",
+                "sourcePage": 23
+              },
+              {
+                "code": "7.1.2",
+                "description": "explain the significance of the rate-determining step on the\noverall rate of a multistep reaction;",
+                "cognitiveLevel": "U",
+                "sourcePage": 23
+              },
+              {
+                "code": "7.1.3",
+                "description": "determine the rate law for the given reactions;",
+                "cognitiveLevel": "A",
+                "sourcePage": 23
+              },
+              {
+                "code": "7.1.4",
+                "description": "calculate the initial rate using concentration data for given\nreactions;",
+                "cognitiveLevel": "A",
+                "sourcePage": 23
+              },
+              {
+                "code": "7.1.5",
+                "description": "deduce the rate of reaction and order of reaction using the\nmethod of initial rates;",
+                "cognitiveLevel": "E",
+                "sourcePage": 23
+              },
+              {
+                "code": "7.1.6",
+                "description": "determine the rate constant using the method of initial rates\nand the half-life method;",
+                "cognitiveLevel": "A",
+                "sourcePage": 23
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "7.2",
+            "name": "7.2 Factors Influencing Reaction Rates and Energy Considerations in Chemical Reactions",
+            "slos": [
+              {
+                "code": "7.2.1",
+                "description": "relate activation energy and activated complex to the rate of\nreaction;",
+                "cognitiveLevel": "U",
+                "sourcePage": 23
+              },
+              {
+                "code": "7.2.2",
+                "description": "describe collision theory;",
+                "cognitiveLevel": "U",
+                "sourcePage": 23
+              },
+              {
+                "code": "7.2.3",
+                "description": "discuss the effect of concentration, temperature and surface\narea on the rate of reaction using collision theory;",
+                "cognitiveLevel": "E",
+                "sourcePage": 23
+              },
+              {
+                "code": "7.2.4",
+                "description": "interpret the effect of temperature change on the rate constant\nand the rate of a reaction using the Boltzmann distribution\ncurve;",
+                "cognitiveLevel": "E",
+                "sourcePage": 23
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "7.3",
+            "name": "7.3 Catalysis",
+            "slos": [
+              {
+                "code": "7.3.1",
+                "description": "explain homogeneous and heterogeneous catalysis;",
+                "cognitiveLevel": "U",
+                "sourcePage": 23
+              },
+              {
+                "code": "7.3.2",
+                "description": "illustrate the effect of a catalyst on the rate of a reaction using\na labelled energy diagram showing the activation energy and\nthe influence of the catalyst.",
+                "cognitiveLevel": "A",
+                "sourcePage": 23
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 8,
+        "name": "Solution and Colloids",
+        "subtopics": [
+          {
+            "subtopicNumber": "8.1",
+            "name": "8.1 Colloids, Suspensions and Solutions",
+            "slos": [
+              {
+                "code": "8.1.1",
+                "description": "compare the properties of colloids, suspensions and solutions;",
+                "cognitiveLevel": "U",
+                "sourcePage": 24
+              },
+              {
+                "code": "8.1.2",
+                "description": "explain the types of colloids;",
+                "cognitiveLevel": "U",
+                "sourcePage": 24
+              },
+              {
+                "code": "8.1.3",
+                "description": "classify substances as solutions, colloids or suspensions;",
+                "cognitiveLevel": "U",
+                "sourcePage": 24
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "8.2",
+            "name": "8.2 Concentration Units",
+            "slos": [
+              {
+                "code": "8.2.1",
+                "description": "solve problems involving different concentration units of\nsolutions:\na. percentage composition,\nb. molarity,\nc. molality,\nd. mole fraction,\ne. parts per million (ppm),\nf.\nparts per billion (ppb),\ng. parts per trillion (ppt);",
+                "cognitiveLevel": "A",
+                "sourcePage": 24
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "8.3",
+            "name": "8.3 General Properties of Solution and Solubility",
+            "slos": [
+              {
+                "code": "8.3.1",
+                "description": "differentiate between hydrophobic and hydrophilic molecules;",
+                "cognitiveLevel": "U",
+                "sourcePage": 24
+              },
+              {
+                "code": "8.3.2",
+                "description": "predict the nature of solutions in the liquid phase as miscible,\nimmiscible and partially miscible;",
+                "cognitiveLevel": "E",
+                "sourcePage": 24
+              },
+              {
+                "code": "8.3.3",
+                "description": "interpret the effect of temperature on solubility using a graph;",
+                "cognitiveLevel": "E",
+                "sourcePage": 24
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "8.4",
+            "name": "8.4 Raoult’s Law",
+            "slos": [
+              {
+                "code": "8.4.1",
+                "description": "explain Raoult’s law and its role in the vapour pressures of\nideal solutions;",
+                "cognitiveLevel": "U",
+                "sourcePage": 24
+              },
+              {
+                "code": "8.4.2",
+                "description": "illustrate vapour pressure variations of ideal solutions as\ncomposition changes using a graph based on Raoult’s law;",
+                "cognitiveLevel": "A",
+                "sourcePage": 24
+              },
+              {
+                "code": "8.4.3",
+                "description": "illustrate deviations from Raoult’s law in non-ideal solutions\nusing a graph;",
+                "cognitiveLevel": "A",
+                "sourcePage": 24
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "8.5",
+            "name": "8.5 Colligative Properties",
+            "slos": [
+              {
+                "code": "8.5.1",
+                "description": "define the term ‘colligative properties’;",
+                "cognitiveLevel": "R",
+                "sourcePage": 25
+              },
+              {
+                "code": "8.5.2",
+                "description": "explain the following colligative properties of liquids:\na. lowering of vapour pressure,\nb. elevation of boiling point,\nc. depression of freezing point,\nd. osmotic pressure;",
+                "cognitiveLevel": "U",
+                "sourcePage": 25
+              },
+              {
+                "code": "8.5.3",
+                "description": "calculate molar mass of a substance using ebullioscopic and\ncryoscopic methods;",
+                "cognitiveLevel": "A",
+                "sourcePage": 25
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "8.6",
+            "name": "8.6 Partition Coefficient",
+            "slos": [
+              {
+                "code": "8.6.1",
+                "description": "define the term ‘partition coefficient’ (Kpc);",
+                "cognitiveLevel": "R",
+                "sourcePage": 25
+              },
+              {
+                "code": "8.6.2",
+                "description": "explain the factors influencing the numerical value of a\npartition coefficient in relation to the polarities of the solute\nand the solvents used;",
+                "cognitiveLevel": "U",
+                "sourcePage": 25
+              },
+              {
+                "code": "8.6.3",
+                "description": "calculate the partition coefficient of a system where the solute\nis present in the same physical state in the two solvents;",
+                "cognitiveLevel": "A",
+                "sourcePage": 25
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 9,
+        "name": "Chemical Energetics",
+        "subtopics": [
+          {
+            "subtopicNumber": "9.1",
+            "name": "9.1 Fundamentals of Thermodynamics and Enthalpy Calculations in Chemical Reactions",
+            "slos": [
+              {
+                "code": "9.1.1",
+                "description": "define the following terms:\na. thermodynamics,\nb. system,\nc. surrounding,\nd. state function,\ne. heat,\nf. internal energy,\ng. work,\nh. enthalpy;",
+                "cognitiveLevel": "R",
+                "sourcePage": 26
+              },
+              {
+                "code": "9.1.2",
+                "description": "explain the energy transfer that occurs in breaking and making\nchemical bonds during a chemical reaction;",
+                "cognitiveLevel": "U",
+                "sourcePage": 26
+              },
+              {
+                "code": "9.1.3",
+                "description": "interpret the reaction pathway diagram with respect to enthalpy\nchange and activation energy;",
+                "cognitiveLevel": "E",
+                "sourcePage": 26
+              },
+              {
+                "code": "9.1.4",
+                "description": "define the following terms:\na.\nstandard conditions,\nb.\nenthalpy change of reaction (∆H⁰r),\nc.\nenthalpy change of formation (∆H⁰f),\nd.\nenthalpy change of combustion (∆H⁰c),\ne.\nenthalpy change of neutralisation (∆H⁰neut),\nf.\nheat capacity,\ng.\nspecific heat capacity,\nh.\nmolar heat capacity;",
+                "cognitiveLevel": "R",
+                "sourcePage": 26
+              },
+              {
+                "code": "9.1.5",
+                "description": "calculate the standard enthalpy change (∆H⁰) for the given\nreactions using bond energy values;",
+                "cognitiveLevel": "A",
+                "sourcePage": 26
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "9.2",
+            "name": "9.2 First Law of Thermodynamics",
+            "slos": [
+              {
+                "code": "9.2.1",
+                "description": "explain the first law of thermodynamics with the help of daily\nlife examples;",
+                "cognitiveLevel": "U",
+                "sourcePage": 27
+              },
+              {
+                "code": "9.2.2",
+                "description": "relate the change in internal energy of the system with thermal\nenergy at constant volume and pressure;",
+                "cognitiveLevel": "U",
+                "sourcePage": 27
+              },
+              {
+                "code": "9.2.3",
+                "description": "calculate the change in internal energy and the work done by a\nsystem using the first law of thermodynamics;",
+                "cognitiveLevel": "A",
+                "sourcePage": 27
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "9.3",
+            "name": "9.3 Entropy and Gibbs Free Energy",
+            "slos": [
+              {
+                "code": "9.3.1",
+                "description": "define the term ‘entropy’;",
+                "cognitiveLevel": "R",
+                "sourcePage": 27
+              },
+              {
+                "code": "9.3.2",
+                "description": "explain the direction of entropy changes during various\nprocesses: changes in state, temperature variations, and\nreactions involving changes in the number of gaseous\nmolecules;",
+                "cognitiveLevel": "U",
+                "sourcePage": 27
+              },
+              {
+                "code": "9.3.3",
+                "description": "explain Gibbs free energy;",
+                "cognitiveLevel": "U",
+                "sourcePage": 27
+              },
+              {
+                "code": "9.3.4",
+                "description": "solve problems related to the feasibility of reactions using\nGibbs free energy;",
+                "cognitiveLevel": "A",
+                "sourcePage": 27
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "9.4",
+            "name": "9.4 Hess’s Law",
+            "slos": [
+              {
+                "code": "9.4.1",
+                "description": "explain Hess’s law of heat summation;",
+                "cognitiveLevel": "U",
+                "sourcePage": 27
+              },
+              {
+                "code": "9.4.2",
+                "description": "construct energy cycles by using Hess’s law for any given\nreactions;",
+                "cognitiveLevel": "An",
+                "sourcePage": 27
+              },
+              {
+                "code": "9.4.3",
+                "description": "calculate the standard heat of formation and the heat of\nreaction using Hess’s law;",
+                "cognitiveLevel": "A",
+                "sourcePage": 27
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "9.5",
+            "name": "9.5 Measurement of Enthalpy of a Reaction",
+            "slos": [
+              {
+                "code": "9.5.1",
+                "description": "explain the working of a calorimeter (glass and bomb\ncalorimeter);",
+                "cognitiveLevel": "U",
+                "sourcePage": 27
+              },
+              {
+                "code": "9.5.2",
+                "description": "calculate the heat of a reaction in a calorimeter using the given\nexperimental data;",
+                "cognitiveLevel": "A",
+                "sourcePage": 27
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "9.6",
+            "name": "9.6 Born-Haber Cycle",
+            "slos": [
+              {
+                "code": "9.6.1",
+                "description": "define the following terms:\na.\nenthalpy change of atomisation (∆H⁰at),\nb.\nenthalpy change of sublimation (∆H⁰sub),\nc.\nbond dissociation enthalpy (∆H⁰D),\nd.\nlattice energy (∆H⁰L),\ne.\nelectron affinity (EA),\nf.\nionisation energy (I);",
+                "cognitiveLevel": "R",
+                "sourcePage": 28
+              },
+              {
+                "code": "9.6.2",
+                "description": "explain the reaction pathway diagram in terms of enthalpy\nchanges of reactions (for ionic compounds involving up to\ndivalent ions) using Born-Haber cycle;",
+                "cognitiveLevel": "U",
+                "sourcePage": 28
+              },
+              {
+                "code": "9.6.3",
+                "description": "construct Born-Haber cycles for the given ionic solids (up to\ndivalent cations and anions);",
+                "cognitiveLevel": "An",
+                "sourcePage": 28
+              },
+              {
+                "code": "9.6.4",
+                "description": "calculate lattice energy and enthalpy of formation of ionic\ncompounds from the given set of appropriate data.",
+                "cognitiveLevel": "A",
+                "sourcePage": 28
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 10,
+        "name": "Electrochemistry",
+        "subtopics": [
+          {
+            "subtopicNumber": "10.1",
+            "name": "10.1 Oxidation – Reduction",
+            "slos": [
+              {
+                "code": "10.1.1",
+                "description": "define the following terms:\na. reduction,\nb. oxidation,\nc. oxidation number,\nd. reducing agent,\ne. oxidising agent,\nf. disproportionation reaction;",
+                "cognitiveLevel": "R",
+                "sourcePage": 29
+              },
+              {
+                "code": "10.1.2",
+                "description": "determine the oxidation number of an atom in a substance;",
+                "cognitiveLevel": "A",
+                "sourcePage": 29
+              },
+              {
+                "code": "10.1.3",
+                "description": "deduce reducing and oxidising agents using the oxidation\nnumber change method;",
+                "cognitiveLevel": "E",
+                "sourcePage": 29
+              },
+              {
+                "code": "10.1.4",
+                "description": "balance a chemical equation using the oxidation number\nchange method;",
+                "cognitiveLevel": "An",
+                "sourcePage": 29
+              },
+              {
+                "code": "10.1.5",
+                "description": "identify the oxidation and reduction half-reactions;",
+                "cognitiveLevel": "U",
+                "sourcePage": 29
+              },
+              {
+                "code": "10.1.6",
+                "description": "balance a chemical equation using the half-reaction method;",
+                "cognitiveLevel": "An",
+                "sourcePage": 29
+              },
+              {
+                "code": "10.1.7",
+                "description": "solve problems based on oxidation-reduction titrations;",
+                "cognitiveLevel": "A",
+                "sourcePage": 29
+              },
+              {
+                "code": "10.1.8",
+                "description": "discuss the use of redox reactions in daily life;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 29
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "10.2",
+            "name": "10.2 Activity Series",
+            "slos": [
+              {
+                "code": "10.2.1",
+                "description": "explain the concept of the activity series of metals and its\nrelation to the ease of oxidation and reduction;",
+                "cognitiveLevel": "U",
+                "sourcePage": 29
+              },
+              {
+                "code": "10.2.2",
+                "description": "analyse the feasibility of redox reactions using the activity\nseries;",
+                "cognitiveLevel": "An",
+                "sourcePage": 29
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "10.3",
+            "name": "10.3 Electrode Potential and Electrochemical Cells",
+            "slos": [
+              {
+                "code": "10.3.1",
+                "description": "define the following terms:\na. standard electrode potential,\nb. standard cell potential;",
+                "cognitiveLevel": "R",
+                "sourcePage": 29
+              },
+              {
+                "code": "10.3.2",
+                "description": "explain Standard Hydrogen Electrode (SHE) and its\napplication;",
+                "cognitiveLevel": "U",
+                "sourcePage": 29
+              },
+              {
+                "code": "10.3.3",
+                "description": "determine the potential of an electrochemical cell using the\ngiven standard electrode potential values of species;",
+                "cognitiveLevel": "A",
+                "sourcePage": 29
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "10.4",
+            "name": "10.4 Electrochemical Principles and Applications",
+            "slos": [
+              {
+                "code": "10.4.1",
+                "description": "explain Faraday’s first and second law of electrolysis;",
+                "cognitiveLevel": "U",
+                "sourcePage": 30
+              },
+              {
+                "code": "10.4.2",
+                "description": "explain the conversion of electrical energy into chemical\nenergy in electrolytic cells;",
+                "cognitiveLevel": "U",
+                "sourcePage": 30
+              },
+              {
+                "code": "10.4.3",
+                "description": "calculate the quantity of charge passed in an electrochemical\ncell during electrolysis;",
+                "cognitiveLevel": "A",
+                "sourcePage": 30
+              },
+              {
+                "code": "10.4.4",
+                "description": "calculate the mass or volume of a substance produced during\nelectrolysis;",
+                "cognitiveLevel": "A",
+                "sourcePage": 30
+              },
+              {
+                "code": "10.4.5",
+                "description": "explain the Avogadro’s Constant by using the electrolytic\nmethod;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 30
+              },
+              {
+                "code": "10.4.6",
+                "description": "explain the conversion from spontaneous, exothermic chemical\nprocesses to electrical energy using Galvanic cells;",
+                "cognitiveLevel": "U",
+                "sourcePage": 30
+              },
+              {
+                "code": "10.4.7",
+                "description": "explain chemical reactions occurring within lead storage\nbatteries.",
+                "cognitiveLevel": "U",
+                "sourcePage": 30
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "practicalPage": 59,
+    "assessmentPage": 64
+  },
+  "12": {
+    "units": [
+      {
+        "unitNumber": 11,
+        "name": "s- and p-Block Elements",
+        "subtopics": [
+          {
+            "subtopicNumber": "11.1",
+            "name": "11.1 Elements and Periodicity",
+            "slos": [
+              {
+                "code": "11.1.1",
+                "description": "explain the demarcation of the periodic table into s, p, d and f-\nblocks;",
+                "cognitiveLevel": "U",
+                "sourcePage": 31
+              },
+              {
+                "code": "11.1.2",
+                "description": "determine the group, period and block of the given elements by\nusing electronic configuration;",
+                "cognitiveLevel": "A",
+                "sourcePage": 31
+              },
+              {
+                "code": "11.1.3",
+                "description": "explain the periodicity of physical properties (i.e., atomic\nradius, ionic radius, ionisation energy, electronegativity,\nelectron affinity, melting and boiling points) of elements\nwithin groups and periods in the periodic table with\nexceptions/ irregularity;",
+                "cognitiveLevel": "U",
+                "sourcePage": 31
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "11.2",
+            "name": "11.2 Periodicity of Physical and Chemical Properties of Period 3 Elements",
+            "slos": [
+              {
+                "code": "11.2.1",
+                "description": "explain the variation in melting point and electrical\nconductivity with respect to the structure and bonding of the\nperiod 3 elements;",
+                "cognitiveLevel": "U",
+                "sourcePage": 31
+              },
+              {
+                "code": "11.2.2",
+                "description": "describe the reaction of period 3 elements with water, oxygen\nand chlorine;",
+                "cognitiveLevel": "U",
+                "sourcePage": 31
+              },
+              {
+                "code": "11.2.3",
+                "description": "describe the reaction of oxides and chlorides of period 3\nelements with water;",
+                "cognitiveLevel": "U",
+                "sourcePage": 31
+              },
+              {
+                "code": "11.2.4",
+                "description": "explain the acid-base characteristics of oxides and chlorides of\nperiod 3 elements;\nA), Analyse (An), Evaluate (E), Create (C)]",
+                "cognitiveLevel": "U",
+                "sourcePage": 31
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "11.3",
+            "name": "11.3 Group 1",
+            "slos": [
+              {
+                "code": "11.3.1",
+                "description": "describe the chemical reaction of group 1 elements with water,\noxygen and chlorine;",
+                "cognitiveLevel": "U",
+                "sourcePage": 32
+              },
+              {
+                "code": "11.3.2",
+                "description": "explain the trends in solubility of hydroxides, sulphates and\ncarbonates of group 1 elements;",
+                "cognitiveLevel": "U",
+                "sourcePage": 32
+              },
+              {
+                "code": "11.3.3",
+                "description": "explain the trends in thermal stability of nitrates and carbonates\nof group 1 elements;",
+                "cognitiveLevel": "U",
+                "sourcePage": 32
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "11.4",
+            "name": "11.4 Group 2",
+            "slos": [
+              {
+                "code": "11.4.1",
+                "description": "describe the chemical reaction of group 2 elements with\noxygen, water and dilute hydrochloric acid and sulphuric acid;",
+                "cognitiveLevel": "U",
+                "sourcePage": 32
+              },
+              {
+                "code": "11.4.2",
+                "description": "illustrate the reactions of the oxides, hydroxides and carbonates\nof group 2 with water and dilute hydrochloric acid and\nsulphuric acid using chemical equations;",
+                "cognitiveLevel": "A",
+                "sourcePage": 32
+              },
+              {
+                "code": "11.4.3",
+                "description": "compare the trends in solubility of hydroxides, sulphates and\ncarbonates of group 2 with group 1 elements;",
+                "cognitiveLevel": "U",
+                "sourcePage": 32
+              },
+              {
+                "code": "11.4.4",
+                "description": "explain the trends in the thermal stability of nitrates and\ncarbonates of group 2 elements;",
+                "cognitiveLevel": "U",
+                "sourcePage": 32
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "11.5",
+            "name": "11.5 Group 4",
+            "slos": [
+              {
+                "code": "11.5.1",
+                "description": "describe the reaction of water with chlorides of carbon, silicon\nand lead;",
+                "cognitiveLevel": "U",
+                "sourcePage": 32
+              },
+              {
+                "code": "11.5.2",
+                "description": "compare the structure and stability of chlorides of carbon,\nsilicon and lead;",
+                "cognitiveLevel": "U",
+                "sourcePage": 32
+              },
+              {
+                "code": "11.5.3",
+                "description": "compare the molecular structure of CO2 and SiO2;",
+                "cognitiveLevel": "U",
+                "sourcePage": 32
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "11.6",
+            "name": "11.6 Group 7",
+            "slos": [
+              {
+                "code": "11.6.1",
+                "description": "relate the oxidation states of group 7 elements to their\nelectronic configuration;",
+                "cognitiveLevel": "U",
+                "sourcePage": 32
+              },
+              {
+                "code": "11.6.2",
+                "description": "compare the strength of halide ions as reducing agents;",
+                "cognitiveLevel": "U",
+                "sourcePage": 32
+              },
+              {
+                "code": "11.6.3",
+                "description": "compare the relative reactivity of the halogen elements as\noxidising agents;",
+                "cognitiveLevel": "U",
+                "sourcePage": 32
+              },
+              {
+                "code": "11.6.4",
+                "description": "illustrate the reactions of halide ions with aqueous silver\nions and concentrated sulphuric acid;",
+                "cognitiveLevel": "A",
+                "sourcePage": 32
+              },
+              {
+                "code": "11.6.5",
+                "description": "explain the disproportionation reaction of chlorine with cold\nand hot aqueous sodium hydroxide;",
+                "cognitiveLevel": "U",
+                "sourcePage": 33
+              },
+              {
+                "code": "11.6.6",
+                "description": "explain bond enthalpies and the acidic strength of hydrogen\nhalides.",
+                "cognitiveLevel": "U",
+                "sourcePage": 33
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 12,
+        "name": "Transition Metals",
+        "subtopics": [
+          {
+            "subtopicNumber": "12.1",
+            "name": "12.1 General Feature of Transition Elements",
+            "slos": [
+              {
+                "code": "12.1.1",
+                "description": "determine the electronic configuration of elements and ions of\nd-block;",
+                "cognitiveLevel": "A",
+                "sourcePage": 34
+              },
+              {
+                "code": "12.1.2",
+                "description": "explain the anomalous behaviour of chromium and copper with\nrespect to their electronic configuration;",
+                "cognitiveLevel": "U",
+                "sourcePage": 34
+              },
+              {
+                "code": "12.1.3",
+                "description": "explain the following features of transition elements:\na. variable oxidation states,\nb. formation of complex ions,\nc. role as a catalyst,\nd. magnetic property,\ne. formation of interstitial compounds;",
+                "cognitiveLevel": "U",
+                "sourcePage": 34
+              },
+              {
+                "code": "12.1.4",
+                "description": "explain redox reactions and uses of vanadium, nickel,\nmanganese and iron as catalysts;",
+                "cognitiveLevel": "U",
+                "sourcePage": 34
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "12.2",
+            "name": "12.2 Coordination Chemistry: Ligands, Complexes, and Nomenclature",
+            "slos": [
+              {
+                "code": "12.2.1",
+                "description": "define the following terms:\na. ligands,\nb. chelates,\nc. complex,\nd. coordination sphere,\ne. coordination number;",
+                "cognitiveLevel": "R",
+                "sourcePage": 34
+              },
+              {
+                "code": "12.2.2",
+                "description": "classify different types of ligands based on the following\nfeatures:\na. charge,\nb. denticity,\nc. nature of bonding;",
+                "cognitiveLevel": "U",
+                "sourcePage": 34
+              },
+              {
+                "code": "12.2.3",
+                "description": "explain the reaction of transition elements with ligands to form\ncomplexes such as complexes of copper(II) and cobalt(II) ions\nwith water and ammonia molecules;",
+                "cognitiveLevel": "U",
+                "sourcePage": 34
+              },
+              {
+                "code": "12.2.4",
+                "description": "predict the geometry of transition element complexes based on\nthe coordination number;",
+                "cognitiveLevel": "E",
+                "sourcePage": 34
+              },
+              {
+                "code": "12.2.5",
+                "description": "apply the rules of nomenclature in the naming of coordination\ncompounds;",
+                "cognitiveLevel": "A",
+                "sourcePage": 35
+              },
+              {
+                "code": "12.2.6",
+                "description": "determine the formula of a complex ion using:\na. the metal ion and its charge or oxidation state,\nb. the type of ligand and its charge,\nc. the coordination number or geometry of the complex\nion;",
+                "cognitiveLevel": "A",
+                "sourcePage": 35
+              },
+              {
+                "code": "12.2.7",
+                "description": "determine the charge of a complex ion using:\na. the charge of the metal ion,\nb. the total charge contributed by the ligands;",
+                "cognitiveLevel": "A",
+                "sourcePage": 35
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "12.3",
+            "name": "12.3 Electronic Structure and Colour in Transition Metal Complexes",
+            "slos": [
+              {
+                "code": "12.3.1",
+                "description": "explain degenerate and non-degenerate ‘d’ orbitals including\ntheir shapes;",
+                "cognitiveLevel": "U",
+                "sourcePage": 35
+              },
+              {
+                "code": "12.3.2",
+                "description": "illustrate the splitting of degenerate d orbitals into two non-\ndegenerate sets of d orbitals of higher energy in:\na. octahedral complexes,\nb. tetrahedral complexes;",
+                "cognitiveLevel": "A",
+                "sourcePage": 35
+              },
+              {
+                "code": "12.3.3",
+                "description": "explain the formation of coloured compounds based on the\nfrequency of light absorbed when an electron moves between\ntwo non-degenerate d orbitals;",
+                "cognitiveLevel": "U",
+                "sourcePage": 35
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "12.4",
+            "name": "12.4 Stereoisomerism in Transition Metal Complexes",
+            "slos": [
+              {
+                "code": "12.4.1",
+                "description": "explain stereoisomerism in the following complexes",
+                "cognitiveLevel": "U",
+                "sourcePage": 35,
+                "sourceImage": "/materials/hssc/chemistry/syllabus-rows/12.4.1.png"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 13,
+        "name": "Organic Compounds",
+        "subtopics": [
+          {
+            "subtopicNumber": "13.1",
+            "name": "13.1 Classification and Functional Groups of Organic Compounds",
+            "slos": [
+              {
+                "code": "13.1.1",
+                "description": "classify organic compounds based on their structure;",
+                "cognitiveLevel": "U",
+                "sourcePage": 36
+              },
+              {
+                "code": "13.1.2",
+                "description": "explain the destructive distillation of coal;",
+                "cognitiveLevel": "U",
+                "sourcePage": 36
+              },
+              {
+                "code": "13.1.3",
+                "description": "explain coal as a source of both aliphatic and aromatic\nhydrocarbons;",
+                "cognitiveLevel": "U",
+                "sourcePage": 36
+              },
+              {
+                "code": "13.1.4",
+                "description": "determine a molecule’s functional group (i.e., alkane, alkene,\nalkyne, arene, halide, alcohol, ether, amine, nitrile, nitro,\nsulphide, sulphoxide, sulphone, thiol, aldehyde, ketone,\ncarboxylic acid, ester, acid amide, acid chloride, acid\nanhydride);",
+                "cognitiveLevel": "A",
+                "sourcePage": 36
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "13.2",
+            "name": "13.2 Nomenclature",
+            "slos": [
+              {
+                "code": "13.2.1",
+                "description": "explain the systematic nomenclature of organic compounds,\nincluding International Union of Pure and Applied Chemistry\n(IUPAC) rules;",
+                "cognitiveLevel": "U",
+                "sourcePage": 36
+              },
+              {
+                "code": "13.2.2",
+                "description": "apply IUPAC and trivial systems for the naming of:\na. alkane,\nb. cycloalkane,\nc. alkene,\nd. alkynes,\ne. substituted benzene,\nf. alkyl halides,\ng. amines,\nh. alcohols,\ni. phenols,\nj. ethers,\nk. aldehydes,\nl. ketones,\nm. carboxylic acids,\nn. esters,\no. amides,\np. acyl halides,\nq. anhydrides;",
+                "cognitiveLevel": "A",
+                "sourcePage": 37
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "13.3",
+            "name": "13.3 Structural and Stereoisomerism",
+            "slos": [
+              {
+                "code": "13.3.1",
+                "description": "exemplify isomerism, stereoisomerism and structural isomerism;",
+                "cognitiveLevel": "U",
+                "sourcePage": 37
+              },
+              {
+                "code": "13.3.2",
+                "description": "draw the geometrical (cis/trans) isomers of alkenes and\ncycloalkanes;",
+                "cognitiveLevel": "A",
+                "sourcePage": 37
+              },
+              {
+                "code": "13.3.3",
+                "description": "define chiral centre;",
+                "cognitiveLevel": "R",
+                "sourcePage": 37
+              },
+              {
+                "code": "13.3.4",
+                "description": "explain optical isomerism as a result of chiral centre;",
+                "cognitiveLevel": "U",
+                "sourcePage": 37
+              },
+              {
+                "code": "13.3.5",
+                "description": "determine chiral centres in the structural formula of a molecule;",
+                "cognitiveLevel": "A",
+                "sourcePage": 37
+              },
+              {
+                "code": "13.3.6",
+                "description": "identify compounds as ‘optically active’, ‘racemic mixture’ or\n‘mesocompounds’;",
+                "cognitiveLevel": "U",
+                "sourcePage": 37
+              },
+              {
+                "code": "13.3.7",
+                "description": "determine isomerism in alkyl halides, amines, alcohols, phenols,\naldehydes, ketones, carboxylic acids and esters.",
+                "cognitiveLevel": "A",
+                "sourcePage": 37
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 14,
+        "name": "Hydrocarbons",
+        "subtopics": [
+          {
+            "subtopicNumber": "14.1",
+            "name": "14.1 Shape of Molecules and Types of Organic Reactions",
+            "slos": [
+              {
+                "code": "14.1.1",
+                "description": "illustrate the shape of molecules (i.e. alkanes, alkenes,\ncycloalkanes, alkynes, benzene and substituted benzene) based o\nsigma and pi carbon-carbon bonds;",
+                "cognitiveLevel": "A",
+                "sourcePage": 38
+              },
+              {
+                "code": "14.1.2",
+                "description": "define the following types of organic reactions:\na. substitution reaction,\nb. elimination reaction,\nc. addition reaction,\nd. radical reaction;",
+                "cognitiveLevel": "R",
+                "sourcePage": 38
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "14.2",
+            "name": "14.2 Alkanes",
+            "slos": [
+              {
+                "code": "14.2.1",
+                "description": "explain the unreactive nature of alkanes towards polar reagents;",
+                "cognitiveLevel": "U",
+                "sourcePage": 38
+              },
+              {
+                "code": "14.2.2",
+                "description": "explain homolytic and heterolytic fission, free radical initiation,\npropagation and termination;",
+                "cognitiveLevel": "U",
+                "sourcePage": 38
+              },
+              {
+                "code": "14.2.3",
+                "description": "illustrate the mechanism of free radical substitution for methane\nand ethane;",
+                "cognitiveLevel": "A",
+                "sourcePage": 38
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "14.3",
+            "name": "14.3 Alkenes",
+            "slos": [
+              {
+                "code": "14.3.1",
+                "description": "explain the preparation of ethene using chemical equations from:\na. dehydration of alcohol,\nb. dehydrohalogenation of alkyl halide;",
+                "cognitiveLevel": "U",
+                "sourcePage": 38
+              },
+              {
+                "code": "14.3.2",
+                "description": "explain the following reactions of ethene:\na. hydrogenation,\nb. hydration,\nc. hydrohalogenation,\nd. halogenation,\ne. halohydration,\nf. epoxidation,\ng. ozonolysis,\nh. polymerisation;",
+                "cognitiveLevel": "U",
+                "sourcePage": 38
+              },
+              {
+                "code": "14.3.3",
+                "description": "apply Markovnikov’s rule to the addition reactions of\nasymmetrical alkenes;",
+                "cognitiveLevel": "A",
+                "sourcePage": 38
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "14.4",
+            "name": "14.4 Alkynes",
+            "slos": [
+              {
+                "code": "14.4.1",
+                "description": "compare the reactivities of alkynes, alkenes and alkanes;",
+                "cognitiveLevel": "U",
+                "sourcePage": 39
+              },
+              {
+                "code": "14.4.2",
+                "description": "illustrate the preparation of alkynes using elimination reaction;",
+                "cognitiveLevel": "A",
+                "sourcePage": 39
+              },
+              {
+                "code": "14.4.3",
+                "description": "explain the acidic strength of alkynes based on their reactions\nwith metals;",
+                "cognitiveLevel": "U",
+                "sourcePage": 39
+              },
+              {
+                "code": "14.4.4",
+                "description": "illustrate the following reactions of alkynes:\na. hydrogenation,\nb. hydrohalogenation,\nc. hydration,\nd. bromination,\ne. ozonolysis;",
+                "cognitiveLevel": "A",
+                "sourcePage": 39
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "14.5",
+            "name": "14.5 Benzene and Substituted Benzene",
+            "slos": [
+              {
+                "code": "14.5.1",
+                "description": "compare the conjugation in alkenes and benzene in terms of their\nstability;",
+                "cognitiveLevel": "U",
+                "sourcePage": 39
+              },
+              {
+                "code": "14.5.2",
+                "description": "explain the phenomenon of resonance and stability of benzene;",
+                "cognitiveLevel": "U",
+                "sourcePage": 39
+              },
+              {
+                "code": "14.5.3",
+                "description": "compare the reactivity of benzene with alkane and alkene;",
+                "cognitiveLevel": "U",
+                "sourcePage": 39
+              },
+              {
+                "code": "14.5.4",
+                "description": "illustrate the mechanism for the following electrophilic\nsubstitution reactions of benzene:\na. nitration,\nb. sulphonation,\nc. halogenation,\nd. Friedal-Crafts alkylation and acylation;",
+                "cognitiveLevel": "A",
+                "sourcePage": 39
+              },
+              {
+                "code": "14.5.5",
+                "description": "explain the orientation and reactivity of a mono-substituted\nbenzene ring;",
+                "cognitiveLevel": "U",
+                "sourcePage": 39
+              },
+              {
+                "code": "14.5.6",
+                "description": "illustrate the mechanism for the following electrophilic\nsubstitution reactions of methylbenzene and nitrobenzene:\na. nitration,\nb. sulphonation,\nc. halogenation,\nd. Friedel-Crafts alkylation and acylation;",
+                "cognitiveLevel": "A",
+                "sourcePage": 39
+              },
+              {
+                "code": "14.5.7",
+                "description": "explain the following reactions:\na. oxidation reaction of alkyl benzene,\nb. hydrogenation of benzene.",
+                "cognitiveLevel": "U",
+                "sourcePage": 40
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 15,
+        "name": "Alkyl Halides and Amines",
+        "subtopics": [
+          {
+            "subtopicNumber": "15.1",
+            "name": "15.1 Alkyl Halides",
+            "slos": [
+              {
+                "code": "15.1.1",
+                "description": "draw alkyl halides based on the type and position of the\nhalogen atom in the carbon chain;",
+                "cognitiveLevel": "A",
+                "sourcePage": 41
+              },
+              {
+                "code": "15.1.2",
+                "description": "explain the physical properties and reactivity of different alkyl\nhalides based on bond energy;",
+                "cognitiveLevel": "U",
+                "sourcePage": 41
+              },
+              {
+                "code": "15.1.3",
+                "description": "illustrate the preparation of alkyl halides by the reaction of\nalcohol with HX, SOCl2, PCl3 and PCl5;",
+                "cognitiveLevel": "A",
+                "sourcePage": 41
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "15.2",
+            "name": "15.2 Nucleophilic Substitution and Elimination Reactions",
+            "slos": [
+              {
+                "code": "15.2.1",
+                "description": "identify nucleophile (Lewis base), substrate and leaving group\nin the given nucleophilic substitution reactions;",
+                "cognitiveLevel": "U",
+                "sourcePage": 41
+              },
+              {
+                "code": "15.2.2",
+                "description": "explain the stability of carbocation in terms of inductive effect,\nhyperconjugation and mesomeric effect;",
+                "cognitiveLevel": "U",
+                "sourcePage": 41
+              },
+              {
+                "code": "15.2.3",
+                "description": "describe the following types of reaction:\na. nucleophilic substitution reaction,\nb. elimination reaction;",
+                "cognitiveLevel": "U",
+                "sourcePage": 41
+              },
+              {
+                "code": "15.2.4",
+                "description": "illustrate the mechanism of nucleophilic substitution (SN1 and\nSN2) reactions for the given alkyl halide;",
+                "cognitiveLevel": "A",
+                "sourcePage": 41
+              },
+              {
+                "code": "15.2.5",
+                "description": "illustrate the mechanism of elimination (E1 and E2) reactions\nfor the given alkyl halide;",
+                "cognitiveLevel": "A",
+                "sourcePage": 41
+              },
+              {
+                "code": "15.2.6",
+                "description": "compare the following reactions:\na. SN1 and SN2,\nb. E1 and E2,\nc. substitution reaction with elimination reaction;",
+                "cognitiveLevel": "U",
+                "sourcePage": 41
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "15.3",
+            "name": "15.3 Organo-Metallic Compounds (Grignard Reagent)",
+            "slos": [
+              {
+                "code": "15.3.1",
+                "description": "explain the preparation and reactivity of Grignard reagent;",
+                "cognitiveLevel": "U",
+                "sourcePage": 41
+              },
+              {
+                "code": "15.3.2",
+                "description": "illustrate the chemical reaction of Grignard reagent with\naldehydes, ketones, esters and carbon dioxide;",
+                "cognitiveLevel": "A",
+                "sourcePage": 41
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "15.4",
+            "name": "15.4 Amines",
+            "slos": [
+              {
+                "code": "15.4.1",
+                "description": "draw the structure of amines (primary, secondary and tertiary)\nfrom their formulae;",
+                "cognitiveLevel": "A",
+                "sourcePage": 42
+              },
+              {
+                "code": "15.4.2",
+                "description": "explain physical properties of amines (melting point, boiling\npoint and solubility);",
+                "cognitiveLevel": "U",
+                "sourcePage": 42
+              },
+              {
+                "code": "15.4.3",
+                "description": "explain basicity (basic character) of amines in both phases\n(gaseous and aqueous);",
+                "cognitiveLevel": "U",
+                "sourcePage": 42
+              },
+              {
+                "code": "15.4.4",
+                "description": "explain the preparation of amines by:\na. alkylation of NH3,\nb. reduction of nitriles,\nc. reduction of nitro compounds,\nd. reduction of amides;",
+                "cognitiveLevel": "U",
+                "sourcePage": 42
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "15.5",
+            "name": "15.5 Phenyl Amines",
+            "slos": [
+              {
+                "code": "15.5.1",
+                "description": "explain the reaction of phenylamine with HNO2 or NaNO2 to\nform a diazonium salt;",
+                "cognitiveLevel": "U",
+                "sourcePage": 42
+              },
+              {
+                "code": "15.5.2",
+                "description": "explain the coupling reaction between benzene diazonium\nchloride and phenol to form an azo compound.",
+                "cognitiveLevel": "U",
+                "sourcePage": 42
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 16,
+        "name": "Alcohols, Phenols and Ethers",
+        "subtopics": [
+          {
+            "subtopicNumber": "16.1",
+            "name": "16.1 Alcohols",
+            "slos": [
+              {
+                "code": "16.1.1",
+                "description": "illustrate the physical properties and structure of an alcohol;",
+                "cognitiveLevel": "A",
+                "sourcePage": 43
+              },
+              {
+                "code": "16.1.2",
+                "description": "distinguish between alcohols based on the following tests:\na. Lucas reagent test,\nb. iodoform test;",
+                "cognitiveLevel": "U",
+                "sourcePage": 43
+              },
+              {
+                "code": "16.1.3",
+                "description": "illustrate the preparation of alcohol by the following methods\nusing chemical equations:\na. reaction of alkenes with dilute acidified potassium\nmanganate(VII),\nb. reduction of aldehydes, ketones, carboxylic acids and\nesters;",
+                "cognitiveLevel": "A",
+                "sourcePage": 43
+              },
+              {
+                "code": "16.1.4",
+                "description": "explain the acidic character of alcohols;",
+                "cognitiveLevel": "U",
+                "sourcePage": 43
+              },
+              {
+                "code": "16.1.5",
+                "description": "illustrate the following reactions of alcohol:\na. preparation of ethers,\nb. preparation of esters,\nc. preparation of aldehydes and ketones with mild and\nstrong oxidising agents,\nd. oxidative cleavage of 1,2-diols;",
+                "cognitiveLevel": "A",
+                "sourcePage": 43
+              },
+              {
+                "code": "16.1.6",
+                "description": "explain the uses of alcohols as a",
+                "cognitiveLevel": "FA",
+                "sourcePage": 43,
+                "sourceImage": "/materials/hssc/chemistry/syllabus-rows/16.1.6.png"
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "16.2",
+            "name": "16.2 Phenol",
+            "slos": [
+              {
+                "code": "16.2.1",
+                "description": "explain the physical properties, structure and acidic\ncharacteristics of phenol (with reference to its resonance only);",
+                "cognitiveLevel": "U",
+                "sourcePage": 44
+              },
+              {
+                "code": "16.2.2",
+                "description": "compare the relative acidities of water, phenol and ethanol;",
+                "cognitiveLevel": "U",
+                "sourcePage": 44
+              },
+              {
+                "code": "16.2.3",
+                "description": "differentiate between alcohols and phenols;",
+                "cognitiveLevel": "U",
+                "sourcePage": 44
+              },
+              {
+                "code": "16.2.4",
+                "description": "describe the preparation of phenols from the given compounds\n(benzene sulphonic acid, chlorobenzene, acidic oxidation of\ncumene and hydrolysis of diazonium salts) using chemical\nequations;",
+                "cognitiveLevel": "U",
+                "sourcePage": 44
+              },
+              {
+                "code": "16.2.5",
+                "description": "explain the reactivity of phenol with reference to electrophilic\naromatic substitution, reaction with Na-metal and oxidation;",
+                "cognitiveLevel": "U",
+                "sourcePage": 44
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "16.3",
+            "name": "16.3 Ethers",
+            "slos": [
+              {
+                "code": "16.3.1",
+                "description": "explain the physical and chemical properties of ethers;",
+                "cognitiveLevel": "U",
+                "sourcePage": 44
+              },
+              {
+                "code": "16.3.2",
+                "description": "illustrate the preparation of ethers by the following methods\nusing chemical equations:\na. Williamson synthesis,\nb. reaction of alkyl halides with dry silver oxide,\nc. reaction of alcohols with excess H2SO4;",
+                "cognitiveLevel": "A",
+                "sourcePage": 44
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 17,
+        "name": "Carbonyl Compound I: Aldehydes and Ketones",
+        "subtopics": [
+          {
+            "subtopicNumber": "17.1",
+            "name": "17.1 Structure and Physical Properties",
+            "slos": [
+              {
+                "code": "17.1.1",
+                "description": "explain the physical properties of aldehydes and ketones;",
+                "cognitiveLevel": "U",
+                "sourcePage": 45
+              },
+              {
+                "code": "17.1.2",
+                "description": "draw the structure of given aldehydes and ketones;",
+                "cognitiveLevel": "A",
+                "sourcePage": 45
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "17.2",
+            "name": "17.2 Preparation of Aldehydes and Ketones",
+            "slos": [
+              {
+                "code": "17.2.1",
+                "description": "illustrate the preparation of aldehydes and ketones by:\na. ozonolysis of alkene,\nb. hydration of alkyne,\nc. oxidation of alcohol,\nd. Friedal-Crafts acylation of aromatic compounds;",
+                "cognitiveLevel": "A",
+                "sourcePage": 45
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "17.3",
+            "name": "17.3 Reaction of Aldehydes and Ketones",
+            "slos": [
+              {
+                "code": "17.3.1",
+                "description": "illustrate the mechanism of the base-catalysed nucleophilic\naddition reaction of aldehydes and ketones, i.e.:\na. addition of hydrogen cyanide,\nb. Aldol condensation,\nc. Cannizzaro’s reaction;",
+                "cognitiveLevel": "A",
+                "sourcePage": 45
+              },
+              {
+                "code": "17.3.2",
+                "description": "illustrate the acid-catalysed nucleophilic addition reaction of\naldehydes and ketones, i.e.:\na. polymerisation,\nb. addition of ammonia derivatives,\nc. addition of alcohols;",
+                "cognitiveLevel": "A",
+                "sourcePage": 45
+              },
+              {
+                "code": "17.3.3",
+                "description": "Illustrate the reduction of aldehydes and ketones using:\na. Clemensen reduction method,\nb. Wolff-Kishner reduction method,\nc. hydride reagents;",
+                "cognitiveLevel": "A",
+                "sourcePage": 45
+              },
+              {
+                "code": "17.3.4",
+                "description": "explain the oxidation reactions of aldehydes and ketones;",
+                "cognitiveLevel": "U",
+                "sourcePage": 45
+              },
+              {
+                "code": "17.3.5",
+                "description": "distinguish between aldehydes and ketones using the haloform\ntest.",
+                "cognitiveLevel": "U",
+                "sourcePage": 45
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 18,
+        "name": "Carbonyl Compound II: Carboxylic Acid and Functional Derivatives",
+        "subtopics": [
+          {
+            "subtopicNumber": "18.1",
+            "name": "18.1 Structure and Physical Properties",
+            "slos": [
+              {
+                "code": "18.1.1",
+                "description": "explain the physical properties (solubility, melting point and\nboiling point) of carboxylic acids;",
+                "cognitiveLevel": "U",
+                "sourcePage": 46
+              },
+              {
+                "code": "18.1.2",
+                "description": "draw the structure of given compounds of carboxylic acids and\ntheir derivatives;",
+                "cognitiveLevel": "A",
+                "sourcePage": 46
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "18.2",
+            "name": "18.2 Preparation of Carboxylic Acid",
+            "slos": [
+              {
+                "code": "18.2.1",
+                "description": "explain the preparation of carboxylic acid by the following\nmethods using chemical equations:\na. Grignard reagent,\nb. hydrolysis of nitriles,\nc. oxidation of primary alcohol, aldehydes and alkyl\nbenzene;",
+                "cognitiveLevel": "U",
+                "sourcePage": 46
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "18.3",
+            "name": "18.3 Reactions of Carboxylic Acid",
+            "slos": [
+              {
+                "code": "18.3.1",
+                "description": "illustrate the reactions of carboxylic acid with:\na. alcohols to form esters (with mechanism),\nb. reducing agents (LiAlH4, HI and red phosphorus),\nc. carbonates and bicarbonates,\nd. alkalis,\ne. reactive metals;",
+                "cognitiveLevel": "A",
+                "sourcePage": 46
+              },
+              {
+                "code": "18.3.2",
+                "description": "distinguish between methanoic acid and ethanoic acid using\nFehling’s reagent;",
+                "cognitiveLevel": "U",
+                "sourcePage": 46
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "18.4",
+            "name": "18.4 Acidity",
+            "slos": [
+              {
+                "code": "18.4.1",
+                "description": "explain the acidity of carboxylic acids;",
+                "cognitiveLevel": "U",
+                "sourcePage": 46
+              },
+              {
+                "code": "18.4.2",
+                "description": "compare the relative acidities of carboxylic acids, phenols and\nalcohols;",
+                "cognitiveLevel": "U",
+                "sourcePage": 46
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "18.5",
+            "name": "18.5 Carboxylic Acid Derivatives",
+            "slos": [
+              {
+                "code": "18.5.1",
+                "description": "illustrate the preparation and inter-conversion reactions of the\ncarboxylic acid derivatives (acyl halides, acid anhydrides,\nesters and amides);",
+                "cognitiveLevel": "A",
+                "sourcePage": 47
+              },
+              {
+                "code": "18.5.2",
+                "description": "compare the reactivity of different derivatives of carboxylic\nacid (i.e., acyl halides, acid anhydrides, esters and amides);",
+                "cognitiveLevel": "U",
+                "sourcePage": 47
+              },
+              {
+                "code": "18.5.3",
+                "description": "compare the relative ease of hydrolysis of acyl chlorides, alkyl\nchlorides and aryl chlorides;",
+                "cognitiveLevel": "U",
+                "sourcePage": 47
+              },
+              {
+                "code": "18.5.4",
+                "description": "compare the basicity of amides and amines;",
+                "cognitiveLevel": "U",
+                "sourcePage": 47
+              },
+              {
+                "code": "18.5.5",
+                "description": "identify carboxylic acids present in fruits and vegetables;",
+                "cognitiveLevel": "U",
+                "sourcePage": 47
+              },
+              {
+                "code": "18.5.6",
+                "description": "discuss the applications of carboxylic acids, i.e., in plastic,\nleather, rubber, and soap industries and as preservatives in\nfood products.",
+                "cognitiveLevel": "FA",
+                "sourcePage": 47
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 19,
+        "name": "Biochemistry",
+        "subtopics": [
+          {
+            "subtopicNumber": "19.1",
+            "name": "19.1 Carbohydrates, Proteins and Lipids",
+            "slos": [
+              {
+                "code": "19.1.1",
+                "description": "classify carbohydrates based on their:\na. taste,\nb. functional group,\nc. number of carbon atoms,\nd. molecular structure,\ne. reducing nature;",
+                "cognitiveLevel": "U",
+                "sourcePage": 48
+              },
+              {
+                "code": "19.1.2",
+                "description": "classify proteins based on their:\na. structure,\nb. solubility;",
+                "cognitiveLevel": "U",
+                "sourcePage": 48
+              },
+              {
+                "code": "19.1.3",
+                "description": "explain different types of lipids based on their structure:\na. simple,\nb. compound,\nc. derived (or associated including steroids);",
+                "cognitiveLevel": "U",
+                "sourcePage": 48
+              },
+              {
+                "code": "19.1.4",
+                "description": "explain the nutritional importance of carbohydrates, proteins\nand lipids;",
+                "cognitiveLevel": "U",
+                "sourcePage": 48
+              },
+              {
+                "code": "19.1.5",
+                "description": "explain the effect of lowering pH (using lemon juice) on milk\nproteins;",
+                "cognitiveLevel": "U",
+                "sourcePage": 48
+              },
+              {
+                "code": "19.1.6",
+                "description": "explain the role of biochemical compounds such as insulin and\ncholesterol in a human body;",
+                "cognitiveLevel": "U",
+                "sourcePage": 48
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "19.2",
+            "name": "19.2 Enzymes",
+            "slos": [
+              {
+                "code": "19.2.1",
+                "description": "explain the role of enzymes as biological catalysts, i.e., in the\ndigestion of food;",
+                "cognitiveLevel": "U",
+                "sourcePage": 49
+              },
+              {
+                "code": "19.2.2",
+                "description": "explain the factors that affect enzyme activity;",
+                "cognitiveLevel": "U",
+                "sourcePage": 49
+              },
+              {
+                "code": "19.2.3",
+                "description": "explain the role of inhibitors (competitive and non-\ncompetitive) in enzyme-catalysed reactions;",
+                "cognitiveLevel": "U",
+                "sourcePage": 49
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "19.3",
+            "name": "19.3 Nucleic Acids",
+            "slos": [
+              {
+                "code": "19.3.1",
+                "description": "differentiate between DNA and RNA based on their structure\nand function;",
+                "cognitiveLevel": "U",
+                "sourcePage": 49
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "19.4",
+            "name": "19.4 Minerals of Biological Significance",
+            "slos": [
+              {
+                "code": "19.4.1",
+                "description": "explain the role of iron, calcium, zinc and phosphorous as\nnutrients.",
+                "cognitiveLevel": "U",
+                "sourcePage": 49
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 20,
+        "name": "Industrial Chemistry",
+        "subtopics": [
+          {
+            "subtopicNumber": "20.1",
+            "name": "20.1 Introduction",
+            "slos": [
+              {
+                "code": "20.1.1",
+                "description": "explain the significance of the chemical and petrochemical\nindustries for the economies of Pakistan and the world;",
+                "cognitiveLevel": "U",
+                "sourcePage": 50
+              },
+              {
+                "code": "20.1.2",
+                "description": "identify raw materials for various chemical and petrochemical\nindustries;",
+                "cognitiveLevel": "U",
+                "sourcePage": 50
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "20.2",
+            "name": "20.2 Safety Measures",
+            "slos": [
+              {
+                "code": "20.2.1",
+                "description": "explain safety measures and precautions to be followed in\nchemical industries;",
+                "cognitiveLevel": "U",
+                "sourcePage": 50
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "20.3",
+            "name": "20.3 Petrochemical Industry",
+            "slos": [
+              {
+                "code": "20.3.1",
+                "description": "explain the following processes:\na. refining of petroleum (fractional distillation),\nb. cracking (with its types),\nc. reforming of petroleum;",
+                "cognitiveLevel": "U",
+                "sourcePage": 50
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "20.4",
+            "name": "20.4 Polymer Chemistry: Synthesis, Applications, and Environmental Impact",
+            "slos": [
+              {
+                "code": "20.4.1",
+                "description": "explain the chemical processes of addition and condensation\npolymerisation;",
+                "cognitiveLevel": "U",
+                "sourcePage": 50
+              },
+              {
+                "code": "20.4.2",
+                "description": "explain the formation, properties and uses of polyvinyl\nchloride (PVC) and nylon;",
+                "cognitiveLevel": "U",
+                "sourcePage": 50
+              },
+              {
+                "code": "20.4.3",
+                "description": "predict the type of polymerisation reaction based on a given\nmonomer or pair of monomers;",
+                "cognitiveLevel": "E",
+                "sourcePage": 50
+              },
+              {
+                "code": "20.4.4",
+                "description": "deduce the following from a given polymerisation equation:\na. the repeating unit of the polymer,\nb. the polymer formed from the given monomer;",
+                "cognitiveLevel": "E",
+                "sourcePage": 50
+              },
+              {
+                "code": "20.4.5",
+                "description": "explain the challenges associated with the disposal of non-\nbiodegradable polymers;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 50
+              },
+              {
+                "code": "20.4.6",
+                "description": "explain the use of polymers in developing artificial organs in\nbiomedical sciences;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 50
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "20.5",
+            "name": "20.5 Pharmaceutical Industry",
+            "slos": [
+              {
+                "code": "20.5.1",
+                "description": "illustrate the chemical structure of aspirin and penicillin;",
+                "cognitiveLevel": "A",
+                "sourcePage": 51
+              },
+              {
+                "code": "20.5.2",
+                "description": "explain the function of aspirin and penicillin in a human body;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 51
+              },
+              {
+                "code": "20.5.3",
+                "description": "explain pH regulation in the stomach through non-specific\nreactions and active metabolites;",
+                "cognitiveLevel": "U",
+                "sourcePage": 51
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "20.6",
+            "name": "20.6 Pesticides",
+            "slos": [
+              {
+                "code": "20.6.1",
+                "description": "define pesticides;",
+                "cognitiveLevel": "R",
+                "sourcePage": 51
+              },
+              {
+                "code": "20.6.2",
+                "description": "explain the types of pesticides used in agriculture based on\ntheir mode of action;",
+                "cognitiveLevel": "U",
+                "sourcePage": 51
+              },
+              {
+                "code": "20.6.3",
+                "description": "analyse the potential benefits and risks of using pesticides on\nthe environment in agricultural practices;",
+                "cognitiveLevel": "An",
+                "sourcePage": 51
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "20.7",
+            "name": "20.7 Genetic Engineering",
+            "slos": [
+              {
+                "code": "20.7.1",
+                "description": "define the term ‘genetic engineering’;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 51
+              },
+              {
+                "code": "20.7.2",
+                "description": "explain the uses of genetic engineering in the development of\ngenetically modified crops;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 51
+              },
+              {
+                "code": "20.7.3",
+                "description": "explain the advantages and disadvantages of using genetically\nmodified crops;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 51
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "20.8",
+            "name": "20.8 Dyes and Pigments",
+            "slos": [
+              {
+                "code": "20.8.1",
+                "description": "differentiate between dyes and pigments;",
+                "cognitiveLevel": "U",
+                "sourcePage": 51
+              },
+              {
+                "code": "20.8.2",
+                "description": "explain the types of dyes based on their application;",
+                "cognitiveLevel": "U",
+                "sourcePage": 51
+              },
+              {
+                "code": "20.8.3",
+                "description": "explain the importance of dyes and pigments in paints and\ntextile industry;",
+                "cognitiveLevel": "U",
+                "sourcePage": 51
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "20.9",
+            "name": "20.9 Synthetic Adhesive",
+            "slos": [
+              {
+                "code": "20.9.1",
+                "description": "explain the following types of synthetic adhesives:\na. epoxy adhesives,\nb. polyurethane adhesives,\nc. acrylic adhesives,\nd. silicone adhesives,\ne. hot melt adhesives;",
+                "cognitiveLevel": "U",
+                "sourcePage": 51
+              },
+              {
+                "code": "20.9.2",
+                "description": "discuss the use of synthetic adhesives mentioned in SLO\n20.9.1 in the following industries:\na. construction,\nb. automotive,\nc. aerospace,\nd. electronics,\ne. packaging;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 52
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 21,
+        "name": "Environmental Chemistry",
+        "subtopics": [
+          {
+            "subtopicNumber": "21.1",
+            "name": "21.1 Energy Sources and their Impact on the Environment",
+            "slos": [
+              {
+                "code": "21.1.1",
+                "description": "compare the energy density and specific energy of various\nenergy sources;",
+                "cognitiveLevel": "U",
+                "sourcePage": 53
+              },
+              {
+                "code": "21.1.2",
+                "description": "explain the formation and properties of fossil fuels;",
+                "cognitiveLevel": "U",
+                "sourcePage": 53
+              },
+              {
+                "code": "21.1.3",
+                "description": "explain nuclear fusion and fission reactions;",
+                "cognitiveLevel": "U",
+                "sourcePage": 53
+              },
+              {
+                "code": "21.1.4",
+                "description": "explain electricity generation using solar energy;",
+                "cognitiveLevel": "U",
+                "sourcePage": 53
+              },
+              {
+                "code": "21.1.5",
+                "description": "analyse the advantages and disadvantages of the following\nenergy sources in the modern world:\na. fossil fuels,\nb. nuclear energy,\nc. solar energy;",
+                "cognitiveLevel": "An",
+                "sourcePage": 53
+              },
+              {
+                "code": "21.1.6",
+                "description": "discuss climate change in terms of the greenhouse effect and\nglobal warming;",
+                "cognitiveLevel": "E",
+                "sourcePage": 53
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "21.2",
+            "name": "21.2 Air Quality: Sources, Impacts, Measurement, and Management",
+            "slos": [
+              {
+                "code": "21.2.1",
+                "description": "discuss the sources and effects of air pollutants, including:\na. ozone (O3),\nb. polycyclic aromatic hydrocarbons (PAHs),\nc. persistent organic pollutants (POPs),\nd. greenhouse gases,\ne. chlorofluorocarbons (CFCs),\nf. volatile organic compounds (VOCs),\ng. peroxyacyl nitrates (PANs),\nh. heavy metals (such as lead, mercury, and cadmium);",
+                "cognitiveLevel": "E",
+                "sourcePage": 53
+              },
+              {
+                "code": "21.2.2",
+                "description": "analyse the impact of human activities, such as burning of\nfossil fuels and deforestation, on the atmosphere;",
+                "cognitiveLevel": "An",
+                "sourcePage": 53
+              },
+              {
+                "code": "21.2.3",
+                "description": "discuss causes and effects of oxidising and reducing smogs;",
+                "cognitiveLevel": "E",
+                "sourcePage": 53
+              },
+              {
+                "code": "21.2.4",
+                "description": "discuss methods and techniques for measuring and monitoring\nair quality;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 53
+              },
+              {
+                "code": "21.2.5",
+                "description": "design an experiment to investigate the factors affecting air\nquality by:\na. collecting relevant data through observations and\nmeasurements,\nb. formulating and testing hypotheses based on scientific\nprinciples,\nc. analysing the collected data for patterns and\nrelationships,\nd. interpreting measurements and trends in air quality\ndynamics,\ne. drawing evidence-based conclusions to represent the\nresults;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 54
+              },
+              {
+                "code": "21.2.6",
+                "description": "suggest measures to control air pollution based on\ngovernmental rules and regulations to improve air quality;",
+                "cognitiveLevel": "E",
+                "sourcePage": 54
+              },
+              {
+                "code": "21.2.7",
+                "description": "evaluate the effectiveness of pollution control measures to\nrefine strategies for improving air quality;",
+                "cognitiveLevel": "E",
+                "sourcePage": 54
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "21.3",
+            "name": "21.3 Water Pollution: Types, Sources, Analysis, Purification, and Conservation",
+            "slos": [
+              {
+                "code": "21.3.1",
+                "description": "explain the different types of water pollution, including point\nsource and non-point source pollution;",
+                "cognitiveLevel": "U",
+                "sourcePage": 54
+              },
+              {
+                "code": "21.3.2",
+                "description": "discuss the effects of water pollution on human health and the\nenvironment;",
+                "cognitiveLevel": "E",
+                "sourcePage": 54
+              },
+              {
+                "code": "21.3.3",
+                "description": "discuss the parameters used in water analysis;",
+                "cognitiveLevel": "E",
+                "sourcePage": 54
+              },
+              {
+                "code": "21.3.4",
+                "description": "explain methods of water purification, including the zeolite\nprocess and reverse osmosis;",
+                "cognitiveLevel": "U",
+                "sourcePage": 54
+              },
+              {
+                "code": "21.3.5",
+                "description": "recommend strategies for water pollution management and\nconservation of water resources at the community level;",
+                "cognitiveLevel": "E",
+                "sourcePage": 54
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "21.4",
+            "name": "21.4 Green Chemistry",
+            "slos": [
+              {
+                "code": "21.4.1",
+                "description": "describe the twelve principles of green chemistry;",
+                "cognitiveLevel": "U",
+                "sourcePage": 55
+              },
+              {
+                "code": "21.4.2",
+                "description": "discuss the importance of green chemistry in:\na. reducing carbon footprints,\nb. minimising environmental impacts,\nc. promoting sustainable energy sources.",
+                "cognitiveLevel": "E",
+                "sourcePage": 55
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 22,
+        "name": "Analytical Chemistry",
+        "subtopics": [
+          {
+            "subtopicNumber": "22.1",
+            "name": "22.1 Analytical Techniques and Spectroscopic Methods",
+            "slos": [
+              {
+                "code": "22.1.1",
+                "description": "compare the classical and modern methods of structural\nanalysis of compounds;",
+                "cognitiveLevel": "U",
+                "sourcePage": 56
+              },
+              {
+                "code": "22.1.2",
+                "description": "define the term ‘spectroscopy’;",
+                "cognitiveLevel": "R",
+                "sourcePage": 56
+              },
+              {
+                "code": "22.1.3",
+                "description": "explain the various regions of the electromagnetic spectrum\nbased on wavelength;",
+                "cognitiveLevel": "U",
+                "sourcePage": 56
+              },
+              {
+                "code": "22.1.4",
+                "description": "explain the principles and differences between atomic\nemission and atomic absorption spectra;",
+                "cognitiveLevel": "U",
+                "sourcePage": 56
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "22.2",
+            "name": "22.2 IR Spectroscopy",
+            "slos": [
+              {
+                "code": "22.2.1",
+                "description": "describe the basic principles of infrared (IR) spectroscopy,\nincluding the absorption of infrared (IR) radiation, molecular\nrotation, molecular vibrations and vibrational coupling;",
+                "cognitiveLevel": "U",
+                "sourcePage": 56
+              },
+              {
+                "code": "22.2.2",
+                "description": "interpret the infrared (IR) spectra of simple molecules,\nincluding benzene, phenol, acetone, acetic acid and ethanol;",
+                "cognitiveLevel": "E",
+                "sourcePage": 56
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "22.3",
+            "name": "22.3 UV-Visible Spectroscopy",
+            "slos": [
+              {
+                "code": "22.3.1",
+                "description": "describe the basic terms related to ultraviolet (UV)\nspectroscopy, including absorbance, transmittance,\nmonochromator, chromophore, auxochrome, delocalisation,\nand conjugation;",
+                "cognitiveLevel": "U",
+                "sourcePage": 56
+              },
+              {
+                "code": "22.3.2",
+                "description": "determine the ability of a given molecule to absorb in the UV-\nvisible region;",
+                "cognitiveLevel": "A",
+                "sourcePage": 56
+              },
+              {
+                "code": "22.3.3",
+                "description": "interpret the UV-visible spectra of methylene blue and\n[Ti(H₂O)₆]³⁺ based on the colours of these compounds;",
+                "cognitiveLevel": "E",
+                "sourcePage": 56
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "22.4",
+            "name": "22.4 NMR (1H NMR) Spectroscopy",
+            "slos": [
+              {
+                "code": "22.4.1",
+                "description": "describe the basic principles of proton nuclear magnetic",
+                "cognitiveLevel": "U",
+                "sourcePage": 56,
+                "sourceImage": "/materials/hssc/chemistry/syllabus-rows/22.4.1.png"
+              },
+              {
+                "code": "22.4.2",
+                "description": "deduce the following using the",
+                "cognitiveLevel": "E",
+                "sourcePage": 57,
+                "sourceImage": "/materials/hssc/chemistry/syllabus-rows/22.4.2.png"
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "22.5",
+            "name": "22.5 Mass Spectrometry",
+            "slos": [
+              {
+                "code": "22.5.1",
+                "description": "explain the instrumentation and working of a mass\nspectrometer (MS);",
+                "cognitiveLevel": "U",
+                "sourcePage": 57
+              },
+              {
+                "code": "22.5.2",
+                "description": "interpret the peaks in mass spectra to reveal isotopic masses\nand relative abundances of carbon, chlorine, and bromine.",
+                "cognitiveLevel": "E",
+                "sourcePage": 57
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "practicalPage": 61,
+    "assessmentPage": 65
+  }
+}

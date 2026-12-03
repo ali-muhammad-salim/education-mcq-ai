@@ -4,6 +4,7 @@ import xiWritten from '@/data/biology/hssc_xi_2026_written.json';
 import xiiWritten from '@/data/biology/hssc_xii_2026_written.json';
 import { biologyAnnualFile, biology2026Notes } from '@/lib/hsscBiologyAnnualResources';
 import { hsscBiologySyllabus } from '@/lib/hsscBiologySyllabus';
+import { biologyXiAnnualPapers } from '@/lib/hsscXiAnnualBiology';
 import type { PaperData, QuestionData } from '@/lib/paperDataService';
 
 const units = ([11, 12] as const).flatMap(grade =>
@@ -70,7 +71,7 @@ function buildPaper(grade: 11 | 12, part: 1 | 2): PaperData {
 
   const mcqs = grade === 11 ? xiMcqs : xiiMcqs;
   const written: Written[] = grade === 11 ? xiWritten : xiiWritten;
-  return {
+  const paper: PaperData = {
     id: paperCode, paperCode,
     title: `Biology Class ${roman} Annual 2026 · Paper ${first ? 'I' : 'II'}`,
     examYear: 2026, examType: 'ANNUAL', examSession: 'Annual Examination',
@@ -99,6 +100,35 @@ function buildPaper(grade: 11 | 12, part: 1 | 2): PaperData {
         original_reference_source: row.notesPage ? `${notes.fileUrl}#page=${row.notesPage}` : undefined,
         original_reference_verified: Boolean(row.notesPage),
       }, row.slos)),
+  };
+  if (grade !== 11) return paper;
+
+  const reviewed = biologyXiAnnualPapers.find(source => source.paperCode === paperCode);
+  if (!reviewed) return paper;
+  const originalByNumber = new Map(paper.questions.map(row => [row.questionNumber, row]));
+  return {
+    ...paper,
+    questionCount: reviewed.questionCount,
+    questions: reviewed.questions.map(row => {
+      const original = originalByNumber.get(row.questionNumber);
+      const unitNumber = Number(row.sourceRegion.current_slo?.split('.')[0]);
+      const unit = units.find(candidate => candidate.unitNumber === unitNumber);
+      return {
+        ...row,
+        topics: unit ? [{ topic: { name: unit.name, topicNumber: String(unitNumber) } }] : original?.topics,
+        slos: original?.slos,
+        sourceRegion: {
+          ...original?.sourceRegion,
+          ...row.sourceRegion,
+          diagramUrl: undefined,
+          single_answer_review_required: undefined,
+          answer_review_note: undefined,
+          ...(first ? {} : {
+            choice_instruction: original?.sourceRegion.choice_instruction,
+          }),
+        },
+      };
+    }),
   };
 }
 

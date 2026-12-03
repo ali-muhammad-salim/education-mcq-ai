@@ -1,0 +1,963 @@
+{
+  "mcqs": [
+    {
+      "number": "1",
+      "page": 2,
+      "marks": 1,
+      "stem": "A polypeptide chain contains 120 amino acids. The number of DNA nucleotides that would be required to code for this polypeptide chain are",
+      "choices": {
+        "A": "40",
+        "B": "120",
+        "C": "360",
+        "D": "480"
+      },
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "number": "2",
+      "page": 2,
+      "marks": 1,
+      "stem": "Sucrose is formed as a result of condensation reaction between α-glucose and β-fructose, forming bond X. Bond X is identified as",
+      "choices": {
+        "A": "β-1, 3-glycosidic bond.",
+        "B": "β-1, 4-glycosidic bond.",
+        "C": "α-1, 4-glycosidic bond.",
+        "D": "α-1, 2-glycosidic bond."
+      },
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "number": "3",
+      "page": 2,
+      "marks": 1,
+      "stem": "Consider the given molecular structure.\n\n![Diagram for question 3](/paper-crops/BIO-XI-2026-P1/question-3.png)\n\nThe given type of nucleotide is identified as",
+      "choices": {
+        "A": "dinucleotide.",
+        "B": "polynucleotide.",
+        "C": "tetranucleotide.",
+        "D": "mononucleotide."
+      },
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "number": "4",
+      "page": 3,
+      "marks": 1,
+      "stem": "Consider the following characteristics of a globular protein.\n\n• Spherical in shape\n\n• Can be crystallised\n\n• Soluble in aqueous medium Based on the given characteristics, the protein is identified as",
+      "choices": {
+        "A": "keratin.",
+        "B": "collagen.",
+        "C": "fibrinogen.",
+        "D": "haemoglobin."
+      },
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "number": "5",
+      "page": 3,
+      "marks": 1,
+      "stem": "Insulin is made up of linear chain of primary protein. The bonds between the amino acids in the chain are",
+      "choices": {
+        "A": "ester bonds.",
+        "B": "ionic bonds.",
+        "C": "peptide bonds.",
+        "D": "hydrogen bonds."
+      },
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "number": "6",
+      "page": 3,
+      "marks": 1,
+      "stem": "In the structure of α-D-glucose, the hydroxyl group (−OH) is attached",
+      "choices": {
+        "A": "upward on C-4.",
+        "B": "upward on C-6.",
+        "C": "downward on C-1.",
+        "D": "downward on C-5."
+      },
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "number": "7",
+      "page": 3,
+      "marks": 1,
+      "stem": "The option that shows the functions of cis and trans faces of Golgi apparatus is\n\n| Option | Cis face | Trans face |\n| --- | --- | --- |\n| A | packages molecules in vesicles and transfers them out of the Golgi apparatus | forms glycoprotein. |\n| B | collects transported vesicles from the endoplasmic reticulum. | packages molecules in vesicles and transfers them out of the Golgi apparatus. |\n| C | collects transported vesicles from the endoplasmic reticulum. | forms lysosomes. |\n| D | forms glycoprotein. | forms lysosomes. |",
+      "choices": {
+        "A": "Cis face: packages molecules in vesicles and transfers them out of the Golgi apparatus · Trans face: forms glycoprotein.",
+        "B": "Cis face: collects transported vesicles from the endoplasmic reticulum. · Trans face: packages molecules in vesicles and transfers them out of the Golgi apparatus.",
+        "C": "Cis face: collects transported vesicles from the endoplasmic reticulum. · Trans face: forms lysosomes.",
+        "D": "Cis face: forms glycoprotein. · Trans face: forms lysosomes."
+      },
+      "answer": [
+        "B"
+      ],
+      "quizStem": "The option that shows the functions of cis and trans faces of Golgi apparatus is"
+    },
+    {
+      "number": "8",
+      "page": 3,
+      "marks": 1,
+      "stem": "The group of enzymes that is found in the membrane of mitochondria is",
+      "choices": {
+        "A": "lipases.",
+        "B": "ATPases.",
+        "C": "proteases.",
+        "D": "nucleases."
+      },
+      "answer": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "number": "9",
+      "page": 4,
+      "marks": 1,
+      "stem": "The process in which the lysosomes play a vital role is",
+      "choices": {
+        "A": "autophagy.",
+        "B": "photosynthesis.",
+        "C": "DNA replication.",
+        "D": "protein synthesis."
+      },
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "number": "10",
+      "page": 4,
+      "marks": 1,
+      "stem": "The similarity between mitochondria and chloroplast is that both of them",
+      "choices": {
+        "A": "packages and transport proteins.",
+        "B": "break down worn out cell organelles.",
+        "C": "have double membranes and their own DNA.",
+        "D": "have single membranes and synthesis proteins."
+      },
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "number": "11",
+      "page": 4,
+      "marks": 1,
+      "stem": "The actual size of the specimen is 0.4 mm and the image size is 80 mm. The magnification of the image is",
+      "choices": {
+        "A": "0.005 mm.",
+        "B": "32.00 mm.",
+        "C": "80.40 mm.",
+        "D": "200.00 mm."
+      },
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "number": "12",
+      "page": 4,
+      "marks": 1,
+      "stem": "In eukaryotic cells, the plasma membrane",
+      "choices": {
+        "A": "helps in protein synthesis.",
+        "B": "envelope the hydrolytic enzymes.",
+        "C": "serves as a site for respiratory enzymes.",
+        "D": "protects the cell from the outer environment."
+      },
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "number": "13",
+      "page": 4,
+      "marks": 1,
+      "stem": "Consider the given graph.\n\n![Diagram for question 13](/paper-crops/BIO-XI-2026-P1/question-13.png)\n\nThe labelled point X is inferred as a point at which maximum number of",
+      "choices": {
+        "A": "products are formed.",
+        "B": "cofactors are required.",
+        "C": "enzymes are denatured.",
+        "D": "substrates are denatured."
+      },
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "number": "14",
+      "page": 5,
+      "marks": 1,
+      "stem": "Consider the given metabolic reactions.\n\n![Diagram for question 14](/paper-crops/BIO-XI-2026-P1/question-14.png)\n\nIn metabolic reaction II, product is NOT formed because malonate acts as a/ an",
+      "choices": {
+        "A": "allosteric inhibitor.",
+        "B": "irreversible inhibitor.",
+        "C": "competitive inhibitor.",
+        "D": "non-competitive inhibitor."
+      },
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "number": "15",
+      "page": 6,
+      "marks": 1,
+      "stem": "The holoenzyme is represented as\n\n![Diagram for question 15](/paper-crops/BIO-XI-2026-P1/question-15.png)",
+      "choices": {
+        "A": "![Diagram for choice A](/paper-crops/BIO-XI-2026-P1/question-15-option-a.png)",
+        "B": "![Diagram for choice B](/paper-crops/BIO-XI-2026-P1/question-15-option-b.png)",
+        "C": "![Diagram for choice C](/paper-crops/BIO-XI-2026-P1/question-15-option-c.png)",
+        "D": "![Diagram for choice D](/paper-crops/BIO-XI-2026-P1/question-15-option-d.png)"
+      },
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "number": "16",
+      "page": 6,
+      "marks": 1,
+      "stem": "The option that CORRECTLY represents the steps of bacteriophage life cycle is\n\n| Option | 1st step | 2nd step | 3rd step |\n| --- | --- | --- | --- |\n| A | adsorption | genome injection | penetration |\n| B | genome injection | adsorption | penetration |\n| C | adsorption | penetration | genome injection |\n| D | penetration | adsorption | genome injection |",
+      "choices": {
+        "A": "1st step: adsorption · 2nd step: genome injection · 3rd step: penetration",
+        "B": "1st step: genome injection · 2nd step: adsorption · 3rd step: penetration",
+        "C": "1st step: adsorption · 2nd step: penetration · 3rd step: genome injection",
+        "D": "1st step: penetration · 2nd step: adsorption · 3rd step: genome injection"
+      },
+      "answer": [
+        "C"
+      ],
+      "quizStem": "The option that CORRECTLY represents the steps of bacteriophage life cycle is"
+    },
+    {
+      "number": "17",
+      "page": 6,
+      "marks": 1,
+      "stem": "With the development of modern research methods, viruses are now recognised as",
+      "choices": {
+        "A": "cellular organisms with nucleic acid.",
+        "B": "cellular organisms without nucleic acid.",
+        "C": "particles of nucleic acid with a protein coat.",
+        "D": "particles of nucleic acid without a protein coat."
+      },
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "number": "18",
+      "page": 7,
+      "marks": 1,
+      "stem": "Consider the given phylogenetic tree. The given table shows the scientific classification of the lynx.\n\n| Rank | Classification |\n| --- | --- |\n| Kingdom | Animalia |\n| Phylum | Chordata |\n| Class | Mammalia |\n| Order | Carnivora |\n| Family | Felidae |\n| Genus | Lynx |\n| Species | lynx |\n\nBased on the given phylogenetic tree and the given classification, the lynx share the MOST recent ancestor with\n\n![Diagram for question 18](/paper-crops/BIO-XI-2026-P1/question-18.png)",
+      "choices": {
+        "A": "Lutra lutra",
+        "B": "Canis latrans",
+        "C": "Taxidea taxus",
+        "D": "Panthera pardus"
+      },
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "number": "19",
+      "page": 7,
+      "marks": 1,
+      "stem": "The fact that is TRUE about the two-kingdom classification system is that",
+      "choices": {
+        "A": "fungi and algae were placed with plants.",
+        "B": "euglena and paramecium were placed with animals.",
+        "C": "organisms were classified as prokaryotes and eukaryotes.",
+        "D": "organisms were classified as unicellular and multicellular."
+      },
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "number": "20",
+      "page": 8,
+      "marks": 1,
+      "stem": "A doctor prescribes 7-day course of antibiotics, but the patient stops after 3 days when he feels better. The consequence of the patient’s action will be that",
+      "choices": {
+        "A": "the bacteria will become weaker.",
+        "B": "the immune system will become stronger.",
+        "C": "the infection may return with resistant bacteria.",
+        "D": "all the bacteria will be engulfed by the phagocytes."
+      },
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "number": "21",
+      "page": 8,
+      "marks": 1,
+      "stem": "Which of the following is TRUE about the DNA component of the nucleoid of bacteria?",
+      "choices": {
+        "A": "It is single stranded and linear.",
+        "B": "It is double stranded and linear.",
+        "C": "It is single stranded and circular.",
+        "D": "It is double stranded and circular."
+      },
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "number": "22",
+      "page": 8,
+      "marks": 1,
+      "stem": "In fresh water ciliates, water regulation is controlled through",
+      "choices": {
+        "A": "cilia.",
+        "B": "pellicle.",
+        "C": "oral groove.",
+        "D": "contractile vacuole."
+      },
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "number": "23",
+      "page": 8,
+      "marks": 1,
+      "stem": "Spirogyra, a green algae, belongs to the phylum",
+      "choices": {
+        "A": "pyrrophyta.",
+        "B": "phaeophyta.",
+        "C": "rhodophyta.",
+        "D": "chlorophyta."
+      },
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "number": "24",
+      "page": 8,
+      "marks": 1,
+      "stem": "The parasitic flagellate, trypanosoma, is transmitted in humans by",
+      "choices": {
+        "A": "sand fly.",
+        "B": "fruit fly.",
+        "C": "house fly.",
+        "D": "tsetse fly."
+      },
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "number": "25",
+      "page": 8,
+      "marks": 1,
+      "stem": "All of the following methods of asexual reproduction are found in fungi EXCEPT",
+      "choices": {
+        "A": "budding.",
+        "B": "fragmentation.",
+        "C": "spore formation.",
+        "D": "parthenogenesis."
+      },
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "number": "26",
+      "page": 8,
+      "marks": 1,
+      "stem": "The asexual spores of ascomycota are",
+      "choices": {
+        "A": "ascus.",
+        "B": "conidia.",
+        "C": "zygospores.",
+        "D": "sporangiophores."
+      },
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "number": "27",
+      "page": 9,
+      "marks": 1,
+      "stem": "Consider the given characteristics of a group of fungi.\n\n• Non-motile spores form in sporangia\n\n• Non-septate hyphae\n\n• Multinucleated mycelium Based on the given characteristics, this group of fungi is identified as",
+      "choices": {
+        "A": "ascomycota.",
+        "B": "zygomycota.",
+        "C": "basidiomycota.",
+        "D": "deuteromycota."
+      },
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "number": "28",
+      "page": 9,
+      "marks": 1,
+      "stem": "The given diagram shows the life cycle of a plant.\n\n![Diagram for question 28](/paper-crops/BIO-XI-2026-P1/question-28.png)\n\nThe feature in the given life cycle due to which this plant is classified as a tracheophyte is the presence of",
+      "choices": {
+        "A": "haploid spores.",
+        "B": "dominant sporophyte.",
+        "C": "independent gametophyte.",
+        "D": "antheridium and archegonium."
+      },
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "number": "29",
+      "page": 10,
+      "marks": 1,
+      "stem": "The option that CORRECTLY matches the sub-division of vascular plants with the presence of rhizoids and its example is\n\n| Option | Sub-division | Rhizoid | Example |\n| --- | --- | --- | --- |\n| A | Hepaticopsida | present | Marchantia |\n| B | Bryopsida | absent | Funaria |\n| C | Anthoceropsida | absent | Anthoceros |\n| D | Psilopsida | present | Psilophyton |",
+      "choices": {
+        "A": "Sub-division: Hepaticopsida · Rhizoid: present · Example: Marchantia",
+        "B": "Sub-division: Bryopsida · Rhizoid: absent · Example: Funaria",
+        "C": "Sub-division: Anthoceropsida · Rhizoid: absent · Example: Anthoceros",
+        "D": "Sub-division: Psilopsida · Rhizoid: present · Example: Psilophyton"
+      },
+      "answer": [
+        "D"
+      ],
+      "quizStem": "The option that CORRECTLY matches the sub-division of vascular plants with the presence of rhizoids and its example is"
+    },
+    {
+      "number": "30",
+      "page": 10,
+      "marks": 1,
+      "stem": "The adaptations that allow birds to fly are the presence of",
+      "choices": {
+        "A": "notochord and nerve cord.",
+        "B": "tail feathers and webbed feet.",
+        "C": "pointed beak and sharp teeth.",
+        "D": "hollow bones and keel-shaped sternum."
+      },
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "number": "31",
+      "page": 10,
+      "marks": 1,
+      "stem": "The animal that belongs to phylum chordata is",
+      "choices": {
+        "A": "![Diagram for choice A](/paper-crops/BIO-XI-2026-P1/question-31-option-a.png)",
+        "B": "![Diagram for choice B](/paper-crops/BIO-XI-2026-P1/question-31-option-b.png)",
+        "C": "![Diagram for choice C](/paper-crops/BIO-XI-2026-P1/question-31-option-c.png)",
+        "D": "![Diagram for choice D](/paper-crops/BIO-XI-2026-P1/question-31-option-d.png)"
+      },
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "number": "32",
+      "page": 11,
+      "marks": 1,
+      "stem": "The given diagram summarises the reactions of anaerobic respiration.\n\n![Diagram for question 32](/paper-crops/BIO-XI-2026-P1/question-32.png)\n\nBased on the given summary, adenosine triphosphate (ATP) molecules would have been released during the",
+      "choices": {
+        "A": "breakdown of pyruvic acid into ethanol.",
+        "B": "formation of pyruvic acid from glucose.",
+        "C": "breakdown of pyruvic acid into lactic acid.",
+        "D": "release of carbon dioxide gas from pyruvic acid."
+      },
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "number": "33",
+      "page": 11,
+      "marks": 1,
+      "stem": "![Krebs cycle diagram for questions 33 and 34](/paper-crops/BIO-XI-2026-P1/questions-33-34-krebs.png)\n\nIn the given Krebs cycle, the total number of NADH molecules collectively produced at step III, IV, and VIII are",
+      "choices": {
+        "A": "3",
+        "B": "4",
+        "C": "6",
+        "D": "8"
+      },
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "number": "34",
+      "page": 11,
+      "marks": 1,
+      "stem": "![Krebs cycle diagram for questions 33 and 34](/paper-crops/BIO-XI-2026-P1/questions-33-34-krebs.png)\n\nThe step of Krebs cycle during which production of FADH2 occurs is",
+      "choices": {
+        "A": "II.",
+        "B": "VI.",
+        "C": "VII.",
+        "D": "VIII."
+      },
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "number": "35",
+      "page": 12,
+      "marks": 1,
+      "stem": "During glycolysis substrate-level phosphorylation occurs during the conversion of",
+      "choices": {
+        "A": "fructose 6-phosphate → fructose-1,6-bisphosphate.",
+        "B": "1,3-bisphosphoglycerate → 3-phosphoglycerate.",
+        "C": "2-phosphoglycerate → phosphoenolpyruvate.",
+        "D": "glucose → glucose 6-phosphate."
+      },
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "number": "36",
+      "page": 12,
+      "marks": 1,
+      "stem": "In chloroplast, light-dependent reactions occur in",
+      "choices": {
+        "A": "stroma.",
+        "B": "thylakoid.",
+        "C": "outer membrane.",
+        "D": "intergranum space."
+      },
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "number": "37",
+      "page": 12,
+      "marks": 1,
+      "stem": "The molecule(s) produced during cyclic photophosphorylation is/ are\n\nI. ATP\n\nII. NADPH\n\nIII. Oxygen",
+      "choices": {
+        "A": "I only.",
+        "B": "II only.",
+        "C": "I and III.",
+        "D": "II and III."
+      },
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "number": "38",
+      "page": 12,
+      "marks": 1,
+      "stem": "The given diagram shows three plant cells arranged side by side.\n\n![Diagram for question 38](/paper-crops/BIO-XI-2026-P1/question-38.png)\n\nThe movement of water molecules from cell 1 to cell 3 would discontinue in case of",
+      "choices": {
+        "A": "apoplast pathway.",
+        "B": "symplast pathway.",
+        "C": "vacuolar pathway.",
+        "D": "trans membrane pathway."
+      },
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "number": "39",
+      "page": 12,
+      "marks": 1,
+      "stem": "In human heart, the valve that prevents the backflow of blood from right ventricle to right atrium is",
+      "choices": {
+        "A": "aortic valve.",
+        "B": "bicuspid valve.",
+        "C": "tricuspid valve.",
+        "D": "pulmonary valve."
+      },
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "number": "40",
+      "page": 13,
+      "marks": 1,
+      "stem": "The solute potential of a plant cell is −1000 KPa and the pressure potential is 600 KPa, the water potential of this plant cell is",
+      "choices": {
+        "A": "−1.67 KPa.",
+        "B": "−400 KPa.",
+        "C": "+400 KPa.",
+        "D": "+1600 KPa."
+      },
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "number": "41",
+      "page": 13,
+      "marks": 1,
+      "stem": "During a heart beats, a LUB-DUB sound is produced. The DUB sound is produced due to the closure of",
+      "choices": {
+        "A": "aortic and bicuspid valve.",
+        "B": "aortic and pulmonary valve.",
+        "C": "bicuspid and tricuspid valve.",
+        "D": "pulmonary and tricuspid valve."
+      },
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "number": "42",
+      "page": 13,
+      "marks": 1,
+      "stem": "In the human circulatory system, the major vein that carries blood from iliac veins of legs to the heart for oxygenation is",
+      "choices": {
+        "A": "renal vein.",
+        "B": "hepatic vein.",
+        "C": "inferior vena cava.",
+        "D": "superior vena cava."
+      },
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "number": "43",
+      "page": 13,
+      "marks": 1,
+      "stem": "In the human heart, if the bicuspid valve fails to function, blood will backflow into the left atrium during ventricular systole. Due to this failure, the pressure in the left atrium and left ventricle will\n\n| Option | Left atrium | Left ventricle |\n| --- | --- | --- |\n| A | increase | decrease |\n| B | decrease | increase |\n| C | increase | increase |\n| D | decrease | decrease |",
+      "choices": {
+        "A": "Left atrium: increase · Left ventricle: decrease",
+        "B": "Left atrium: decrease · Left ventricle: increase",
+        "C": "Left atrium: increase · Left ventricle: increase",
+        "D": "Left atrium: decrease · Left ventricle: decrease"
+      },
+      "answer": [
+        "A"
+      ],
+      "quizStem": "In the human heart, if the bicuspid valve fails to function, blood will backflow into the left atrium during ventricular systole. Due to this failure, the pressure in the left atrium and left ventricle will"
+    },
+    {
+      "number": "44",
+      "page": 13,
+      "marks": 1,
+      "stem": "Due to stress, Shaheer’s heart rate rises to 120 beats per minutes (bpm) and his stroke volume reaches 90 cm3. In the given condition, the cardiac output of Shaheer is",
+      "choices": {
+        "A": "1.33 cm³/min.",
+        "B": "30 cm³/min.",
+        "C": "210 cm³/min.",
+        "D": "10800 cm³/min."
+      },
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "number": "45",
+      "page": 14,
+      "marks": 1,
+      "stem": "Which of the following symptoms shows that a plant has been grown in soil deficient in phosphorus ions?",
+      "choices": {
+        "A": "Yellow-white wilted leaves with white margins",
+        "B": "Pale green leaves with brittle petioles and dead terminal buds",
+        "C": "Dark green leaves with purple margins and restricted root growth",
+        "D": "Dark green leaf veins with blackish brown tints and early leaf fall"
+      },
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "number": "46",
+      "page": 14,
+      "marks": 1,
+      "stem": "In the human digestive system, ileocolic sphincter is located between the ileum and",
+      "choices": {
+        "A": "rectum.",
+        "B": "caecum.",
+        "C": "transverse colon.",
+        "D": "descending colon."
+      },
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "number": "47",
+      "page": 14,
+      "marks": 1,
+      "stem": "Considering long-term health impact, the individual that experiences the GREATEST reduction in respiratory efficiency is a/ an",
+      "choices": {
+        "A": "non-smoker living at sea level.",
+        "B": "athlete training at moderate altitude.",
+        "C": "chain smoker living in a polluted city.",
+        "D": "tourist who frequently visits the mountains."
+      },
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "number": "48",
+      "page": 14,
+      "marks": 1,
+      "stem": "The given graph shows the normal oxygen dissociation curve for haemoglobin.\n\n![Diagram for question 48](/paper-crops/BIO-XI-2026-P1/question-48.png)\n\nThe option that shows the direction of shift in the oxygen dissociation curve as a result of changes in pH and temperature is\n\n| Option | Direction of shift in the oxygen dissociation curve | Change in pH | Change in temperature |\n| --- | --- | --- | --- |\n| A | left | decrease | increase |\n| B | right | increase | increase |\n| C | left | increase | decrease |\n| D | right | decrease | decrease |",
+      "choices": {
+        "A": "Direction of shift in the oxygen dissociation curve: left · Change in pH: decrease · Change in temperature: increase",
+        "B": "Direction of shift in the oxygen dissociation curve: right · Change in pH: increase · Change in temperature: increase",
+        "C": "Direction of shift in the oxygen dissociation curve: left · Change in pH: increase · Change in temperature: decrease",
+        "D": "Direction of shift in the oxygen dissociation curve: right · Change in pH: decrease · Change in temperature: decrease"
+      },
+      "answer": [
+        "C"
+      ],
+      "quizStem": "The given graph shows the normal oxygen dissociation curve for haemoglobin.\n\n![Diagram for question 48](/paper-crops/BIO-XI-2026-P1/question-48.png)\n\nThe option that shows the direction of shift in the oxygen dissociation curve as a result of changes in pH and temperature is"
+    },
+    {
+      "number": "49",
+      "page": 15,
+      "marks": 1,
+      "stem": "In the human immune system, the function of macrophages is to",
+      "choices": {
+        "A": "present antigens.",
+        "B": "produce antibodies.",
+        "C": "recruit immune cells.",
+        "D": "produce memory cells."
+      },
+      "answer": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "number": "50",
+      "page": 15,
+      "marks": 1,
+      "stem": "Antibodies against rabies are injected in a person, bitten by a stray dog. In the given scenario, the type of immunity provided to this individual is",
+      "choices": {
+        "A": "active natural immunity.",
+        "B": "passive natural immunity.",
+        "C": "active artificial immunity.",
+        "D": "passive artificial immunity."
+      },
+      "answer": [
+        "D"
+      ]
+    }
+  ],
+  "written": [
+    {
+      "number": "1",
+      "page": 2,
+      "marks": 3,
+      "stem": "A detergent contains an enzyme that efficiently removes lipid stains.\n\na. Identify the enzyme. (1 Mark)\n\nb. What is the optimum range of temperature for the working of enzyme identified in part ‘a’? (1 Mark)\n\nc. What will be the effect on the structure of enzyme when the temperature is increased beyond the optimum temperature? (1 Mark)"
+    },
+    {
+      "number": "2",
+      "page": 2,
+      "marks": 3,
+      "stem": "Describe any ONE feature of each class of archaebacteria based on their habitat.\n\na. Methanogens (1 Mark)\n\nb. Halophiles (1 Mark)\n\nc. Thermophiles (1 Mark)"
+    },
+    {
+      "number": "3",
+      "page": 3,
+      "marks": 3,
+      "stem": "The given diagram shows the life cycle of moss.\n\n![Diagram for question 3](/paper-crops/BIO-XI-2026-P2/question-3.png)\n\na. Identify the structures X and Y. (2 Marks)\n\nb. Which structure develops into protonema in the life cycle of moss? (1 Mark)"
+    },
+    {
+      "number": "4",
+      "page": 4,
+      "marks": 3,
+      "stem": "The given diagram shows a flatworm of phylum platyhelminthes.\n\n![Diagram for question 4](/paper-crops/BIO-XI-2026-P2/question-4.png)\n\na. Name the worm in the given diagram. (1 Mark)\n\nb. Write any TWO parasitic adaptations of the named worm in part ‘a’. (2 Marks)"
+    },
+    {
+      "number": "5",
+      "page": 4,
+      "marks": 3,
+      "stem": "How does the excessive production of hydrochloric acid (HCl) by the gastric glands affect the functioning of cardiac sphincter?"
+    },
+    {
+      "number": "6",
+      "page": 5,
+      "marks": 3,
+      "stem": "The given diagram shows the internal structure of a bark of tree.\n\n![Diagram for question 6](/paper-crops/BIO-XI-2026-P2/question-6.png)\n\na. Identify the pore X in the given diagram. (1 Mark)\n\nb. How does the identified pore X is different from stomata in structural organisation? (1 Mark)\n\nc. How does X contribute to gaseous exchange in woody plants? (1 Mark)"
+    },
+    {
+      "number": "7",
+      "page": 6,
+      "marks": 3,
+      "stem": "The given diagram shows the internal structure of human trachea.\n\n![Diagram for question 7](/paper-crops/BIO-XI-2026-P2/question-7.png)\n\na. Identify the labelled structure X. (1 Mark)\n\nb. With reference to innate immune system, the labelled structure X is the part of which line of defence? (1 Mark)\n\nc. Write any ONE point about the contribution of labelled structure X in the body’s defense mechanism? (1 Mark)"
+    },
+    {
+      "number": "8a",
+      "page": 7,
+      "marks": 7,
+      "stem": "a. Assess the impact on the sustainability of life if water molecules lacked the following properties:\n\ni. Cohesion and adhesion (4 Marks)\n\nii. High specific heat (3 Marks)"
+    },
+    {
+      "number": "8b",
+      "page": 7,
+      "marks": 7,
+      "stem": "b. An exposure to a toxin damages the endoplasmic reticulum (ER) and peroxisomes of the human liver cell. Analyse the impacts of these damages on the cell’s metabolism and survival by explaining\n\ni. FOUR malfunctioning effects of endoplasmic reticulum (4 Marks)\n\nii. THREE malfunctioning effects of peroxisomes (3 Marks)"
+    },
+    {
+      "number": "9a",
+      "page": 9,
+      "marks": 7,
+      "stem": "a.\n\ni. Explain TWO reactions involve in each of the following steps of Calvin Cycle.\n\n• Formation of 3-phosphoglycerate (2 Marks)\n\n• Reduction of 1,3-biphosphoglyceric acid (2 Marks)\n\n• Regeneration of Ribulose bisphosphate (2 Marks)\n\nii. How many carbon dioxide molecules are utilised to regenerate six molecules of ribulose bisphosphate? (1 Mark)"
+    },
+    {
+      "number": "9b",
+      "page": 9,
+      "marks": 7,
+      "stem": "b. Explain the TWO main heart defects causing blue babies disease. (7 Marks)"
+    }
+  ],
+  "marking": {
+    "1": {
+      "page": 2,
+      "images": {
+        "better": "/paper-crops/BIO-XI-2026-EMARKING/question-1-better.png",
+        "weaker": "/paper-crops/BIO-XI-2026-EMARKING/question-1-weaker.png"
+      },
+      "originalSlo": "2.3.1",
+      "hints": "a. 1 mark for identifying the enzyme.\n\nb. 1 mark for writing the optimum range of temperature.\n\nc. 1 mark for writing the effect of high temperature.",
+      "overall": "The overall performance was satisfactory. Candidates generally demonstrated a sound understanding of the lipase enzyme, its optimum temperature range, and the effect of temperature on its structure and activity.",
+      "better": "Better responses demonstrated a thorough understanding of enzymes. In part (a), most candidates correctly identified the enzyme as lipase. In part (b), many candidates correctly stated the optimum temperature range for the activity of lipase as 30-50°C. In part (c), candidates accurately explained that temperatures above the optimum cause the enzyme to become denatured, altering the shape of its active site and reducing its activity.",
+      "weaker": "Weaker responses demonstrated a limited understanding of enzymes. In part (a), some candidates incorrectly identified the enzyme, giving responses such as thermophilic bacterial enzyme, substrate, or glucose. In part (b), a few candidates incorrectly stated the optimum temperature range for lipase as 70-80°C. In part (c), some candidates claimed that temperatures above the optimum cause no change, depend on the situation, or increase product formation, reflecting a weak understanding of enzyme denaturation and its effect on enzyme activity."
+    },
+    "2": {
+      "page": 3,
+      "images": {
+        "better": "/paper-crops/BIO-XI-2026-EMARKING/question-2-better.png",
+        "weaker": "/paper-crops/BIO-XI-2026-EMARKING/question-2-weaker.png"
+      },
+      "originalSlo": "5.2.2",
+      "hints": "a. 1 mark for describing each feature of methanogens. (any 1 required)\n\nb. 1 mark for describing each feature of halophiles. (any 1 required)\n\nc. 1 mark for describing each feature of thermophiles. (any 1 required)",
+      "overall": "Overall, the responses reflected a strong understanding of the characteristics of the different classes of archaebacteria based on their habitats. Candidates accurately described methanogens, halophiles, and thermophiles.",
+      "better": "Better responses demonstrated a commendable understanding of different classes of archaebacteria and their habitats. In part (a), many candidates correctly described methanogens as organisms that live in anaerobic environments, such as the intestines of humans, and produce methane gas. In part (b), candidates accurately explained that halophiles thrive in highly saline environments and maintain high internal concentrations of potassium and other ions to balance the surrounding conditions. In part (c), candidates correctly stated that thermophiles inhabit extremely hot environments, including hot springs and deep-sea hydrothermal vents.",
+      "weaker": "Weaker responses reflected a poor understanding of the characteristics of the different classes of archaebacteria. In part (a), some candidates gave vague or incorrect descriptions of methanogens, stating that they live in grasslands, possess rare genes, contain chloroplast pigments, or contain methyl orange. In part (b), candidates incorrectly described halophiles as having reproductive organs, being highly reactive, living in colonies or underground areas, or simply stated that they are bacteria without identifying their distinguishing characteristics. In part (c), some candidates gave inaccurate descriptions of thermophiles, claiming that they lay eggs with shells, are less reactive, or inhabit grassy environments."
+    },
+    "3": {
+      "page": 5,
+      "images": {
+        "better": "/paper-crops/BIO-XI-2026-EMARKING/question-3-better.png",
+        "weaker": "/paper-crops/BIO-XI-2026-EMARKING/question-3-weaker.png"
+      },
+      "originalSlo": "8.2.2",
+      "hints": "a. 1 mark for identifying X. 1 mark for identifying Y.\n\nb. 1 mark for writing about the formation of protonema.",
+      "overall": "The overall performance of candidates on this question was satisfactory. The majority of candidates correctly identified the structures X and Y shown in the life cycle of moss and accurately named the structure that develops into the protonema.",
+      "better": "Better responses demonstrated a clear understanding of the life cycle of moss. In part (a), candidates accurately identified X as the archegonium and Y as the antheridium. In part (b), they correctly identified the spore as the structure that develops into the protonema.",
+      "weaker": "Weaker responses revealed considerable gaps in comprehending the life cycle of moss. In part (a), some candidates incorrectly identified X as the androecium or male moss and Y as the gynoecium or female moss, while others confused the two structures by identifying X as the antheridium and Y as the archegonium. In part (b), a few candidates incorrectly named the structure that develops into the protonema as the sporangium, cylindrical structure, or other inaccurate terms. These responses reflected misconceptions about the reproductive structures and life cycle of moss."
+    },
+    "4": {
+      "page": 6,
+      "images": {
+        "better": "/paper-crops/BIO-XI-2026-EMARKING/question-4-better.png",
+        "weaker": "/paper-crops/BIO-XI-2026-EMARKING/question-4-weaker.png"
+      },
+      "originalSlo": "9.3.3",
+      "hints": "1 mark for identifying the animal. 1 mark for writing each parasitic adaptation (any two required).",
+      "overall": "Candidates generally demonstrated a sound grasp of parasitic adaptations in phylum Platyhelminthes. They used appropriate scientific terminologies which reflected their thorough preparation for exams.",
+      "better": "Better responses demonstrated a clear understanding of the parasitic adaptations of the phylum Platyhelminthes. In part (a), candidates accurately identified the worm as Taenia solium (tapeworm). In part (b), they correctly described key parasitic adaptations, including the presence of a scolex with hooks and suckers for attachment to the intestinal wall, a high reproductive capacity with the production of numerous eggs, and a simplified digestive system.  Candidates effectively explained the functional significance of each adaptation rather than merely listing its features.",
+      "weaker": "Weaker responses demonstrated limited understanding of the phylum Platyhelminthes and lacked clarity in their explanations. In part (a), some candidates incorrectly identified the organism as a roundworm, earthworm, Volvox, or Spirogyra. In part (b), several candidates provided vague or inaccurate descriptions of parasitic adaptations, stating features such as having an unsegmented body, being small in size, possessing holes in the body, feeding on other parasites, or living in muddy environments. These responses reflected misconceptions about the characteristic adaptations of parasitic flatworms."
+    },
+    "5": {
+      "page": 8,
+      "images": {
+        "better": "/paper-crops/BIO-XI-2026-EMARKING/question-5-better.png",
+        "weaker": "/paper-crops/BIO-XI-2026-EMARKING/question-5-weaker.png"
+      },
+      "originalSlo": "11.5.3",
+      "hints": "1 mark for analysing each effect. (any three required).",
+      "overall": "The overall performance of candidates on this question was unsatisfactory. Although some candidates used relevant biological terminology, many were unable to accurately explain how hydrochloric acid (HCl) affects the functioning of the cardiac sphincter. Overall, the responses lacked clarity, biological reasoning, and sufficient detail.",
+      "better": "Better responses demonstrated a clear understanding of the concept and provided accurate biological reasoning. Candidates correctly explained that the cardiac sphincter may become weakened, allowing hydrochloric acid from the stomach to reflux into the oesophagus. They further stated that this acid damages the oesophageal lining, leading to irritation and the formation of ulcers.",
+      "weaker": "Weaker responses reflected limited understanding and revealed several common misconceptions. Many candidates misunderstood the question and described the general properties and functions of hydrochloric acid, such as its acidic nature and its role in killing pathogens. Others incorrectly stated that HCl is present in the stomata or helps to break down fruits and vegetables. A few candidates referred only to the conversion of pepsinogen into pepsin without addressing the effect of HCl on the functioning of the cardiac sphincter. These responses indicated weak conceptual understanding and a lack of focus on the requirements of the question."
+    },
+    "6": {
+      "page": 9,
+      "images": {
+        "better": "/paper-crops/BIO-XI-2026-EMARKING/question-6-better.png",
+        "weaker": "/paper-crops/BIO-XI-2026-EMARKING/question-6-weaker.png"
+      },
+      "originalSlo": "12.1.1",
+      "hints": "a. 1 mark for identifying X.\n\nb. 1 mark for writing about the location of X.\n\nc. 1 mark for writing about the contribution (any ONE required).",
+      "overall": "The overall performance of candidates in this question was average. While most candidates performed well in parts (a) and (b), performance in part (c) was comparatively weaker, indicating a limited understanding of the functions of lenticels.",
+      "better": "Better responses demonstrated a clear understanding of the topic and provided accurate, well-developed answers. In part (a), candidates correctly identified pore X as a lenticel. In part (b), many clearly explained the structural differences between stomata and lenticels, such as the absence of guard cells in lenticels to regulate opening and closing, and that lenticels are formed as a result of secondary growth. In part (c), candidates accurately described the role of lenticels in gaseous exchange, explaining that they allow oxygen (O₂) to enter the plant for cellular respiration and carbon dioxide (CO₂) to diffuse out as a by- product of respiration, demonstrating a sound understanding of the concept.",
+      "weaker": "Weaker responses demonstrated a limited understanding of the internal structure of tree bark. In part (a), many candidates were unable to correctly identify pore X, often misidentifying it as a stoma, xylem, or guard cells. In part (b), several candidates showed confusion about the structural differences between stomata and lenticels, incorrectly stating that stomata contain chlorophyll to absorb water or that lenticels have fewer cork cells. In part (c), many candidates misunderstood the role of lenticels in gaseous exchange, incorrectly stating that carbon dioxide (CO₂) enters the plant for cellular respiration while oxygen (O₂) is released as a by-product. A few responses also associated lenticels with dry weather conditions or sugar production, reflecting a lack of conceptual clarity and understanding of their function."
+    },
+    "7": {
+      "page": 11,
+      "images": {
+        "better": "/paper-crops/BIO-XI-2026-EMARKING/question-7-better.png",
+        "weaker": "/paper-crops/BIO-XI-2026-EMARKING/question-7-weaker.png"
+      },
+      "originalSlo": "14.2.1",
+      "hints": "1 mark for identifying X. 1 mark for writing about the line of defense. 1 mark for writing about the contribution of cilia (any ONE required).",
+      "overall": "The overall performance of candidates on this question was satisfactory. several candidates answered all parts of the question correctly, demonstrating a sound understanding of the topic.",
+      "better": "Better responses demonstrated a clear and accurate understanding of the internal structure of the human trachea. In part (a), many candidates correctly identified structure X as cilia or ciliated epithelium. In part (b), candidates accurately recognised that cilia form part of the body’s first line of defense. In part (c), they clearly explained the role of cilia in the body’s defense mechanism, stating that their coordinated wave-like movement transports mucus containing trapped dust particles, bacteria, and viruses upwards towards the throat, where it can be removed or swallowed.",
+      "weaker": "Weaker responses demonstrated limited understanding and a lack of clarity regarding the internal structure of the human trachea. In part (a), many candidates incorrectly identified structure X as memory cells, macrophages, neurons, or other unrelated structures. In part (b), several candidates confused the body’s first, second, and third lines of defence. In part (c), some responses reflected misconceptions about the role of cilia in the body’s defence mechanism, with candidates incorrectly stating that cilia provide immunity against future infections, function as helper T cells, or act as antigens. These responses indicated poor conceptual understanding of the structure and function of cilia."
+    },
+    "8a": {
+      "page": 12,
+      "images": {
+        "better": "/paper-crops/BIO-XI-2026-EMARKING/question-8a-better.png",
+        "weaker": "/paper-crops/BIO-XI-2026-EMARKING/question-8a-weaker.png"
+      },
+      "originalSlo": "1.3.2",
+      "hints": "1 mark for defining the property of either cohesion and adhesion, or high specific heat. 1 mark for assessing each effect of lack of cohesion and adhesion (3 required). 1 mark for assessing each effect of the lack of high specific heat (3 required).",
+      "overall": "Overall, this part was comparatively attempted by more candidates. Performance on this question was average, as many responses lacked conceptual understanding and the use of appropriate scientific terminology. This highlights the need for greater emphasis on developing conceptual clarity and encouraging the accurate application of biological terminology in written responses.",
+      "better": "Better responses demonstrated a clear understanding of the importance of the properties of water in sustaining life. Candidates accurately define cohesion, adhesion, and high specific heat. In part (i), many explained that without cohesion and adhesion, water and dissolved minerals could not be transported effectively to the leaves, leading to plant death and disruption of food chains. They also recognised that the absence of these properties would reduce water availability in the soil and destabilise aquatic ecosystems. In part (ii), candidates correctly stated that without the property of high specific heat, organisms would experience thermal stress, affecting enzyme activity and metabolism, while aquatic environments would undergo rapid temperature fluctuations. These responses reflected strong conceptual understanding and the ability to apply biological knowledge accurately and concisely.",
+      "weaker": "Weaker responses demonstrated a limited understanding of the properties of water and often lacked scientific accuracy. In part (i), many candidates incorrectly described cohesion and adhesion as the movement of water from dilute to concentrated solutions or from lower to higher concentrations. Others incorrectly stated that cohesion involves the removal of water molecules, while adhesion refers to their addition, or gave vague explanations such as these forces “complete the structure of water.” In part (ii), many candidates were unable to explain the significance of high specific heat, instead providing irrelevant responses such as associating it with thermophilic bacteria, dissolving solutes, or hydrolysis. These responses highlighted significant misconceptions and gaps in conceptual understanding of the topic."
+    },
+    "8b": {
+      "page": 15,
+      "images": {
+        "better": "/paper-crops/BIO-XI-2026-EMARKING/question-8b-better.png",
+        "weaker": "/paper-crops/BIO-XI-2026-EMARKING/question-8b-weaker.png"
+      },
+      "originalSlo": "3.3.5",
+      "hints": "1 mark for analysing each impact of endoplasmic reticulum (4 required). 1 mark for analysing each impact of peroxisome (3 required).",
+      "overall": "This part of the question was attempted by a smaller number of candidates, and the overall performance was moderate. Many candidates demonstrated confusion in explaining the malfunction of the endoplasmic reticulum and peroxisomes after the exposure to a toxin.",
+      "better": "Better responses accurately identified the effects of toxin-induced malfunction of the endoplasmic reticulum and peroxisomes. In part (i), candidates correctly explained that damage to the rough endoplasmic reticulum results in the production of misfolded or incomplete proteins, disrupting metabolic and cellular processes, while damage to the smooth endoplasmic reticulum reduces lipid production, affects membrane integrity and cellular function, impairs steroid synthesis, and decreases detoxification, leading to toxin accumulation. In part (ii), candidates correctly described that damage to peroxisomes causes the accumulation of hydrogen peroxide and other toxic compounds, resulting in oxidative stress, cellular damage, lipid accumulation, toxin buildup, and, in severe cases, apoptosis.",
+      "weaker": "Weaker responses demonstrated a limited understanding of the topic and often misinterpreted the question. Many candidates described the normal functions of the endoplasmic reticulum and peroxisomes instead of explaining the effects of their malfunction. In part (i), some provided vague or irrelevant responses to the malfunction of the endoplasmic reticulum, such as increased metabolic rate, glycolipid formation, or “producing more juice.” In part (ii), some incorrectly stated that damaged peroxisomes fail to form lysosomes, increase metabolic rate, or reduce cellular stress, reflecting misconceptions about the functions of peroxisomes."
+    },
+    "9a": {
+      "page": 17,
+      "images": {
+        "better": "/paper-crops/BIO-XI-2026-EMARKING/question-9a-better.png",
+        "weaker": "/paper-crops/BIO-XI-2026-EMARKING/question-9a-weaker.png"
+      },
+      "originalSlo": "10.2.9",
+      "hints": "i. 1 mark for explaining formation of 3-phosphoglycerate (2 required). 1 mark for explaining reduction of 1,3-biphosphoglyceric acid (2 required). 1 mark for explaining Regeneration of Ribulose bisphosphate (2 required).\n\nii. 1 mark for the correct number of molecules.",
+      "overall": "Overall, part (a) was attempted by fewer candidates than part (b). However, the overall performance on this question was good. Many candidates demonstrated a sound understanding of the topic by clearly describing the steps of the Calvin cycle.",
+      "better": "Better responses accurately described the three stages of the Calvin cycle. In part (i), candidates correctly explained that carbon dioxide is fixed when the enzyme Rubisco combines CO₂ with ribulose bisphosphate (RuBP) to form an unstable six-carbon compound, which immediately splits into two molecules of 3-phosphoglycerate (3-PGA). They also described the reduction stage, where ATP and NADPH from the light-dependent reactions convert 3-PGA into glyceraldehyde-3-phosphate (G3P), and the regeneration stage, in which the remaining G3P is used to regenerate RuBP, allowing the cycle to continue. In part (ii), candidates correctly stated that six molecules of carbon dioxide are required to regenerate six molecules of ribulose bisphosphate.",
+      "weaker": "Weaker responses demonstrated a limited understanding of the Calvin cycle and often lacked the detail required to explain its stages accurately. In part (i), many candidates provided irrelevant or incomplete descriptions. During the formation of 3-phosphoglycerate, some incorrectly began with the entry of a glycerol molecule instead of the fixation of carbon dioxide by RuBP. In the reduction stage, many stated that phosphoglycerate was converted into 1,3-bisphosphoglycerate but omitted the essential roles of ATP and NADPH. In the regeneration stage, some simply wrote that bisphosphate formed ribulose bisphosphate without explaining the regeneration process, reflecting a superficial understanding of the topic. In part (ii), many candidates were confused about the number of carbon dioxide molecules required to regenerate six molecules of ribulose bisphosphate, with common incorrect responses being two, three, or ten instead of six."
+    },
+    "9b": {
+      "page": 19,
+      "images": {
+        "better": "/paper-crops/BIO-XI-2026-EMARKING/question-9b-better.png",
+        "weaker": "/paper-crops/BIO-XI-2026-EMARKING/question-9b-weaker.png"
+      },
+      "originalSlo": "13.6.11",
+      "hints": "1 mark for identifying septal defect. 1 mark for identifying patent ductus arteriosus. 1 mark for writing each point of septal defect (2 required). 1 mark for writing each point of ductus arteriosus (3 required).",
+      "overall": "A comparatively greater proportion of candidates attempted this question; however, the quality of responses was average. Many answers lacked precision and were too general, with candidates often describing the symptoms rather than explaining the structural defects responsible for blue baby disease.",
+      "better": "Better responses demonstrated a clear understanding of the congenital heart defects associated with blue babies. Candidates correctly identified the defects as atrial septal defect (ASD), ventricular septal defect (VSD), and patent ductus arteriosus (PDA). They accurately explained that, in ASD, an opening in the atrial septum allows oxygenated blood from the left atrium to mix with deoxygenated blood in the right atrium, and in severe cases, altered blood flow and pressure changes may result in cyanosis. For VSD, candidates correctly described that a hole in the ventricular septum causes mixing of oxygenated and deoxygenated blood between the ventricles. They also clearly explained that the ductus arteriosus is a normal fetal blood vessel connecting the pulmonary artery and the aorta to bypass the lungs before birth. When it remains open after birth (PDA), blood flows from the aorta into the pulmonary artery, increasing pulmonary blood flow and pressure, which may eventually lead to pulmonary hypertension, reversal of blood flow, and cyanosis.",
+      "weaker": "Weaker responses demonstrated limited understanding of the congenital heart defects associated with blue baby syndrome and frequently misinterpreted the question. Many candidates incorrectly identified the defects, providing irrelevant responses such as heart attack, high cholesterol, or various types of cancer. Some described symptoms unrelated to the condition, including rapid weight loss and body pain, rather than explaining the underlying heart defects. These responses reflected misconceptions and an inadequate understanding of the topic."
+    }
+  }
+}

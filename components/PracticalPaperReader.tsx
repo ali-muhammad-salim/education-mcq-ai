@@ -6,7 +6,7 @@ export default function PracticalPaperReader({ subject, subjectCode, grade, roma
   subjectCode?: string;
   grade: number;
   roman: string;
-  year: number;
+  year?: number;
   durationMinutes: number;
   totalMarks: number;
   original: string;
@@ -14,7 +14,7 @@ export default function PracticalPaperReader({ subject, subjectCode, grade, roma
   instructions?: string[];
   children: ReactNode;
 }) {
-  const code = `${subjectCode ?? subject}-${roman}-MODEL-${year}-P3`;
+  const code = `${subjectCode ?? subject}-${roman}-MODEL${year ? `-${year}` : ''}-P3`;
   return <PaperViewerClient hideHeader readOnly initialView={initialView} questions={[]} digitalContent={children}
     paper={{ id: code, paperCode: code, title: `${subject} Paper III Practical · Class ${roman}`,
       examYear: year, examSession: 'Model Examination', durationMinutes, totalMarks, fileUrl: original,

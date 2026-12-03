@@ -1,3 +1,4 @@
+import { hsscChemistrySyllabus } from '@/lib/hsscChemistrySyllabus';
 import { hsscComputerScienceResources } from "@/lib/hsscComputerScienceResources";
 import { hsscComputerScienceSyllabus } from "@/lib/hsscComputerScienceSyllabus";
 import { hsscBiologyPractical } from "@/lib/hsscBiologyPractical";
@@ -10,8 +11,8 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import PracticalPaperReader from "@/components/PracticalPaperReader";
 import { studyScope } from "@/services/study/navigation";
 import styles from "@/components/MaterialLayout.module.css";
-import { subjectMaterials } from '@/services/materials/catalog';
 import { mathematicsStoreUnavailable } from '@/services/materials/mathematicsAvailability';
+import { subjectMaterials } from '@/services/materials/catalog';
 import MaterialList from '@/components/MaterialList';
 import Link from 'next/link';
 import { hsscPhysicsSyllabus } from '@/lib/hsscPhysicsSyllabus';
@@ -32,6 +33,7 @@ export default async function Page({
   const raw = await params,
     scope = studyScope(raw.board, raw.class, raw.subject);
   if (!scope) notFound();
+  const seniorChemistry = hsscChemistrySyllabus(scope.board.id, scope.classDef.level, scope.meta.slug);
   const hssc = hsscPhysicsSyllabus(scope.board.id, scope.classDef.level, scope.meta.slug)
     ?? hsscComputerScienceSyllabus(scope.board.id, scope.classDef.level, scope.meta.slug);
   const computerScience = hsscComputerScienceResources(scope.board.id, scope.classDef.level, scope.meta.slug);
@@ -43,7 +45,7 @@ export default async function Page({
   const view = (await searchParams)?.view === 'original' ? 'original' : undefined;
   const readerScope = { subject: scope.meta.title, subjectCode: scope.meta.code, grade: scope.classDef.level, roman: scope.classDef.roman };
   const documents = await subjectMaterials(raw.board, raw.class, raw.subject, 'practical_paper').catch(error => {
-    if (seniorBiology && mathematicsStoreUnavailable(error)) return [];
+    if ((seniorBiology || seniorChemistry) && mathematicsStoreUnavailable(error)) return [];
     if ((hssc || seniorBiology || syllabusPracticals) && error.name === "PrismaClientInitializationError") return [];
     throw error;
   });
@@ -120,10 +122,34 @@ export default async function Page({
           </div>
         </PracticalPaperReader>
       )}
-      {(hssc || seniorBiology || syllabusPracticals) && documents.length > 0 && (
+      {(hssc || seniorBiology || seniorChemistry || syllabusPracticals) && documents.length > 0 && (
         <MaterialList items={documents.map(doc => ({ label: doc.metadata.title || 'Practical paper', href: '/materials/' + doc.id }))} />
       )}
-      {seniorBiology ? (
+      {seniorChemistry ? (
+        <PracticalPaperReader {...readerScope} year={seniorChemistry.firstExam} durationMinutes={60} totalMarks={15}
+          original={seniorChemistry.practical} initialView={view}>
+          <div className={styles.digital}>
+            <h2>Paper III · Class {scope.classDef.roman} · {seniorChemistry.firstExam} model</h2>
+            {scope.classDef.level === 11 ? (
+              <ol>
+                <li><strong>Stage I · 2 marks</strong> — Demonstrate the common-ion effect under the examiner’s observation.</li>
+                <li><strong>Stage II · 3 marks</strong> — Explain bonding and crystallisation, and write the ionisation equation.</li>
+                <li><strong>Stage III · 7 marks</strong> — Explain solubility, the common-ion effect and hygroscopic impurities, and identify a precaution.</li>
+              </ol>
+            ) : (
+              <ol>
+                <li><strong>Stage I · 6 marks</strong> — Identify the salt’s basic radical.</li>
+                <li><strong>Stage II · 4 marks</strong> — Identify the organic compound’s functional group.</li>
+                <li><strong>Stage III · 2 marks</strong> — Identify glucose as a reducing sugar.</li>
+              </ol>
+            )}
+            <p>School record · 3 marks</p>
+            <p><a href={seniorChemistry.practical + '#page=2'}>Open the original tasks and answer spaces (PDF)</a></p>
+            <p><a href={seniorChemistry.original + '#page=' + seniorChemistry.practicalPage}>Open this class’s official syllabus practical activities (PDF)</a></p>
+            <p><a href={seniorChemistry.archivedPractical}>Open the earlier practical model paper (PDF)</a></p>
+          </div>
+        </PracticalPaperReader>
+      ) : seniorBiology ? (
         <>
           <nav className={styles.actions} aria-label="Biology practical resources">
             <Link className={styles.button} href={`${scope.baseUrl}/syllabus`}>Biology syllabus</Link>

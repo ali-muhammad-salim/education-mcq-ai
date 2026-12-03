@@ -134,7 +134,7 @@ def apply_diff_to_db(repo: Any, old_version_id: str, new_version_id: str, diff: 
     3. Flags downstream content (Questions, Notes) tied to REMOVED or MODIFIED SLOs as stale.
     """
     import json
-    from sqlalchemy import text
+    from sqlalchemy import bindparam, text
     import logging
 
     logger = logging.getLogger(__name__)
@@ -201,26 +201,30 @@ def apply_diff_to_db(repo: Any, old_version_id: str, new_version_id: str, diff: 
         
         if stale_old_ids:
             logger.info(f"Flagging content for {len(stale_old_ids)} stale SLOs...")
-            
-            # Stale Questions via QuestionTag (mock for now, depending on actual implementation)
-            # Question table has 'status'
-            session.execute(
-                text("""
-                    UPDATE "Question" SET status = 'STALE_NEEDS_REVIEW'
-                    WHERE id IN (
-                        SELECT "questionId" FROM "QuestionTag" WHERE "tag" IN :stale_codes
-                    )
-                """),
-                {"stale_codes": tuple(stale_old_codes)}
-            )
-            
-            # Stale PastPaperQuestions
+
+            stale_code_list = list(stale_old_codes)
+            stale_id_list = list(stale_old_ids)
+
+            if stale_code_list:
+                session.execute(
+                    text("""
+                        UPDATE "Question" SET status = 'STALE_NEEDS_REVIEW'
+                        WHERE id IN (
+                            SELECT "questionId" FROM "QuestionTag" WHERE "tag" IN :stale_codes
+                        )
+                    """).bindparams(bindparam("stale_codes", expanding=True)),
+                    {"stale_codes": stale_code_list}
+                )
+
             session.execute(
                 text("""
                     UPDATE "PastPaperQuestion" SET verified = false
                     WHERE "sloId" IN :stale_ids
-                """),
-                {"stale_ids": tuple(stale_old_ids)}
+                       OR id IN (
+                           SELECT "pastPaperQuestionId" FROM "PastPaperQuestionSLO" WHERE "sloId" IN :stale_ids
+                       )
+                """).bindparams(bindparam("stale_ids", expanding=True)),
+                {"stale_ids": stale_id_list}
             )
 
         session.commit()

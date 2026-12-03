@@ -1,3 +1,4 @@
+import { hsscChemistryChapterMcqs } from '@/lib/hsscChemistryPapers';
 import ContentUnavailable from '@/components/ContentUnavailable';
 import React from 'react';
 import { notFound } from 'next/navigation';
@@ -30,6 +31,7 @@ import { computerScienceX2026Papers } from '@/lib/classX2026Papers';
 import { hsscComputerScienceResources } from '@/lib/hsscComputerScienceResources';
 import { hsscPhysicsResources } from '@/lib/hsscPhysicsResources';
 import { hsscMcqsData } from '@/lib/hsscMcqsData';
+import { hsscMathematicsChapterMcqs } from '@/lib/hsscMathematicsAnnual';
 import { hsscBiologyChapterMcqs } from '@/lib/hsscBiologyChapterQuestions';
 import HsscMcqsClient from '@/app/[board]/[class]/[subject]/mcqs/HsscMcqsClient';
 import { sscBiologySyllabus } from '@/lib/sscBiologySyllabus';
@@ -77,10 +79,12 @@ export default async function SubjectMcqsPage({ params, category, chapter }: Pag
   const biology = sscBiologySyllabus(boardId, classDef.level, meta.slug);
   const base = `/${board.id}/${classRoman}/${meta.slug}`;
   const seniorBiology = hsscBiologyChapterMcqs(boardId, classDef.level, meta.slug, base);
-  if (hssc || biology || seniorBiology) {
+  const seniorMathematics = hsscMathematicsChapterMcqs(boardId, classDef.level, meta.slug, base);
+  const seniorChemistry = hsscChemistryChapterMcqs(boardId, classDef.level, meta.slug, base);
+  if (hssc || biology || seniorBiology || seniorMathematics || seniorChemistry) {
     let data: HsscMcqsData;
-    if (seniorBiology) {
-      data = seniorBiology;
+    if (seniorBiology || seniorMathematics || seniorChemistry) {
+      data = seniorBiology ?? seniorMathematics ?? seniorChemistry!;
     } else if (hssc) {
       data = hsscMcqsData(classDef.level, base, meta.slug);
     } else {
@@ -167,7 +171,7 @@ export default async function SubjectMcqsPage({ params, category, chapter }: Pag
           classLabel={`${classDef.name} (${classDef.stageLabel})`}
           subjectTitle={meta.title}
           baseUrl={base}
-          theory={biology || seniorBiology || meta.slug === 'computer-science' ? ['crqs', 'erqs'] : undefined}
+          theory={seniorMathematics ? ['crqs'] : seniorChemistry ? ['crqs', 'erqs'] : biology || seniorBiology || meta.slug === 'computer-science' ? ['crqs', 'erqs'] : undefined}
           readOnly={Boolean(seniorBiology)}
           category={category}
           chapter={chapter ?? null}

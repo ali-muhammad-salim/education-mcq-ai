@@ -45,7 +45,9 @@ export async function readEducationalAsset(key: string) {
 export async function educationalAssetInfo(key:string){
   validateStorageKey(key);const s3=client();
   if(s3){const info=await s3.send(new HeadObjectCommand({Bucket:process.env.R2_BUCKET_NAME||'education-mcq-hub',Key:key}));return {size:info.ContentLength||0,mimeType:info.ContentType||'application/octet-stream'};}
-  const info=await fs.stat(path.join(root(),key));return {size:info.size,mimeType:key.endsWith('.pdf')?'application/pdf':key.endsWith('.png')?'image/png':'application/octet-stream'};
+  const lower=key.toLowerCase();
+  const mimeType=lower.endsWith('.pdf')?'application/pdf':lower.endsWith('.png')?'image/png':(lower.endsWith('.jpg')||lower.endsWith('.jpeg'))?'image/jpeg':lower.endsWith('.webp')?'image/webp':'application/octet-stream';
+  const info=await fs.stat(path.join(root(),key));return {size:info.size,mimeType};
 }
 export async function streamEducationalAsset(key:string,range?:{start:number;end:number}):Promise<ReadableStream<Uint8Array>>{
   validateStorageKey(key);const s3=client();

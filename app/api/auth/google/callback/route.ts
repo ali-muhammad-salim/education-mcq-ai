@@ -1,7 +1,7 @@
-import { sessionTokenHash } from '@/lib/auth';
+import { sessionTokenHash, generateToken } from '@/lib/auth';
+import { sessionMeta } from '@/lib/session-meta';
 import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
-import { generateToken } from '@/lib/auth';
 import {
   getBaseUrl,
   exchangeGoogleCodeForTokens,
@@ -41,12 +41,12 @@ export async function GET(req: NextRequest) {
       );
     }
 
-    // Verify anti-CSRF state token via cookie OR HMAC signature
+    // Verify anti-CSRF state token via both cookie and HMAC signature
     const storedStateCookie = req.cookies.get('google_oauth_state')?.value;
-    const cookieMatches = storedStateCookie && storedStateCookie === stateData.token;
-    const signatureValid = stateData.sig ? verifyOAuthState(stateData.token, stateData.sig) : false;
+    const cookieMatches = Boolean(storedStateCookie && storedStateCookie === stateData.token);
+    const signatureValid = Boolean(stateData.sig && verifyOAuthState(stateData.token, stateData.sig));
 
-    if (!cookieMatches) {
+    if (!cookieMatches || !signatureValid) {
       console.error('CSRF state verification failed');
       return NextResponse.redirect(
         new URL('/?auth_error=csrf_verification_failed', baseUrl)
@@ -103,15 +103,14 @@ export async function GET(req: NextRequest) {
     if (user.status !== 'ACTIVE') throw new Error('Account is not active');
     // Create session in userSession table
     const sessionToken = generateToken();
-    const expiresAt = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000); // 14 days
+    const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000); // 7 days
 
     await prisma.userSession.create({
       data: {
         userId: user.id,
         token: sessionTokenHash(sessionToken),
         expiresAt,
-        ipAddress: req.headers.get('x-forwarded-for') || '127.0.0.1',
-        userAgent: req.headers.get('user-agent') || 'Unknown'
+        ...sessionMeta(req)
       }
     });
 
@@ -148,7 +147,7 @@ export async function GET(req: NextRequest) {
   } catch (err: any) {
     console.error('Google OAuth callback error:', err);
     return NextResponse.redirect(
-      new URL(`/?auth_error=${encodeURIComponent(err.message || 'oauth_callback_failed')}`, baseUrl)
+      new URL('/?auth_error=oauth_callback_failed', baseUrl)
     );
   }
 }

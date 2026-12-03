@@ -135,12 +135,14 @@ class HistoricalTracer:
         )
         for occ in concept_occurrences:
             rel_type = self._classify_relation(candidate, occ)
+            stored_q = self._store.get_question(occ.question_id)
+            resolved_paper_id = stored_q.paper_id if stored_q else occ.question_id
             evidence.append(PastPaperEvidenceItem(
                 year=occ.year,
                 board=occ.board,
                 questionNumber=occ.question_number,
                 subQuestionNumber=occ.sub_question_number or "",
-                paperId=occ.question_id,  # paper_id via store lookup
+                paperId=resolved_paper_id,
                 pastPaperQuestionId=occ.question_id,
                 relationType=rel_type,
                 evidenceStrength=EvidenceStrength.HIGH,

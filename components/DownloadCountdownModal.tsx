@@ -23,31 +23,7 @@ export default function DownloadCountdownModal({
   const [countdown, setCountdown] = useState<number>(5);
   const [downloadTriggered, setDownloadTriggered] = useState<boolean>(false);
 
-  useEffect(() => {
-    if (!isOpen) {
-      setCountdown(5);
-      setDownloadTriggered(false);
-      return;
-    }
-
-    setCountdown(5);
-    setDownloadTriggered(false);
-
-    const interval = setInterval(() => {
-      setCountdown((prev) => {
-        if (prev <= 1) {
-          clearInterval(interval);
-          triggerDownload();
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, [isOpen, pdfUrl]);
-
-  const triggerDownload = async () => {
+  const triggerDownload = React.useCallback(async () => {
     setDownloadError('');
     try { const response = await fetch(pdfUrl, { method: 'HEAD' }); if (!response.ok || !response.headers.get('content-type')?.includes('pdf')) throw new Error('The PDF is unavailable. Please try another document or report the missing file.'); } catch (error) { setDownloadError(error instanceof Error ? error.message : 'Unable to check document.'); return; }
     setDownloadTriggered(true);
@@ -58,7 +34,38 @@ export default function DownloadCountdownModal({
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-  };
+  }, [pdfUrl]);
+
+  useEffect(() => {
+    if (!isOpen) {
+      setCountdown(5);
+      setDownloadTriggered(false);
+      setDownloadError('');
+      return;
+    }
+
+    setCountdown(5);
+    setDownloadTriggered(false);
+    setDownloadError('');
+
+    const interval = setInterval(() => {
+      setCountdown((prev) => {
+        if (prev <= 1) {
+          clearInterval(interval);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, [isOpen, pdfUrl]);
+
+  useEffect(() => {
+    if (isOpen && countdown === 0 && !downloadTriggered && !downloadError) {
+      void triggerDownload();
+    }
+  }, [isOpen, countdown, downloadTriggered, downloadError, triggerDownload]);
 
   const dialogProps = useDialog(isOpen, 'Download document', onClose);
   if (!isOpen) return null;

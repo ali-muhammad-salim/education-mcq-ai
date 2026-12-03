@@ -5,7 +5,6 @@ import './interactions.css';
 import SiteInteractions from '@/components/SiteInteractions';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { BookOpen, GraduationCap, UploadCloud, ShieldCheck, ArrowRight, Mail } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import NavProgress from '@/components/rise/NavProgress';
 import ScrollToTop from '@/components/ScrollToTop';
@@ -37,11 +36,6 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{__html: `(function(){try{var m=localStorage.getItem('riselearner_theme')||'system';var d=m==='dark'||(m!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);document.documentElement.dataset.theme=d?'dark':'light';}catch(e){var d=matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d);document.documentElement.dataset.theme=d?'dark':'light';}})();`}} />
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css"
-          crossOrigin="anonymous"
-        />
       </head>
       <body suppressHydrationWarning>
         <SiteInteractions />

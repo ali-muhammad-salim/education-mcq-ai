@@ -1,5 +1,6 @@
 import { sessionTokenHash } from '@/lib/auth';
 import { assertOrigin } from '@/lib/security';
+import { apiError } from '@/lib/api';
 import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
 
@@ -15,8 +16,7 @@ export async function POST(req: NextRequest) {
     const response = NextResponse.json({ success: true });
     response.cookies.delete('mcqs_session');
     return response;
-  } catch (err: any) {
-    console.error('Logout error:', err);
-    return NextResponse.json({ error: 'Failed to logout' }, { status: 500 });
+  } catch (err: unknown) {
+    return apiError(err);
   }
 }

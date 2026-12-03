@@ -1,3 +1,4 @@
+import { hsscChemistryTabs } from '@/lib/hsscChemistryPapers';
 import { hsscComputerScience2019Resources } from '@/lib/hsscComputerScience2019';
 import { hsscComputerScience2021Resources } from '@/lib/hsscComputerScience2021';
 import { hsscComputerScience2023Resources } from '@/lib/hsscComputerScience2023';
@@ -56,6 +57,7 @@ import { hsscXiAnnualResources } from '@/lib/hsscXiAnnualPhysics';
 import { computerScienceXi2025Resources } from '@/lib/hsscXiAnnualComputerScience';
 import { biologyXiAnnualArchives } from '@/lib/hsscXiAnnualBiology';
 import { biology2026Tabs } from '@/lib/hsscBiologyAnnualResources';
+import { hsscMathematicsAnnualTabs } from '@/lib/hsscMathematicsAnnual';
 import { biologyIx2026Tabs } from '@/lib/biologyIx2026';
 import { biologyIx2021Tabs } from '@/lib/biologyIx2021';
 import { biologyIxAnnualArchives } from '@/lib/biologyPapers';
@@ -97,6 +99,7 @@ export default async function PastPaperDetailPage({ params }: PageProps) {
   }
 
   const fallback = paper?.paperCode ? getFallbackPaper(paper.paperCode) : bundledPaper;
+  const seniorPaperTabs = hsscMathematicsAnnualTabs(fallback?.paperCode) ?? hsscChemistryTabs(fallback?.paperCode);
   const biologyIx2026 = /^BIO-IX-2026-P[12]$/.test(fallback?.paperCode || '');
   const classX2026Subject = /^(BIO|CS)-X-2026-P[12]$/.exec(fallback?.paperCode || '')?.[1];
   const biologyIx2021 = fallback?.paperCode === 'BIO-IX-2021-P1';
@@ -128,7 +131,7 @@ export default async function PastPaperDetailPage({ params }: PageProps) {
     : fallback?.paperCode === 'PHY-IX-2022-P1' ? physicsIx2022Tabs
     : fallback?.paperCode === 'PHY-X-2022-P1' ? physicsX2022Tabs
     : fallback?.paperCode === 'PHY-X-2021-P1' ? physicsX2021Tabs : undefined;
-  if (fallback && (chemistryModel || mathematicsXModel || mathematics2026Tabs || chemistry2026Tabs || earlyChemistryTabs || combinedChemistry || biologyIx2026 || classX2026Subject || biologyIx2021 || biologyIxArchive || xiBiologyArchive || seniorBiology2026Tabs || physics2026Tabs || physicsTabs || combinedPhysicsTabs) && !paper?.sourceDocumentId) {
+  if (fallback && (chemistryModel || mathematicsXModel || mathematics2026Tabs || seniorPaperTabs || chemistry2026Tabs || earlyChemistryTabs || combinedChemistry || biologyIx2026 || classX2026Subject || biologyIx2021 || biologyIxArchive || xiBiologyArchive || seniorBiology2026Tabs || physics2026Tabs || physicsTabs || combinedPhysicsTabs) && !paper?.sourceDocumentId) {
     paper = fallback;
   } else if (!paper) {
     if (fallback) {
@@ -253,6 +256,8 @@ export default async function PastPaperDetailPage({ params }: PageProps) {
   const csAnnual = /^CS-XI-2019-P[12]$/.test(paper.paperCode || '') ? hsscComputerScience2019Resources : paper.paperCode === 'CS-XI-2021-P1' ? hsscComputerScience2021Resources : /^CS-XI-2023-P[12]$/.test(paper.paperCode || '') ? hsscComputerScience2023Resources : /^CS-XI-2024-P[12]$/.test(paper.paperCode || '') ? hsscComputerScience2024Resources : null;
   const csResources = /^CS-XII?-P[12]$/.test(paper.paperCode || '') ? hsscComputerScienceResources('akueb', paper.academicClass.level, 'computer-science') : null;
   const biologyModel = /^BIO-(?:IX|X)-MODEL-20\d{2}-P[12]$/.test(paper.paperCode || '');
+  const pendingSeniorKey = Boolean(seniorPaperTabs && displayQuestions.length &&
+    displayQuestions.every(question => question.questionType === 'MULTIPLE_CHOICE' && question.sourceRegion?.single_answer_review_required));
   const isModelPaper = paper.examType === 'MODEL_EXAM' || fallback?.examType === 'MODEL_EXAM' || hsscModel || biologyModel;
   const biology2024 = /^BIO-IX-2024-P[12]$/.test(paper.paperCode || '');
   const biologyXArchive = /^BIO-X-2017-P[12]$/.test(paper.paperCode || '') ? biologyX2017Archive
@@ -331,6 +336,8 @@ export default async function PastPaperDetailPage({ params }: PageProps) {
         ...(mathematicsManifest.sources.key ? [{ label: 'Official MCQ key', href: mathematicsManifest.sources.key.url }] : []),
         ...(mathematicsManifest.sources.em ? [{ label: 'E-marking notes', href: `/resources/mathematics-ix-${paper.examYear}-emarking` }] : []),
       ]} />}
+      {pendingSeniorKey && <p>The questions are available for review while answer verification is pending.</p>}
+      {seniorPaperTabs && <PaperResourceNav tabs={seniorPaperTabs} current={'/past-papers/' + paper.paperCode} />}
       {mathematics2026Tabs && <PaperResourceNav tabs={mathematics2026Tabs} current={'/past-papers/' + paper.paperCode} />}
       {classX2026Subject && !paper.sourceDocumentId && <>
         <PaperResourceNav tabs={[1, 2].map(part => ({
@@ -388,6 +395,7 @@ export default async function PastPaperDetailPage({ params }: PageProps) {
           paper={paper}
           questions={displayQuestions}
           hideHeader
+          readOnly={pendingSeniorKey}
           historical={!(hsscModel || biologyModel)}
         />
       </Suspense>

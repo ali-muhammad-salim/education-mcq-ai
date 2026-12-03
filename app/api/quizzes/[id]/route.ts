@@ -26,7 +26,12 @@ export async function DELETE(req: NextRequest, context: { params: Promise<{ id: 
     const user = await requireUser(req, ['TEACHER', 'ADMIN']), { id } = await context.params;
     const quiz = await prisma.quiz.findUnique({ where: { id } });
     if (!quiz || (user.role !== 'ADMIN' && quiz.teacherId !== user.id)) throw new ApiError(403, 'FORBIDDEN', 'Only the author can archive this assessment.');
-    await prisma.quiz.update({ where: { id }, data: { status: 'ARCHIVED' } });
+    await prisma.$transaction(async tx => {
+      await tx.quiz.update({ where: { id }, data: { status: 'ARCHIVED' } });
+      await tx.auditLog.create({
+        data: { userId: user.id, action: 'QUIZ_ARCHIVED', resource: 'Quiz', resourceId: id, details: { previousStatus: quiz.status } },
+      });
+    });
     return NextResponse.json({ success: true, message: 'Assessment archived. Existing records are preserved.' });
   } catch (error) { return apiError(error); }
 }

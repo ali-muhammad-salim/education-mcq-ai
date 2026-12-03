@@ -305,7 +305,7 @@ def _retrieve_slos(repo: Any, syllabus_version_id: str, question_text: str, rout
     
     # 1. Embed the question
     try:
-        resp = router.embed(texts=[question_text])
+        resp = router.embed(text=question_text)
         if not resp.success or not resp.embeddings:
             logger.warning("Embedding failed for question.")
             return []
@@ -318,18 +318,18 @@ def _retrieve_slos(repo: Any, syllabus_version_id: str, question_text: str, rout
     with repo._SessionFactory() as session:
         query = text("""
             SELECT s.id, s.code, s.description, t.id as topic_id, t.name as topic_name,
-                   1 - (s.embedding <=> :emb::vector) AS similarity
+                   1 - (s.embedding <=> CAST(:emb AS vector)) AS similarity
             FROM "SLO" s
             JOIN "Subtopic" st ON s."subtopicId" = st.id
             JOIN "Topic" t ON st."topicId" = t.id
             WHERE t."syllabusVersionId" = :version_id
               AND s.embedding IS NOT NULL
-            ORDER BY s.embedding <=> :emb::vector
+            ORDER BY s.embedding <=> CAST(:emb AS vector)
             LIMIT :limit
         """)
         
         rows = session.execute(query, {
-            "emb": embedding,
+            "emb": json.dumps(embedding),
             "version_id": syllabus_version_id,
             "limit": top_k
         }).fetchall()

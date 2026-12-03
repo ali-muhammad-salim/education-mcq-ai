@@ -1,4 +1,4 @@
-"""Import the four original Class XI Biology annual PDFs from a source folder."""
+"""Import original Class XI Biology annual PDFs from a source folder."""
 import argparse
 import json
 from pathlib import Path
@@ -52,6 +52,29 @@ TABLES = {
         6: (143, 280, table(['Feature', 'C₄', 'CAM'], [['Tissues where carbon fixation takes place', '', ''], ['Time of stomatal opening', '', '']])),
     },
 }
+FIGURES_2026 = {
+    1: {3: (70, 364, 242, 548), 13: (67, 493, 298, 685), 14: (89, 119, 552, 460),
+        15: (68, 115, 200, 228), 18: (90, 351, 339, 592), 28: (102, 300, 462, 492),
+        32: (98, 115, 537, 235), 38: (68, 439, 309, 544), 48: (64, 418, 280, 603)},
+    2: {3: (76, 136, 273, 357), 4: (43, 140, 215, 314), 6: (81, 138, 307, 337), 7: (46, 140, 260, 275)},
+}
+TABLES_2026 = {1: {
+    7: (502, 676, ['Cis face', 'Trans face'], [
+        'packages molecules in vesicles and transfers them out of the Golgi apparatus;forms glycoprotein.',
+        'collects transported vesicles from the endoplasmic reticulum.;packages molecules in vesicles and transfers them out of the Golgi apparatus.',
+        'collects transported vesicles from the endoplasmic reticulum.;forms lysosomes.',
+        'forms glycoprotein.;forms lysosomes.']),
+    16: (444, 592, ['1st step', '2nd step', '3rd step'], [
+        'adsorption;genome injection;penetration', 'genome injection;adsorption;penetration',
+        'adsorption;penetration;genome injection', 'penetration;adsorption;genome injection']),
+    29: (130, 277, ['Sub-division', 'Rhizoid', 'Example'], [
+        'Hepaticopsida;present;Marchantia', 'Bryopsida;absent;Funaria',
+        'Anthoceropsida;absent;Anthoceros', 'Psilopsida;present;Psilophyton']),
+    43: (488, 640, ['Left atrium', 'Left ventricle'], [
+        'increase;decrease', 'decrease;increase', 'increase;increase', 'decrease;decrease']),
+    48: (643, 776, ['Direction of shift in the oxygen dissociation curve', 'Change in pH', 'Change in temperature'], [
+        'left;decrease;increase', 'right;increase;increase', 'left;increase;decrease', 'right;decrease;decrease']),
+}, 2: {}}
 FIGURES_2024 = {
     1: {
         4: (68, 568, 347, 756), 8: (71, 426, 275, 557), 9: (68, 112, 543, 150),
@@ -320,9 +343,9 @@ def crop(page, box, folder, name):
 
 def read_paper(doc, part, keys, year):
     folder = f'BIO-XI-{year}-P{part}'
-    figures = {2017: FIGURES_2017, 2018: FIGURES_2018, 2019: FIGURES_2019, 2021: FIGURES_2021, 2022: FIGURES_2022, 2023: FIGURES_2023, 2024: FIGURES_2024, 2025: FIGURES}[year]
-    tables = {2017: TABLES_2017, 2018: TABLES_2018, 2019: TABLES_2019, 2021: TABLES_2021, 2022: TABLES_2022, 2023: TABLES_2023, 2024: TABLES_2024, 2025: TABLES}[year]
-    label_questions = {2017: {5}, 2018: {11, 17, 28}, 2019: set(), 2021: {21, 41}, 2022: {13, 22, 47, 58}, 2023: {10, 34}, 2024: {4, 38}, 2025: {7, 32}}[year]
+    figures = {2017: FIGURES_2017, 2018: FIGURES_2018, 2019: FIGURES_2019, 2021: FIGURES_2021, 2022: FIGURES_2022, 2023: FIGURES_2023, 2024: FIGURES_2024, 2025: FIGURES, 2026: FIGURES_2026}[year]
+    tables = {2017: TABLES_2017, 2018: TABLES_2018, 2019: TABLES_2019, 2021: TABLES_2021, 2022: TABLES_2022, 2023: TABLES_2023, 2024: TABLES_2024, 2025: TABLES, 2026: TABLES_2026}[year]
+    label_questions = {2017: {5}, 2018: {11, 17, 28}, 2021: {21, 41}, 2022: {13, 22, 47, 58}, 2023: {10, 34}, 2024: {4, 38}, 2025: {7, 32}}.get(year, set())
     number = re.compile(r'^(?:Q\.)?(\d{1,2})\.?(?:\s|$)' if part == 2 else r'^(\d{1,2})\.(?:\s|$)')
     result = []
     printed_numbers = []
@@ -336,6 +359,8 @@ def read_paper(doc, part, keys, year):
                 bottom = next(y for y, _, text in rows if y > top and text.startswith('Use the given information'))
             if year == 2021:
                 bottom = {41: 805, 50: 221, 65: 515}.get(qnum, bottom)
+            if year == 2026 and part == 1 and qnum == 32:
+                bottom = 351
             selected = [(y, x, text) for y, x, text in rows if top - 1 <= y < bottom and text and not re.fullmatch(r'[_\s]+', text)]
             replacements = []
             choices = {}
@@ -344,7 +369,9 @@ def read_paper(doc, part, keys, year):
                 # the printed text at its original positions in the digital crop.
                 page.insert_text((390.4, 493.4), 'III', fontsize=12, fontname='tiro')
                 page.insert_text((213.2, 502.6), 'IV', fontsize=12, fontname='tiro')
-            if box := figures[part].get(qnum):
+            if year == 2024 and part == 1 and qnum == 10:
+                replacements.append((112, 150, 'Amylose or amylopectin + water → maltose\n\nConditions shown: enzyme, pH 7.0 and Cl⁻.'))
+            elif box := figures[part].get(qnum):
                 image = crop(page, box, folder, f'question-{qnum}')
                 replacements.append((box[1], box[3], f'![Diagram for question {qnum}]({image})'))
             if tab := tables[part].get(qnum):
@@ -360,6 +387,21 @@ def read_paper(doc, part, keys, year):
                 taxonomy = table(['Human', 'Chimpanzee'], [[taxon, taxon] for taxon in
                     ['Animalia', 'Vertebrata', 'Mammalia', 'Primate', 'Hominidae']] + [['Homo', 'Pan'], ['sapiens', 'troglodites']])
                 replacements.append((211, 378, taxonomy))
+            if part == 1 and year == 2026 and qnum == 18:
+                taxonomy = table(['Rank', 'Classification'], [
+                    ['Kingdom', 'Animalia'], ['Phylum', 'Chordata'], ['Class', 'Mammalia'], ['Order', 'Carnivora'],
+                    ['Family', 'Felidae'], ['Genus', 'Lynx'], ['Species', 'lynx']])
+                replacements.append((145, 303, taxonomy))
+            if part == 1 and year == 2026 and qnum in {15, 31}:
+                limits, cells = (
+                    ((241, 403), [(75, 246, 172, 378), (176, 246, 278, 378), (283, 246, 387, 378), (391, 246, 493, 378)])
+                    if qnum == 15 else
+                    ((406, 561), [(77, 410, 183, 534), (188, 409, 296, 538), (301, 410, 407, 534), (413, 410, 521, 534)])
+                )
+                for letter, box in zip('ABCD', cells, strict=True):
+                    image = crop(page, box, folder, f'question-{qnum}-option-{letter.lower()}')
+                    choices[letter] = f'![Diagram for choice {letter}]({image})'
+                replacements.append((*limits, ''))
             if year == 2019:
                 if part == 1 and qnum == 6:
                     replacements.append((445, 569, table(['S. No.', 'Temperature (°C)', 'Product formation (%)'],
@@ -407,7 +449,7 @@ def read_paper(doc, part, keys, year):
                     '⊕, ♀, K₍₅₎, C₁₊₂₊₍₂₎, A₍₉₎₊₁, G̲₁',
                 ], strict=True))
                 replacements.append((518, 599, ''))
-            if part == 1 and (pictured := PICTURED_CHOICES[year].get(qnum)):
+            if part == 1 and (pictured := PICTURED_CHOICES.get(year, {}).get(qnum)):
                 (start, end), placements = pictured
                 for letter, box in zip('ABCD', placements, strict=True):
                     url = crop(page, box, folder, f'question-{qnum}-option-{letter.lower()}')
@@ -426,6 +468,11 @@ def read_paper(doc, part, keys, year):
                 body.append(f'![Antibody response graph for question 9b]({image})')
                 body += line_text([row for row in lines(continuation) if 375 < row[0] < 660 and row[2] and not re.fullmatch(r'[_\s]+', row[2])])
             body = [text.replace('\uf0b7', '•') for text in body]
+            if year == 2024 and part == 1 and qnum == 10:
+                body = [text.replace('Cl─', 'Cl⁻') for text in body]
+            if year == 2026 and part == 1 and qnum in {33, 34}:
+                shared_url = crop(page, (88, 373, 355, 599), folder, 'questions-33-34-krebs')
+                body.insert(0, f'![Krebs cycle diagram for questions 33 and 34]({shared_url})')
             item = {'number': str(qnum), 'page': page.number + 1, 'marks': 1}
             if part == 1:
                 if not choices:
@@ -465,7 +512,7 @@ def read_paper(doc, part, keys, year):
                         result.append({**item, 'number': str(qnum) + letter, 'stem': paragraphs(section)})
                 else:
                     result.append({**item, 'stem': paragraphs(body)})
-    expected = {2017: 30, 2018: 30, 2019: 35, 2021: 65, 2022: 65}.get(year, 50) if part == 1 else 11
+    expected = {2017: 30, 2018: 30, 2019: 35, 2021: 65, 2022: 65}.get(year, 50) if part == 1 else (9 if year == 2026 else 11)
     assert printed_numbers == list(range(1, expected + 1)), printed_numbers
     assert sum(q['marks'] for q in result if not q['number'].endswith('b')) == (expected if part == 1 else {2017: 55, 2018: 55, 2019: 50}.get(year, 35))
     return result
@@ -614,7 +661,8 @@ def read_marking(doc, year):
                 question.setdefault(section, []).append(text)
                 if section == 'originalSlo':
                     section = None
-    assert list(result) == [str(n) for n in range(1, 10)] + ['10a', '10b', '11a', '11b']
+    alternatives = 8 if year == 2026 else 10
+    assert list(result) == [str(n) for n in range(1, alternatives)] + [f'{n}{letter}' for n in range(alternatives, alternatives + 2) for letter in 'ab']
     if year == 2023:
         for number, examples in EXAMPLES_2023.items():
             for kind, segments in zip(('better', 'weaker'), examples, strict=True):
@@ -643,9 +691,21 @@ def read_marking(doc, year):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('folder', type=Path)
-    parser.add_argument('--year', type=int, choices=[2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025], default=2025)
+    parser.add_argument('--year', type=int, choices=[2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025, 2026], default=2025)
     args = parser.parse_args()
     folder, year = args.folder, args.year
+    if year == 2026:
+        reviewed = json.loads((ROOT / 'data/biology/hssc_xi_2026_review.json').read_text(encoding='utf-8'))
+        keys = {int(number): {'answer': item['accepted']} for number, item in reviewed.items()}
+        assert set(keys) == set(range(1, 51))
+        with pymupdf.open(folder / 'biology-xi-2026-paper-i.pdf') as first, \
+             pymupdf.open(folder / 'biology-xi-2026-paper-ii.pdf') as second, \
+             pymupdf.open(folder / 'biology-xi-2026-emarking.pdf') as marking:
+            assert 'H2601-1911110' in first[0].get_text() and 'H2601-1911120' in second[0].get_text()
+            assert 'Biology Annual Examinations 2026' in ' '.join(marking[0].get_text().split())
+            data = {'mcqs': read_paper(first, 1, keys, year), 'written': read_paper(second, 2, keys, year), 'marking': read_marking(marking, year)}
+        (ROOT / 'data/biology/hssc_xi_2026.json').write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        raise SystemExit
     if year in {2021, 2022}:
         originals = {'paper-i': f'Biology-XI-Annual-Exam-Paper-{year}.pdf', 'key': f'Biology-XI-Keys-Annual-Exam-Paper-{year}.pdf'}
         read_combined_key = read_2021_key if year == 2021 else read_2022_key

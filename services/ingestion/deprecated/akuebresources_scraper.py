@@ -5,7 +5,7 @@ import asyncio
 from urllib.parse import urljoin, unquote
 
 # Import the AI analysis function from our main crawler
-from akueb_crawler import analyze_document_with_ai, download_file
+from services.ingestion.deprecated.akueb_crawler import analyze_document_with_ai, download_file
 
 BASE_URL = "https://akuebresources.com/past-papers/"
 

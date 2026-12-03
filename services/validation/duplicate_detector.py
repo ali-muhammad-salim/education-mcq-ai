@@ -14,9 +14,10 @@ class DuplicateDetector(MCQCritic[DuplicateResult]):
     """
     Detects duplicate or near-duplicate questions using embeddings.
     """
-    def __init__(self, vector_client: Optional[PgVectorClient] = None):
+    def __init__(self, vector_client: Optional[PgVectorClient] = None, embed_fn=None):
         self.vector_client = vector_client
-        
+        self.embed_fn = embed_fn
+
     async def evaluate(self, candidate: MCQCandidate) -> DuplicateResult:
         if not self.vector_client or not self.vector_client.is_available():
             return DuplicateResult(
@@ -25,33 +26,41 @@ class DuplicateDetector(MCQCritic[DuplicateResult]):
                 confidence=0.5,
                 duplicate_status=DuplicateStatus.UNIQUE
             )
-            
-        # We would embed the question text and search for cosine similarity
-        results = await self.vector_client.search_embeddings(
-            query_embedding=[0.0] * 1536,  # mock embedding
-            collection_name="questions",
+
+        if self.embed_fn is None:
+            return DuplicateResult(
+                status=ValidationStatus.NEEDS_REVIEW,
+                reason="No embedding provider configured for duplicate detection.",
+                confidence=0.5,
+                duplicate_status=DuplicateStatus.UNIQUE
+            )
+
+        query_embedding = self.embed_fn(candidate.question)
+        results = await self.vector_client.search(
+            query_embedding=query_embedding,
             top_k=3,
-            metadata_filters={"board": candidate.board, "subject": candidate.subject}
+            source_types=["QUESTION"],
+            min_similarity=0.85,
         )
-        
+
         for res in results:
-            if res.distance < 0.05:
+            if res.similarity >= 0.95:
                 return DuplicateResult(
                     status=ValidationStatus.FAIL,
-                    reason=f"Exact duplicate detected. ID: {res.id}",
+                    reason=f"Exact duplicate detected. ID: {res.source_id}",
                     confidence=0.99,
                     duplicate_status=DuplicateStatus.DUPLICATE,
-                    similar_question_ids=[res.id]
+                    similar_question_ids=[res.source_id]
                 )
-            elif res.distance < 0.15:
+            elif res.similarity >= 0.85:
                 return DuplicateResult(
                     status=ValidationStatus.NEEDS_REVIEW,
-                    reason=f"Near duplicate detected. ID: {res.id}",
+                    reason=f"Near duplicate detected. ID: {res.source_id}",
                     confidence=0.9,
                     duplicate_status=DuplicateStatus.NEAR_DUPLICATE,
-                    similar_question_ids=[res.id]
+                    similar_question_ids=[res.source_id]
                 )
-                
+
         return DuplicateResult(
             status=ValidationStatus.PASS,
             reason="No duplicates detected.",

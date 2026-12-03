@@ -41,7 +41,7 @@ test('Unit 17 routes show the four source packs and link matching practice secti
 
   const params = Promise.resolve({ board: 'akueb', class: 'X', subject: 'physics', unit: '17' });
   const crqs = renderToStaticMarkup(await ChapterTheoryUnitPage({ params, mode: 'crqs' }));
-  expect(crqs.match(/>Show solution<\/button>/g)).toHaveLength(93);
+  expect(crqs.match(/>Show solution<\/button>/g)).toHaveLength(94);
   expect(crqs).toContain('/past-papers/PHY-X-2018-P2#question-6');
   expect(crqs).toContain('/past-papers/PHY-X-2026-P2#question-2');
   expect(crqs).toContain('/past-papers/PHY-X-2024-P2#question-2');

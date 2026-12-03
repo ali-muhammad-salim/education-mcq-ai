@@ -1,9 +1,4 @@
-import React from 'react';
-import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import prisma from '@/lib/prisma';
-import { getFallbackPaper } from '@/lib/paperDataService';
-import { PlayCircle, Clock, BookOpen, CheckCircle, ArrowRight, ShieldCheck } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
 

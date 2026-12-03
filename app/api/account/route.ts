@@ -66,6 +66,17 @@ export async function POST(req: NextRequest) {
       await prisma.user.update({ where: { id: user.id }, data: { passwordHash: await hashPassword(input.newPassword) } });
       await prisma.userSession.deleteMany({ where: { userId: user.id, ...(hash ? { token: { not: hash } } : {}) } });
     } else {
+      if (user.role !== 'STUDENT') {
+        throw new ApiError(400, 'ALREADY_AUTHORIZED', 'Your account already has educator or administrator access.');
+      }
+      const latest = await prisma.auditLog.findFirst({
+        where: { userId: user.id, action: { in: ['TEACHER_ACCESS_REQUESTED', 'TEACHER_ACCESS_REJECTED'] } },
+        orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+        select: { action: true },
+      });
+      if (latest?.action === 'TEACHER_ACCESS_REQUESTED') {
+        throw new ApiError(409, 'REQUEST_PENDING', 'Your teacher access request is already awaiting administrator review.');
+      }
       await prisma.auditLog.create({ data: { userId: user.id, action: 'TEACHER_ACCESS_REQUESTED', resource: 'User', resourceId: user.id, details: { reason: input.reason } } });
     }
     return response;

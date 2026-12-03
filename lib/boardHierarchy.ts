@@ -1,3 +1,4 @@
+import { hsscChemistrySyllabus } from '@/lib/hsscChemistrySyllabus';
 import prisma from "@/lib/prisma";
 import { Prisma } from "@prisma/client";
 import { publishedStudyWhere } from "@/services/study/visibility";
@@ -6,6 +7,7 @@ import { getSubjectMeta } from "@/lib/subjectMetadata";
 import { hsscComputerScienceSyllabus } from "@/lib/hsscComputerScienceSyllabus";
 import { hsscPhysicsSyllabus } from "@/lib/hsscPhysicsSyllabus";
 import { sscBiologySyllabus } from "@/lib/sscBiologySyllabus";
+import { hsscMathematicsSyllabus } from "@/lib/hsscMathematicsSyllabus";
 import { hsscBiologySyllabus } from "@/lib/hsscBiologySyllabus";
 
 import {SUPPORTED_BOARDS, CLASS_DEFINITIONS, normalizeBoardId, normalizeClassRoman} from './boardCatalog';
@@ -24,6 +26,13 @@ export async function getBoardClasses(boardId: string) {
   let counts: Record<number, number> = { 9: 27, 10: 27, 11: 26, 12: 28 };
   try {
     const classes = await prisma.academicClass.findMany({
+      where: {
+        programme: {
+          board: {
+            shortCode: { equals: boardInfo.shortCode, mode: "insensitive" },
+          },
+        },
+      },
       include: {
         _count: {
           select: { subjects: true },
@@ -74,6 +83,8 @@ export async function getClassSubjects(
       ...(hssc ? ["physics"] : []),
       ...(computerScience ? ["computer-science"] : []),
       ...(biology ? ["biology"] : []),
+      ...(hsscChemistrySyllabus(boardInfo.id, classDef.level, "chemistry") ? ["chemistry"] : []),
+      ...(hsscMathematicsSyllabus(boardInfo.id, classDef.level, "mathematics") ? ["mathematics"] : []),
     ];
 
   let subjects: any[] = [];

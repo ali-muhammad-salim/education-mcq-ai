@@ -139,7 +139,8 @@ export default function HsscMcqsClient({
       return questions.length ? [{ paper, questions }] : [];
     });
 
-  const startupPrefix = classCode + '-CH';
+  const quizClassCode = classLevel >= 11 && subjectTitle === 'Chemistry' ? 'CHM-' + classCode : classCode;
+  const startupPrefix = quizClassCode + '-CH';
   const ssc = classLevel < 11;
   // Chapter-wise practice stays interactive even on otherwise read-only banks:
   // every chapter question is backed by a reviewed key, so students can sit a quiz.
@@ -175,6 +176,34 @@ export default function HsscMcqsClient({
 
   const paperQuestions = data.papers.filter(paper => !paper.chapterOnly && paper.questions.length > 0);
   const unitCount = data.units.length;
+
+  const unitEntries: UnitEntry[] = data.units.map(unit => {
+    const groups = groupsFor(unit);
+    const sources = groupDuplicateQuestions(
+      groups.flatMap(group => group.questions.map(question => ({ question, paper: group.paper }))),
+      item => item.question,
+    ).map(([item]) => item.paper);
+    const total = sources.length;
+    const model = sources.filter(paper => paper.year === null && !paper.studyResource).length;
+    const study = sources.filter(paper => paper.studyResource).length;
+    return {
+      id: `unit-${unit.unitNumber}`,
+      number: unit.unitNumber,
+      title: unit.name,
+      topics: unit.topics.join(' · '),
+      total,
+      breakdown: [
+        { label: 'model', value: model, tone: 'model' },
+        { label: 'past-paper', value: total - model - study, tone: 'past' },
+        { label: 'study resource', value: study, tone: 'model' },
+      ],
+      action: { label: `Open unit ${unit.unitNumber}`, href: unit.href, icon: 'arrow' },
+      secondary: total && chapterPractice && groups.some(group => group.questions.some(question => question.sourceRegion.single_answer_review_required !== true)) ? { label: 'Start quiz', onClick: () => launchUnit(unit), icon: 'play' } : undefined,
+      emptyAction: { label: 'Learning outcomes', href: `${baseUrl}/syllabus#unit-${unit.unitNumber}`, icon: 'book' },
+    };
+  });
+
+  const chapterQuestionCount = unitEntries.reduce((total, unit) => total + unit.total, 0);
 
   const masthead = (() => {
     if (category === 'past_papers') {
@@ -225,21 +254,21 @@ export default function HsscMcqsClient({
         'The whole board MCQ bank filed under the syllabus units it examines. Open a chapter for its question ledger, or start a quick chapter quiz without signing in.',
       meta: [
         { key: 'Units', value: String(unitCount) },
-        { key: 'MCQs', value: String(data.totalQuestions) },
+        { key: 'MCQs', value: String(chapterQuestionCount) },
         { key: 'Papers', value: String(paperQuestions.length) },
       ]
     };
   })();
 
   const directoryNotes: Partial<Record<McqCategory, string>> = {
-    chapter_wise: `${unitCount} units · ${data.totalQuestions} MCQs`,
+    chapter_wise: `${unitCount} units · ${chapterQuestionCount} MCQs`,
     past_papers: `${data.papers.filter(paper => !paper.chapterOnly && paper.year !== null && paper.paper === 'I').length} annual Paper I sets`,
     full_book: `${data.papers.filter(paper => !paper.chapterOnly).length} model and annual papers`,
     cognitive: 'Recall · Understanding · Application · Evaluation',
   };
 
   const syllabusQuestionIds = new Set(data.units.flatMap(unit => unit.groups.flatMap(group => group.questionIds)));
-  const cognitiveQuestions = uniqueQuestions(data.papers.flatMap(paper => paper.questions).filter(question => syllabusQuestionIds.has(question.id)));
+  const cognitiveQuestions = uniqueQuestions(data.papers.flatMap(paper => paper.questions).filter(question => syllabusQuestionIds.has(question.id) && question.sourceRegion.single_answer_review_required !== true));
   const cognitiveCounts = COGNITIVE_TIERS.map(tier => ({
     ...tier,
     count: cognitiveQuestions.filter(question => tierOf(question.difficulty) === tier.key).length,
@@ -249,39 +278,23 @@ export default function HsscMcqsClient({
     .filter(paper => !paper.chapterOnly && paper.year !== null && paper.paper === 'I')
     .sort((a, b) => (b.year || 0) - (a.year || 0));
 
-  const unitEntries: UnitEntry[] = data.units.map(unit => {
-    const groups = groupsFor(unit);
-    const total = uniqueQuestions(groups.flatMap(group => group.questions)).length;
-    const model = uniqueQuestions(groups.filter(group => group.paper.year === null && !group.paper.studyResource).flatMap(group => group.questions)).length;
-    const study = groups.filter(group => group.paper.studyResource).reduce((count, group) => count + group.questions.length, 0);
-    return {
-      id: `unit-${unit.unitNumber}`,
-      number: unit.unitNumber,
-      title: unit.name,
-      topics: unit.topics.join(' · '),
-      total,
-      breakdown: [
-        { label: 'model', value: model, tone: 'model' },
-        { label: 'past-paper', value: total - model - study, tone: 'past' },
-        { label: 'study resource', value: study, tone: 'model' },
-      ],
-      action: { label: `Open unit ${unit.unitNumber}`, href: unit.href, icon: 'arrow' },
-      secondary: total && chapterPractice ? { label: 'Start quiz', onClick: () => launchUnit(unit), icon: 'play' } : undefined,
-      emptyAction: { label: 'Learning outcomes', href: `${baseUrl}/syllabus#unit-${unit.unitNumber}`, icon: 'book' },
-    };
-  });
-
   const paperEntry = (paper: HsscPaperView): PaperEntry => ({
     id: paper.code,
-    badge: `${paper.year === null ? 'Model' : paper.year} · Paper ${paper.paper}`,
+    badge: `${paper.year === null ? paper.session : paper.year} · Paper ${paper.paper}`,
     meta: paper.questions.length ? `${paper.questions.length} MCQs` : 'Written',
     title: paper.title,
     description: paper.questions.length
-      ? readOnly ? 'Multiple-choice questions from Paper I.' : 'Multiple-choice section with reviewed answers and option-by-option feedback.'
+      ? paper.questions.every(question => question.sourceRegion.single_answer_review_required === true)
+        ? 'Read the printed questions. The answer key is pending verification.'
+        : paper.questions.some(question => question.sourceRegion.answer_origin === 'INDEPENDENTLY_WORKED')
+          ? 'Practice with worked answers. Questions without a valid choice are available for review.'
+          : paper.questions.every(question => question.sourceRegion.answer_origin === 'OFFICIAL_KEY_VERIFIED')
+            ? 'Practice with the official answer key.'
+            : readOnly ? 'Multiple-choice questions from Paper I.' : 'Multiple-choice section with reviewed answers and option-by-option feedback.'
       : 'Written script. Opens in the paper reader.',
     tone: paper.year === null ? 'model' : 'past',
     actions: [
-      ...(paper.questions.length && !readOnly ? [{ label: 'Take quiz', icon: 'play' as const, onClick: () => launchPaper(paper) }] : []),
+      ...(paper.questions.some(question => question.sourceRegion.single_answer_review_required !== true) && !readOnly ? [{ label: 'Take quiz', icon: 'play' as const, onClick: () => launchPaper(paper) }] : []),
       { label: 'Open paper', icon: 'paper' as const, href: paper.href },
     ],
   });
@@ -315,7 +328,7 @@ export default function HsscMcqsClient({
         correct,
         unscored: region.single_answer_review_required === true,
         correctOptions: region.score_accepted_options ? region.accepted_options : undefined,
-        revealInPreview: paper.studyResource,
+        revealInPreview: paper.studyResource || region.single_answer_review_required === true,
         solution: region.explanation || (correct ? `Answer key: ${correct}.` : 'A reviewed answer key is not available for this question.'),
         optionFeedback: region.option_feedback,
         diagram: typeof region.diagramUrl === 'string' ? region.diagramUrl : null,
@@ -328,10 +341,10 @@ export default function HsscMcqsClient({
               grade={classLevel}
               subject={subjectTitle}
               sources={[{ question, paper }, ...duplicates].map(entry => ({
-                label: entry.paper.studyResource ? entry.paper.title : `${entry.paper.year ?? 'Model'} · Paper ${entry.paper.paper}`,
+                label: entry.paper.studyResource ? entry.paper.title : `${entry.paper.year ?? entry.paper.session} · Paper ${entry.paper.paper}`,
                 qNum: entry.question.questionNumber,
                 code: entry.paper.code,
-                href: readOnly ? `${entry.paper.href}#question-${entry.question.questionNumber}` : undefined,
+                href: readOnly || subjectTitle === 'Mathematics' || subjectTitle === 'Biology' || /^CHM-XII?-/.test(entry.paper.code) ? `${entry.paper.href}#question-${entry.question.questionNumber}` : undefined,
               }))}
               hideSlo
               inline
@@ -352,7 +365,7 @@ export default function HsscMcqsClient({
         ),
       };
     });
-    const quizQuestions = groups.map(([entry]) => entry.question);
+    const quizQuestions = groups.map(([entry]) => entry.question).filter(question => question.sourceRegion.single_answer_review_required !== true);
     const title = `Unit ${chapterUnit.unitNumber}: ${chapterUnit.name} • Chapter-Wise MCQs`;
     const quizCode = chapterUnit.topicId && !search.trim() && (filter === 'all' || filter === 'diagram')
       ? `CURRICULUM:${chapterUnit.topicId}:${FILTER_TAG[filter]}`
@@ -370,7 +383,7 @@ export default function HsscMcqsClient({
           onFilter={setFilter}
           search={search}
           onSearch={setSearch}
-          readOnly={!chapterPractice}
+          readOnly={!chapterPractice || !quizQuestions.length}
           onTakeQuiz={() =>
             launch(title, quizCode, quizQuestions)
           }
@@ -406,7 +419,7 @@ export default function HsscMcqsClient({
                 onClick: () =>
                   launch(
                     `${subjectTitle} — complete question bank`,
-                    `${classCode}-ALL-${cognitiveQuestions.length}`,
+                    `${quizClassCode}-ALL-${cognitiveQuestions.length}`,
                     cognitiveQuestions
                   ),
               }
@@ -420,7 +433,7 @@ export default function HsscMcqsClient({
             descriptions={readOnly ? { chapter_wise: 'Model, annual and study-resource MCQs grouped by syllabus chapter.' } : undefined} />}
 
       {category === 'chapter_wise' && (
-        <HubSection title="Syllabus units" note={`${unitCount} units · ${data.totalQuestions} MCQs`}>
+        <HubSection title="Syllabus units" note={`${unitCount} units · ${chapterQuestionCount} MCQs`}>
           {unitEntries.length ? (
             <UnitBrowser units={unitEntries} />
           ) : (
@@ -478,7 +491,7 @@ export default function HsscMcqsClient({
                     const questions = cognitiveQuestions.filter(question => tierOf(question.difficulty) === tier.key);
                     launch(
                       `${tier.label} — ${subjectTitle} MCQs`,
-                      `${classCode}-COG-${tier.key.toUpperCase()}-${questions.length}`,
+                      `${quizClassCode}-COG-${tier.key.toUpperCase()}-${questions.length}`,
                       questions
                     );
                   },

@@ -6,23 +6,26 @@ import source2022 from '@/data/biology/hssc_xi_2022.json';
 import source2023 from '@/data/biology/hssc_xi_2023.json';
 import source2024 from '@/data/biology/hssc_xi_2024.json';
 import source2025 from '@/data/biology/hssc_xi_2025.json';
+import source2026 from '@/data/biology/hssc_xi_2026.json';
+import source2026Review from '@/data/biology/hssc_xi_2026_review.json';
 import { hsscBiologySyllabus } from '@/lib/hsscBiologySyllabus';
 import { hsscBiologyOptionFeedback } from '@/lib/hsscBiologyOptionFeedback';
 import type { PaperData, QuestionData } from '@/lib/paperDataService';
 
-export const biologyXiAnnualYears = [2025, 2024, 2023, 2022, 2021, 2019, 2018, 2017] as const;
+export const biologyXiAnnualYears = [2026, 2025, 2024, 2023, 2022, 2021, 2019, 2018, 2017] as const;
 type AnnualYear = typeof biologyXiAnnualYears[number];
 type AnnualMarkingNote = {
   page: number; originalSlo?: string; hints?: string; overall?: string; better: string; weaker: string;
   images: { better?: string; weaker?: string };
 };
 const sources: Record<AnnualYear, {
-  mcqs: (Omit<typeof source2025.mcqs[number], 'originalSlo'> & { originalSlo?: string; universal?: boolean })[];
+  mcqs: (Omit<typeof source2025.mcqs[number], 'originalSlo' | 'level'> & { originalSlo?: string; level?: string; universal?: boolean })[];
   written: typeof source2025.written;
   marking: Record<string, AnnualMarkingNote>;
-}> = { 2017: source2017, 2018: source2018, 2019: source2019, 2021: source2021, 2022: source2022, 2023: source2023, 2024: source2024, 2025: source2025 };
+}> = { 2017: source2017, 2018: source2018, 2019: source2019, 2021: source2021, 2022: source2022, 2023: source2023, 2024: source2024, 2025: source2025, 2026: source2026 };
 
 export const biologyXi2022VerificationReport = 'https://www.nursinghero.com/study-files/23430367';
+const review2026: Record<string, { accepted: string[]; reasons: string[] }> = source2026Review;
 const additionalPracticeChoices: Partial<Record<AnnualYear, Record<string, string>>> = {
   2018: { '18': 'B' },
   2019: { '23': 'B' },
@@ -46,6 +49,13 @@ export const biologyXi2021AnswerReview: Record<string, { answer: string; explana
 // 2025 syllabus outcomes or named Class XI practical activities (P followed by its number).
 // An empty entry means there is no verified direct match.
 const mcqMapping = {
+  2026: [
+    '20.5.2', '1.4.6', '1.7.2', '1.6.8', '1.6.4', '1.4.5', '3.3.2', '10.3.3', '3.3.2', '3.3.2',
+    '3.2.3', '3.4.1', '2.3.1', '2.4.3', '2.1.1', '4.6.2', '4.4.2', '4.2.7', '4.3.1', '5.9.3',
+    '5.2.5', '6.3.1', '6.4.1', '6.3.3', '7.1.6', '7.2.3', '7.2.2', '8.3.1', '8.3.2', '9.5.10',
+    '9.4.2', '10.3.2', '10.3.7', '10.3.4', '10.3.5', '10.2.3', '10.2.8', '13.2.5', '13.6.3', '13.2.4',
+    '13.6.3', '13.6.17', '13.6.4', '13.6.6', '11.1.4', '11.6.4', '12.2.8', '12.2.7', '14.2.2', '14.6.3',
+  ],
   2017: [
     '', '25.1.1', '1.4.6', '1.3.2', '2.3.1', '3.3.2', '3.3.2', '4.6.2', '4.2.2', '5.2.4',
     '5.9.2', '5.9.2', '6.4.1', '6.5.2', '6.3.1', '7.1.7', '7.2.2', '8.4.1', '8.4.2', '9.3.10',
@@ -103,6 +113,7 @@ const mcqMapping = {
   ],
 };
 const writtenMapping: Record<AnnualYear, Record<string, string>> = {
+  2026: Object.fromEntries(Object.entries(source2026.marking).map(([number, note]) => [number, note.originalSlo])),
   2017: {
     '3': '5.5.1 5.2.5', '4': '6.3.1 6.4.2', '5': '7.1.5',
     '10a': '1.7.3', '10b': '3.3.4', '11a': '9.3.8 9.3.9', '11b': '11.3.1 11.4.1',
@@ -184,7 +195,7 @@ function annualArchive(year: AnnualYear) {
   const root = `/materials/hssc/biology/biology-xi-${year}-`;
   const resources = [
     { label: 'Paper 1', href: `/past-papers/BIO-XI-${year}-P1`, year },
-    { label: 'Paper 1 keys', href: `/resources/biology-xi-${year}-key`, year },
+    ...(year === 2026 ? [] : [{ label: 'Paper 1 keys', href: `/resources/biology-xi-${year}-key`, year }]),
     ...(!combinesPractical ? [
       { label: 'Paper 2', href: `/past-papers/BIO-XI-${year}-P2`, year },
       { label: 'Paper 2 E-marking', href: `/resources/biology-xi-${year}-emarking`, year },
@@ -200,13 +211,15 @@ function annualArchive(year: AnnualYear) {
     fileUrl: root + (first ? 'paper-i.pdf' : 'paper-ii.pdf'),
     totalMarks: first ? source.mcqs.length : year <= 2018 ? 55 : year === 2019 ? 50 : 35,
     durationMinutes: year <= 2018 ? (first ? 40 : 140) : year === 2019 ? (first ? 50 : 130) : combinesPractical ? 130 : 90,
-    questionCount: first ? source.mcqs.length : 11,
+    questionCount: first ? source.mcqs.length : year === 2026 ? 9 : 11,
     markScalingNote: combinesPractical
       ? 'This paper has 50 Theory MCQs and 15 Alternate to Practical MCQs. AKU-EB equated the 50 Theory marks to 85 for its examination results.'
       : undefined,
     printedCode: `H${String(year).slice(2)}01-19111${part}0`,
-    markingGuideUrl: first ? undefined : resources[3].href,
-    rubricInstruction: first ? undefined : 'Answer all eleven questions. Attempt one alternative each from Questions 10 and 11.',
+    markingGuideUrl: first ? undefined : `/resources/biology-xi-${year}-emarking`,
+    rubricInstruction: first ? undefined : year === 2026
+      ? 'Answer Questions 1–7 and one alternative each from Questions 8 and 9.'
+      : 'Answer all eleven questions. Attempt one alternative each from Questions 10 and 11.',
     questions: first ? source.mcqs.map(q => {
       const magnesiumQuestion = year === 2023 && q.number === '13';
       const bryophyteQuestion = year === 2018 && q.number === '18';
@@ -214,14 +227,17 @@ function annualArchive(year: AnnualYear) {
       const extraChoice = answerReview?.answer ?? additionalPracticeChoices[year]?.[q.number];
       const accepted = q.universal ? Object.keys(q.choices) : [...new Set(extraChoice ? [...q.answer, extraChoice] : q.answer)];
       const practical = combinesPractical && Number(q.number) > 50;
-      const feedback = hsscBiologyOptionFeedback(String(year), q.number);
+      const feedback = year === 2026
+        ? review2026[q.number].reasons.map((reason, index) => ({ key: 'ABCD'[index], reason }))
+        : hsscBiologyOptionFeedback(String(year), q.number);
       return {
       id: `${code}-q${q.number}`, questionNumber: q.number, questionText: q.stem,
       questionType: 'MULTIPLE_CHOICE', marks: q.marks, difficulty: q.level,
       diagramBased: q.stem.includes('![') || Object.values(q.choices).some(choice => choice.startsWith('![')),
       sourceRegion: {
-        ...syllabusMetadata(year, q.number, false), choices: q.choices, quiz_stem: q.quizStem,
-        correct_answer: answerReview?.answer ?? q.answer[0], official_answer: q.answer.join(', '),
+        ...syllabusMetadata(year, q.number, false), choices: q.choices, quiz_stem: q.quizStem ? q.stem : undefined,
+        correct_answer: answerReview?.answer ?? q.answer[0],
+        official_answer: year === 2026 ? undefined : q.answer.join(', '),
         accepted_options: accepted.length > 1 ? accepted : undefined, score_accepted_options: accepted.length > 1 ? true : undefined,
         explanation: q.universal
           ? 'The verification report lists C and marks this question as a universal key. Any selected option earns the mark. The calculated Rf is 4.0 ÷ 12.0 ≈ 0.33.'
@@ -231,12 +247,15 @@ function annualArchive(year: AnnualYear) {
           ? 'The AKU-EB key lists D (hornworts). RiseLearner also accepts B (mosses) because moss and hornwort sporophytes can share the listed features. A persistent basal meristem would distinguish hornworts.'
           : extraChoice && feedback
           ? `AKU-EB lists ${q.answer.join(' or ')}. RiseLearner also accepts ${extraChoice}. ${feedback.find(option => option.key === extraChoice)?.reason ?? ''}`.trim()
+          : year === 2026 ? feedback?.filter(option => q.answer.includes(option.key)).map(option => option.reason).join(' ')
           : q.answer.length > 1 ? `The official AKU-EB answer key awards credit for either ${q.answer.join(' or ')}.`
           : feedback?.find(option => option.key === q.answer[0])?.reason),
         option_feedback: feedback,
-        answer_origin: 'OFFICIAL_KEY_VERIFIED', slo: q.originalSlo, original_cognitive_level: q.level,
-        original_reference_source: practical && year === 2022 ? biologyXi2022VerificationReport : root + 'key.pdf',
-        original_reference_verified: true,
+        answer_origin: year === 2026 ? 'INDEPENDENTLY_WORKED' : 'OFFICIAL_KEY_VERIFIED',
+        slo: q.originalSlo, original_cognitive_level: q.level, pageNumber: q.page,
+        original_reference_source: year === 2026 ? undefined
+          : practical && year === 2022 ? biologyXi2022VerificationReport : root + 'key.pdf',
+        original_reference_verified: year !== 2026,
         ...(combinesPractical ? { assessmentSection: practical ? 'Alternate to Practical' : 'Theory' } : {}),
       },
       };
@@ -248,7 +267,7 @@ function annualArchive(year: AnnualYear) {
         questionType: alternative ? 'EXTENDED_RESPONSE' : 'CONSTRUCTED_RESPONSE',
         marks: q.marks, diagramBased: q.stem.includes('!['),
         sourceRegion: {
-          ...syllabusMetadata(year, q.number, true), slo: note.originalSlo, choice_instruction: alternative,
+          ...syllabusMetadata(year, q.number, true), slo: note.originalSlo, choice_instruction: alternative, pageNumber: q.page,
           group_question_number: alternative === 'EITHER' ? Number.parseInt(q.number, 10) : undefined,
           emarkingExamples: [{
             part: q.number, solution: note.hints ?? '', better: note.images.better, weaker: note.images.weaker,

@@ -1,0 +1,256 @@
+[
+  {
+    "number": "1",
+    "answer": "A",
+    "explanation": "Expanding gives $m^2-n^2+2mni$, so the imaginary part is $2mn$."
+  },
+  {
+    "number": "2",
+    "answer": "D",
+    "explanation": "The modulus is the square root of the sum of the squares of the real and imaginary parts."
+  },
+  {
+    "number": "3",
+    "answer": "A",
+    "explanation": "Both A and B multiply to $v^2+16t^2$. Their linear factors differ only by multiplication by nonzero complex constants.",
+    "accepted": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "number": "4",
+    "answer": "A",
+    "explanation": "Since $i^2=-1$, the number is $-x+i$. Its conjugate is $-x-i$."
+  },
+  {
+    "number": "5",
+    "answer": "D",
+    "explanation": "$6i^2=-6$, and its square is the real number $36$."
+  },
+  {
+    "number": "6",
+    "answer": "C",
+    "explanation": "It has three rows and three columns, and every entry is zero. It is both square and null."
+  },
+  {
+    "number": "7",
+    "answer": "D",
+    "explanation": "For a diagonal matrix, the determinant is the product of its diagonal entries, $1\\cdot2\\cdot3=6$."
+  },
+  {
+    "number": "8",
+    "answer": "C",
+    "explanation": "Each row of B is half the corresponding row of A. Thus $\\det B=(1/2)^3(4y)=y/2$."
+  },
+  {
+    "number": "9",
+    "answer": "C",
+    "explanation": "Deleting row 2 and column 2 leaves $\\begin{pmatrix}2&3\\\\1&7\\end{pmatrix}$, whose determinant is $14-3=11$."
+  },
+  {
+    "number": "10",
+    "answer": "C",
+    "explanation": "A is $2\\times2$ and B is $1\\times2$. The inner dimensions match for $A^2$ and $BA$."
+  },
+  {
+    "number": "11",
+    "answer": "A",
+    "explanation": "The first row is twice the third. A determinant with proportional rows is zero."
+  },
+  {
+    "number": "12",
+    "answer": "B",
+    "explanation": "The common difference satisfies $T_9-T_3=6d=-80$, hence $d=-20/3$."
+  },
+  {
+    "number": "13",
+    "answer": "D",
+    "explanation": "For $x\\geq0$, $(\\sqrt{4x}+\\sqrt{x})/2=3\\sqrt{x}/2$."
+  },
+  {
+    "number": "14",
+    "answer": "D",
+    "explanation": "Using $20=8/(1-r)$ gives $1-r=2/5$ and $r=3/5$."
+  },
+  {
+    "number": "15",
+    "answer": "D",
+    "explanation": "$2ab/(a+b)=2$ gives $ab=a+b$, or equivalently $2a+2b=2ab$."
+  },
+  {
+    "number": "16",
+    "answer": "C",
+    "explanation": "The ratio satisfies $r^2=48/6=8$. The third inserted mean is $48r=\\pm96\\sqrt2$."
+  },
+  {
+    "number": "17",
+    "answer": "D",
+    "explanation": "The first term is 16 and the common ratio is $1/2$. The eighth term is $16(1/2)^7=1/8$."
+  },
+  {
+    "number": "18",
+    "answer": "B",
+    "explanation": "Subtracting the first four terms leaves $5+6+7+8+9=35$."
+  },
+  {
+    "number": "19",
+    "answer": "A",
+    "explanation": "The first sum is $7\\cdot8\\cdot15/6=140$ and the second is $1+2=3$."
+  },
+  {
+    "number": "20",
+    "answer": "B",
+    "explanation": "The sum is $202\\cdot203/2=20{,}503$."
+  },
+  {
+    "number": "21",
+    "answer": "D",
+    "explanation": "Choose the two engineers and three doctors independently. $\\binom{10}{2}\\binom{15}{3}=45\\cdot455=20{,}475$."
+  },
+  {
+    "number": "22",
+    "answer": "B",
+    "explanation": "Fix one item to eliminate rotations and arrange the other $n+1$ items in $(n+1)!$ ways."
+  },
+  {
+    "number": "23",
+    "answer": "C",
+    "explanation": "The missing factors are $8\\cdot4\\cdot3\\cdot2\\cdot1=192$."
+  },
+  {
+    "number": "24",
+    "answer": "C",
+    "explanation": "Mango has no ice branches. Orange and apple each branch into with ice and without ice."
+  },
+  {
+    "number": "25",
+    "answer": "C",
+    "explanation": "Order matters, so the count is $9\\cdot8\\cdot7\\cdot6=3{,}024$."
+  },
+  {
+    "number": "26",
+    "answer": "B",
+    "explanation": "The power of $y$ in the term indexed by $r$ is $(3-r)-2r=3-3r$. Set it to zero to get $r=1$."
+  },
+  {
+    "number": "27",
+    "answer": "D",
+    "explanation": "The term indexed by $r$ is $\\binom7r(3x)^{7-r}(-2y)^r$."
+  },
+  {
+    "number": "28",
+    "answer": "A",
+    "explanation": "First prove the statement for the initial value of the index."
+  },
+  {
+    "number": "29",
+    "answer": "B",
+    "explanation": "The first-order binomial approximation is $(1-0.02)^{1/3}\\approx1-0.02/3=0.9933\\ldots$, which rounds to 0.993."
+  },
+  {
+    "number": "30",
+    "answer": "C",
+    "explanation": "The coefficient of the third term is $\\binom62(-2)^2=15\\cdot4=60$."
+  },
+  {
+    "number": "31",
+    "answer": "A",
+    "explanation": "Sum-to-product gives $2\\cos30^\\circ\\cos10^\\circ=\\sqrt3\\cos10^\\circ$."
+  },
+  {
+    "number": "32",
+    "answer": "D",
+    "explanation": "Using sine subtraction with $\\sin(3\\pi/2)=-1$ and $\\cos(3\\pi/2)=0$ gives $-\\cos\\theta$."
+  },
+  {
+    "number": "33",
+    "answer": "B",
+    "explanation": "Product-to-sum gives $(\\cos(45^\\circ-15^\\circ)+\\cos(45^\\circ+15^\\circ))/2$."
+  },
+  {
+    "number": "34",
+    "answer": "A",
+    "explanation": "Of the listed expressions, $x=2\\theta$ satisfies this as an identity. In general, $x=k\\pi\\pm2\\theta$ for integer $k$."
+  },
+  {
+    "number": "35",
+    "answer": "D",
+    "explanation": "Cosine subtraction in product form gives $-2\\sin(4\\theta)\\sin(\\theta)$."
+  },
+  {
+    "number": "36",
+    "answer": "B",
+    "explanation": "The tangent function takes every real value on its principal interval."
+  },
+  {
+    "number": "37",
+    "answer": "A",
+    "explanation": "By definition, an odd function satisfies $f(-\\theta)=-f(\\theta)$."
+  },
+  {
+    "number": "38",
+    "answer": "C",
+    "explanation": "Amplitude is the absolute value of the sine coefficient, $|-6/3|=2$."
+  },
+  {
+    "number": "39",
+    "answer": "B",
+    "explanation": "The minimum occurs when $\\cos(2\\theta)=1$, so $y=5-5=0$."
+  },
+  {
+    "number": "40",
+    "answer": "B",
+    "explanation": "Sine is odd. Therefore $\\sin(-\\theta)=-\\sin(\\theta)=-1/2$."
+  },
+  {
+    "number": "41",
+    "answer": "B",
+    "explanation": "As an identity in $x$, $\\sin(x+2\\pi)=\\sin x$, so the coefficient of $x$ is 1."
+  },
+  {
+    "number": "42",
+    "answer": "D",
+    "explanation": "$\\cos x=1/\\sqrt2$ at $\\pi/4$ and $7\\pi/4$ in one cycle. Each repeats every $2\\pi$."
+  },
+  {
+    "number": "43",
+    "answer": "D",
+    "explanation": "The reference angle is $30^\\circ$. Tangent is negative in quadrants II and IV, giving $150^\\circ$ and $330^\\circ$."
+  },
+  {
+    "number": "44",
+    "answer": "B",
+    "explanation": "The input of arccosine must be in the range of cosine, $[-1,1]$."
+  },
+  {
+    "number": "45",
+    "answer": null,
+    "explanation": "No real value satisfies the printed equation with principal inverse tangent. The left side is $3\\pi/4$, while $\\arctan x$ lies strictly between $-\\pi/2$ and $\\pi/2$. Taking tangent gives $-1$, but $\\arctan(-1)=-\\pi/4$."
+  },
+  {
+    "number": "46",
+    "answer": "A",
+    "explanation": "The three cross products give $\\mathbf{k}$, $\\mathbf{i}$, and $\\mathbf{j}$ respectively."
+  },
+  {
+    "number": "47",
+    "answer": "A",
+    "explanation": "The determinant of the rows $(1,2,0)$, $(1,-1,0)$, and $(1,0,1)$ is $-1-2=-3$."
+  },
+  {
+    "number": "48",
+    "answer": "C",
+    "explanation": "Set the dot product $6-6x$ equal to zero to obtain $x=1$."
+  },
+  {
+    "number": "49",
+    "answer": "B",
+    "explanation": "The only nonzero component product is the $\\mathbf{k}$ component, $3(-1)=-3$."
+  },
+  {
+    "number": "50",
+    "answer": "C",
+    "explanation": "Divide the $y$-component $-1$ by the length $\\sqrt{1+1+4}=\\sqrt6$."
+  }
+]

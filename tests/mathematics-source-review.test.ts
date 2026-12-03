@@ -23,11 +23,16 @@ describe('Source-checked Maths corrections', () => {
     const range = (xs: number[]) => Math.max(...xs) - Math.min(...xs);
     expect([3, 4].map(x => range([x, 9, 10, 11, 3 * x]))).toEqual([8, 8]);
   });
-  it('prepares exactly one reviewed answer for every eligible Maths MCQ', () => {
+  it('prepares the reviewed answers for every eligible Maths MCQ', () => {
     for (const summary of getAllStandardPapers().filter(p => p.paperCode.startsWith('MTH-') && p.paperCode.endsWith('-P1'))) {
       const paper = getFallbackPaper(summary.paperCode)!;
       for (const q of gradablePracticeQuestions(paper.paperCode, paper.questions)) {
-        expect(sourcePracticeQuestion(q).options.filter(o => o.isCorrect)).toHaveLength(1);
+        const choices = paperChoices(q.sourceRegion.choices);
+        const primary = paperAnswer(q.sourceRegion, choices);
+        expect(primary, q.id).toBeTruthy();
+        const alternates = q.sourceRegion.score_accepted_options ? q.sourceRegion.accepted_options ?? [] : [];
+        const expected = [...new Set([primary, ...alternates])].sort();
+        expect(sourcePracticeQuestion(q).options.filter(o => o.isCorrect).map(o => o.id).sort(), q.id).toEqual(expected);
       }
     }
   });

@@ -49,8 +49,21 @@ export async function searchEducationalContent(
   const q = query.trim();
   if (!q) return [];
 
+  const normBoard = filters.boardId?.trim().toLowerCase();
+  const normSubject = filters.subject?.trim().toLowerCase();
+  const matchesFilters = (candidate: { boardId?: string; classLevel?: number; subject?: string }) => {
+    if (normBoard && (candidate.boardId || '').toLowerCase() !== normBoard) return false;
+    if (filters.classLevel && candidate.classLevel !== filters.classLevel) return false;
+    if (normSubject) {
+      const subj = (candidate.subject || '').toLowerCase();
+      if (!subj || (subj !== normSubject && !subj.includes(normSubject))) return false;
+    }
+    return true;
+  };
+
   const results = new Map<string, SearchResultItem>();
   const addResult = (item: SearchResultItem) => {
+    if (!matchesFilters(item)) return;
     const existing = results.get(item.id);
     if (!existing || (item.score || 0) > (existing.score || 0)) {
       results.set(item.id, item);
@@ -108,17 +121,19 @@ export async function searchEducationalContent(
       `);
       for (const row of semanticSlos) {
         if (filters.classLevel && row.level !== filters.classLevel) continue;
+        const boardSlug = row.boardCode.toLowerCase();
+        const subjectSlug = row.subjectName.toLowerCase().replace(/\s+/g, '-');
         const roman = ({ 9: 'IX', 10: 'X', 11: 'XI', 12: 'XII' } as Record<number, string>)[row.level] || String(row.level);
         addResult({
           id: `slo-${row.level}-${row.code || row.id}`,
           type: 'SLO',
           title: `SLO ${row.code || ''} · ${row.topicName}`.trim(),
           description: row.description,
-          boardId: row.boardCode.toLowerCase(),
+          boardId: boardSlug,
           classLevel: row.level,
           subject: row.subjectName,
           badge: `Semantic Match (${Math.round(row.similarity * 100)}%)`,
-          url: `/akueb/${roman}/${row.subjectName.toLowerCase()}/syllabus${row.code ? '#slo-' + encodeURIComponent(row.code) : ''}`,
+          url: `/${encodeURIComponent(boardSlug)}/${roman}/${encodeURIComponent(subjectSlug)}/syllabus${row.code ? '#slo-' + encodeURIComponent(row.code) : ''}`,
           score: row.similarity,
         });
       }

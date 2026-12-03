@@ -44,10 +44,11 @@ async def upload_past_paper(file: UploadFile = File(...), boardId: str = Form(..
     owner = owner_id()
     key = await store(file)
     board = prisma.board.find_unique(where={"id": boardId})
+    academic_class = prisma.academicclass.find_unique(where={"id": classId})
     subject = prisma.subject.find_unique(where={"id": subjectId})
-    if not board or not subject or subject.classId != classId:
+    if not board or not academic_class or not subject or subject.classId != classId:
         raise HTTPException(400, "Invalid academic hierarchy")
-    job = prisma.durablejob.create(data={"ownerId": owner, "kind": "INGESTION", "payload": Json({"resourceType": "past_paper", "storageKey": key, "meta": {"subject": subject.name, "classLevel": classId, "board": board.shortCode, "examYear": str(examYear)}})})
+    job = prisma.durablejob.create(data={"ownerId": owner, "kind": "INGESTION", "payload": Json({"resourceType": "past_paper", "storageKey": key, "meta": {"subject": subject.name, "classLevel": str(academic_class.level), "board": board.shortCode, "examYear": str(examYear)}})})
     return {"jobId": job.id, "status": job.status}
 
 @router.get("/")

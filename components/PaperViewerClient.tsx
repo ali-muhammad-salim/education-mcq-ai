@@ -1,6 +1,5 @@
 'use client';
 
-import { paperCropUrl } from '@/lib/paperCropUrl';
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import {
@@ -9,7 +8,8 @@ import {
   ShieldCheck, AlertTriangle, Lightbulb, CheckSquare, Edit3, ArrowLeft
 } from 'lucide-react';
 import MathText from '@/components/MathText';
-import StructuredContent from '@/components/StructuredContent';
+import StructuredContent, { QuestionOptionContent } from '@/components/StructuredContent';
+import QuestionDiagram from '@/components/QuestionDiagram';
 import { resolveQuestionDiagram } from '@/lib/diagramResolver';
 import DownloadCountdownModal from '@/components/DownloadCountdownModal';
 import TakeQuizModal from '@/components/TakeQuizModal';
@@ -50,7 +50,7 @@ interface Paper {
   id: string;
   title: string;
   paperCode?: string;
-  examYear: number;
+  examYear?: number;
   examSession?: string | null;
   fileUrl?: string;
   subjectId?: string;
@@ -447,7 +447,7 @@ export default function PaperViewerClient({ paper, questions: sourceQuestions, b
               marginBottom: '1.5rem',
             }}>
               <span style={{ fontSize: '0.88rem', fontWeight: 700, color: '#334155' }}>
-                📄 {paper.paperCode?.startsWith('CS-') ? 'Digital study version of Paper II — compare with the original document' : 'Exact Digital Copy of Official Paper II Question Booklet (Unanswered Exam Format • 2025 Syllabus Mapped)'}
+                📄 {paper.paperCode?.startsWith('CS-') || /^CHM-XII?-/.test(paper.paperCode || '') || /^MTH-XII?-MODEL-/.test(paper.paperCode || '') ? 'Digital study version of Paper II. The original PDF includes the full exam booklet.' : 'Exact Digital Copy of Official Paper II Question Booklet (Unanswered Exam Format • 2025 Syllabus Mapped)'}
               </span>
               {(paper.markingGuideUrl || hsscAnnual || /^MTH-(?:IX|X)-(?:201[789]|202[345])-P2$/.test(paper.paperCode || '') || (!seniorBiology2026 && !paper.paperCode?.includes('-P2')) || paper.paperCode?.includes('2024') || paper.paperCode?.includes('2025')) && !(paper.paperCode?.startsWith('CHM-') && (paper.examYear === 2021 || paper.examYear === 2022)) ? (
                 <Link
@@ -498,7 +498,7 @@ export default function PaperViewerClient({ paper, questions: sourceQuestions, b
                 {gradeLabel}
               </div>
               <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#111827', marginBottom: '0.4rem' }}>
-                {paper.examSession?.toUpperCase().includes('MODEL') ? (isHssc ? `MODEL EXAMINATIONS ${paper.examYear} AND ONWARDS` : 'MODEL EXAMINATIONS') : `ANNUAL EXAMINATIONS (THEORY) ${paper.examYear}`}
+                {paper.examSession?.toUpperCase().includes('MODEL') ? (isHssc && paper.examYear ? `MODEL EXAMINATIONS ${paper.examYear} AND ONWARDS` : 'MODEL EXAMINATIONS') : `ANNUAL EXAMINATIONS (THEORY) ${paper.examYear}`}
               </div>
               <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#111827', marginBottom: '0.4rem' }}>
                 {paperName}
@@ -593,7 +593,7 @@ export default function PaperViewerClient({ paper, questions: sourceQuestions, b
               fontFamily: 'system-ui, sans-serif',
               fontWeight: 600
             }}>
-              <span>{paperName} &bull; {gradeLabel} ({paper.examYear})</span>
+              <span>{paperName} &bull; {gradeLabel}{paper.examYear ? ` (${paper.examYear})` : ''}</span>
               {questionCount > 0 && <span>
                 {showCorrectAnswers
                   ? paper.answerKeyLabel ?? '⭐ Quick Study Mode: Questions, SLO Mappings & Answer Key'
@@ -639,15 +639,17 @@ export default function PaperViewerClient({ paper, questions: sourceQuestions, b
                 const correctOptionText = choices[correctKey] || '';
                 const sourceAcceptedOptions: string[] = meta.accepted_options || [];
                 const hasBoardAlternates = typeof meta.official_answer === 'string' && meta.official_answer.includes(',');
-                const optionLabel = hasBoardAlternates ? 'Board accepted' : 'Valid option';
+                const independentlyWorked = meta.answer_origin === 'INDEPENDENTLY_WORKED';
+                const optionLabel = hasBoardAlternates ? 'Board accepted' : independentlyWorked ? 'Independently accepted option' : 'Valid option';
                 const answerSummary = scoringAnswers.length === 4 && Object.keys(choices).length === 4
                   ? 'Any option earns practice credit'
                   : sourceAcceptedOptions.length > 0
                   ? `${optionLabel}${!hasBoardAlternates && sourceAcceptedOptions.length > 1 ? 's' : ''}: ${sourceAcceptedOptions.join(', ')}`
-                  : correctKey ? `${meta.answer_origin === 'PROJECT_SOLVED' ? 'Worked answer' : 'Correct Option'}: ${correctKey}`
+                  : correctKey ? `${independentlyWorked || meta.answer_origin === 'PROJECT_SOLVED' ? 'Independently worked answer' : 'Correct Option'}: ${correctKey}`
                     : meta.single_answer_review_required ? 'Excluded from single-answer scoring'
                       : meta.answer_status === 'KEY_CONFLICT' ? 'No unique valid answer' : 'Review pending';
-                const answerLabel = meta.answer_origin === 'PROJECT_SOLVED' ? 'Project-solved answer' : 'Answer key';
+                const answerLabel = independentlyWorked ? 'Independently worked answer'
+                  : meta.answer_origin === 'PROJECT_SOLVED' ? 'Project-solved answer' : 'Answer key';
                 const betterResponse = meta.better_response || meta.model_answer || (
                   isPaper2
                     ? meta.explanation || 'A reviewed model response is not available for this item.'
@@ -792,13 +794,10 @@ export default function PaperViewerClient({ paper, questions: sourceQuestions, b
                       const secondDiagram = hsscPhysics && isPaper2 ? meta.secondDiagramUrl : undefined;
                       return (secondDiagram ? [diagramSrc, secondDiagram] : [diagramSrc]).map((src, index) => (
                         <div key={src} data-question-block style={{ textAlign: 'center', margin: '1.25rem 0', marginLeft: '2.5rem' }}>
-                          <a className="question-figure-link" href={paperCropUrl(src)} target="_blank" rel="noreferrer" aria-label="Open full-size diagram">
-                            <img
-                              src={paperCropUrl(src)}
-                              alt={`Diagram for Question ${qNum}${secondDiagram ? (index === 0 ? 'a' : 'b') : ''}`}
-                              loading="lazy"
-                            />
-                          </a>
+                          <QuestionDiagram
+                            src={src}
+                            alt={`Diagram for Question ${qNum}${secondDiagram ? (index === 0 ? 'a' : 'b') : ''}`}
+                          />
                         </div>
                       ));
                     })()}
@@ -818,9 +817,8 @@ export default function PaperViewerClient({ paper, questions: sourceQuestions, b
                               const isSelected = selectedOpt === optKey;
                               const isRight = isChecked && scoringAnswers.includes(optKey);
                               const isWrong = isChecked && isSelected && !isRight;
-                              return (
+                              return <QuestionOptionContent key={optKey} text={optText} letter={optKey}>{label => (
                                 <button
-                                  key={optKey}
                                   type="button"
                                   disabled={isChecked}
                                   aria-disabled={isChecked}
@@ -834,11 +832,11 @@ export default function PaperViewerClient({ paper, questions: sourceQuestions, b
                                   ].filter(Boolean).join(' ')}
                                 >
                                   <strong className={practice.key}>{optKey}.</strong>
-                                  <div className={practice.text}><StructuredContent text={optText} /></div>
+                                  <div className={practice.text}>{label}</div>
                                   {isRight && <CheckCircle2 size={16} color="#16a34a" className={practice.mark} aria-hidden="true" />}
                                   {isWrong && <XCircle size={16} color="#dc2626" className={practice.mark} aria-hidden="true" />}
                                 </button>
-                              );
+                              )}</QuestionOptionContent>;
                             })}
                           </div>
                         ) : (

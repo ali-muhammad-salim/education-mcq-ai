@@ -1,3 +1,4 @@
+import { hsscChemistryChapterTheory } from '@/lib/hsscChemistryPapers';
 import React from 'react';
 import { notFound } from 'next/navigation';
 import Breadcrumbs from '@/components/Breadcrumbs';
@@ -7,6 +8,7 @@ import ContentUnavailable from '@/components/ContentUnavailable';
 import ChapterTheoryPracticeClient, { type TheorySectionMode } from '@/components/ChapterTheoryPracticeClient';
 import { physicsChapterBank } from '@/lib/physicsChapterBank';
 import { sscComputerScienceTheory } from '@/lib/sscComputerScienceTheory';
+import { hsscMathematicsChapterTheory } from '@/lib/hsscMathematicsAnnual';
 import { hsscBiologyChapterTheory } from '@/lib/hsscBiologyChapterQuestions';
 import { mappedChapterGroups, mappedTheoryUnits } from '@/services/materials/practice';
 
@@ -36,7 +38,9 @@ export default async function SubjectTheoryPage({ params, mode }: PageProps) {
   const baseUrl = `/${board.id}/${classRoman}/${meta.slug}`;
 
   const seniorBiology = mode === 'notes' ? null : hsscBiologyChapterTheory(boardId, classDef.level, meta.slug);
-  const isSupportedSubject = seniorBiology || (
+  const seniorChemistry = mode === 'notes' ? null : hsscChemistryChapterTheory(boardId, classDef.level, meta.slug);
+  const seniorMathematics = mode === 'crqs' || mode === 'numericals' ? hsscMathematicsChapterTheory(boardId, classDef.level, meta.slug) : null;
+  const isSupportedSubject = seniorBiology || seniorMathematics || seniorChemistry || (
     board.id === 'akueb' &&
     (['IX', 'X'].includes(classRoman) || (meta.slug === 'computer-science' && ['XI', 'XII'].includes(classRoman) && mode !== 'notes')) &&
     (['physics', 'computer-science'].includes(meta.slug) || (['mathematics', 'chemistry', 'biology'].includes(meta.slug) && mode !== 'notes')));
@@ -46,12 +50,12 @@ export default async function SubjectTheoryPage({ params, mode }: PageProps) {
   }
 
   const [units, mathematicsGroups] = await Promise.all([
-    seniorBiology ?? (['mathematics', 'chemistry', 'biology'].includes(meta.slug) || (meta.slug === 'computer-science' && ['XI', 'XII'].includes(classRoman))
+    seniorBiology ?? seniorMathematics ?? seniorChemistry ?? (['mathematics', 'chemistry', 'biology'].includes(meta.slug) || (meta.slug === 'computer-science' && ['XI', 'XII'].includes(classRoman))
       ? mappedTheoryUnits(board.shortCode, classDef.level, meta.title)
       : meta.slug === 'computer-science'
         ? sscComputerScienceTheory(classRoman === 'IX' ? 9 : 10)
         : (physicsChapterBank as any)[classRoman === 'IX' ? '9' : '10'] || []),
-    meta.slug === 'mathematics' ? mappedChapterGroups(board.shortCode, classDef.level, meta.title) : undefined,
+    meta.slug === 'mathematics' && !seniorMathematics ? mappedChapterGroups(board.shortCode, classDef.level, meta.title) : undefined,
   ]);
 
   return (

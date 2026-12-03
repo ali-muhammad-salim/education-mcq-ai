@@ -16,7 +16,7 @@ export async function POST(req: NextRequest, context: { params: Promise<{ id: st
       await tx.$queryRaw`SELECT "id" FROM "QuizAttempt" WHERE "id" = ${input.attemptId} FOR UPDATE`;
       const attempt = await tx.quizAttempt.findUnique({ where: { id: input.attemptId } });
       if (!attempt || attempt.studentId !== user.id || attempt.quizId !== quiz.id || attempt.status !== 'IN_PROGRESS') throw new ApiError(403, 'FORBIDDEN', 'Attempt not active or unauthorized.');
-      if (await tx.assessmentEvent.findUnique({ where: { id: input.eventId } })) return;
+      if (await tx.assessmentEvent.findUnique({ where: { id: input.eventId } })) return attempt.tabSwitchCount;
       await tx.assessmentEvent.create({ data: { id: input.eventId, attemptId: attempt.id, eventType: input.eventType } });
       if (input.eventType === 'TAB_HIDDEN' && quiz.settings?.tabMonitoringEnabled) { const updated = await tx.quizAttempt.update({ where: { id: attempt.id }, data: { tabSwitchCount: { increment: 1 } } }); return updated.tabSwitchCount; }
       return attempt.tabSwitchCount;

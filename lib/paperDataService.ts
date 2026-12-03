@@ -1,3 +1,4 @@
+import { hsscChemistryPapers } from '@/lib/hsscChemistryPapers';
 import { hsscComputerScience2019Papers } from '@/lib/hsscComputerScience2019';
 import { hsscComputerScience2021Papers } from '@/lib/hsscComputerScience2021';
 import { hsscComputerScience2022Papers } from '@/lib/hsscComputerScience2022';
@@ -88,6 +89,7 @@ import { hsscComputerScience2024Papers } from '@/lib/hsscComputerScience2024';
 import { hsscComputerSciencePapers } from '@/lib/hsscComputerSciencePapers';
 import { hsscPhysicsPapers } from '@/lib/hsscPhysicsResources';
 import { hsscXiAnnualPapers } from '@/lib/hsscXiAnnualPhysics';
+import { hsscMathematicsPapers } from '@/lib/hsscMathematicsAnnual';
 import { biologyXiAnnualPapers } from '@/lib/hsscXiAnnualBiology';
 import { hsscBiology2026Papers } from '@/lib/hsscBiology2026';
 import { physicsIx2026Papers } from '@/lib/physicsIx2026Papers';
@@ -871,6 +873,10 @@ function computeFallbackPaper(code: string): PaperData | null {
     const key = classX2026DuplicateKey(code, question.questionNumber);
     return key ? { ...question, sourceRegion: { ...question.sourceRegion, reviewed_duplicate_key: key } } : question;
   }) };
+  const seniorChemistry = hsscChemistryPapers.find(paper => paper.paperCode === code);
+  if (seniorChemistry) return seniorChemistry;
+  const annualMathematics = hsscMathematicsPapers.find(paper => paper.paperCode === code);
+  if (annualMathematics) return annualMathematics;
   const annualBiology = hsscBiology2026Papers.find(paper => paper.paperCode === code)
     ?? biologyXiAnnualPapers.find(paper => paper.paperCode === code);
   if (annualBiology) return annualBiology;
@@ -3380,7 +3386,7 @@ export function getAllStandardPapers(): Array<{
       fileUrl: paper.fileUrl!, academicClass: paper.academicClass,
       subject: { name: paper.subject.name }, _count: { questions: paper.questionCount! },
     })),
-    ...[...chemistryIx2026Papers, ...chemistryX2026Papers, chemistryX2019PaperII, chemistryX2018PaperII, chemistryX2017PaperII, ...combinedChemistryXArchives.map(archive => archive.paper), ...physicsX2026Papers, ...physicsX2024Papers, ...physicsX2023Papers, physicsX2022Paper, physicsX2021Paper, ...physicsX2019Papers, ...physicsX2018Papers, ...physicsX2017Papers, ...physicsIx2026Papers, ...physicsIx2023Papers, physicsIx2022Paper, physicsIx2021Paper, ...physicsIx2019Papers, ...physicsIx2018Papers, ...physicsIx2017Papers, ...allBiologyPapers, ...hsscBiology2026Papers, ...biologyXiAnnualPapers, ...reviewedMathematicsPapers, ...hsscPhysicsPapers, ...hsscComputerSciencePapers, ...hsscComputerScience2024Papers, ...hsscComputerScience2023Papers, ...hsscComputerScience2022Papers, ...hsscComputerScience2021Papers, ...hsscComputerScience2019Papers, ...hsscXiAnnualPapers].map(paper => ({
+    ...[...chemistryIx2026Papers, ...chemistryX2026Papers, chemistryX2019PaperII, chemistryX2018PaperII, chemistryX2017PaperII, ...combinedChemistryXArchives.map(archive => archive.paper), ...physicsX2026Papers, ...physicsX2024Papers, ...physicsX2023Papers, physicsX2022Paper, physicsX2021Paper, ...physicsX2019Papers, ...physicsX2018Papers, ...physicsX2017Papers, ...physicsIx2026Papers, ...physicsIx2023Papers, physicsIx2022Paper, physicsIx2021Paper, ...physicsIx2019Papers, ...physicsIx2018Papers, ...physicsIx2017Papers, ...allBiologyPapers, ...hsscBiology2026Papers, ...biologyXiAnnualPapers.filter(paper => paper.examYear !== 2026), ...hsscMathematicsPapers, ...hsscChemistryPapers, ...reviewedMathematicsPapers, ...hsscPhysicsPapers, ...hsscComputerSciencePapers, ...hsscComputerScience2024Papers, ...hsscComputerScience2023Papers, ...hsscComputerScience2022Papers, ...hsscComputerScience2021Papers, ...hsscComputerScience2019Papers, ...hsscXiAnnualPapers].map(paper => ({
       id: paper.id, paperCode: paper.paperCode, title: paper.title,
       examSession: paper.examSession!, examYear: paper.examYear,
       fileUrl: paper.fileUrl!, academicClass: paper.academicClass,

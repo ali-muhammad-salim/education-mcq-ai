@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '../../../lib/prisma';
+import { apiError } from '@/lib/api';
 
 export const dynamic = 'force-dynamic';
 
@@ -105,8 +106,7 @@ export async function GET(request: Request) {
       success: true,
       subjects: filteredSubjects,
     });
-  } catch (error: any) {
-    console.error('Error fetching curriculum:', error);
-    return NextResponse.json({ error: error.message || 'Error fetching curriculum' }, { status: 500 });
+  } catch (error: unknown) {
+    return apiError(error);
   }
 }

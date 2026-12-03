@@ -1,3 +1,4 @@
+import { hsscChemistrySyllabus } from '@/lib/hsscChemistrySyllabus';
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import DocumentViews from "@/components/DocumentViews";
@@ -22,6 +23,7 @@ import { physicsSyllabusSections } from "@/lib/physicsSyllabusSections";
 import { hsscBiologySyllabus } from "@/lib/hsscBiologySyllabus";
 import { sscBiologySyllabus } from "@/lib/sscBiologySyllabus";
 import { sscChemistryIxSections } from "@/lib/sscChemistrySyllabus";
+import { hsscMathematicsSyllabus } from "@/lib/hsscMathematicsSyllabus";
 export const dynamic = "force-dynamic";
 export default async function Page({
   params,
@@ -35,10 +37,12 @@ export default async function Page({
   const computerScience = hsscComputerScienceSyllabus(scope.board.id, scope.classDef.level, scope.meta.slug);
   const biology = sscBiologySyllabus(scope.board.id, scope.classDef.level, scope.meta.slug);
   const seniorBiology = hsscBiologySyllabus(scope.board.id, scope.classDef.level, scope.meta.slug);
+  const seniorChemistry = hsscChemistrySyllabus(scope.board.id, scope.classDef.level, scope.meta.slug);
+  const seniorMathematics = hsscMathematicsSyllabus(scope.board.id, scope.classDef.level, scope.meta.slug);
   const isMathematics = isBundledMathematics(scope.board.id, scope.classDef.level, scope.meta.slug);
   const compiled = await publishedCurriculum(scope.board.shortCode,scope.classDef.level,scope.meta.title, seniorBiology?.id).catch(error => {
-    if ((isMathematics || seniorBiology) && mathematicsStoreUnavailable(error)) return null;
-    if ((hssc || biology || seniorBiology || computerScience) && error.name === "PrismaClientInitializationError") return null;
+    if ((isMathematics || seniorMathematics || seniorChemistry || seniorBiology) && mathematicsStoreUnavailable(error)) return null;
+    if ((hssc || biology || computerScience) && error.name === "PrismaClientInitializationError") return null;
     throw error;
   });
   const docs = await subjectMaterials(
@@ -47,8 +51,8 @@ export default async function Page({
     raw.subject,
     "syllabus",
   ).catch(error => {
-    if ((isMathematics || seniorBiology) && mathematicsStoreUnavailable(error)) return [];
-    if ((hssc || biology || seniorBiology || computerScience) && error.name === "PrismaClientInitializationError") return [];
+    if ((isMathematics || seniorMathematics || seniorChemistry || seniorBiology) && mathematicsStoreUnavailable(error)) return [];
+    if ((hssc || biology || computerScience) && error.name === "PrismaClientInitializationError") return [];
     throw error;
   });
   const isPhysics =
@@ -88,7 +92,7 @@ export default async function Page({
           ? '/materials/ssc/physics/ssc-1/physics-ssc-i-syllabus-grade-9-dedicated.pdf'
           : '/materials/ssc/physics/ssc-2/physics-ssc-ii-syllabus-grade-10-dedicated.pdf');
 
-  const originalPdf = compiled?.original ?? (legacy ? dedicatedOriginalPdf : (biology?.original ?? seniorBiology?.original ?? computerScience?.original ?? hssc?.original ?? defaultOriginalPdf));
+  const originalPdf = seniorChemistry?.original ?? seniorMathematics?.original ?? compiled?.original ?? (legacy ? dedicatedOriginalPdf : (biology?.original ?? seniorBiology?.original ?? computerScience?.original ?? hssc?.original ?? defaultOriginalPdf));
 
   const defaultUnits = isComputerScience
     ? (scope.classDef.level === 9 ? csIX : csX)
@@ -120,7 +124,7 @@ export default async function Page({
           }))}
         />
       )}{" "}
-      {hssc || biology || seniorBiology || computerScience || legacy || compiled ? (
+      {hssc || biology || seniorBiology || seniorMathematics || seniorChemistry || computerScience || legacy || compiled ? (
         <DocumentViews
           title={scope.meta.title+" syllabus"}
           original={originalPdf}
@@ -128,7 +132,9 @@ export default async function Page({
         >
           <SyllabusClient board={scope.board} classDef={scope.classDef} meta={scope.meta} baseUrl={scope.baseUrl}
             originalUrl={originalPdf}
-            units={compiled?.units ?? biology?.units ?? seniorBiology?.units ?? computerScience?.units ?? hssc?.units ?? defaultUnits}
+            units={seniorChemistry?.units ?? seniorMathematics?.units ?? compiled?.units ?? biology?.units ?? seniorBiology?.units ?? computerScience?.units ?? hssc?.units ?? defaultUnits}
+            chemistryAssessment={seniorChemistry}
+            mathematicsAssessment={seniorMathematics ? { firstExam: seniorMathematics.firstExam, page: seniorMathematics.assessmentPage } : undefined}
             computerScienceSections={hsscComputerScienceSections(scope.board.id, scope.classDef.level, scope.meta.slug)}
             seniorBiologySections={seniorBiology && (!compiled || compiled.id === seniorBiology.id) ? seniorBiology : null}
             biologySections={compiled ? null : biology}
