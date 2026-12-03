@@ -30,6 +30,8 @@ interface Props {
   biologySections?: ReturnType<typeof sscBiologySyllabus>;
   seniorBiologySections?: ReturnType<typeof hsscBiologySyllabus>;
   chemistrySections?: typeof sscChemistryIxSections | null;
+  chemistryAssessment?: { firstExam: number; assessmentPage: number; practicalPage: number } | null;
+  mathematicsAssessment?: { firstExam: number; page: number };
 }
 
 function outcomeAnchor(subject: string, grade: number, slo: { code: string; cognitiveLevel: string }) {
@@ -37,7 +39,7 @@ function outcomeAnchor(subject: string, grade: number, slo: { code: string; cogn
     ? '16.2.4-U' : slo.code;
 }
 
-export default function SyllabusClient({ board, classDef, meta, baseUrl, units, originalUrl, physicsSections, biologySections, seniorBiologySections, computerScienceSections, chemistrySections }: Props) {
+export default function SyllabusClient({ board, classDef, meta, baseUrl, units, originalUrl, physicsSections, biologySections, seniorBiologySections, computerScienceSections, chemistrySections, mathematicsAssessment, chemistryAssessment }: Props) {
   const sections = physicsSections ?? biologySections ?? seniorBiologySections ?? computerScienceSections ?? chemistrySections;
   const practicals = seniorBiologySections?.practicals ?? physicsSections?.practicals ?? computerScienceSections?.practicals ?? chemistrySections?.practicals;
   const [searchQuery, setSearchQuery] = useState('');
@@ -102,7 +104,7 @@ export default function SyllabusClient({ board, classDef, meta, baseUrl, units, 
   const supportsChapterMcqs =
     (meta.slug === 'physics' || meta.slug === 'computer-science' || meta.slug === 'chemistry') &&
     (classDef.roman === 'IX' || classDef.roman === 'X');
-  const hsscChapterPractice = Boolean(physicsSections?.firstExam || seniorBiologySections);
+  const hsscChapterPractice = Boolean(physicsSections?.firstExam || seniorBiologySections || mathematicsAssessment || chemistryAssessment);
   const pdfUrl = originalUrl || (isCS
     ? (classDef.roman === 'IX'
       ? '/materials/ssc/computer-science/ssc-1/computer-science-ssc-i-syllabus-grade-9-dedicated.pdf'
@@ -137,6 +139,39 @@ export default function SyllabusClient({ board, classDef, meta, baseUrl, units, 
       </header>
 
       {sections?.firstExam && <p>2025 syllabus · Examined from the {sections.firstExam} annual session.</p>}
+      {chemistryAssessment && (
+        <>
+          <p>2025 syllabus · Examined from the {chemistryAssessment.firstExam} annual session.</p>
+          <details className={styles.scheme}>
+            <summary>Scheme of assessment — {classDef.name} (100 marks)</summary>
+            <div className={styles.schemeContent}>
+              <div className={styles.schemeFacts}>
+                <span>Paper I <strong>50 MCQs · 50 marks</strong></span>
+                <span>Paper II <strong>21 CRQ marks · 14 ERQ marks</strong></span>
+                <span>Paper III <strong>Practical · 15 marks</strong></span>
+              </div>
+              <a href={pdfUrl + '#page=' + chemistryAssessment.assessmentPage}>Open the official chapter marks (PDF)</a>
+              <a href={baseUrl + '/practicals'}>Open the practical model paper and activities</a>
+            </div>
+          </details>
+        </>
+      )}
+      {mathematicsAssessment && (
+        <>
+          <p>2025 syllabus · Examined from the {mathematicsAssessment.firstExam} annual session.</p>
+          <details className={styles.scheme}>
+            <summary>Scheme of Assessment — {classDef.name} (100 marks)</summary>
+            <div className={styles.schemeContent}>
+              <div className={styles.schemeFacts}>
+                <span>Paper I <strong>50 MCQs · 50 marks</strong></span>
+                <span>Paper II <strong>CRQs · 50 marks</strong></span>
+                <span>Cognitive weightage <strong>Remember 0–10% · Understand 30–50% · Apply &amp; beyond 40–60%</strong></span>
+              </div>
+              <a href={pdfUrl + '#page=' + mathematicsAssessment.page} target="_blank" rel="noopener noreferrer">Open the official chapter marks and question choices (PDF)</a>
+            </div>
+          </details>
+        </>
+      )}
 
       <div className={styles.searchBar}>
         <label className={styles.searchField}>
@@ -291,7 +326,7 @@ export default function SyllabusClient({ board, classDef, meta, baseUrl, units, 
                     aria-label={`Open chapter practice for Unit ${unit.unitNumber}: ${unit.name}`}
                   >
                     <ListChecks size={15} aria-hidden="true" />
-                    {hsscChapterPractice ? <span>Model questions</span> : <span>MCQs<span className={styles.chapterQuizWord}> Quiz</span></span>}
+                    {hsscChapterPractice ? <span>{mathematicsAssessment || chemistryAssessment ? 'MCQs' : 'Model questions'}</span> : <span>MCQs<span className={styles.chapterQuizWord}> Quiz</span></span>}
                   </Link>
                 )}
               </div>
@@ -328,7 +363,12 @@ export default function SyllabusClient({ board, classDef, meta, baseUrl, units, 
                                     {slo.code}
                                   </td>
                                   <td style={{ padding: '8px 12px', color: 'var(--text-color)', lineHeight: 1.5 }}>
-                                    <StructuredContent text={syllabusDisplayText(slo.description, meta.slug)} />
+                                    {slo.sourceImage ? (
+                                      <a href={pdfUrl + '#page=' + slo.sourcePage} target="_blank" rel="noopener noreferrer">
+                                        {/* Render the original formula layout at a readable width on small screens. */}
+                                        <img src={slo.sourceImage} alt={slo.description} loading="lazy" style={{ display: 'block', width: 'min(100%, 29rem)', height: 'auto' }} />
+                                      </a>
+                                    ) : <StructuredContent text={syllabusDisplayText(slo.description, meta.slug)} />}
                                     {slo.isPractical && (
                                       <span style={{
                                         marginLeft: '8px',

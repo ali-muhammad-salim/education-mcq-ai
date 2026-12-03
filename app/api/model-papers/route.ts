@@ -1,6 +1,7 @@
 import { getAllStandardPapers, getFallbackPaper } from '@/lib/paperDataService';
 import { NextResponse } from 'next/server';
 import { prisma } from '../../../lib/prisma';
+import { apiError } from '@/lib/api';
 
 export const dynamic = 'force-dynamic';
 
@@ -127,8 +128,7 @@ export async function GET(request: Request) {
       totalPapers: filteredPapers.length,
       papers: filteredPapers,
     });
-  } catch (error: any) {
-    console.error('Error fetching model papers:', error);
-    return NextResponse.json({ error: error.message || 'Error fetching model papers' }, { status: 500 });
+  } catch (error: unknown) {
+    return apiError(error);
   }
 }

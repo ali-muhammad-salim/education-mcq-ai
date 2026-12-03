@@ -100,7 +100,7 @@ export function biologyIxAnnual(
     weaker_response_image: responseImage(row.number, 'weaker'),
     diagramUrl: row.figure ? crops(2) + 'q' + row.number + '.webp' : undefined,
     choice_instruction: /^[89]/.test(row.number)
-      ? (row.number.endsWith('a') ? 'EITHER' : 'OR') + ' Â· Attempt one alternative for Question ' + row.number[0] : undefined,
+      ? (row.number.endsWith('a') ? 'EITHER' : 'OR') + ' · Attempt one alternative for Question ' + row.number[0] : undefined,
   }));
 
   const papers: PaperData[] = ([1, 2] as const).map(part => {

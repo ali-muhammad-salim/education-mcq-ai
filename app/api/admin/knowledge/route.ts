@@ -52,7 +52,7 @@ export async function POST(req: NextRequest) {
 export async function PATCH(req: NextRequest) {
   try {
     const user = await requireUser(req, ['ADMIN']);
-    const input = z.object({ id: z.string().max(80), contentHash: z.string().length(64), status: z.enum(['PENDING_REVIEW', 'APPROVED', 'REJECTED']), note: z.string().trim().min(10).max(4000), extraction: pageExtraction.optional() }).parse(await req.json());
+    const input = z.object({ id: z.string().min(1).max(80), contentHash: z.string().regex(/^[a-f0-9]{64}$/), status: z.enum(['PENDING_REVIEW', 'APPROVED', 'REJECTED']), note: z.string().trim().min(10).max(4000), extraction: pageExtraction.optional() }).parse(await req.json());
     const result = await prisma.$transaction(async tx => {
       const artifact = await tx.knowledgeArtifact.findUniqueOrThrow({ where: { id: input.id }, include: { document: true } });
       const sourcePage = [artifact.document.sha256, artifact.document.subjectId, artifact.document.resourceType, artifact.document.syllabusVersionId, artifact.pageNumber].join(':');

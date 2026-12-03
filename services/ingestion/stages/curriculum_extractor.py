@@ -92,15 +92,13 @@ def extract_curriculum(result: IngestionResult, repo: Any = None) -> None:
             
     logger.info("Successfully extracted curriculum components.")
     logger.info(f"Found {len(all_extracted_data.topics)} topics total.")
-    
+
     # Dump to dict for persistence
     final_dict = all_extracted_data.model_dump()
     if needs_review:
         final_dict["_needs_review"] = True
         logger.warning("Extraction marked for review due to low confidence or validation errors.")
 
-    result.errors.append({"curriculum_extraction": "Success", "data": final_dict, "needs_review": needs_review})
-    
     # Save to DB Document metadata
     if repo and result.doc_id:
         from sqlalchemy import text
@@ -118,7 +116,7 @@ def extract_curriculum(result: IngestionResult, repo: Any = None) -> None:
                 
                 # Update metadata
                 session.execute(
-                    text("UPDATE ingest_documents SET metadata_json = :metadata WHERE id = :doc_id"),
+                    text("UPDATE ingest_documents SET metadata_json = CAST(:metadata AS jsonb) WHERE id = :doc_id"),
                     {"metadata": json.dumps(metadata), "doc_id": result.doc_id}
                 )
                 session.commit()

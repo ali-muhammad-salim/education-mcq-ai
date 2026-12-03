@@ -39,7 +39,7 @@ export function hsscBiologyMcqMetadata(roman: string, question: { number: number
     answer_origin: 'PROJECT_SOLVED',
     explanation: reviewNotes[questionId] ?? explanation ?? feedback?.find(option => option.key === key)?.reason,
     option_feedback: feedback,
-    quiz_stem: table ? question.stem.slice(0, table.index).trim() : undefined,
+    quiz_stem: table ? (roman === 'XI' ? question.stem : question.stem.slice(0, table.index).trim()) : undefined,
   };
 }
 

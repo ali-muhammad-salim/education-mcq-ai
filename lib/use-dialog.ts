@@ -17,6 +17,7 @@ export function useDialog(open: boolean, label: string, close: () => void) {
     const focusable = () => Array.from(root.querySelectorAll<HTMLElement>('button, a[href], input, select, textarea, [tabindex="0"]')).filter(el => !el.hasAttribute('disabled') && el.getClientRects().length);
     (focusable()[0] || root).focus();
     const key = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || document.querySelector('dialog:modal')) return;
       const dialogs = Array.from(document.querySelectorAll('[role="dialog"]'));
       if (dialogs.at(-1) !== root) return;
       if (e.key === 'Escape') { e.preventDefault(); closeRef.current(); }

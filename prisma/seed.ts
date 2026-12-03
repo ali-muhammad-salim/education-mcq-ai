@@ -28,29 +28,22 @@ async function main() {
     },
   });
 
-  const boardVersion = await prisma.boardVersion.create({
+  // Clear previous demo data idempotently via SINDH_DEMO board or upsert hierarchy cleanly
+  const programme = await prisma.programme.create({
     data: {
       boardId: sindhBoard.id,
-      versionName: '2025 Syllabus',
-      validFrom: new Date('2025-01-01'),
-    }
-  });
-
-  const curriculum = await prisma.boardCurriculum.create({
-    data: {
-      boardId: sindhBoard.id,
-      boardVersionId: boardVersion.id,
+      name: 'SSC Demo Programme',
       description: 'Main Curriculum Demo',
-    }
+    },
   });
 
   // 2. ACADEMIC HIERARCHY
-  const class10 = await prisma.class.create({
+  const class10 = await prisma.academicClass.create({
     data: {
-      curriculumId: curriculum.id,
+      programmeId: programme.id,
       name: 'Class 10',
       level: 10,
-    }
+    },
   });
 
   const physics = await prisma.subject.create({
@@ -58,38 +51,49 @@ async function main() {
       classId: class10.id,
       name: 'Physics',
       code: 'PHY101',
-    }
+    },
   });
 
-  const chapter1 = await prisma.chapter.create({
+  const syllabusVersion = await prisma.syllabusVersion.create({
     data: {
       subjectId: physics.id,
-      name: 'Kinematics',
-      chapterNumber: 1,
-    }
+      versionName: '2025 Syllabus',
+      validFrom: new Date('2025-01-01'),
+      isLatest: true,
+    },
   });
 
   const topic1 = await prisma.topic.create({
     data: {
-      chapterId: chapter1.id,
+      syllabusVersionId: syllabusVersion.id,
+      name: 'Kinematics',
+      topicNumber: '1',
+    },
+  });
+
+  const subtopic1 = await prisma.subtopic.create({
+    data: {
+      topicId: topic1.id,
       name: 'Motion in One Dimension',
-      topicNumber: '1.1',
-    }
+      subtopicNum: '1.1',
+    },
+  });
+
+  const slo1 = await prisma.sLO.create({
+    data: {
+      subtopicId: subtopic1.id,
+      code: '1.1.1',
+      description: 'Calculate average velocity and acceleration from distance and time.',
+      cognitiveLevel: 'A',
+    },
   });
 
   const concept1 = await prisma.concept.create({
     data: {
-      topicId: topic1.id,
+      sloId: slo1.id,
       name: 'Velocity and Acceleration',
       description: 'Understanding rates of change',
-    }
-  });
-
-  const learningObj = await prisma.learningObjective.create({
-    data: {
-      conceptId: concept1.id,
-      description: 'Calculate average velocity from distance and time.',
-    }
+    },
   });
 
   // 3. PAST PAPER SYSTEM
@@ -101,7 +105,7 @@ async function main() {
       examYear: 2025,
       examSession: 'May/June',
       title: 'Physics Paper 1',
-    }
+    },
   });
 
   const ppQuestion = await prisma.pastPaperQuestion.create({
@@ -113,20 +117,20 @@ async function main() {
       normalizedQuestionText: 'car accelerates from rest to 20m/s in 5s what is acceleration',
       questionType: 'NUMERICAL',
       marks: 3,
-      chapterId: chapter1.id,
+      syllabusVersionId: syllabusVersion.id,
       topicId: topic1.id,
+      subtopicId: subtopic1.id,
+      sloId: slo1.id,
       conceptId: concept1.id,
-      learningObjectiveId: learningObj.id,
-      concepts: {
-        create: [
-          { conceptId: concept1.id }
-        ]
-      }
-    }
+      topics: { create: [{ topicId: topic1.id }] },
+      subtopics: { create: [{ subtopicId: subtopic1.id }] },
+      slos: { create: [{ sloId: slo1.id }] },
+      concepts: { create: [{ conceptId: concept1.id }] },
+    },
   });
 
   // 4. GENERATED QUESTION SYSTEM
-  const question = await prisma.question.create({
+  await prisma.question.create({
     data: {
       questionType: 'MCQ_SINGLE',
       stemText: 'What is the acceleration of a body that changes velocity from 0 to 10 m/s in 2 seconds?',

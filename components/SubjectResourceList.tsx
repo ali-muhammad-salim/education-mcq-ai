@@ -1,3 +1,5 @@
+import { hsscChemistryAnnualReferences } from '@/lib/hsscChemistryPapers';
+import { hsscChemistrySyllabus } from '@/lib/hsscChemistrySyllabus';
 import { physicsX2017References } from '@/lib/physicsX2017Papers';
 import { physicsX2018References } from '@/lib/physicsX2018Papers';
 import { physicsX2019References } from '@/lib/physicsX2019Papers';
@@ -68,6 +70,7 @@ export default async function SubjectResourceList({
 }) {
   const scope = studyScope(params.board, params.class, params.subject);
   if (!scope) notFound();
+  const seniorChemistry = hsscChemistrySyllabus(scope.board.id, scope.classDef.level, scope.meta.slug);
   const computerScience = hsscComputerScienceResources(scope.board.id, scope.classDef.level, scope.meta.slug);
   const hssc = hsscPhysicsResources(scope.board.id, scope.classDef.level, scope.meta.slug);
   const biologyPractical = type === 'model_paper' ? hsscBiologyPractical(scope.board.id, scope.classDef.level, scope.meta.slug) : null;
@@ -88,7 +91,7 @@ export default async function SubjectResourceList({
     type==='past_paper'?['past_paper','answer_key','e_marking']:type,
     after,
   ).catch(error => {
-    if (mathematics && mathematicsStoreUnavailable(error)) return [];
+    if ((mathematics || seniorChemistry || biologyXiAnnual || biologyPractical) && mathematicsStoreUnavailable(error)) return [];
     if ((hssc || computerScience || (biology && type !== "textbook") || sscPhysicsAnnual) && error.name === "PrismaClientInitializationError") return [];
     throw error;
   });
@@ -143,6 +146,7 @@ export default async function SubjectResourceList({
     if (scope.classDef.level === 9) items.push(chemistryIx2026Notes);
     if (scope.classDef.level === 10) items.push(chemistryX2026Notes, chemistryX2019Notes, chemistryX2018Notes, chemistryX2017Notes, ...combinedChemistryXArchives.map(archive => archive.tabs[1]));
   }
+  if (seniorChemistry && type === 'past_paper' && !after) items.push(...hsscChemistryAnnualReferences(scope.classDef.level));
   if (type !== "textbook" && !after) {
     const papers = await subjectPaperListings(scope, type === "model_paper" ? "MODEL_EXAM" : "ANNUAL", scope.board.id === 'akueb');
     const seen = new Set<string>();
@@ -160,12 +164,17 @@ export default async function SubjectResourceList({
     }
     if (
       type === "model_paper" &&
-      (hssc || sscPracticals)
+      (hssc || sscPracticals || seniorChemistry)
     )
       items.push({
         label: "Practical paper",
         href: scope.baseUrl + "/practicals",
       });
+  } else if (seniorChemistry && type === "textbook" && !after) {
+    items.push(
+      { label: 'Teaching & learning resource guide (PDF)', href: seniorChemistry.guide },
+      { label: 'Instructional pacing guide (PDF)', href: seniorChemistry.pacing },
+    );
   } else if (hssc && type === "textbook" && !after) {
     items.push(
       { label: "Teaching & learning resource guide", href: hssc.base + "/books?view=guide" },
@@ -190,7 +199,7 @@ export default async function SubjectResourceList({
       where: { subject: { equals: mathematics ? 'Mathematics' : 'Biology', mode: 'insensitive' }, className: scope.classDef.name, boardAssociation: 'AKU-EB' },
       select: { sourceFile: true, publicationYear: true, metadata: true },
     }).catch(error => {
-      if (mathematics && mathematicsStoreUnavailable(error)) return [];
+      if ((mathematics || seniorChemistry || biologyXiAnnual) && mathematicsStoreUnavailable(error)) return [];
       throw error;
     });
     for (const reference of references) {

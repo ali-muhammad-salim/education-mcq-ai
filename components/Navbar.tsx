@@ -516,18 +516,14 @@ export default function Navbar() {
                 <div style={{ padding: '0.5rem 1rem', fontSize: '0.75rem', fontWeight: 800, color: '#6b7280', textTransform: 'uppercase', letterSpacing: '0.5px', borderBottom: '1px solid #f3f4f6' }}>
                   Select Examination Board
                 </div>
-                {BOARDS.map((b) => {
-                  const isAvailable = true;
-                  return (
+                {BOARDS.map((b) => (
                     <button
                       key={b.id}
                       onClick={() => {
-                        if (!isAvailable) return;
                         setSelectedBoard(b);
                         setBoardDropdownOpen(false);
                         router.push(`/${b.id}`);
                       }}
-                      disabled={!isAvailable}
                       style={{
                         width: '100%',
                         display: 'flex',
@@ -537,16 +533,15 @@ export default function Navbar() {
                         background: selectedBoard.id === b.id ? '#e6f0ed' : 'transparent',
                         border: 'none',
                         textAlign: 'left',
-                        cursor: isAvailable ? 'pointer' : 'not-allowed',
-                        opacity: isAvailable ? 1 : 0.45,
+                        cursor: 'pointer',
                         transition: 'background 0.15s ease',
                         gap: '0.75rem'
                       }}
                       onMouseEnter={(e) => {
-                        if (isAvailable && selectedBoard.id !== b.id) e.currentTarget.style.background = '#f9fafb';
+                        if (selectedBoard.id !== b.id) e.currentTarget.style.background = '#f9fafb';
                       }}
                       onMouseLeave={(e) => {
-                        if (isAvailable && selectedBoard.id !== b.id) e.currentTarget.style.background = 'transparent';
+                        if (selectedBoard.id !== b.id) e.currentTarget.style.background = 'transparent';
                       }}
                     >
                       <div>
@@ -558,18 +553,12 @@ export default function Navbar() {
                         </div>
                       </div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', flexShrink: 0 }}>
-                        {!isAvailable && (
-                          <span style={{ fontSize: '0.68rem', fontWeight: 700, background: '#f3f4f6', color: '#6b7280', padding: '2px 6px', borderRadius: '4px' }}>
-                            Coming Soon
-                          </span>
-                        )}
                         {selectedBoard.id === b.id && (
                           <Check size={16} style={{ color: '#0b5e4a', marginTop: '2px' }} />
                         )}
                       </div>
                     </button>
-                  );
-                })}
+                  ))}
               </div>
             )}
           </div>
@@ -686,42 +675,6 @@ export default function Navbar() {
                     <div style={{ maxHeight: '380px', overflowY: 'auto', padding: '0.35rem 0' }}>
                       {classData.subjects.map((sub) => {
                         const targetHref = `/${selectedBoard.id}/${classData.roman}/${sub.slug}`;
-                        const isSubReady = true;
-
-                        if (!isSubReady) {
-                          return (
-                            <div
-                              key={sub.slug}
-                              style={{
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'space-between',
-                                padding: '0.55rem 1.15rem',
-                                color: '#9ca3af',
-                                fontSize: '0.88rem',
-                                opacity: 0.45,
-                                cursor: 'not-allowed',
-                                userSelect: 'none'
-                              }}
-                            >
-                              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-                                <span style={{ fontSize: '1.1rem', filter: 'grayscale(100%)' }}>{sub.icon}</span>
-                                <span>{sub.name}</span>
-                              </div>
-                              <span style={{
-                                fontSize: '0.68rem',
-                                fontWeight: 700,
-                                background: '#f3f4f6',
-                                color: '#6b7280',
-                                padding: '2px 6px',
-                                borderRadius: '4px',
-                                whiteSpace: 'nowrap'
-                              }}>
-                                Coming Soon
-                              </span>
-                            </div>
-                          );
-                        }
 
                         return (
                           <Link

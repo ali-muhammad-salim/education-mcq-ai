@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import prisma from '@/lib/prisma';
 import { ApiError, apiError } from '@/lib/api';
-import { getSessionUser } from '@/lib/auth';
+import { getSessionUser, type AuthUser } from '@/lib/auth';
 import { requireUser } from '@/lib/security';
 import { resultsReleased } from '@/services/assessment/service';
 import { includesPhysicsSupplementaryQuestions } from '@/lib/physicsSupplementaryQuestions';
@@ -75,7 +75,8 @@ function rank(entries: LeaderboardEntry[]): LeaderboardEntry[] {
   }));
 }
 
-async function loadAnalytics(identifier: string, currentUserId?: string | null): Promise<PaperAnalyticsPayload> {
+async function loadAnalytics(identifier: string, user?: AuthUser | null): Promise<PaperAnalyticsPayload> {
+  const currentUserId = user?.id ?? null;
   const paperCode = identifier.trim().toUpperCase();
   const includesNotes = includesPhysicsSupplementaryQuestions(paperCode);
   const computerScienceMcq = /^CS-(IX|X)(-\d{4})?-P1$/.test(paperCode);
@@ -90,11 +91,35 @@ async function loadAnalytics(identifier: string, currentUserId?: string | null):
       ],
     },
     ...(includesNotes || computerScienceMcq ? { orderBy: { createdAt: 'desc' } } : {}),
-    select: { id: true, totalMarks: true },
+    select: { id: true, totalMarks: true, status: true, visibility: true, teacherId: true, settings: true },
   });
 
   if (!quiz) {
     return { paperCode, totalParticipants: 0, questionStats: {}, firstAttemptLeaderboard: [], bestScoreLeaderboard: [] };
+  }
+
+  const isOwner = Boolean(user && (user.role === 'ADMIN' || quiz.teacherId === user.id));
+  if (!isOwner) {
+    if (quiz.status !== 'PUBLISHED') {
+      throw new ApiError(404, 'QUIZ_NOT_FOUND', 'Assessment not found.');
+    }
+    if (quiz.visibility === 'PRIVATE') {
+      const assigned = user
+        ? await prisma.quizAssignment.findFirst({
+            where: {
+              quizId: quiz.id,
+              classroom: { status: 'ACTIVE', memberships: { some: { studentId: user.id, status: 'ENROLLED' } } },
+            },
+            select: { id: true },
+          })
+        : null;
+      if (!assigned) {
+        throw new ApiError(403, 'FORBIDDEN', 'This assessment is restricted to its assigned classroom.');
+      }
+    }
+    if (!resultsReleased(quiz.settings, true)) {
+      throw new ApiError(403, 'RESULTS_PENDING', 'Results have not been released.');
+    }
   }
 
   const attempts = await prisma.quizAttempt.findMany({
@@ -183,7 +208,7 @@ export async function GET(req: NextRequest, context: { params: Promise<{ id: str
     const attemptId = req.nextUrl.searchParams.get('attemptId');
     if (attemptId) return await verifiedPercentile(req, id, attemptId);
     const user = await getSessionUser(req).catch(() => null);
-    return NextResponse.json({ success: true, analytics: await loadAnalytics(id, user?.id) });
+    return NextResponse.json({ success: true, analytics: await loadAnalytics(id, user) });
   } catch (error) {
     return apiError(error);
   }
@@ -202,7 +227,7 @@ export async function POST(req: NextRequest, context: { params: Promise<{ id: st
     const { id } = await context.params;
     const user = await getSessionUser(req).catch(() => null);
     const body = postSchema.parse(await req.json().catch(() => ({})));
-    const analytics = await loadAnalytics(id, user?.id);
+    const analytics = await loadAnalytics(id, user);
     const response: Record<string, unknown> = { success: true, analytics };
 
     if (user && body.score != null && body.totalMarks != null) {
@@ -228,8 +253,7 @@ export async function POST(req: NextRequest, context: { params: Promise<{ id: st
       analytics.firstAttemptLeaderboard = rank(first);
       analytics.bestScoreLeaderboard = rank(best);
 
-      const peers = [...(analytics.firstAttemptLeaderboard ?? []), ...(analytics.bestScoreLeaderboard ?? [])]
-        .filter(row => row.studentId !== user.id);
+      const peers = (analytics.firstAttemptLeaderboard ?? []).filter(row => row.studentId !== user.id);
       const scored = rank([local, ...peers]);
       const mine = scored.find(row => row.isCurrentUser);
       response.percentile = mine?.percentile ?? 0;

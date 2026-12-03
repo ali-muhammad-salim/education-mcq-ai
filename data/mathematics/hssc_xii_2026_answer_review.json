@@ -1,0 +1,252 @@
+[
+  {
+    "number": "1",
+    "answer": "D",
+    "explanation": "The denominator vanishes at $-5$ and $5$. Every other real input is allowed."
+  },
+  {
+    "number": "2",
+    "answer": "B",
+    "explanation": "The constant function is even. The linear function is neither even nor odd, and tangent is odd."
+  },
+  {
+    "number": "3",
+    "answer": "B",
+    "explanation": "Cubing $4/x$ yields $64/x^3$."
+  },
+  {
+    "number": "4",
+    "answer": "B",
+    "explanation": "Write the expression as $\\cos(2x)\\,2x/\\sin(2x)$. Both factors approach 1."
+  },
+  {
+    "number": "5",
+    "answer": "A",
+    "explanation": "The expression is constant with respect to $x$."
+  },
+  {
+    "number": "6",
+    "answer": null,
+    "explanation": "The point $(2,0)$ does not satisfy $xy=x$. Near $x=2$, the curve is $y=1$, so the derivative would be zero at $(2,1)$."
+  },
+  {
+    "number": "7",
+    "answer": "D",
+    "explanation": "Using $dx/d\\alpha=\\cos\\alpha$ and $dy/d\\alpha=-\\sin\\alpha$ gives $dx/dy=-\\cot\\alpha$."
+  },
+  {
+    "number": "8",
+    "answer": "C",
+    "explanation": "The change in $y$ is $3(0.1)=0.3$."
+  },
+  {
+    "number": "9",
+    "answer": "A",
+    "explanation": "Differentiate $\\arccos(e^x)$ by the chain rule. The constant $-\\pi/2$ contributes zero."
+  },
+  {
+    "number": "10",
+    "answer": "C",
+    "explanation": "The inner derivative is $-a^{x+1}\\ln a$. Divide by $1-a^{x+1}$."
+  },
+  {
+    "number": "11",
+    "answer": "A",
+    "explanation": "Three derivatives of $x^5/a$ give $5\\cdot4\\cdot3\\,x^2/a$."
+  },
+  {
+    "number": "12",
+    "answer": "A",
+    "explanation": "The slope at $x=2$ is $p=4$. Substitution into the tangent equation gives $k=8-3=5$."
+  },
+  {
+    "number": "13",
+    "answer": "D",
+    "explanation": "The polynomial quotient is 1. Each power of the irreducible quadratic requires a linear numerator."
+  },
+  {
+    "number": "14",
+    "answer": "A",
+    "explanation": "The power rule gives $2(x+b)^{1/2}+C$."
+  },
+  {
+    "number": "15",
+    "answer": "A",
+    "explanation": "Let $u=e^x-e^{-x}$. Then the integrand is $u'/u$, with antiderivative $\\ln|u|+C$. A matches on $x>0$."
+  },
+  {
+    "number": "16",
+    "answer": "D",
+    "explanation": "Integration by parts gives $x\\ln x-\\int1\\,dx=x\\ln x-x+C$."
+  },
+  {
+    "number": "17",
+    "answer": "B",
+    "explanation": "The derivative of $\\arccos x$ is $-1/\\sqrt{1-x^2}$."
+  },
+  {
+    "number": "18",
+    "answer": "D",
+    "explanation": "The reciprocal of $e^{-x}$ is $e^x$, which is its own antiderivative."
+  },
+  {
+    "number": "19",
+    "answer": "A",
+    "explanation": "Integrating $x-x^2$ from 0 to 1 gives $1/2-1/3=1/6$."
+  },
+  {
+    "number": "20",
+    "answer": "B",
+    "explanation": "For the solution continuous at the initial point, $1=1+C$, so $C=0$."
+  },
+  {
+    "number": "21",
+    "answer": "D",
+    "explanation": "The slope equation is $3/(a-1)=1$, hence $a=4$."
+  },
+  {
+    "number": "22",
+    "answer": "B",
+    "explanation": "The horizontal line through $(-1,-2)$ has equation $y=-2$."
+  },
+  {
+    "number": "23",
+    "answer": "C",
+    "explanation": "The line has slope 1, and $\\tan45^\\circ=1$."
+  },
+  {
+    "number": "24",
+    "answer": "D",
+    "explanation": "The horizontal line crosses the $y$-axis at $(0,3)$."
+  },
+  {
+    "number": "25",
+    "answer": "C",
+    "explanation": "Parallel lines have the same slope. The line with slope $-4$ through $(3,1)$ is $y=-4x+13$."
+  },
+  {
+    "number": "26",
+    "answer": "A",
+    "explanation": "The line has intercepts $17/4$ and 17, giving $x/(17/4)+y/17=1$."
+  },
+  {
+    "number": "27",
+    "answer": "C",
+    "explanation": "The coordinate differences have absolute value 1, giving distance $\\sqrt{1^2+1^2}=\\sqrt2$."
+  },
+  {
+    "number": "28",
+    "answer": "C",
+    "explanation": "The indicated non-axis lines through $(4,5)$ have the form $(x-4)+k(y-5)=0$ for nonzero $k$. Include the two original axes of this pencil separately if listing every line through the point."
+  },
+  {
+    "number": "29",
+    "answer": "B",
+    "explanation": "The vertical base has length 6 and the horizontal height is 3. The area is $6\\cdot3/2=9$."
+  },
+  {
+    "number": "30",
+    "answer": "C",
+    "explanation": "Every term of I has degree 2, and every term of III has degree 3. II has mixed degrees."
+  },
+  {
+    "number": "31",
+    "answer": "B",
+    "explanation": "The active first-quadrant boundary intersections are $(0,1)$, $(1,0)$ and $(3,0)$."
+  },
+  {
+    "number": "32",
+    "answer": "C",
+    "explanation": "The centre is the origin and the radius is 3, so $x^2+y^2=9$."
+  },
+  {
+    "number": "33",
+    "answer": "C",
+    "explanation": "A normal and the tangent at the same point are perpendicular."
+  },
+  {
+    "number": "34",
+    "answer": null,
+    "explanation": "Completing the squares gives $(x+1)^2+(y+1)^2=0$. Its radius is zero, so the printed equation represents a point and has no ordinary circle tangent."
+  },
+  {
+    "number": "35",
+    "answer": "D",
+    "explanation": "The distance from the centre to the tangent is $|c|/\\sqrt{1+m^2}=a$."
+  },
+  {
+    "number": "36",
+    "answer": "D",
+    "explanation": "The magnitude of the coefficient of $x$ is $4|a|=20$, the latus rectum length."
+  },
+  {
+    "number": "37",
+    "answer": "A",
+    "explanation": "The parabola opens upward and is symmetric about the $y$-axis."
+  },
+  {
+    "number": "38",
+    "answer": "D",
+    "explanation": "The graph opens upward from the vertex $(-4,1)$, giving $(x+4)^2=4a(y-1)$."
+  },
+  {
+    "number": "39",
+    "answer": "C",
+    "explanation": "The eccentricity of an ellipse is less than 1."
+  },
+  {
+    "number": "40",
+    "answer": "C",
+    "explanation": "In standard form, the denominators are 9 under $(x+1)^2$ and 4 under $(y+2)^2$. The major axis is horizontal through $(-1,-2)$."
+  },
+  {
+    "number": "41",
+    "answer": "A",
+    "explanation": "The top of the ellipse is $(0,1)$, where the tangent is horizontal."
+  },
+  {
+    "number": "42",
+    "answer": "D",
+    "explanation": "The focal distance is larger than the vertex distance, giving $c/a=4/2=2>1$."
+  },
+  {
+    "number": "43",
+    "answer": "B",
+    "explanation": "For a horizontal hyperbola, $c^2=4+9=13$ and the foci are on the $x$-axis."
+  },
+  {
+    "number": "44",
+    "answer": null,
+    "explanation": "The stem uses the rotated axes for both the given and requested coordinates. Taking the diagram's $(5,7)$ as the original coordinates gives new horizontal coordinate $6\\sqrt2$, which is absent from the choices."
+  },
+  {
+    "number": "45",
+    "answer": "C",
+    "explanation": "The dot product is $-p/2$, so orthogonality gives $p=0$."
+  },
+  {
+    "number": "46",
+    "answer": "B",
+    "explanation": "The first and third vectors are identical. The determinant for the scalar triple product is zero."
+  },
+  {
+    "number": "47",
+    "answer": "D",
+    "explanation": "The two self-cross-products vanish. Since $\\mathbf{k}\\times\\mathbf{j}=-\\mathbf{i}$, the middle term is $\\mathbf{i}$."
+  },
+  {
+    "number": "48",
+    "answer": "D",
+    "explanation": "The vector has norm $\\sqrt5$. Divide both negative components by that norm."
+  },
+  {
+    "number": "49",
+    "answer": "D",
+    "explanation": "As printed, the second vector is $(\\sqrt3+1)\\mathbf{i}$. The dot product is $2(\\sqrt3+1)=2\\sqrt3+2$."
+  },
+  {
+    "number": "50",
+    "answer": "A",
+    "explanation": "The two vectors are perpendicular, so the projection is zero."
+  }
+]

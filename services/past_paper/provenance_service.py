@@ -41,6 +41,11 @@ class ProvenanceService:
 
     def __init__(self, store: PastPaperStore):
         self._tracer = HistoricalTracer(store)
+        self._reports: dict[str, ProvenanceReport] = {}
+
+    async def get_report_by_id(self, question_id: str) -> Optional[ProvenanceReport]:
+        """Look up a previously built provenance report by question ID."""
+        return self._reports.get(question_id)
 
     def build_report(
         self,
@@ -108,7 +113,7 @@ class ProvenanceService:
             relationshipDistribution=hist.relationshipDistribution,
         )
 
-        return ProvenanceReport(
+        report = ProvenanceReport(
             questionId=question_id,
             textbookSources=textbook_sources,
             curriculumSources=curriculum_sources,
@@ -120,6 +125,8 @@ class ProvenanceService:
             historicalSummary=hist_ref,
             noEvidenceMessage=trace.noEvidenceMessage,
         )
+        self._reports[question_id] = report
+        return report
 
 
 def _evidence_to_ref(e: PastPaperEvidenceItem) -> PastPaperSourceRef:

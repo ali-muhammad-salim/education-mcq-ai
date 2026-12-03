@@ -243,7 +243,7 @@ export async function resolveQuiz(identifier: string): Promise<LoadedQuiz> {
   }
 
   const subset = /^((?:PHY|CS|CHM|MTH)-(?:IX|X|XI|XII)(?:-20\d{2})?-P1)-SET-([0-9-]+)$/.exec(key);
-  const paperCode = subset?.[1] || practiceCodes[key] || key.replace(/^((?:PHY-X-(?:201[7-9]|202[1-46])|CS-XII?(?:-20\d{2})?|CHM-X-(?:201[7-9]|202[126])|BIO-XI-(?:201[7-9]|202[1-5])|BIO-IX-(?:201[7-9]|2021|2026))-P1)-MCQS-\d+$/, '$1');
+  const paperCode = subset?.[1] || practiceCodes[key] || key.replace(/^((?:PHY-X-(?:201[7-9]|202[1-46])|CS-XII?(?:-20\d{2})?|CHM-X-(?:201[7-9]|202[126])|BIO-XI-(?:201[7-9]|202[1-5])|BIO-IX-(?:201[7-9]|2021|2026)|(?:MTH|CHM)-XII?-(?:MODEL-)?(?:19|20)\d{2})-P1)-MCQS-\d+$/, '$1');
   const biologyModel = hsscBiologyModelQuizPaper(paperCode);
   const workshop = paperCode === physicsIxWorkshop.quizCode
     ? { title: 'Class IX Physics · ' + physicsIxWorkshop.title, questions: physicsIxWorkshopQuestions, durationMinutes: 55 }
@@ -252,7 +252,9 @@ export async function resolveQuiz(identifier: string): Promise<LoadedQuiz> {
   const registeredMcqs = paper && paper.questions.length > 0 && paper.questions.every(q => q.questionType === 'MULTIPLE_CHOICE') && getAllStandardPapers().some(p => p.paperCode === paperCode && /-P1$/.test(p.paperCode));
   if (!allowedPractice.has(paperCode) && !registeredMcqs && !biologyModel && !workshop) throw new ApiError(404, 'QUIZ_NOT_FOUND', 'Assessment not found.');
   if (!paper) throw new ApiError(404, 'QUIZ_NOT_FOUND', 'Practice paper not found.');
+  const seniorScannedPaper = /^(?:MTH|CHM)-XII?-(?:MODEL-)?(?:19|20)\d{2}-P1$/.test(paperCode);
   let source = gradablePracticeQuestions(paperCode, paper.questions);
+  if (seniorScannedPaper && !source.length) throw new ApiError(404, 'QUIZ_NOT_FOUND', 'Answer verification is pending for this paper.');
   if (subset) {
     const numbers = new Set(subset[2].split('-').map(Number));
     const questionLimit = Math.max(50, paper.questions.length);
@@ -270,11 +272,11 @@ export async function resolveQuiz(identifier: string): Promise<LoadedQuiz> {
   const hasPaperTiming = /^(?:PHY-X-(?:201[7-9]|202[1-46])|(?:PHY|BIO)-IX-2026|MTH-(?:(?:IX|X)-2026|X)|BIO-IX-(?:201[7-9]|2021))-P1$/.test(paperCode) || /^CHM-(?:IX(?:-2026)?|X(?:-(?:201[7-9]|202[126]))?)-P1$/.test(paperCode) || /^(?:(?:PHY|CS)-XII?(?:-(?:201[7-9]|202[1-5]))?|BIO-XI-(?:201[7-9]|202[1-5]))-P1$/.test(paperCode);
   const academic = paperCode.startsWith('MTH-') || hasPaperTiming ? await prisma.pastPaper.findFirst({ where: { paperCode }, select: { classId: true, subjectId: true } }) : null;
   // Revised content starts a fresh quiz so existing attempts keep their frozen questions.
-  const revision = workshop || biologyModel || questions.length !== source.length || paperCode.startsWith('MTH-') || hasPaperTiming || /^CS-(IX|X)(-\d{4})?-P1$/.test(paperCode)
+  const revision = workshop || biologyModel || questions.length !== source.length || paperCode.startsWith('MTH-') || hasPaperTiming || seniorScannedPaper || /^CS-(IX|X)(-\d{4})?-P1$/.test(paperCode)
     ? '-' + createHash('sha256').update(JSON.stringify(questions)).digest('hex').slice(0, 16)
     : '';
   return prisma.quiz.upsert({ where: { id: `practice-${key}${revision}` }, update: academic || {}, include: quizInclude,
-    create: { id: `practice-${key}${revision}`, code: `PRACTICE-${key}${revision}`, teacherId: owner.id, ...(academic || {}), title: subset ? paper.title + ' — Selected practice (' + questions.length + ' questions)' : paper.title, status: 'PUBLISHED', visibility: 'PUBLIC', durationMin: !subset && (hasPaperTiming || biologyModel || workshop) ? paper.durationMinutes ?? 90 : questions.length <= 15 ? 20 : 55,
+    create: { id: `practice-${key}${revision}`, code: `PRACTICE-${key}${revision}`, teacherId: owner.id, ...(academic || {}), title: subset ? paper.title + ' — Selected practice (' + questions.length + ' questions)' : paper.title, status: 'PUBLISHED', visibility: 'PUBLIC', durationMin: !subset && (hasPaperTiming || seniorScannedPaper || biologyModel || workshop) ? paper.durationMinutes ?? 90 : questions.length <= 15 ? 20 : 55,
       totalMarks: questions.reduce((sum, q) => sum + q.marks, 0), questions: { create: questions }, settings: { create: { maxAttempts: 100, allowRetries: true, showCorrectAnswers: true, immediateFeedback: true, tabMonitoringEnabled: false } } } });
 }
 

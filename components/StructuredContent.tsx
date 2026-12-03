@@ -3,6 +3,7 @@
 import React from 'react';
 import MathText from '@/components/MathText';
 import CodeSnippet from '@/components/CodeSnippet';
+import QuestionDiagram from '@/components/QuestionDiagram';
 import { educationalLines, restoreInlineLetteredLists } from '@/lib/inlineEducationalLists';
 
 interface StructuredContentProps {
@@ -40,7 +41,22 @@ function tableCells(line: string): string[] {
   return cells;
 }
 
-const imageLine = /^\s*!\[([^\]]*)\]\((\/(?:paper-crops\/|materials\/hssc\/biology\/model-paper-questions\/)[^\s)]+)\)\s*$/;
+const imageLine = /^\s*!\[([^\]]*)\]\((\/(?:paper-crops\/|materials\/hssc\/biology\/(?:model-paper-questions|study-resources)\/)[^\s)]+)\)\s*$/;
+
+export function QuestionOptionContent({ text, letter, children }: {
+  text: string;
+  letter: string;
+  children: (label: React.ReactNode) => React.ReactNode;
+}) {
+  if (!text.split(/\r?\n/).some(line => imageLine.test(line))) {
+    return children(<StructuredContent text={text} />);
+  }
+  // Keep the diagram control outside the answer button so zooming leaves the choice untouched.
+  return <div style={{ display: 'grid', minWidth: 0, gap: '.5rem' }}>
+    <StructuredContent text={text} />
+    {children(`Select option ${letter}`)}
+  </div>;
+}
 
 function contentBlocks(text: string) {
   const lines = text.split(/\r?\n/);
@@ -71,6 +87,7 @@ function contentBlocks(text: string) {
 }
 
 function TableCellContent({ text }: { text: string }) {
+  if (imageLine.test(text)) return <StructuredContent text={text} />;
   if (/^[A-Z][a-z]+(?:_[A-Za-z][A-Za-z0-9]*)+$/.test(text)) return text;
   // Only line-break markers outside code spans have table formatting meaning.
   const lines: string[] = [];
@@ -90,7 +107,9 @@ function TableCellContent({ text }: { text: string }) {
 export default function StructuredContent({ text, className = '', style = {} }: StructuredContentProps) {
   if (!text) return null;
   const image = imageLine.exec(text);
-  if (image) return <img className={className} src={image[2]} alt={image[1]} loading="lazy" style={{maxWidth:'100%',height:'auto',...style}} />;
+  if (image) {
+    return <QuestionDiagram src={image[2]} alt={image[1]} className={className} style={style} />;
+  }
   const blocks = contentBlocks(text);
   if (blocks.some(block => block.kind === 'code') || blocks.length > 1) {
     return <div className={`structured-content ${className}`} style={{ display: 'flex', flexDirection: 'column', minWidth: 0, maxWidth: '100%', gap: blocks.some(block => block.kind === 'table') ? '0.75rem' : '0.4rem', ...style }}>

@@ -43,7 +43,7 @@ import mth1ModelMcqs from '@/data/mathematics/ssc1_model_mcqs.json';
 
 export async function GET(req: NextRequest) {
   try {
-    await requireUser(req, ['TEACHER', 'ADMIN']);
+    const user = await requireUser(req, ['TEACHER', 'ADMIN']);
     const { searchParams } = new URL(req.url);
     const query = (searchParams.get('q') || searchParams.get('search') || '').trim();
     const subject = searchParams.get('subject') || '';
@@ -54,13 +54,16 @@ export async function GET(req: NextRequest) {
     const page = z.coerce.number().int().min(1).max(10000).parse(searchParams.get('page') || '1');
     let hasMore = false;
     let formatted: any[] = [];
+    const parsedClassLevel = /^(9|10|11|12|IX|X|XI|XII)$/.test(classParam)
+      ? ({ '9': 9, IX: 9, '10': 10, X: 10, '11': 11, XI: 11, '12': 12, XII: 12 } as Record<string, number>)[classParam]
+      : undefined;
 
     // Attempt DB query first (fetch broader candidate pool when query uses typos/synonyms)
     try {
       const where: any = {};
       where.pastPaper = {
         ...(subject && subject !== 'ALL' ? { subject: { name: { equals: subject, mode: 'insensitive' } } } : {}),
-        ...(/^(9|10|IX|X)$/.test(classParam) ? { academicClass: { level: ['9', 'IX'].includes(classParam) ? 9 : 10 } } : {})
+        ...(parsedClassLevel ? { academicClass: { level: parsedClassLevel } } : {})
       };
       const board = searchParams.get('boardId');
       if (board && board !== 'ALL') {
@@ -73,68 +76,120 @@ export async function GET(req: NextRequest) {
         };
       }
 
-      const pastQuestions = await prisma.pastPaperQuestion.findMany({
-        where,
-        take: query ? 200 : limit + 1,
-        skip: query ? 0 : (page - 1) * limit,
-        include: {
-          pastPaper: {
-            select: { paperCode: true, examYear: true, title: true, sourceDocumentId: true }
-          },
-          cognitiveLevels: {
-            include: { cognitiveLevel: true }
+      const [pastQuestions, customBankItems] = await Promise.all([
+        prisma.pastPaperQuestion.findMany({
+          where,
+          take: query ? 200 : limit + 1,
+          skip: query ? 0 : (page - 1) * limit,
+          include: {
+            pastPaper: {
+              select: { paperCode: true, examYear: true, title: true, sourceDocumentId: true }
+            },
+            cognitiveLevels: {
+              include: { cognitiveLevel: true }
+            }
           }
+        }),
+        page === 1
+          ? prisma.questionBankItem.findMany({
+              where: {
+                ...(user.role === 'ADMIN' ? {} : { creatorId: user.id }),
+                ...(difficulty && difficulty !== 'ALL' ? { difficulty: { equals: difficulty, mode: 'insensitive' } } : {}),
+              },
+              orderBy: { createdAt: 'desc' },
+              take: 50,
+            })
+          : Promise.resolve([]),
+      ]);
+
+      const customMapped = customBankItems.flatMap(item => {
+        const content = (item.content && typeof item.content === 'object' ? item.content : {}) as Record<string, any>;
+        if (subject && subject !== 'ALL' && content.subject && String(content.subject).toLowerCase() !== subject.toLowerCase()) {
+          return [];
         }
+        if (parsedClassLevel && content.classLevel && Number(content.classLevel) !== parsedClassLevel) {
+          return [];
+        }
+        if (board && board !== 'ALL' && content.boardId && String(content.boardId).toUpperCase() !== board.toUpperCase()) {
+          return [];
+        }
+        const opts = Array.isArray(content.options)
+          ? content.options.map((opt: any, idx: number) => ({
+              id: String(opt.id || `opt-${idx}`),
+              text: String(opt.text || opt.label || ''),
+              isCorrect: Boolean(opt.isCorrect),
+            }))
+          : [];
+        return [{
+          id: item.id,
+          questionType: item.questionType,
+          stemText: item.stemText,
+          diagramUrl: typeof content.diagramUrl === 'string' ? content.diagramUrl : undefined,
+          diagramBased: Boolean(content.diagramUrl),
+          difficulty: item.difficulty,
+          marks: item.marks,
+          cognitiveLevel: item.cognitiveLevel,
+          options: opts,
+          rubric: typeof content.rubric === 'string' ? content.rubric : undefined,
+          correctAnswerText: typeof content.correctAnswerText === 'string' ? content.correctAnswerText : undefined,
+          explanation: typeof content.explanation === 'string' ? content.explanation : '',
+          slo: typeof content.slo === 'string' ? content.slo : undefined,
+          sourcePaper: typeof content.pastPaperRef === 'string' ? content.pastPaperRef : 'Teacher Question Bank',
+          provenance: 'QUESTION_BANK',
+        }];
       });
 
-      if (pastQuestions && pastQuestions.length > 0) {
-        let mapped = pastQuestions.filter(q => q.questionType !== 'MULTIPLE_CHOICE' || (
-          !sscComputerScienceMcqReview(q.pastPaper?.paperCode || '', q.questionNumber)
-          && !!paperAnswer((q.sourceRegion as Record<string, unknown>) || {}, paperChoices((q.sourceRegion as Record<string, unknown>)?.choices))
-        )).map(q => {
-          const cog = q.cognitiveLevels?.[0]?.cognitiveLevel?.level || q.difficulty || 'Understanding';
-          const code = q.pastPaper?.paperCode || '';
-          const bundled = !q.pastPaper?.sourceDocumentId && /^CS-(IX|X)(-\d{4})?-P1$/.test(code)
-            ? getFallbackPaper(code)?.questions.find(question => question.questionNumber === String(q.questionNumber))
-            : undefined;
-          const sr: Record<string, any> = { ...(q.sourceRegion as Record<string, any>), ...bundled?.sourceRegion };
+      if ((pastQuestions && pastQuestions.length > 0) || customMapped.length > 0) {
+        let mapped = [
+          ...customMapped,
+          ...pastQuestions.filter(q => q.questionType !== 'MULTIPLE_CHOICE' || (
+            !sscComputerScienceMcqReview(q.pastPaper?.paperCode || '', q.questionNumber)
+            && !!paperAnswer((q.sourceRegion as Record<string, unknown>) || {}, paperChoices((q.sourceRegion as Record<string, unknown>)?.choices))
+          )).map(q => {
+            const cog = q.cognitiveLevels?.[0]?.cognitiveLevel?.level || q.difficulty || 'Understanding';
+            const code = q.pastPaper?.paperCode || '';
+            const bundled = !q.pastPaper?.sourceDocumentId && /^CS-(IX|X)(-\d{4})?-P1$/.test(code)
+              ? getFallbackPaper(code)?.questions.find(question => question.questionNumber === String(q.questionNumber))
+              : undefined;
+            const sr: Record<string, any> = { ...(q.sourceRegion as Record<string, any>), ...bundled?.sourceRegion };
 
-          let opts: { id: string; text: string; isCorrect: boolean }[] = [];
-          if (sr.choices && typeof sr.choices === 'object') {
-            const correctKey = (sr.correct_answer || '').trim().toUpperCase();
-            opts = Object.entries(sr.choices).map(([key, val]) => ({
-              id: `opt-${key}`,
-              text: String(val),
-              isCorrect: key.toUpperCase() === correctKey
-            }));
-          } else if (Array.isArray((q as any).options)) {
-            opts = ((q as any).options as any[]).map((opt: any, idx: number) => ({
-              id: `opt-${idx}`,
-              text: typeof opt === 'string' ? opt : opt.text || opt.label || '',
-              isCorrect: opt.isCorrect || false
-            }));
-          }
+            let opts: { id: string; text: string; isCorrect: boolean }[] = [];
+            if (sr.choices && typeof sr.choices === 'object') {
+              const correctKey = (sr.correct_answer || '').trim().toUpperCase();
+              opts = Object.entries(sr.choices).map(([key, val]) => ({
+                id: `opt-${key}`,
+                text: String(val),
+                isCorrect: key.toUpperCase() === correctKey
+              }));
+            } else if (Array.isArray((q as any).options)) {
+              opts = ((q as any).options as any[]).map((opt: any, idx: number) => ({
+                id: `opt-${idx}`,
+                text: typeof opt === 'string' ? opt : opt.text || opt.label || '',
+                isCorrect: opt.isCorrect || false
+              }));
+            }
 
-          return {
-            id: q.id,
-            questionType: ({ MULTIPLE_CHOICE: 'MCQ_SINGLE', CONSTRUCTED_RESPONSE: 'CRQ', EXTENDED_RESPONSE: 'LONG_ANSWER' } as Record<string, string>)[q.questionType] || q.questionType || 'MCQ_SINGLE',
-            stemText: bundled?.questionText ?? q.questionText,
-            diagramUrl: sr.diagramUrl || sr.diagram_url || undefined,
-            diagramBased: q.diagramBased || sr.diagramBased || sr.isDiagram,
-            questionNumber: q.questionNumber,
-            difficulty: q.difficulty || 'Medium',
-            marks: q.marks || 1,
-            cognitiveLevel: cog,
-            options: opts,
-            rubric: sr.rubric ? JSON.stringify(sr.rubric) : undefined,
-            correctAnswerText: sr.correct_answer_text || undefined,
-            explanation: sr.explanation || '',
-            slo: sr.slo || undefined,
-            sourcePaper: q.pastPaper?.paperCode,
-            examYear: q.pastPaper?.examYear,
-            provenance: 'QUESTION_BANK'
-          };
-        });
+            return {
+              id: q.id,
+              questionType: ({ MULTIPLE_CHOICE: 'MCQ_SINGLE', CONSTRUCTED_RESPONSE: 'CRQ', EXTENDED_RESPONSE: 'LONG_ANSWER' } as Record<string, string>)[q.questionType] || q.questionType || 'MCQ_SINGLE',
+              stemText: bundled?.questionText ?? q.questionText,
+              diagramUrl: sr.diagramUrl || sr.diagram_url || undefined,
+              diagramBased: q.diagramBased || sr.diagramBased || sr.isDiagram,
+              questionNumber: q.questionNumber,
+              difficulty: q.difficulty || 'Medium',
+              marks: q.marks || 1,
+              cognitiveLevel: cog,
+              options: opts,
+              rubric: sr.rubric ? JSON.stringify(sr.rubric) : undefined,
+              correctAnswerText: sr.correct_answer_text || undefined,
+              explanation: sr.explanation || '',
+              slo: sr.slo || undefined,
+              sourcePaper: q.pastPaper?.paperCode,
+              examYear: q.pastPaper?.examYear,
+              provenance: 'QUESTION_BANK'
+            };
+          }),
+        ];
 
         if (query) {
           mapped = mapped

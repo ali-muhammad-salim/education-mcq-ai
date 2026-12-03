@@ -1,3 +1,4 @@
+import { hsscChemistrySyllabus } from '@/lib/hsscChemistrySyllabus';
 import { Prisma } from "@prisma/client";
 import {publishedStudyWhere} from './visibility';
 import prisma from "@/lib/prisma";
@@ -21,12 +22,15 @@ import mathX from "@/data/mathematics/ssc2_exact_syllabus.json";
 import { hsscComputerScienceSyllabus } from "@/lib/hsscComputerScienceSyllabus";
 import { hsscPhysicsSyllabus } from "@/lib/hsscPhysicsSyllabus";
 import { hsscBiologySyllabus } from "@/lib/hsscBiologySyllabus";
+import { hsscMathematicsSyllabus } from "@/lib/hsscMathematicsSyllabus";
 import { sscBiologySyllabus } from "@/lib/sscBiologySyllabus";
 
 function syllabusChapters(scope: NonNullable<ReturnType<typeof studyScope>>) {
   const hssc = hsscPhysicsSyllabus(scope.board.id, scope.classDef.level, scope.meta.slug)
     ?? hsscBiologySyllabus(scope.board.id, scope.classDef.level, scope.meta.slug)
-    ?? hsscComputerScienceSyllabus(scope.board.id, scope.classDef.level, scope.meta.slug);
+    ?? hsscComputerScienceSyllabus(scope.board.id, scope.classDef.level, scope.meta.slug)
+    ?? hsscMathematicsSyllabus(scope.board.id, scope.classDef.level, scope.meta.slug)
+    ?? hsscChemistrySyllabus(scope.board.id, scope.classDef.level, scope.meta.slug);
   const biology = sscBiologySyllabus(scope.board.id, scope.classDef.level, scope.meta.slug);
   if (
     scope.board.id !== "akueb" ||
@@ -87,7 +91,7 @@ export async function studyChapters(
   scope: NonNullable<ReturnType<typeof studyScope>>,
 ) {
   return storedStudyChapters(scope).catch(error => {
-    if (isBundledMathematics(scope.board.id, scope.classDef.level, scope.meta.slug) && mathematicsStoreUnavailable(error)) return syllabusChapters(scope);
+    if ((isBundledMathematics(scope.board.id, scope.classDef.level, scope.meta.slug) || hsscMathematicsSyllabus(scope.board.id, scope.classDef.level, scope.meta.slug) || hsscChemistrySyllabus(scope.board.id, scope.classDef.level, scope.meta.slug) || hsscBiologySyllabus(scope.board.id, scope.classDef.level, scope.meta.slug)) && mathematicsStoreUnavailable(error)) return syllabusChapters(scope);
     throw error;
   });
 }
@@ -97,7 +101,9 @@ async function storedStudyChapters(
 ) {
   const hssc = hsscPhysicsSyllabus(scope.board.id, scope.classDef.level, scope.meta.slug)
     ?? hsscBiologySyllabus(scope.board.id, scope.classDef.level, scope.meta.slug)
-    ?? hsscComputerScienceSyllabus(scope.board.id, scope.classDef.level, scope.meta.slug);
+    ?? hsscComputerScienceSyllabus(scope.board.id, scope.classDef.level, scope.meta.slug)
+    ?? hsscMathematicsSyllabus(scope.board.id, scope.classDef.level, scope.meta.slug)
+    ?? hsscChemistrySyllabus(scope.board.id, scope.classDef.level, scope.meta.slug);
   const biology = sscBiologySyllabus(scope.board.id, scope.classDef.level, scope.meta.slug);
   // Resolve within the selected board AND class. The same subject name is not
   // sufficient to identify a curriculum.

@@ -123,8 +123,6 @@ export default function ResourceUploadCenterPage() {
       result.resourceType = 'past_paper';
     } else if (fn.includes('textbook') || fn.includes('book')) {
       result.resourceType = 'textbook';
-    } else if (fn.includes('pacing') || fn.includes('guide')) {
-      result.resourceType = 'pacing_guide';
     }
 
     // 2. Exam Year (2015 to 2025)

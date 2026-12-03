@@ -1,0 +1,3074 @@
+{
+  "11": {
+    "units": [
+      {
+        "unitNumber": 1,
+        "name": "Complex Numbers",
+        "subtopics": [
+          {
+            "subtopicNumber": "1.1",
+            "name": "1.1 Complex Numbers",
+            "slos": [
+              {
+                "code": "1.1.1",
+                "description": "describe the complex number z, represented by an expression",
+                "cognitiveLevel": "U",
+                "sourcePage": 10,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/1.1.1.png"
+              },
+              {
+                "code": "1.1.2",
+                "description": "describe complex plane and the representation of a complex",
+                "cognitiveLevel": "U",
+                "sourcePage": 10,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/1.1.2.png"
+              },
+              {
+                "code": "1.1.3",
+                "description": "identify a as real part and b as imaginary part of",
+                "cognitiveLevel": "U",
+                "sourcePage": 10,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/1.1.3.png"
+              },
+              {
+                "code": "1.1.4",
+                "description": "apply the condition of equality of complex numbers to solve\nproblems;",
+                "cognitiveLevel": "A",
+                "sourcePage": 10
+              },
+              {
+                "code": "1.1.5",
+                "description": "apply fundamental operations such as addition, subtraction,",
+                "cognitiveLevel": "A",
+                "sourcePage": 10,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/1.1.5.png"
+              },
+              {
+                "code": "1.1.6",
+                "description": "state",
+                "cognitiveLevel": "R",
+                "sourcePage": 10,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/1.1.6.png"
+              },
+              {
+                "code": "1.1.7",
+                "description": "calculate",
+                "cognitiveLevel": "A",
+                "sourcePage": 10,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/1.1.7.png"
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "1.2",
+            "name": "1.2 Triangular Inequality",
+            "slos": [
+              {
+                "code": "1.2.1",
+                "description": "define triangular inequality of a complex number;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 10,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/1.2.1.png"
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "1.3",
+            "name": "1.3 Factorisation and Solution of Equations",
+            "slos": [
+              {
+                "code": "1.3.1",
+                "description": "factorise quadratic and cubic polynomials of the form",
+                "cognitiveLevel": "A",
+                "sourcePage": 11,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/1.3.1.png"
+              },
+              {
+                "code": "1.3.2",
+                "description": "solve simultaneous linear equations with complex coefficients",
+                "cognitiveLevel": "A",
+                "sourcePage": 11,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/1.3.2.png"
+              },
+              {
+                "code": "1.3.3",
+                "description": "solve quadratic equations of the form",
+                "cognitiveLevel": "A",
+                "sourcePage": 11,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/1.3.3.png"
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "1.4",
+            "name": "1.4 Complex Numbers in Polar Coordinates",
+            "slos": [
+              {
+                "code": "1.4.1",
+                "description": "define the polar coordinate system;",
+                "cognitiveLevel": "R",
+                "sourcePage": 11
+              },
+              {
+                "code": "1.4.2",
+                "description": "describe the polar representation of a complex number;",
+                "cognitiveLevel": "U",
+                "sourcePage": 11
+              },
+              {
+                "code": "1.4.3",
+                "description": "convert complex numbers in polar representation and vice\nversa;",
+                "cognitiveLevel": "A",
+                "sourcePage": 11
+              },
+              {
+                "code": "1.4.4",
+                "description": "describe De-Moivre’s theorem;",
+                "cognitiveLevel": "U",
+                "sourcePage": 11
+              },
+              {
+                "code": "1.4.5",
+                "description": "describe the following properties",
+                "cognitiveLevel": "U",
+                "sourcePage": 11,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/1.4.5.png"
+              },
+              {
+                "code": "1.4.6",
+                "description": "solve problems of multiplication and division of a complex\nnumber in polar form;",
+                "cognitiveLevel": "A",
+                "sourcePage": 11
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "1.5",
+            "name": "1.5 Real World Application of Complex Numbers",
+            "slos": [
+              {
+                "code": "1.5.1",
+                "description": "apply the concepts of complex numbers to the real world\nproblems.",
+                "cognitiveLevel": "FA",
+                "sourcePage": 11
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 2,
+        "name": "Matrices and Determinants",
+        "subtopics": [
+          {
+            "subtopicNumber": "2.1",
+            "name": "2.1 Matrices",
+            "slos": [
+              {
+                "code": "2.1.1",
+                "description": "apply matrix operations such as addition, subtraction and\nmultiplication of matrices with real and complex entries;",
+                "cognitiveLevel": "A",
+                "sourcePage": 12
+              },
+              {
+                "code": "2.1.2",
+                "description": "describe the following terms:\na.\nupper triangular matrix,\nb.\nlower triangular matrix,\nc.\ntranspose of a matrix,\nd.\nsymmetric and skew-symmetric matrices,\ne.\nhermitian and skew-hermitian matrices,\nf.\ninvolutory matrix,\ng.\nnilpotent matrix,\nh.\nidempotent matrix,\ni.\nperiodic matrix,\nj.\northogonal matrix;",
+                "cognitiveLevel": "U",
+                "sourcePage": 12
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "2.2",
+            "name": "2.2 Determinants of Matrices of order 3",
+            "slos": [
+              {
+                "code": "2.2.1",
+                "description": "explain the properties of determinants;",
+                "cognitiveLevel": "U",
+                "sourcePage": 12
+              },
+              {
+                "code": "2.2.2",
+                "description": "find the determinant of a square matrix;",
+                "cognitiveLevel": "A",
+                "sourcePage": 12
+              },
+              {
+                "code": "2.2.3",
+                "description": "find the minor and cofactor of elements of a square matrix;",
+                "cognitiveLevel": "A",
+                "sourcePage": 12
+              },
+              {
+                "code": "2.2.4",
+                "description": "find the adjoint of a square matrix;",
+                "cognitiveLevel": "A",
+                "sourcePage": 12
+              },
+              {
+                "code": "2.2.5",
+                "description": "solve problems related to singular and non-singular matrices;",
+                "cognitiveLevel": "A",
+                "sourcePage": 12
+              },
+              {
+                "code": "2.2.6",
+                "description": "evaluate the determinant without expansion (using properties\nof determinants);",
+                "cognitiveLevel": "E",
+                "sourcePage": 12
+              },
+              {
+                "code": "2.2.7",
+                "description": "define:\na.\nelementary row operations,\nb.\nechelon and reduced echelon forms;",
+                "cognitiveLevel": "R",
+                "sourcePage": 12
+              },
+              {
+                "code": "2.2.8",
+                "description": "find the inverse of a matrix using row operation;",
+                "cognitiveLevel": "A",
+                "sourcePage": 12
+              },
+              {
+                "code": "2.2.9",
+                "description": "find the rank of a matrix using row operation;",
+                "cognitiveLevel": "A",
+                "sourcePage": 12
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "2.3",
+            "name": "2.3 Solution of Linear Equations using Matrices",
+            "slos": [
+              {
+                "code": "2.3.1",
+                "description": "explain homogeneous and non-homogeneous linear equations\nin two and three unknowns;",
+                "cognitiveLevel": "U",
+                "sourcePage": 13
+              },
+              {
+                "code": "2.3.2",
+                "description": "explain solution of system of linear equations as:\na.\nconsistent and inconsistent,\nb.\ntrivial and non-trivial;",
+                "cognitiveLevel": "U",
+                "sourcePage": 13
+              },
+              {
+                "code": "2.3.3",
+                "description": "solve a system of three non-homogeneous linear equations",
+                "cognitiveLevel": "A",
+                "sourcePage": 13,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/2.3.3.png"
+              },
+              {
+                "code": "2.3.4",
+                "description": "solve a system of three linear equations in three unknowns\nusing Gauss elimination method (echelon form);\n(Note: For consistent unique solution only.)",
+                "cognitiveLevel": "A",
+                "sourcePage": 13
+              },
+              {
+                "code": "2.3.5",
+                "description": "solve a system of three linear equations in three unknowns\nusing Gauss Jordan method (reduced echelon form);\n(Note: For consistent unique solution only.)",
+                "cognitiveLevel": "FA",
+                "sourcePage": 13
+              },
+              {
+                "code": "2.3.6",
+                "description": "apply the concepts of matrices to the following real world\nproblems:\na.\ngraphic design,\nb.\ndata encryption,\nc.\nseismic analysis,\nd.\ncryptography,\ne.\ntransformation of geometric shapes,\nf.\nsocial network analysis.",
+                "cognitiveLevel": "FA",
+                "sourcePage": 13
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 3,
+        "name": "Sequence and Series",
+        "subtopics": [
+          {
+            "subtopicNumber": "3.1",
+            "name": "3.1 Sequence (progression)",
+            "slos": [
+              {
+                "code": "3.1.1",
+                "description": "describe a sequence (progression);",
+                "cognitiveLevel": "U",
+                "sourcePage": 14
+              },
+              {
+                "code": "3.1.2",
+                "description": "find the general term when a sequence is given;",
+                "cognitiveLevel": "A",
+                "sourcePage": 14
+              },
+              {
+                "code": "3.1.3",
+                "description": "find a particular term of a sequence using the general term;",
+                "cognitiveLevel": "A",
+                "sourcePage": 14
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "3.2",
+            "name": "3.2 Arithmetic Sequence",
+            "slos": [
+              {
+                "code": "3.2.1",
+                "description": "describe an arithmetic sequence;\nth",
+                "cognitiveLevel": "U",
+                "sourcePage": 14
+              },
+              {
+                "code": "3.2.2",
+                "description": "derive the formula of nth or general term of an arithmetic",
+                "cognitiveLevel": "A",
+                "sourcePage": 14,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/3.2.2.png"
+              },
+              {
+                "code": "3.2.3",
+                "description": "solve problems involving arithmetic sequence;",
+                "cognitiveLevel": "A",
+                "sourcePage": 14
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "3.3",
+            "name": "3.3 Arithmetic Mean",
+            "slos": [
+              {
+                "code": "3.3.1",
+                "description": "find the arithmetic mean between two terms;",
+                "cognitiveLevel": "A",
+                "sourcePage": 14
+              },
+              {
+                "code": "3.3.2",
+                "description": "find ‘n’ arithmetic means between two terms;",
+                "cognitiveLevel": "A",
+                "sourcePage": 14
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "3.4",
+            "name": "3.4 Arithmetic Series",
+            "slos": [
+              {
+                "code": "3.4.1",
+                "description": "describe an arithmetic series;",
+                "cognitiveLevel": "U",
+                "sourcePage": 14
+              },
+              {
+                "code": "3.4.2",
+                "description": "derive the formula of sum of an arithmetic series up to n terms;",
+                "cognitiveLevel": "A",
+                "sourcePage": 14
+              },
+              {
+                "code": "3.4.3",
+                "description": "solve problems involving arithmetic series;",
+                "cognitiveLevel": "A",
+                "sourcePage": 14
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "3.5",
+            "name": "3.5 Geometric Sequence",
+            "slos": [
+              {
+                "code": "3.5.1",
+                "description": "describe a geometric sequence;\nth",
+                "cognitiveLevel": "U",
+                "sourcePage": 14
+              },
+              {
+                "code": "3.5.2",
+                "description": "derive the formula of nth or general term of a geometric",
+                "cognitiveLevel": "A",
+                "sourcePage": 14,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/3.5.2.png"
+              },
+              {
+                "code": "3.5.3",
+                "description": "solve problems involving geometric sequence;",
+                "cognitiveLevel": "A",
+                "sourcePage": 14
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "3.6",
+            "name": "3.6 Geometric Mean",
+            "slos": [
+              {
+                "code": "3.6.1",
+                "description": "find the geometric mean between two terms;",
+                "cognitiveLevel": "A",
+                "sourcePage": 14
+              },
+              {
+                "code": "3.6.2",
+                "description": "find ‘n’ geometric means between two terms;",
+                "cognitiveLevel": "A",
+                "sourcePage": 14
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "3.7",
+            "name": "3.7 Geometric Series",
+            "slos": [
+              {
+                "code": "3.7.1",
+                "description": "describe a geometric series;",
+                "cognitiveLevel": "U",
+                "sourcePage": 15
+              },
+              {
+                "code": "3.7.2",
+                "description": "find the sum to ‘n’ terms of a geometric series;",
+                "cognitiveLevel": "A",
+                "sourcePage": 15
+              },
+              {
+                "code": "3.7.3",
+                "description": "find the sum of an infinite geometric series;",
+                "cognitiveLevel": "A",
+                "sourcePage": 15
+              },
+              {
+                "code": "3.7.4",
+                "description": "convert the recurring decimal into an equivalent common\nfraction;",
+                "cognitiveLevel": "A",
+                "sourcePage": 15
+              },
+              {
+                "code": "3.7.5",
+                "description": "solve problems involving geometric series;",
+                "cognitiveLevel": "A",
+                "sourcePage": 15
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "3.8",
+            "name": "3.8 Harmonic Sequence",
+            "slos": [
+              {
+                "code": "3.8.1",
+                "description": "describe the harmonic sequence;\nth",
+                "cognitiveLevel": "U",
+                "sourcePage": 15
+              },
+              {
+                "code": "3.8.2",
+                "description": "find the nth term of harmonic sequence;",
+                "cognitiveLevel": "A",
+                "sourcePage": 15,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/3.8.2.png"
+              },
+              {
+                "code": "3.8.3",
+                "description": "solve problems involving harmonic sequence;",
+                "cognitiveLevel": "A",
+                "sourcePage": 15
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "3.9",
+            "name": "3.9 Harmonic Mean",
+            "slos": [
+              {
+                "code": "3.9.1",
+                "description": "find the harmonic mean between two terms;",
+                "cognitiveLevel": "A",
+                "sourcePage": 15
+              },
+              {
+                "code": "3.9.2",
+                "description": "find ‘n’ harmonic means between two terms;",
+                "cognitiveLevel": "A",
+                "sourcePage": 15
+              },
+              {
+                "code": "3.9.3",
+                "description": "find the relationship among arithmetic, geometric and harmonic\nmeans;",
+                "cognitiveLevel": "A",
+                "sourcePage": 15
+              },
+              {
+                "code": "3.9.4",
+                "description": "solve problems by analysing harmonic sequences up to n terms;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 15
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "3.10",
+            "name": "3.10 Real World Application of Sequences",
+            "slos": [
+              {
+                "code": "3.10.1",
+                "description": "explain the leasing of motor vehicles, down payment, motor\nvehicle insurance, processing charges, repayment in monthly\ninstalments as the applications of sequences;",
+                "cognitiveLevel": "U",
+                "sourcePage": 15
+              },
+              {
+                "code": "3.10.2",
+                "description": "apply the concepts from sequence and series to the real world\nproblems involving calculating simple interest on loan,\ninvestment, depreciation, investment planning on compound\ninterest and leasing of motor vehicle under different\nconditions.",
+                "cognitiveLevel": "FA",
+                "sourcePage": 15
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 4,
+        "name": "Miscellaneous Series",
+        "subtopics": [
+          {
+            "subtopicNumber": "4.1",
+            "name": "4.1 Evaluation of ∑n, ∑n² and ∑n³",
+            "slos": [
+              {
+                "code": "4.1.1",
+                "description": "identify the sigma notation (∑) to express the sum of values of\na variable concisely;",
+                "cognitiveLevel": "U",
+                "sourcePage": 16
+              },
+              {
+                "code": "4.1.2",
+                "description": "find the sum of the",
+                "cognitiveLevel": "A",
+                "sourcePage": 16,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/4.1.2.png"
+              },
+              {
+                "code": "4.1.3",
+                "description": "solve problems involving",
+                "cognitiveLevel": "A",
+                "sourcePage": 16,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/4.1.3.png"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 5,
+        "name": "Permutation and Combination",
+        "subtopics": [
+          {
+            "subtopicNumber": "5.1",
+            "name": "5.1 Factorial of a Natural Number",
+            "slos": [
+              {
+                "code": "5.1.1",
+                "description": "explain the concept of factorial and the fact that 0! = 1;",
+                "cognitiveLevel": "U",
+                "sourcePage": 17
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "5.2",
+            "name": "5.2 Counting Techniques (Fundamental Principle of Counting, Permutation and Combination)",
+            "slos": [
+              {
+                "code": "5.2.1",
+                "description": "apply the fundamental principle of counting in different\nsituations;",
+                "cognitiveLevel": "A",
+                "sourcePage": 17
+              },
+              {
+                "code": "5.2.2",
+                "description": "construct tree diagram using the fundamental principle of\ncounting;\nn",
+                "cognitiveLevel": "A",
+                "sourcePage": 17
+              },
+              {
+                "code": "5.2.3",
+                "description": "explain the meaning of permutation (\nr\nn P ) of ‘n’ different\nobjects taken ‘r’ at a time;",
+                "cognitiveLevel": "U",
+                "sourcePage": 17
+              },
+              {
+                "code": "5.2.4",
+                "description": "solve problems involving permutation;",
+                "cognitiveLevel": "A",
+                "sourcePage": 17
+              },
+              {
+                "code": "5.2.5",
+                "description": "find the arrangement of different objects around a circle;",
+                "cognitiveLevel": "A",
+                "sourcePage": 17
+              },
+              {
+                "code": "5.2.6",
+                "description": "explain the meaning of combination (\nn\nr\nC ) of ‘n’ different\nobjects taken r at a time;",
+                "cognitiveLevel": "U",
+                "sourcePage": 17
+              },
+              {
+                "code": "5.2.7",
+                "description": "solve problems involving combination;",
+                "cognitiveLevel": "A",
+                "sourcePage": 17
+              },
+              {
+                "code": "5.2.8",
+                "description": "verify the following for any positive integers",
+                "cognitiveLevel": "E",
+                "sourcePage": 17,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/5.2.8.png"
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "5.3",
+            "name": "5.3 Application of Counting Techniques in Real Life Situations",
+            "slos": [
+              {
+                "code": "5.3.1",
+                "description": "apply the concepts of permutation and combination to the real\nworld problems.",
+                "cognitiveLevel": "A",
+                "sourcePage": 17
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 6,
+        "name": "Mathematical Induction and Binomial Theorem",
+        "subtopics": [
+          {
+            "subtopicNumber": "6.1",
+            "name": "6.1 Mathematical Induction",
+            "slos": [
+              {
+                "code": "6.1.1",
+                "description": "describe the principle of mathematical induction as a\nmathematical argument;",
+                "cognitiveLevel": "U",
+                "sourcePage": 18
+              },
+              {
+                "code": "6.1.2",
+                "description": "identify the base case (induction hypothesis and precise\nconclusion);",
+                "cognitiveLevel": "U",
+                "sourcePage": 18
+              },
+              {
+                "code": "6.1.3",
+                "description": "prove statements, identities, divisibility of numbers and\nsummation formulae by the principle of mathematical\ninduction;",
+                "cognitiveLevel": "E",
+                "sourcePage": 18
+              },
+              {
+                "code": "6.1.4",
+                "description": "draw conclusions based on the SLO 6.1.2;\nn",
+                "cognitiveLevel": "E",
+                "sourcePage": 18
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "6.2",
+            "name": "6.2 Binomial Theorem",
+            "slos": [
+              {
+                "code": "6.2.1",
+                "description": "expand",
+                "cognitiveLevel": "A",
+                "sourcePage": 18,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/6.2.1.png"
+              },
+              {
+                "code": "6.2.2",
+                "description": "derive binomial theorem for positive integral index;\nn",
+                "cognitiveLevel": "A",
+                "sourcePage": 18
+              },
+              {
+                "code": "6.2.3",
+                "description": "find the general term while expanding",
+                "cognitiveLevel": "A",
+                "sourcePage": 18,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/6.2.3.png"
+              },
+              {
+                "code": "6.2.4",
+                "description": "find the remainder when a number raised to a large exponent is\ndivided by another number using binomial theorem;\nn",
+                "cognitiveLevel": "FA",
+                "sourcePage": 18
+              },
+              {
+                "code": "6.2.5",
+                "description": "find the specified term in the expansion of",
+                "cognitiveLevel": "A",
+                "sourcePage": 18,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/6.2.5.png"
+              },
+              {
+                "code": "6.2.6",
+                "description": "determine the last digit of a number using binomial theorem, to\ntest its divisibility by another number;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 18
+              },
+              {
+                "code": "6.2.7",
+                "description": "apply the concepts of binomial theorem to the real world\nproblems;",
+                "cognitiveLevel": "A",
+                "sourcePage": 18
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "6.3",
+            "name": "6.3 Binomial Series",
+            "slos": [
+              {
+                "code": "6.3.1",
+                "description": "expand",
+                "cognitiveLevel": "A",
+                "sourcePage": 19,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/6.3.1.png"
+              },
+              {
+                "code": "6.3.2",
+                "description": "explain the convergence of",
+                "cognitiveLevel": "U",
+                "sourcePage": 19,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/6.3.2.png"
+              },
+              {
+                "code": "6.3.3",
+                "description": "determine the approximate values of binomial expansions with\nfraction indices;",
+                "cognitiveLevel": "A",
+                "sourcePage": 19
+              },
+              {
+                "code": "6.3.4",
+                "description": "simplify the product and ratio of binomial expressions.",
+                "cognitiveLevel": "A",
+                "sourcePage": 19
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 7,
+        "name": "Factor and Remainder Theorems",
+        "subtopics": [
+          {
+            "subtopicNumber": "7.1",
+            "name": "7.1 Remainder Theorem",
+            "slos": [
+              {
+                "code": "7.1.1",
+                "description": "explain the remainder theorem;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 20
+              },
+              {
+                "code": "7.1.2",
+                "description": "solve by dividing a polynomial (up to degree 4) by linear and\nquadratic polynomials and identify the quotient and remainder;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 20
+              },
+              {
+                "code": "7.1.3",
+                "description": "solve problems involving remainder theorem;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 20
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "7.2",
+            "name": "7.2 Factor Theorem",
+            "slos": [
+              {
+                "code": "7.2.1",
+                "description": "explain the factor theorem;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 20
+              },
+              {
+                "code": "7.2.2",
+                "description": "identify the quotient and factor;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 20
+              },
+              {
+                "code": "7.2.3",
+                "description": "solve problems related to factor theorem;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 20
+              },
+              {
+                "code": "7.2.4",
+                "description": "solve by dividing a cubic polynomial by linear and quadratic\npolynomials;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 20
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "7.3",
+            "name": "7.3 Real World Application of Remainder and Factor Theorems",
+            "slos": [
+              {
+                "code": "7.3.1",
+                "description": "apply the concepts of remainder and factor theorem to the real\nworld problems such as polynomial regression, signal\nprocessing, and coding theory.",
+                "cognitiveLevel": "FA",
+                "sourcePage": 20
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 8,
+        "name": "Trigonometric Identities",
+        "subtopics": [
+          {
+            "subtopicNumber": "8.1",
+            "name": "8.1 Fundamental Law of Trigonometry",
+            "slos": [
+              {
+                "code": "8.1.1",
+                "description": "define the following fundamental trigonometric identities",
+                "cognitiveLevel": "R",
+                "sourcePage": 21,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/8.1.1.png"
+              },
+              {
+                "code": "8.1.2",
+                "description": "explain the fundamental law of trigonometry using distance\nformula, [cos(α – β) = cosαcosβ + sinα sinβ];",
+                "cognitiveLevel": "U",
+                "sourcePage": 21
+              },
+              {
+                "code": "8.1.3",
+                "description": "explain the following laws using the fundamental law of",
+                "cognitiveLevel": "U",
+                "sourcePage": 21,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/8.1.3.png"
+              },
+              {
+                "code": "8.1.4",
+                "description": "solve problems related to a fundamental law of trigonometry\nand its deductions;",
+                "cognitiveLevel": "A",
+                "sourcePage": 21
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "8.2",
+            "name": "8.2 Trigonometric Ratios of Allied Angles",
+            "slos": [
+              {
+                "code": "8.2.1",
+                "description": "define allied angles;",
+                "cognitiveLevel": "R",
+                "sourcePage": 21
+              },
+              {
+                "code": "8.2.2",
+                "description": "derive trigonometric ratios of allied angles using a fundamental\nlaw and its deductions;\nɵ ɵɵ ɸ",
+                "cognitiveLevel": "A",
+                "sourcePage": 21
+              },
+              {
+                "code": "8.2.3",
+                "description": "convert a sinɵ ± b cosɵ in the form rsin(ɵ ± ɸ), where\na = rcosɵ and b = rsin ɸ;",
+                "cognitiveLevel": "A",
+                "sourcePage": 21
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "8.3",
+            "name": "8.3 Double, Half and Triple Angle Identities",
+            "slos": [
+              {
+                "code": "8.3.1",
+                "description": "derive double angle, half angle and triple angle identities from a\nfundamental law of trigonometry and its deductions;",
+                "cognitiveLevel": "A",
+                "sourcePage": 21
+              },
+              {
+                "code": "8.3.2",
+                "description": "prove different trigonometric relations using the identities\nmentioned in SLO 8.3.1;",
+                "cognitiveLevel": "E",
+                "sourcePage": 21
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "8.4",
+            "name": "8.4 Sum, Difference and Product of Sine and Cosine",
+            "slos": [
+              {
+                "code": "8.4.1",
+                "description": "convert the product of sine and cosine into sum or difference\nand vice versa;",
+                "cognitiveLevel": "A",
+                "sourcePage": 22
+              },
+              {
+                "code": "8.4.2",
+                "description": "apply the sum or difference of sine and cosine as products of\nsine and cosine, and vice versa.",
+                "cognitiveLevel": "A",
+                "sourcePage": 22
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 9,
+        "name": "Trigonometric Functions and their Graphs",
+        "subtopics": [
+          {
+            "subtopicNumber": "9.1",
+            "name": "9.1 Trigonometric Functions",
+            "slos": [
+              {
+                "code": "9.1.1",
+                "description": "describe trigonometric functions;",
+                "cognitiveLevel": "U",
+                "sourcePage": 23
+              },
+              {
+                "code": "9.1.2",
+                "description": "find the domain and range of trigonometric functions;",
+                "cognitiveLevel": "A",
+                "sourcePage": 23
+              },
+              {
+                "code": "9.1.3",
+                "description": "distinguish between even and odd trigonometric functions;",
+                "cognitiveLevel": "U",
+                "sourcePage": 23
+              },
+              {
+                "code": "9.1.4",
+                "description": "describe the periodicity of trigonometric functions numerically;",
+                "cognitiveLevel": "U",
+                "sourcePage": 23
+              },
+              {
+                "code": "9.1.5",
+                "description": "find the maximum value, minimum value and amplitude of a\ngiven function of the following types:\na.\na + b sinɵ,\nb.\na + b cosɵ,\nc.\na + b sin(cɵ + d),\nd.\na + bcos(cɵ + d), where a, b, c and d are real numbers;",
+                "cognitiveLevel": "A",
+                "sourcePage": 23
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "9.2",
+            "name": "9.2 Graphs of Trigonometric Functions",
+            "slos": [
+              {
+                "code": "9.2.1",
+                "description": "describe the following properties for sin",
+                "cognitiveLevel": "U",
+                "sourcePage": 23,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/9.2.1.png"
+              },
+              {
+                "code": "9.2.2",
+                "description": "draw the graph of trigonometric functions of sine, cosine,\ntangent, secant and cosecant, cotangent within the domain\n− 2π to 2π;",
+                "cognitiveLevel": "A",
+                "sourcePage": 23
+              },
+              {
+                "code": "9.2.3",
+                "description": "sketch the trigonometric functions of the form asin(bɵ),\nacos(bɵ), and atan(bɵ), where a and b are integers;",
+                "cognitiveLevel": "A",
+                "sourcePage": 23
+              },
+              {
+                "code": "9.2.4",
+                "description": "interpret the graphs of trigonometric functions and their\nreciprocals focusing on periodicity, even/ odd nature and\nextreme values;",
+                "cognitiveLevel": "An",
+                "sourcePage": 23
+              },
+              {
+                "code": "9.2.5",
+                "description": "apply the concepts of trigonometric functions, identities, graphs,\nperiodicity, even/ odd functions, and extreme values to the real\nworld problems.",
+                "cognitiveLevel": "FA",
+                "sourcePage": 23
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 10,
+        "name": "Inverse Trigonometric Functions and Trigonometric Equations",
+        "subtopics": [
+          {
+            "subtopicNumber": "10.1",
+            "name": "10.1 Inverse Trigonometric Functions",
+            "slos": [
+              {
+                "code": "10.1.1",
+                "description": "describe principal trigonometric functions and inverse\ntrigonometric functions;",
+                "cognitiveLevel": "U",
+                "sourcePage": 24
+              },
+              {
+                "code": "10.1.2",
+                "description": "find the domain and range of principal trigonometric functions\nand inverse trigonometric functions;",
+                "cognitiveLevel": "A",
+                "sourcePage": 24
+              },
+              {
+                "code": "10.1.3",
+                "description": "draw the graph of inverse trigonometric functions of cosine, sine,\ntangent, secant, cosecant and cotangent;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 24
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "10.2",
+            "name": "10.2 Inverse Trigonometric Identities",
+            "slos": [
+              {
+                "code": "10.2.1",
+                "description": "prove addition and subtraction formulae of inverse trigonometric\nfunctions;",
+                "cognitiveLevel": "E",
+                "sourcePage": 24
+              },
+              {
+                "code": "10.2.2",
+                "description": "prove inverse trigonometric identities using the addition and\nsubtraction formulae of inverse trigonometric functions;",
+                "cognitiveLevel": "E",
+                "sourcePage": 24
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "10.3",
+            "name": "10.3 Trigonometric Equations",
+            "slos": [
+              {
+                "code": "10.3.1",
+                "description": "solve trigonometric equations of the type sin",
+                "cognitiveLevel": "A",
+                "sourcePage": 24,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/10.3.1.png"
+              },
+              {
+                "code": "10.3.2",
+                "description": "find the general solution or principal solution of a trigonometric\nequation, and discard extraneous roots by considering the period\nof the trigonometric function;",
+                "cognitiveLevel": "E",
+                "sourcePage": 24
+              },
+              {
+                "code": "10.3.3",
+                "description": "solve the following types of trigonometric equations graphically",
+                "cognitiveLevel": "A",
+                "sourcePage": 24,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/10.3.3.png"
+              },
+              {
+                "code": "10.3.4",
+                "description": "apply the concepts of inverse trigonometric functions and\nequations to the real world problems.",
+                "cognitiveLevel": "FA",
+                "sourcePage": 24
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 11,
+        "name": "Vectors",
+        "subtopics": [
+          {
+            "subtopicNumber": "11.1",
+            "name": "11.1 Vectors in a Plane",
+            "slos": [
+              {
+                "code": "11.1.1",
+                "description": "explain scalar and vector quantities;",
+                "cognitiveLevel": "U",
+                "sourcePage": 25
+              },
+              {
+                "code": "11.1.2",
+                "description": "describe magnitude of the following vectors:\na.\nequal vectors,\nb.\nnegative of a vector,\nc.\nunit vector,\nd.\nzero / null vector,\ne.\nposition vector,\nf.\nparallel vectors;",
+                "cognitiveLevel": "U",
+                "sourcePage": 25
+              },
+              {
+                "code": "11.1.3",
+                "description": "represent a vector graphically;",
+                "cognitiveLevel": "A",
+                "sourcePage": 25
+              },
+              {
+                "code": "11.1.4",
+                "description": "apply the concepts of multiplying a vector by a scalar, and\naddition and subtraction of two vectors, graphically;",
+                "cognitiveLevel": "A",
+                "sourcePage": 25
+              },
+              {
+                "code": "11.1.5",
+                "description": "represent a vector in a Cartesian plane by describing the\nfundamental unit vectors î and ĵ;",
+                "cognitiveLevel": "A",
+                "sourcePage": 25
+              },
+              {
+                "code": "11.1.6",
+                "description": "find the unit vector in the direction of a given vector;",
+                "cognitiveLevel": "A",
+                "sourcePage": 25
+              },
+              {
+                "code": "11.1.7",
+                "description": "find the position vector of a point which divides the line segment\njoining two points in a given ratio;",
+                "cognitiveLevel": "A",
+                "sourcePage": 25
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "11.2",
+            "name": "11.2 Vectors in Space",
+            "slos": [
+              {
+                "code": "11.2.1",
+                "description": "describe rectangular coordinates in space;",
+                "cognitiveLevel": "U",
+                "sourcePage": 25
+              },
+              {
+                "code": "11.2.2",
+                "description": "represent a vector in space by using the fundamental unit vectors\nî, ĵ and k̂;",
+                "cognitiveLevel": "A",
+                "sourcePage": 25
+              },
+              {
+                "code": "11.2.3",
+                "description": "find the distance between two points in space;",
+                "cognitiveLevel": "A",
+                "sourcePage": 25
+              },
+              {
+                "code": "11.2.4",
+                "description": "apply the concepts of multiplying a vector by a scalar, and\naddition and subtraction of two vectors in three dimensions;",
+                "cognitiveLevel": "A",
+                "sourcePage": 25
+              },
+              {
+                "code": "11.2.5",
+                "description": "find the magnitude of a vector;",
+                "cognitiveLevel": "A",
+                "sourcePage": 25
+              },
+              {
+                "code": "11.2.6",
+                "description": "find the unit vector in the direction of a given vector;",
+                "cognitiveLevel": "A",
+                "sourcePage": 25
+              },
+              {
+                "code": "11.2.7",
+                "description": "prove the following laws:\na.\ncommutative law for vector addition,\nb.\nassociative law for vector addition,\nc.\n0 as additive identity,\nd.\n−z as additive inverse of z;",
+                "cognitiveLevel": "E",
+                "sourcePage": 26
+              },
+              {
+                "code": "11.2.8",
+                "description": "apply concepts of vectors in space to the real world problems;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 26
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "11.3",
+            "name": "11.3 Dot or Scalar Product",
+            "slos": [
+              {
+                "code": "11.3.1",
+                "description": "explain the dot or scalar product of two vectors;",
+                "cognitiveLevel": "U",
+                "sourcePage": 26
+              },
+              {
+                "code": "11.3.2",
+                "description": "interpret the dot or scalar product graphically;",
+                "cognitiveLevel": "An",
+                "sourcePage": 26
+              },
+              {
+                "code": "11.3.3",
+                "description": "prove that:\na.\nî. î = ĵ. ĵ = k̂. k̂ = 1,\nb.\nî. ĵ = ĵ.k̂ = k̂. î = 0;",
+                "cognitiveLevel": "E",
+                "sourcePage": 26
+              },
+              {
+                "code": "11.3.4",
+                "description": "find the dot product of two vectors;",
+                "cognitiveLevel": "A",
+                "sourcePage": 26
+              },
+              {
+                "code": "11.3.5",
+                "description": "solve problems based on the condition of orthogonality of two\nvectors;",
+                "cognitiveLevel": "A",
+                "sourcePage": 26
+              },
+              {
+                "code": "11.3.6",
+                "description": "find the angle between two vectors using dot product;",
+                "cognitiveLevel": "A",
+                "sourcePage": 26
+              },
+              {
+                "code": "11.3.7",
+                "description": "describe the direction cosines of a vector;",
+                "cognitiveLevel": "U",
+                "sourcePage": 26
+              },
+              {
+                "code": "11.3.8",
+                "description": "find the direction cosines of a vector;",
+                "cognitiveLevel": "A",
+                "sourcePage": 26
+              },
+              {
+                "code": "11.3.9",
+                "description": "prove that the sum of the squares of direction cosines is unity;",
+                "cognitiveLevel": "E",
+                "sourcePage": 26
+              },
+              {
+                "code": "11.3.10",
+                "description": "find the projection of a vector along another vector;",
+                "cognitiveLevel": "A",
+                "sourcePage": 26
+              },
+              {
+                "code": "11.3.11",
+                "description": "solve problems related to SLO 11.3.4, 11.3.7 and 11.3.9;",
+                "cognitiveLevel": "A",
+                "sourcePage": 26
+              },
+              {
+                "code": "11.3.12",
+                "description": "apply the concepts of dot product of vectors to the real world\nproblems;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 26
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "11.4",
+            "name": "11.4 Cross or Vector Product",
+            "slos": [
+              {
+                "code": "11.4.1",
+                "description": "describe cross or vector product of two vectors with its\ngeometrical illustration;",
+                "cognitiveLevel": "U",
+                "sourcePage": 26
+              },
+              {
+                "code": "11.4.2",
+                "description": "describe the properties of cross or vector product;",
+                "cognitiveLevel": "U",
+                "sourcePage": 26
+              },
+              {
+                "code": "11.4.3",
+                "description": "prove that:\na.\nî × î = ĵ × ĵ = k̂ × k̂ = 0,\nb.\nî × ĵ = − ĵ × î = k̂,\nc.\nĵ × k̂ = − k̂ × ĵ =î,\nd.\nk̂ × î = −î × k̂ ĵ;",
+                "cognitiveLevel": "E",
+                "sourcePage": 26
+              },
+              {
+                "code": "11.4.4",
+                "description": "find the cross product of two vectors;",
+                "cognitiveLevel": "A",
+                "sourcePage": 27
+              },
+              {
+                "code": "11.4.5",
+                "description": "prove that the magnitude of A × B represents the area of a\nparallelogram with adjacent sides A and B;",
+                "cognitiveLevel": "E",
+                "sourcePage": 27
+              },
+              {
+                "code": "11.4.6",
+                "description": "determine the condition of parallel vectors of two non-zero\nvectors;",
+                "cognitiveLevel": "A",
+                "sourcePage": 27
+              },
+              {
+                "code": "11.4.7",
+                "description": "solve problems using condition of parallel vectors of two non-\nzero vectors;",
+                "cognitiveLevel": "A",
+                "sourcePage": 27
+              },
+              {
+                "code": "11.4.8",
+                "description": "prove A × B = −(B × A) with the help of given vectors;",
+                "cognitiveLevel": "E",
+                "sourcePage": 27
+              },
+              {
+                "code": "11.4.9",
+                "description": "solve problems related to SLO 11.4.4 and 11.4.8;",
+                "cognitiveLevel": "A",
+                "sourcePage": 27
+              },
+              {
+                "code": "11.4.10",
+                "description": "apply the concepts of cross product of vectors to the real world\nproblems;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 27
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "11.5",
+            "name": "11.5 Scalar Triple Product",
+            "slos": [
+              {
+                "code": "11.5.1",
+                "description": "describe the scalar triple product of vectors in terms of\ncomponents or determinant form;",
+                "cognitiveLevel": "U",
+                "sourcePage": 27
+              },
+              {
+                "code": "11.5.2",
+                "description": "find the scalar triple product of vectors;",
+                "cognitiveLevel": "A",
+                "sourcePage": 27
+              },
+              {
+                "code": "11.5.3",
+                "description": "prove that",
+                "cognitiveLevel": "E",
+                "sourcePage": 27,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/11.5.3.png"
+              },
+              {
+                "code": "11.5.4",
+                "description": "state that the dot and cross are interchangeable in the scalar triple\nproduct;",
+                "cognitiveLevel": "R",
+                "sourcePage": 27
+              },
+              {
+                "code": "11.5.5",
+                "description": "solve problems related to SLO 11.5.2 and 11.5.4;",
+                "cognitiveLevel": "A",
+                "sourcePage": 27
+              },
+              {
+                "code": "11.5.6",
+                "description": "find the volume of the following solids determined by three\ngiven vectors:\na.\nparallelepiped,\nb.\ntetrahedron;",
+                "cognitiveLevel": "A",
+                "sourcePage": 27
+              },
+              {
+                "code": "11.5.7",
+                "description": "describe coplanar vectors;",
+                "cognitiveLevel": "U",
+                "sourcePage": 27
+              },
+              {
+                "code": "11.5.8",
+                "description": "determine the condition for co-planarity of three vectors;",
+                "cognitiveLevel": "A",
+                "sourcePage": 27
+              },
+              {
+                "code": "11.5.9",
+                "description": "solve problems using the condition of co-planarity of three\nvectors.",
+                "cognitiveLevel": "A",
+                "sourcePage": 27
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "assessmentPage": 51
+  },
+  "12": {
+    "units": [
+      {
+        "unitNumber": 12,
+        "name": "Straight Line",
+        "subtopics": [
+          {
+            "subtopicNumber": "12.1",
+            "name": "12.1 Equation of Straight Line",
+            "slos": [
+              {
+                "code": "12.1.1",
+                "description": "describe the equation of straight line parallel to coordinate axes;",
+                "cognitiveLevel": "U",
+                "sourcePage": 28
+              },
+              {
+                "code": "12.1.2",
+                "description": "describe the following forms of equation of a straight line:\na.\npoint – slope form,\nb.\nslope – intercept form,\nc.\ntwo points form,\nd.\ntwo intercepts form,\ne.\nnormal form,\nf.\nsymmetric form;",
+                "cognitiveLevel": "U",
+                "sourcePage": 28
+              },
+              {
+                "code": "12.1.3",
+                "description": "convert the general form of the equation of a straight line into the\nforms mentioned in SLO 12.1.2;",
+                "cognitiveLevel": "A",
+                "sourcePage": 28
+              },
+              {
+                "code": "12.1.4",
+                "description": "find the distance between:\na.\na point and a line,\nb.\ntwo parallel lines;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 28
+              },
+              {
+                "code": "12.1.5",
+                "description": "describe concurrent lines and the point of concurrency;",
+                "cognitiveLevel": "U",
+                "sourcePage": 28
+              },
+              {
+                "code": "12.1.6",
+                "description": "find the equations of the medians, altitudes and perpendicular\nbisectors of a triangle for the given vertices of a triangle;",
+                "cognitiveLevel": "A",
+                "sourcePage": 28
+              },
+              {
+                "code": "12.1.7",
+                "description": "determine the condition of concurrency of three straight lines;\n(Note: When equations or vertices are given.)",
+                "cognitiveLevel": "A",
+                "sourcePage": 28
+              },
+              {
+                "code": "12.1.8",
+                "description": "prove that in a triangle, the three:\na.\nperpendicular bisectors are concurrent (circum-centre),\nb.\nmedians are concurrent (centroid),\nc.\naltitudes are concurrent (orthocentre);",
+                "cognitiveLevel": "E",
+                "sourcePage": 28
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "12.2",
+            "name": "12.2 Angle Between Lines",
+            "slos": [
+              {
+                "code": "12.2.1",
+                "description": "find the angle between two intersecting lines;",
+                "cognitiveLevel": "A",
+                "sourcePage": 29
+              },
+              {
+                "code": "12.2.2",
+                "description": "find the equation of the family of lines passing through the point\nof intersection of two given lines;",
+                "cognitiveLevel": "A",
+                "sourcePage": 29
+              },
+              {
+                "code": "12.2.3",
+                "description": "calculate the angles of a triangle when the slopes of the sides are\ngiven;",
+                "cognitiveLevel": "A",
+                "sourcePage": 29
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "12.3",
+            "name": "12.3 Area of Polygon",
+            "slos": [
+              {
+                "code": "12.3.1",
+                "description": "find the area of a triangular region whose vertices are given;",
+                "cognitiveLevel": "A",
+                "sourcePage": 29
+              },
+              {
+                "code": "12.3.2",
+                "description": "find the area of a quadrilateral region whose vertices are given;",
+                "cognitiveLevel": "A",
+                "sourcePage": 29
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "12.4",
+            "name": "12.4 Homogeneous Linear and Quadratic Equations in Two Variables",
+            "slos": [
+              {
+                "code": "12.4.1",
+                "description": "define the second degree homogeneous equations in two\nvariables;",
+                "cognitiveLevel": "R",
+                "sourcePage": 29
+              },
+              {
+                "code": "12.4.2",
+                "description": "find the equation of the pair of lines represented jointly by the",
+                "cognitiveLevel": "A",
+                "sourcePage": 29,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/12.4.2.png"
+              },
+              {
+                "code": "12.4.3",
+                "description": "determine the nature of the lines of ax",
+                "cognitiveLevel": "A",
+                "sourcePage": 29,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/12.4.3.png"
+              },
+              {
+                "code": "12.4.4",
+                "description": "find the acute angle between a pair of straight lines passing\nthrough the origin;",
+                "cognitiveLevel": "A",
+                "sourcePage": 29
+              },
+              {
+                "code": "12.4.5",
+                "description": "solve the real world problems using the concepts of analytical\ngeometry.",
+                "cognitiveLevel": "A",
+                "sourcePage": 29
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 13,
+        "name": "Functions and Limits",
+        "subtopics": [
+          {
+            "subtopicNumber": "13.1",
+            "name": "13.1 Functions and Types of Functions",
+            "slos": [
+              {
+                "code": "13.1.1",
+                "description": "describe the following types of intervals:\na.\nopen interval,\nb.\nclosed interval,\nc.\nsemi-open and semi-closed intervals;",
+                "cognitiveLevel": "U",
+                "sourcePage": 30
+              },
+              {
+                "code": "13.1.2",
+                "description": "represent the intervals mentioned in SLO 13.1.1 on a number\nline;",
+                "cognitiveLevel": "A",
+                "sourcePage": 30
+              },
+              {
+                "code": "13.1.3",
+                "description": "describe a function as a rule of correspondence and notation of a\nfunction, its domain, codomain and range, including one-one and\nonto functions;",
+                "cognitiveLevel": "U",
+                "sourcePage": 30
+              },
+              {
+                "code": "13.1.4",
+                "description": "find the value of a function for given values of dependent and\nindependent variables;",
+                "cognitiveLevel": "A",
+                "sourcePage": 30
+              },
+              {
+                "code": "13.1.5",
+                "description": "identify functions as:\na.\nalgebraic functions,\nb.\ntranscendental functions;",
+                "cognitiveLevel": "U",
+                "sourcePage": 30
+              },
+              {
+                "code": "13.1.6",
+                "description": "describe various transcendental functions such as trigonometric\nfunctions, inverse trigonometric functions, logarithmic functions,\nexponential functions and modulus functions;",
+                "cognitiveLevel": "U",
+                "sourcePage": 30
+              },
+              {
+                "code": "13.1.7",
+                "description": "describe quadratic and square root functions;",
+                "cognitiveLevel": "U",
+                "sourcePage": 30
+              },
+              {
+                "code": "13.1.8",
+                "description": "describe",
+                "cognitiveLevel": "U",
+                "sourcePage": 30,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/13.1.8.png"
+              },
+              {
+                "code": "13.1.9",
+                "description": "find the domain and range of algebraic functions;",
+                "cognitiveLevel": "A",
+                "sourcePage": 31
+              },
+              {
+                "code": "13.1.10",
+                "description": "find the domain and range of transcendental functions;",
+                "cognitiveLevel": "A",
+                "sourcePage": 31
+              },
+              {
+                "code": "13.1.11",
+                "description": "solve problems related to exponential and logarithmic functions;",
+                "cognitiveLevel": "A",
+                "sourcePage": 31
+              },
+              {
+                "code": "13.1.12",
+                "description": "solve compound interest problems using exponential function;",
+                "cognitiveLevel": "A",
+                "sourcePage": 31
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "13.2",
+            "name": "13.2 Inverse Functions",
+            "slos": [
+              {
+                "code": "13.2.1",
+                "description": "describe inverse of a function and its notation;",
+                "cognitiveLevel": "U",
+                "sourcePage": 31
+              },
+              {
+                "code": "13.2.2",
+                "description": "find the inverse of a function and its domain and range;\nn",
+                "cognitiveLevel": "A",
+                "sourcePage": 31
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "13.3",
+            "name": "13.3 Graph of Functions",
+            "slos": [
+              {
+                "code": "13.3.1",
+                "description": "plot the graph of the function y",
+                "cognitiveLevel": "A",
+                "sourcePage": 31,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/13.3.1.png"
+              },
+              {
+                "code": "13.3.2",
+                "description": "find the equation of a quadratic function",
+                "cognitiveLevel": "An",
+                "sourcePage": 31,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/13.3.2.png"
+              },
+              {
+                "code": "13.3.3",
+                "description": "sketch the graph of a quadratic function using its factors;",
+                "cognitiveLevel": "A",
+                "sourcePage": 31
+              },
+              {
+                "code": "13.3.4",
+                "description": "distinguish among linear, quadratic and square root functions\ngraphically;",
+                "cognitiveLevel": "U",
+                "sourcePage": 31
+              },
+              {
+                "code": "13.3.5",
+                "description": "interpret the graph of exponential and logarithmic function;",
+                "cognitiveLevel": "An",
+                "sourcePage": 31
+              },
+              {
+                "code": "13.3.6",
+                "description": "draw the graph of the modulus function of the form y",
+                "cognitiveLevel": "A",
+                "sourcePage": 31,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/13.3.6.png"
+              },
+              {
+                "code": "13.3.7",
+                "description": "find the domain and range of a function using its graph;",
+                "cognitiveLevel": "An",
+                "sourcePage": 31
+              },
+              {
+                "code": "13.3.8",
+                "description": "interpret the relation between a one-one function and its inverse\nthrough a graph;",
+                "cognitiveLevel": "An",
+                "sourcePage": 31
+              },
+              {
+                "code": "13.3.9",
+                "description": "illustrate the transformations of a graph through:\na.\nhorizontal shift,\nb.\nvertical shift,\nc.\nscaling (using scale factor) (FA);",
+                "cognitiveLevel": "A",
+                "sourcePage": 31
+              },
+              {
+                "code": "13.3.10",
+                "description": "interpret the graph",
+                "cognitiveLevel": "An",
+                "sourcePage": 32,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/13.3.10.png"
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "13.4",
+            "name": "13.4 Limit of a Function",
+            "slos": [
+              {
+                "code": "13.4.1",
+                "description": "describe the following phrases",
+                "cognitiveLevel": "U",
+                "sourcePage": 33,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/13.4.1.png"
+              },
+              {
+                "code": "13.4.2",
+                "description": "describe the limit of a sequence;",
+                "cognitiveLevel": "U",
+                "sourcePage": 33
+              },
+              {
+                "code": "13.4.3",
+                "description": "find the limit of a sequence;",
+                "cognitiveLevel": "A",
+                "sourcePage": 33
+              },
+              {
+                "code": "13.4.4",
+                "description": "describe the limit of a function;",
+                "cognitiveLevel": "U",
+                "sourcePage": 33
+              },
+              {
+                "code": "13.4.5",
+                "description": "state theorems of limits for the sum, difference, power, product,\nand quotient of functions;",
+                "cognitiveLevel": "R",
+                "sourcePage": 33
+              },
+              {
+                "code": "13.4.6",
+                "description": "find the limit of a function using the theorems of limits;",
+                "cognitiveLevel": "A",
+                "sourcePage": 33
+              },
+              {
+                "code": "13.4.7",
+                "description": "evaluate the limits of functions of the following forms",
+                "cognitiveLevel": "E",
+                "sourcePage": 33,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/13.4.7.png"
+              },
+              {
+                "code": "13.4.8",
+                "description": "evaluate the limits of different algebraic, exponential,\nlogarithmic and trigonometric functions;",
+                "cognitiveLevel": "E",
+                "sourcePage": 33
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "13.5",
+            "name": "13.5 Continuous and Discontinuous Functions",
+            "slos": [
+              {
+                "code": "13.5.1",
+                "description": "determine the existence and non-existence of limit of a function\nby illustrating the left hand and right hand limits;",
+                "cognitiveLevel": "A",
+                "sourcePage": 33
+              },
+              {
+                "code": "13.5.2",
+                "description": "describe the continuity of a function at a point and in an interval;",
+                "cognitiveLevel": "U",
+                "sourcePage": 33
+              },
+              {
+                "code": "13.5.3",
+                "description": "determine the continuity and discontinuity of a function at a\npoint and in an interval;",
+                "cognitiveLevel": "A",
+                "sourcePage": 33
+              },
+              {
+                "code": "13.5.4",
+                "description": "apply the concepts of logarithm and exponential functions, limit\nof a function and its continuity to the following real world\nproblems:\na.\ngrowth and decay,\nb.\nfinance,\nc.\neconomics,\nd.\nsurveying,\ne.\nnavigation,\nf.\nastronomy,\ng.\ngrowth rate of sales,\nh.\nrate of change in sales,\ni.\npredicting long-term stock prices.",
+                "cognitiveLevel": "FA",
+                "sourcePage": 34
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 14,
+        "name": "Differentiation",
+        "subtopics": [
+          {
+            "subtopicNumber": "14.1",
+            "name": "14.1 Derivative of a Function",
+            "slos": [
+              {
+                "code": "14.1.1",
+                "description": "distinguish between independent and dependent variables;",
+                "cognitiveLevel": "U",
+                "sourcePage": 35
+              },
+              {
+                "code": "14.1.2",
+                "description": "determine the approximate value of the corresponding change in\nthe dependent variable when the independent variable is\nincreased or decreased;",
+                "cognitiveLevel": "A",
+                "sourcePage": 35
+              },
+              {
+                "code": "14.1.3",
+                "description": "explain the concept of rate of change;",
+                "cognitiveLevel": "U",
+                "sourcePage": 35
+              },
+              {
+                "code": "14.1.4",
+                "description": "distinguish between the average rate of change and the\ninstantaneous rate of change;",
+                "cognitiveLevel": "U",
+                "sourcePage": 35
+              },
+              {
+                "code": "14.1.5",
+                "description": "solve problems based on the average rate of change and the\ninstantaneous rate of change;",
+                "cognitiveLevel": "A",
+                "sourcePage": 35
+              },
+              {
+                "code": "14.1.6",
+                "description": "describe the derivative or differential coefficient of a function as\nthe instantaneous rate of change of the dependent variable with\nrespect to the independent variable and its notation for\nderivatives;",
+                "cognitiveLevel": "U",
+                "sourcePage": 35
+              },
+              {
+                "code": "14.1.7",
+                "description": "find the derivative of the function using the definition of the",
+                "cognitiveLevel": "A",
+                "sourcePage": 35,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/14.1.7.png"
+              },
+              {
+                "code": "14.1.8",
+                "description": "find the derivative of algebraic functions using the direct method\n(power rule);",
+                "cognitiveLevel": "A",
+                "sourcePage": 35
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "14.2",
+            "name": "14.2 Theorems on Differentiation and their Applications",
+            "slos": [
+              {
+                "code": "14.2.1",
+                "description": "find the derivative of:\na.\nany constant multiple of a function,\nb.\nsum (or difference) of two functions,\nc.\nproduct of two functions,\nd.\nquotient of two functions;",
+                "cognitiveLevel": "A",
+                "sourcePage": 35
+              },
+              {
+                "code": "14.2.2",
+                "description": "determine the derivative of a polynomial or rational functions\nwith reference to the combination of differentiation rules\nmentioned in SLO 14.2.1;",
+                "cognitiveLevel": "A",
+                "sourcePage": 36
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "14.3",
+            "name": "14.3 Chain Rule",
+            "slos": [
+              {
+                "code": "14.3.1",
+                "description": "describe the chain rule e",
+                "cognitiveLevel": "U",
+                "sourcePage": 36,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/14.3.1.png"
+              },
+              {
+                "code": "14.3.2",
+                "description": "solve problems related to the chain rule;",
+                "cognitiveLevel": "A",
+                "sourcePage": 36
+              },
+              {
+                "code": "14.3.3",
+                "description": "find the derivative of implicit functions;",
+                "cognitiveLevel": "A",
+                "sourcePage": 36
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "14.4",
+            "name": "14.4 Differentiation of Trigonometric and Inverse Trigonometric Functions",
+            "slos": [
+              {
+                "code": "14.4.1",
+                "description": "find the derivative of trigonometric functions by first principles;",
+                "cognitiveLevel": "A",
+                "sourcePage": 36
+              },
+              {
+                "code": "14.4.2",
+                "description": "find the derivative of trigonometric functions using the direct\nmethod;",
+                "cognitiveLevel": "A",
+                "sourcePage": 36
+              },
+              {
+                "code": "14.4.3",
+                "description": "find the derivative of inverse trigonometric functions using\nformulae;",
+                "cognitiveLevel": "A",
+                "sourcePage": 36
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "14.5",
+            "name": "14.5 Differentiation of Exponential and Logarithmic Functions",
+            "slos": [
+              {
+                "code": "14.5.1",
+                "description": "find the derivative of\nxe and\nxa by first principles;",
+                "cognitiveLevel": "A",
+                "sourcePage": 36
+              },
+              {
+                "code": "14.5.2",
+                "description": "find the derivative of lnx and\nx\na\nlog\nby first principles;",
+                "cognitiveLevel": "A",
+                "sourcePage": 36
+              },
+              {
+                "code": "14.5.3",
+                "description": "find the derivative of exponential and logarithmic functions\nusing the direct method;",
+                "cognitiveLevel": "A",
+                "sourcePage": 36
+              },
+              {
+                "code": "14.5.4",
+                "description": "determine the derivative of algebraic expressions involving\nproduct, quotient and power using the laws of logarithms;",
+                "cognitiveLevel": "A",
+                "sourcePage": 36
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "14.6",
+            "name": "14.6 Differentiation of Hyperbolic and Inverse Hyperbolic Functions",
+            "slos": [
+              {
+                "code": "14.6.1",
+                "description": "find the derivative of an",
+                "cognitiveLevel": "A",
+                "sourcePage": 36,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/14.6.1.png"
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "14.7",
+            "name": "14.7 Application of Derivatives",
+            "slos": [
+              {
+                "code": "14.7.1",
+                "description": "find the velocity and acceleration of an object moving along a\nstraight line using differentiation when displacement is given;",
+                "cognitiveLevel": "A",
+                "sourcePage": 37
+              },
+              {
+                "code": "14.7.2",
+                "description": "apply the concepts of differentiation to the following real world\nproblems:\na.\nprofits on diminishing returns,\nb.\nfinancial investments,\nc.\npopulation growth,\nd.\nspread of diseases,\ne.\nmovement of particles,\nf.\ntime-speed in transportation;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 37
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "14.8",
+            "name": "14.8 Partial Derivations",
+            "slos": [
+              {
+                "code": "14.8.1",
+                "description": "define a function of two independent variables e.g., z = f (x, y);",
+                "cognitiveLevel": "R",
+                "sourcePage": 37
+              },
+              {
+                "code": "14.8.2",
+                "description": "explain partial derivatives of the first order;",
+                "cognitiveLevel": "U",
+                "sourcePage": 37
+              },
+              {
+                "code": "14.8.3",
+                "description": "solve problems related to partial derivatives of the first order.",
+                "cognitiveLevel": "A",
+                "sourcePage": 37
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 15,
+        "name": "Higher Order Derivatives and their Applications",
+        "subtopics": [
+          {
+            "subtopicNumber": "15.1",
+            "name": "15.1 Higher Order Derivatives",
+            "slos": [
+              {
+                "code": "15.1.1",
+                "description": "find the higher order derivatives of algebraic, trigonometric,\nexponential and logarithmic functions;",
+                "cognitiveLevel": "A",
+                "sourcePage": 38
+              },
+              {
+                "code": "15.1.2",
+                "description": "find the second derivative of implicit, inverse trigonometric and\nparametric functions;",
+                "cognitiveLevel": "A",
+                "sourcePage": 38
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "15.2",
+            "name": "15.2 Application of Derivatives",
+            "slos": [
+              {
+                "code": "15.2.1",
+                "description": "explain differentials to approximate the change in a quantity;",
+                "cognitiveLevel": "U",
+                "sourcePage": 38
+              },
+              {
+                "code": "15.2.2",
+                "description": "interpret derivatives geometrically;",
+                "cognitiveLevel": "An",
+                "sourcePage": 38
+              },
+              {
+                "code": "15.2.3",
+                "description": "calculate the relative error and percentage error in using a\ndifferential approximation (volume of a cube and sphere);",
+                "cognitiveLevel": "A",
+                "sourcePage": 38
+              },
+              {
+                "code": "15.2.4",
+                "description": "find the gradient of a curve at a point;",
+                "cognitiveLevel": "A",
+                "sourcePage": 38
+              },
+              {
+                "code": "15.2.5",
+                "description": "find the angle of intersection of two curves;",
+                "cognitiveLevel": "A",
+                "sourcePage": 38
+              },
+              {
+                "code": "15.2.6",
+                "description": "find the equation of the tangent and normal to the curve at a\npoint;",
+                "cognitiveLevel": "A",
+                "sourcePage": 38
+              },
+              {
+                "code": "15.2.7",
+                "description": "state Maclaurin’s and Taylor’s theorems;\nxx",
+                "cognitiveLevel": "R",
+                "sourcePage": 38
+              },
+              {
+                "code": "15.2.8",
+                "description": "expand sinx, cosx, tanx, ax , ex, loga",
+                "cognitiveLevel": "FA",
+                "sourcePage": 38,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/15.2.8.png"
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "15.3",
+            "name": "15.3 Extreme Values of a Function",
+            "slos": [
+              {
+                "code": "15.3.1",
+                "description": "find the point on a curve where the tangent is parallel to the\ngiven line;",
+                "cognitiveLevel": "A",
+                "sourcePage": 38
+              },
+              {
+                "code": "15.3.2",
+                "description": "apply the first derivative rule to identify increasing and\ndecreasing functions;",
+                "cognitiveLevel": "A",
+                "sourcePage": 38
+              },
+              {
+                "code": "15.3.3",
+                "description": "define critical and stationary points;",
+                "cognitiveLevel": "R",
+                "sourcePage": 38
+              },
+              {
+                "code": "15.3.4",
+                "description": "illustrate Global extrema (absolute extrema) and local extrema\n(relative extrema);",
+                "cognitiveLevel": "A",
+                "sourcePage": 38
+              },
+              {
+                "code": "15.3.5",
+                "description": "apply the second derivative rule to examine a given function for\nextreme values;",
+                "cognitiveLevel": "A",
+                "sourcePage": 38
+              },
+              {
+                "code": "15.3.6",
+                "description": "apply the concepts of higher order derivatives to the real world\nproblems.",
+                "cognitiveLevel": "A",
+                "sourcePage": 38
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 16,
+        "name": "Vector Differentiation",
+        "subtopics": [
+          {
+            "subtopicNumber": "16.1",
+            "name": "16.1 Vector Valued Functions",
+            "slos": [
+              {
+                "code": "16.1.1",
+                "description": "describe vector valued functions;",
+                "cognitiveLevel": "U",
+                "sourcePage": 39
+              },
+              {
+                "code": "16.1.2",
+                "description": "identify domain and range of vector valued functions;",
+                "cognitiveLevel": "U",
+                "sourcePage": 39
+              },
+              {
+                "code": "16.1.3",
+                "description": "describe scaler valued functions;",
+                "cognitiveLevel": "U",
+                "sourcePage": 39
+              },
+              {
+                "code": "16.1.4",
+                "description": "differentiate between scalar and vector valued functions;",
+                "cognitiveLevel": "U",
+                "sourcePage": 39
+              },
+              {
+                "code": "16.1.5",
+                "description": "construct vector valued functions;",
+                "cognitiveLevel": "A",
+                "sourcePage": 39
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "16.2",
+            "name": "16.2 Derivative of Vector Valued Functions",
+            "slos": [
+              {
+                "code": "16.2.1",
+                "description": "explain the derivative of vector function",
+                "cognitiveLevel": "U",
+                "sourcePage": 39,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/16.2.1.png"
+              },
+              {
+                "code": "16.2.2",
+                "description": "calculate the velocity and acceleration of a position vector f (t) =\nx(t )i + y(t )j + z(t )k, using vector differentiation;",
+                "cognitiveLevel": "A",
+                "sourcePage": 39
+              },
+              {
+                "code": "16.2.3",
+                "description": "apply the concepts of vector valued functions to the real world\nproblems in engineering and transportation.",
+                "cognitiveLevel": "A",
+                "sourcePage": 39
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 17,
+        "name": "Integration",
+        "subtopics": [
+          {
+            "subtopicNumber": "17.1",
+            "name": "17.1 Introduction",
+            "slos": [
+              {
+                "code": "17.1.1",
+                "description": "describe the general antiderivative of a function;",
+                "cognitiveLevel": "U",
+                "sourcePage": 40
+              },
+              {
+                "code": "17.1.2",
+                "description": "identify the terms and notations for antiderivatives;",
+                "cognitiveLevel": "U",
+                "sourcePage": 40
+              },
+              {
+                "code": "17.1.3",
+                "description": "find the indefinite integrals to establish a relationship between\nbasic standard integral formulae and their corresponding\ndifferentiation formulae;",
+                "cognitiveLevel": "A",
+                "sourcePage": 40
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "17.2",
+            "name": "17.2 Rules of Integration",
+            "slos": [
+              {
+                "code": "17.2.1",
+                "description": "describe the following rules of integration",
+                "cognitiveLevel": "U",
+                "sourcePage": 40,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/17.2.1.png"
+              },
+              {
+                "code": "17.2.2",
+                "description": "prove the results for the following integrals using the standard",
+                "cognitiveLevel": "E",
+                "sourcePage": 40,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/17.2.2.png"
+              },
+              {
+                "code": "17.2.3",
+                "description": "evaluate indefinite integrals;",
+                "cognitiveLevel": "E",
+                "sourcePage": 40
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "17.3",
+            "name": "17.3 Integration by Substitution",
+            "slos": [
+              {
+                "code": "17.3.1",
+                "description": "explain the following methods of integration:\na.\nbasic substitution,\nb.\ntrigonometric substitutions;",
+                "cognitiveLevel": "U",
+                "sourcePage": 40
+              },
+              {
+                "code": "17.3.2",
+                "description": "evaluate the integrals using the appropriate method of\nsubstitution;",
+                "cognitiveLevel": "A",
+                "sourcePage": 41
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "17.4",
+            "name": "17.4 Integration by Parts",
+            "slos": [
+              {
+                "code": "17.4.1",
+                "description": "explain the formula of integration by parts;",
+                "cognitiveLevel": "U",
+                "sourcePage": 41
+              },
+              {
+                "code": "17.4.2",
+                "description": "evaluate the integrals using the integration by parts;",
+                "cognitiveLevel": "A",
+                "sourcePage": 41,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/17.4.2.png"
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "17.5",
+            "name": "17.5 Integration using Partial Fractions",
+            "slos": [
+              {
+                "code": "17.5.1",
+                "description": "find",
+                "cognitiveLevel": "A",
+                "sourcePage": 41,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/17.5.1.png"
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "17.6",
+            "name": "17.6 Definite Integrals",
+            "slos": [
+              {
+                "code": "17.6.1",
+                "description": "define definite integral;",
+                "cognitiveLevel": "R",
+                "sourcePage": 41
+              },
+              {
+                "code": "17.6.2",
+                "description": "explain the terms integrand, limits of integration and variable of\nintegration;",
+                "cognitiveLevel": "U",
+                "sourcePage": 41
+              },
+              {
+                "code": "17.6.3",
+                "description": "describe the trapezium rule to estimate the value of a definite\nintegral;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 41
+              },
+              {
+                "code": "17.6.4",
+                "description": "describe the fundamental theorem of integral calculus to",
+                "cognitiveLevel": "U",
+                "sourcePage": 41,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/17.6.4.png"
+              },
+              {
+                "code": "17.6.5",
+                "description": "evaluate definite integrals;",
+                "cognitiveLevel": "E",
+                "sourcePage": 41
+              },
+              {
+                "code": "17.6.6",
+                "description": "describe the definite integral as the area under the curve with\nrespect to the x-axis;",
+                "cognitiveLevel": "U",
+                "sourcePage": 42
+              },
+              {
+                "code": "17.6.7",
+                "description": "calculate the area under the curve using definite integrals;",
+                "cognitiveLevel": "A",
+                "sourcePage": 42
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "17.7",
+            "name": "17.7 Application of Definite Integrals",
+            "slos": [
+              {
+                "code": "17.7.1",
+                "description": "identify distance and speed as scalar quantities, and\ndisplacement, velocity, and acceleration as vector quantities;",
+                "cognitiveLevel": "U",
+                "sourcePage": 42
+              },
+              {
+                "code": "17.7.2",
+                "description": "determine the volume of revolution about one of the axes;",
+                "cognitiveLevel": "A",
+                "sourcePage": 42
+              },
+              {
+                "code": "17.7.3",
+                "description": "interpret displacement–time graphs and velocity– time graphs;",
+                "cognitiveLevel": "An",
+                "sourcePage": 42
+              },
+              {
+                "code": "17.7.4",
+                "description": "apply the concepts of integration to the real world problems\ninvolving the volume of a container and the growth rate of a\npopulation;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 42
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "17.8",
+            "name": "17.8 Differential Equations",
+            "slos": [
+              {
+                "code": "17.8.1",
+                "description": "explain the concept of ordinary differential equation (ODE),\norder and degree of a differential equation;",
+                "cognitiveLevel": "U",
+                "sourcePage": 42
+              },
+              {
+                "code": "17.8.2",
+                "description": "construct first order differential equations from practical\nsituations;",
+                "cognitiveLevel": "An",
+                "sourcePage": 42
+              },
+              {
+                "code": "17.8.3",
+                "description": "solve differential equations of the first order and first degree by\nseparating the variables;",
+                "cognitiveLevel": "A",
+                "sourcePage": 42
+              },
+              {
+                "code": "17.8.4",
+                "description": "explain homogeneous function and homogeneous differential\nequations;",
+                "cognitiveLevel": "U",
+                "sourcePage": 42
+              },
+              {
+                "code": "17.8.5",
+                "description": "solve homogeneous differential equations of first order and first\ndegree using suitable substitution;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 42
+              },
+              {
+                "code": "17.8.6",
+                "description": "solve word problems related to differentiation and integration,\ne.g., finding displacement from velocity and velocity from\nacceleration, population growth and decay;",
+                "cognitiveLevel": "A",
+                "sourcePage": 42
+              },
+              {
+                "code": "17.8.7",
+                "description": "apply the concepts of mechanics to the real world problems\ninvolving motion of vehicles on roads and projectile motion.",
+                "cognitiveLevel": "A",
+                "sourcePage": 42
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 18,
+        "name": "Numerical Solution of Nonlinear Equations",
+        "subtopics": [
+          {
+            "subtopicNumber": "18.1",
+            "name": "18.1 Introduction",
+            "slos": [
+              {
+                "code": "18.1.1",
+                "description": "describe non-linear equations;",
+                "cognitiveLevel": "U",
+                "sourcePage": 43
+              },
+              {
+                "code": "18.1.2",
+                "description": "differentiate between linear and non-linear equations;",
+                "cognitiveLevel": "U",
+                "sourcePage": 43
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "18.2",
+            "name": "18.2 Solution of Nonlinear Equations",
+            "slos": [
+              {
+                "code": "18.2.1",
+                "description": "explain the basic principles of selection of initial roots for\nsolving a non-linear equation in one variable;",
+                "cognitiveLevel": "U",
+                "sourcePage": 43
+              },
+              {
+                "code": "18.2.2",
+                "description": "explain the following three iterative methods of solving non-\nlinear equations:\na.\nbisection method,\nb.\nregular-falsi method,\nc. Newton Raphson method;",
+                "cognitiveLevel": "U",
+                "sourcePage": 43
+              },
+              {
+                "code": "18.2.3",
+                "description": "solve non-linear equations up to three iterations using the\nmethods in SLO 18.2.3;",
+                "cognitiveLevel": "A",
+                "sourcePage": 43
+              },
+              {
+                "code": "18.2.4",
+                "description": "apply the concepts of non-linear equations to the real world\nproblems in chemical reactions and cryptography;",
+                "cognitiveLevel": "A",
+                "sourcePage": 43
+              },
+              {
+                "code": "18.2.5",
+                "description": "estimate a root of an equation either graphically or by identifying\na sign change;",
+                "cognitiveLevel": "E",
+                "sourcePage": 43
+              },
+              {
+                "code": "18.2.6",
+                "description": "describe the order of accuracy;",
+                "cognitiveLevel": "U",
+                "sourcePage": 43
+              },
+              {
+                "code": "18.2.7",
+                "description": "analyse the order of accuracy of the methods mentioned in SLO\n18.2.3.",
+                "cognitiveLevel": "An",
+                "sourcePage": 43
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 19,
+        "name": "Circles",
+        "subtopics": [
+          {
+            "subtopicNumber": "19.1",
+            "name": "19.1 Introduction to Conics",
+            "slos": [
+              {
+                "code": "19.1.1",
+                "description": "describe conics and members of its family, i.e., circle, parabola,\nellipse and hyperbola;",
+                "cognitiveLevel": "U",
+                "sourcePage": 44
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "19.2",
+            "name": "19.2 Circle and its Equation",
+            "slos": [
+              {
+                "code": "19.2.1",
+                "description": "explain the circle and its elements;",
+                "cognitiveLevel": "U",
+                "sourcePage": 44
+              },
+              {
+                "code": "19.2.2",
+                "description": "derive the equation of a circle in standard form",
+                "cognitiveLevel": "A",
+                "sourcePage": 44,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/19.2.2.png"
+              },
+              {
+                "code": "19.2.3",
+                "description": "describe the general equation of a circle",
+                "cognitiveLevel": "U",
+                "sourcePage": 44,
+                "sourceImage": "/materials/hssc/mathematics/syllabus-rows/19.2.3.png"
+              },
+              {
+                "code": "19.2.4",
+                "description": "find the centre and radius of a circle using the general and\nstandard forms of the equation;",
+                "cognitiveLevel": "A",
+                "sourcePage": 44
+              },
+              {
+                "code": "19.2.5",
+                "description": "sketch a circle when its elements are given;",
+                "cognitiveLevel": "A",
+                "sourcePage": 44
+              },
+              {
+                "code": "19.2.6",
+                "description": "find the equation of a circle passing through:\na.\nthree non-collinear points,\nb.\ntwo points and having its centre on a given line,\nc.\ntwo points and equation of tangent at one of these\npoints is known,\nd.\ntwo points and touching a given line, etc.;",
+                "cognitiveLevel": "A",
+                "sourcePage": 44
+              },
+              {
+                "code": "19.2.7",
+                "description": "solve word problems related to circles;",
+                "cognitiveLevel": "A",
+                "sourcePage": 44
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "19.3",
+            "name": "19.3 Tangents and Normals to a Circle",
+            "slos": [
+              {
+                "code": "19.3.1",
+                "description": "determine the condition when a line intersects a circle;",
+                "cognitiveLevel": "A",
+                "sourcePage": 44
+              },
+              {
+                "code": "19.3.2",
+                "description": "determine the condition when a line touches a circle;",
+                "cognitiveLevel": "A",
+                "sourcePage": 44
+              },
+              {
+                "code": "19.3.3",
+                "description": "find the equation of a tangent to a circle in the slope-intercept\nform;",
+                "cognitiveLevel": "A",
+                "sourcePage": 44
+              },
+              {
+                "code": "19.3.4",
+                "description": "find the equations of a tangent and a normal to a circle:\na.\nat a given point on the circle,\nb.\nparallel to a given line,\nc.\nperpendicular to a given line;",
+                "cognitiveLevel": "A",
+                "sourcePage": 44
+              },
+              {
+                "code": "19.3.5",
+                "description": "determine whether a point lies inside, on or outside a circle;",
+                "cognitiveLevel": "A",
+                "sourcePage": 45
+              },
+              {
+                "code": "19.3.6",
+                "description": "determine the nature of tangents through the points:\na.\ninside the circle (no real tangent),\nb.\non the circle (one real tangent),\nc.\noutside the circle (two real tangents);",
+                "cognitiveLevel": "A",
+                "sourcePage": 45
+              },
+              {
+                "code": "19.3.7",
+                "description": "calculate the length of the tangent to a circle from an external\npoint to a circle.",
+                "cognitiveLevel": "A",
+                "sourcePage": 45
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 20,
+        "name": "Parabola",
+        "subtopics": [
+          {
+            "subtopicNumber": "20.1",
+            "name": "20.1 Introduction to a Parabola",
+            "slos": [
+              {
+                "code": "20.1.1",
+                "description": "describe parabola and its elements;",
+                "cognitiveLevel": "U",
+                "sourcePage": 46
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "20.2",
+            "name": "20.2 Equation of a Parabola",
+            "slos": [
+              {
+                "code": "20.2.1",
+                "description": "derive the general form and standard form of the equation of a\nparabola;",
+                "cognitiveLevel": "A",
+                "sourcePage": 46
+              },
+              {
+                "code": "20.2.2",
+                "description": "find the elements of a parabola when its equation is given;",
+                "cognitiveLevel": "A",
+                "sourcePage": 46
+              },
+              {
+                "code": "20.2.3",
+                "description": "sketch a parabola using its given elements;",
+                "cognitiveLevel": "A",
+                "sourcePage": 46
+              },
+              {
+                "code": "20.2.4",
+                "description": "find the equation of a parabola using its given elements;",
+                "cognitiveLevel": "A",
+                "sourcePage": 46
+              },
+              {
+                "code": "20.2.5",
+                "description": "solve problems related to parabolas;",
+                "cognitiveLevel": "A",
+                "sourcePage": 46
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "20.3",
+            "name": "20.3 Tangents and Normals to a Parabola",
+            "slos": [
+              {
+                "code": "20.3.1",
+                "description": "determine the condition for a line to be tangent to a parabola at a\npoint;",
+                "cognitiveLevel": "A",
+                "sourcePage": 46
+              },
+              {
+                "code": "20.3.2",
+                "description": "find the equations of a tangent and a normal to a parabola:\na.\nat a given point on the parabola,\nb.\nparallel to a given line,\nc.\nperpendicular to a given line;",
+                "cognitiveLevel": "A",
+                "sourcePage": 46
+              },
+              {
+                "code": "20.3.3",
+                "description": "solve problems related to the tangents and normals to a parabola;",
+                "cognitiveLevel": "A",
+                "sourcePage": 46
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "20.4",
+            "name": "20.4 Application of Parabola",
+            "slos": [
+              {
+                "code": "20.4.1",
+                "description": "apply the concepts of parabola to the real world problems\ninvolving:\na.\nsuspension (such as the shape of suspension bridge),\nb.\nreflection problems (such as the focus of parabolic\nreflectors).",
+                "cognitiveLevel": "A",
+                "sourcePage": 46
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 21,
+        "name": "Ellipse",
+        "subtopics": [
+          {
+            "subtopicNumber": "21.1",
+            "name": "21.1 Introduction to an Ellipse",
+            "slos": [
+              {
+                "code": "21.1.1",
+                "description": "describe ellipse and its elements;",
+                "cognitiveLevel": "U",
+                "sourcePage": 47
+              },
+              {
+                "code": "21.1.2",
+                "description": "explain the concept that a circle is a special case of an ellipse,\nwhen the two foci coincide at the centre, and the major and\nminor axes are equal in length;",
+                "cognitiveLevel": "U",
+                "sourcePage": 47
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "21.2",
+            "name": "21.2 Equation of an Ellipse",
+            "slos": [
+              {
+                "code": "21.2.1",
+                "description": "derive the standard form of the equation of an ellipse;",
+                "cognitiveLevel": "A",
+                "sourcePage": 47
+              },
+              {
+                "code": "21.2.2",
+                "description": "find the equation of an ellipse using its given elements;",
+                "cognitiveLevel": "A",
+                "sourcePage": 47
+              },
+              {
+                "code": "21.2.3",
+                "description": "find the elements of an ellipse by converting a given equation to\nits standard form;",
+                "cognitiveLevel": "A",
+                "sourcePage": 47
+              },
+              {
+                "code": "21.2.4",
+                "description": "sketch an ellipse using the given elements;",
+                "cognitiveLevel": "A",
+                "sourcePage": 47
+              },
+              {
+                "code": "21.2.5",
+                "description": "solve problems related to ellipse;",
+                "cognitiveLevel": "A",
+                "sourcePage": 47
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "21.3",
+            "name": "21.3 Tangents and Normals to an Ellipse",
+            "slos": [
+              {
+                "code": "21.3.1",
+                "description": "determine the points of intersection of an ellipse with a line and\nthe condition of tangency;",
+                "cognitiveLevel": "A",
+                "sourcePage": 47
+              },
+              {
+                "code": "21.3.2",
+                "description": "find the equation of the tangent and normal to an ellipse:\na.\nat a given point on the ellipse,\nb.\nwhich is parallel to a given line,\nc.\nwhich is perpendicular to a given line;",
+                "cognitiveLevel": "A",
+                "sourcePage": 47
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "21.4",
+            "name": "21.4 Application of an Ellipse",
+            "slos": [
+              {
+                "code": "21.4.1",
+                "description": "apply the concepts of an ellipse to the real world problems:\na.\nsatellite orbit in space,\nb.\nelliptic motion of electrons in an atom around the\nnucleus.",
+                "cognitiveLevel": "A",
+                "sourcePage": 47
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 22,
+        "name": "Hyperbola",
+        "subtopics": [
+          {
+            "subtopicNumber": "22.1",
+            "name": "22.1 Introduction to a Hyperbola",
+            "slos": [
+              {
+                "code": "22.1.1",
+                "description": "describe hyperbola and its elements;",
+                "cognitiveLevel": "U",
+                "sourcePage": 48
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "22.2",
+            "name": "22.2 Equation of Hyperbola",
+            "slos": [
+              {
+                "code": "22.2.1",
+                "description": "derive the standard form of equation of a hyperbola;",
+                "cognitiveLevel": "A",
+                "sourcePage": 48
+              },
+              {
+                "code": "22.2.2",
+                "description": "find the equation of a hyperbola using its given elements;",
+                "cognitiveLevel": "A",
+                "sourcePage": 48
+              },
+              {
+                "code": "22.2.3",
+                "description": "find the elements of hyperbola given in SLO 22.2.1 by\nconverting a given equation to its standard form;",
+                "cognitiveLevel": "A",
+                "sourcePage": 48
+              },
+              {
+                "code": "22.2.4",
+                "description": "sketch a hyperbola using the given elements;",
+                "cognitiveLevel": "A",
+                "sourcePage": 48
+              },
+              {
+                "code": "22.2.5",
+                "description": "solve problems related to hyperbola;",
+                "cognitiveLevel": "A",
+                "sourcePage": 48
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "22.3",
+            "name": "22.3 Tangents and Normals to a Hyperbola",
+            "slos": [
+              {
+                "code": "22.3.1",
+                "description": "determine the points of intersection of a hyperbola with a line,\nincluding the condition of tangency;",
+                "cognitiveLevel": "A",
+                "sourcePage": 48
+              },
+              {
+                "code": "22.3.2",
+                "description": "find the equation of the tangent and normal to a hyperbola:\na.\nat a given point on the hyperbola,\nb.\nparallel to a given line,\nc.\nperpendicular to a given line;",
+                "cognitiveLevel": "A",
+                "sourcePage": 48
+              },
+              {
+                "code": "22.3.3",
+                "description": "solve problems related to tangents and normal to hyperbolas;",
+                "cognitiveLevel": "A",
+                "sourcePage": 48
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "22.4",
+            "name": "22.4 Application of Hyperbola",
+            "slos": [
+              {
+                "code": "22.4.1",
+                "description": "apply the concepts of hyperbola to the real world problems such\nas radio system used for hyperbolic functions.",
+                "cognitiveLevel": "A",
+                "sourcePage": 48
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unitNumber": 23,
+        "name": "MAPLE",
+        "subtopics": [
+          {
+            "subtopicNumber": "23.1",
+            "name": "23.1 Introduction",
+            "slos": [
+              {
+                "code": "23.1.1",
+                "description": "explain MAPLE integrated development environment;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 49
+              },
+              {
+                "code": "23.1.2",
+                "description": "identify basic MAPLE commands;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 49
+              },
+              {
+                "code": "23.1.3",
+                "description": "apply MAPLE as a calculator;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 49
+              },
+              {
+                "code": "23.1.4",
+                "description": "use online MAPLE help;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 49
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "23.2",
+            "name": "23.2 Polynomials",
+            "slos": [
+              {
+                "code": "23.2.1",
+                "description": "apply MAPLE commands to:\na.\nfind the factors of a polynomial,\nb.\nexpand an expression,\nc.\nsimplify an expression,\nd.\nsimplify a rational expression,\ne.\nfind the value of an expression by substituting value;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 49
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "23.3",
+            "name": "23.3 Graphics",
+            "slos": [
+              {
+                "code": "23.3.1",
+                "description": "apply MAPLE commands to:\na.\nplot a two-dimensional graph,\nb. demonstrate domain and range of a plot,\nc. sketch parametric equations,\nd. use plotting options;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 49
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "23.4",
+            "name": "23.4 Matrices",
+            "slos": [
+              {
+                "code": "23.4.1",
+                "description": "identify matrix and vector entry arrangement through MAPLE;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 49
+              },
+              {
+                "code": "23.4.2",
+                "description": "apply matrix operations;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 49
+              },
+              {
+                "code": "23.4.3",
+                "description": "find the inverse and transpose of a matrix;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 49
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "23.5",
+            "name": "23.5 Straight Lines",
+            "slos": [
+              {
+                "code": "23.5.1",
+                "description": "apply MAPLE graphic commands for two-dimensional plot of\nan expression (or a function);",
+                "cognitiveLevel": "FA",
+                "sourcePage": 49
+              },
+              {
+                "code": "23.5.2",
+                "description": "apply MAPLE package plots for plotting different types of\nfunctions;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 49
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "23.6",
+            "name": "23.6 Limits and Functions",
+            "slos": [
+              {
+                "code": "23.6.1",
+                "description": "evaluate the limit of a function using MAPLE command limit;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 49
+              },
+              {
+                "code": "23.6.2",
+                "description": "apply MAPLE command iscont to test continuity of a function at\na point and in a given interval;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 49
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "23.7",
+            "name": "23.7 Differentiation",
+            "slos": [
+              {
+                "code": "23.7.1",
+                "description": "differentiate a function using MAPLE command diff;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 49
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "23.8",
+            "name": "23.8 Higher Order Derivatives and their Applications",
+            "slos": [
+              {
+                "code": "23.8.1",
+                "description": "determine higher order derivative of a function using MAPLE\ncommand diff repeatedly;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 50
+              },
+              {
+                "code": "23.8.2",
+                "description": "apply MAPLE command maximize and minimize to compute;\nthe maximum and minimum value of a function;",
+                "cognitiveLevel": "FA",
+                "sourcePage": 50
+              }
+            ]
+          },
+          {
+            "subtopicNumber": "23.9",
+            "name": "23.9 Integrations",
+            "slos": [
+              {
+                "code": "23.9.1",
+                "description": "evaluate definite and indefinite integrals using MAPLE\ncommand int.",
+                "cognitiveLevel": "FA",
+                "sourcePage": 50
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "assessmentPage": 52
+  }
+}

@@ -1,0 +1,554 @@
+{
+  "1": {
+    "accepted": [
+      "C"
+    ],
+    "reasons": [
+      "This divides 120 by three. Each amino acid requires three coding bases.",
+      "120 would assign only one nucleotide per amino acid.",
+      "Each of 120 amino acids is encoded by a triplet. The amino-acid-coding portion therefore has 360 nucleotides on one DNA strand, excluding the stop codon.",
+      "480 assigns four bases per amino acid. The genetic code uses triplets."
+    ]
+  },
+  "2": {
+    "accepted": [
+      "D"
+    ],
+    "reasons": [
+      "Sucrose does not join these sugars at C-3. The participating carbons are glucose C-1 and fructose C-2.",
+      "The fructose participates through its anomeric C-2, rather than C-4.",
+      "An α-1→4 linkage is characteristic of maltose, which consists of two glucose residues.",
+      "The sucrose bond joins α-glucose C-1 to β-fructose C-2. The complete notation is α(1→2)β."
+    ]
+  },
+  "3": {
+    "accepted": [
+      "A"
+    ],
+    "reasons": [
+      "The drawing shows two nucleotide units joined by a phosphate linkage, the adenine and nicotinamide units of NAD.",
+      "The figure has two units rather than a long nucleotide polymer.",
+      "A tetranucleotide has four nucleotide units. The drawing shows two.",
+      "A mononucleotide contains one base-bearing unit. This molecule has two."
+    ]
+  },
+  "4": {
+    "accepted": [
+      "D"
+    ],
+    "reasons": [
+      "Keratin is a fibrous structural protein.",
+      "Collagen is a fibrous structural protein, rather than the compact globular example sought here.",
+      "Fibrinogen is soluble, but its characteristic structure is elongated rather than compact and spherical.",
+      "Haemoglobin is a compact globular protein that is soluble in the aqueous interior of red blood cells."
+    ]
+  },
+  "5": {
+    "accepted": [
+      "C"
+    ],
+    "reasons": [
+      "Ester bonds link fatty acids to glycerol in many lipids. They do not join amino acids in the protein backbone.",
+      "Ionic interactions can help stabilise folded proteins. They are not the backbone bonds.",
+      "A peptide bond forms between the carboxyl group of one amino acid and the amino group of the next.",
+      "Hydrogen bonds help stabilise secondary structure rather than forming the covalent primary sequence."
+    ]
+  },
+  "6": {
+    "accepted": [
+      "C"
+    ],
+    "reasons": [
+      "In the usual Haworth projection of D-glucose, the C-4 hydroxyl is down.",
+      "C-6 lies in the hydroxymethyl substituent. It does not define the α form.",
+      "The anomeric hydroxyl at C-1 points down in the conventional Haworth drawing of α-D-glucose.",
+      "C-5 does not carry the free ring hydroxyl described here. Its oxygen is part of the ring."
+    ]
+  },
+  "7": {
+    "accepted": [
+      "B"
+    ],
+    "reasons": [
+      "The assignment is reversed. Vesicles leave from the trans side of the Golgi.",
+      "The cis side receives vesicles from the ER, and the trans side sorts cargo and packages it into outgoing vesicles.",
+      "The cis-side statement fits, but the trans Golgi sorts lysosomal cargo to endosomes. Whole lysosomes do not simply form at that face.",
+      "These phrases do not describe the polarity of Golgi membrane traffic. The cis face receives ER vesicles."
+    ]
+  },
+  "8": {
+    "accepted": [
+      "B",
+      "C"
+    ],
+    "reasons": [
+      "Lipases digest lipids. They are not the group represented by the inner-membrane ATP synthase.",
+      "The inner mitochondrial membrane contains ATP synthase, an ATPase complex that can use the proton gradient to make ATP.",
+      "Proteases are also present. The mitochondrial inner membrane contains membrane-anchored AAA proteases, so C is scientifically valid as well.",
+      "Nucleases act on nucleic acids and do not carry out the membrane-associated ATP synthesis asked about here."
+    ]
+  },
+  "9": {
+    "accepted": [
+      "A"
+    ],
+    "reasons": [
+      "Lysosomes digest worn-out cell components delivered to them during autophagy.",
+      "Photosynthesis takes place in chloroplasts.",
+      "Lysosomal digestion does not copy DNA.",
+      "Ribosomes carry out protein synthesis."
+    ]
+  },
+  "10": {
+    "accepted": [
+      "C"
+    ],
+    "reasons": [
+      "Sorting and packaging of proteins for export are associated with the Golgi apparatus.",
+      "Lysosomes and autophagic compartments take part in breaking down damaged organelles.",
+      "Mitochondria and chloroplasts each have a double membrane envelope and their own DNA.",
+      "Both organelles make some proteins, but both have double membrane envelopes rather than a single membrane."
+    ]
+  },
+  "11": {
+    "accepted": [
+      "D"
+    ],
+    "reasons": [
+      "This is the inverse of image size divided by actual size.",
+      "This multiplies the two lengths rather than dividing one by the other.",
+      "This adds the lengths instead of taking their ratio.",
+      "80 mm divided by 0.4 mm gives 200×. Magnification is unitless, so the printed mm on this choice is an error."
+    ]
+  },
+  "12": {
+    "accepted": [
+      "D"
+    ],
+    "reasons": [
+      "Protein synthesis occurs on ribosomes.",
+      "Membranes of lysosomes enclose hydrolytic enzymes. The plasma membrane surrounds the cell.",
+      "In eukaryotes, the electron transport system for aerobic respiration is located in the inner mitochondrial membrane.",
+      "The plasma membrane separates the cell from its environment and controls movement across the boundary."
+    ]
+  },
+  "13": {
+    "accepted": [
+      "A"
+    ],
+    "reasons": [
+      "X is the peak reaction rate. Under the same conditions and over the same time, the enzyme forms the most product at this point.",
+      "The graph shows reaction rate versus temperature. It provides no measurement of cofactor requirements.",
+      "The falling rate at higher temperatures is consistent with enzyme denaturation. X itself is the peak.",
+      "The graph does not indicate a maximum in substrate denaturation."
+    ]
+  },
+  "14": {
+    "accepted": [
+      "C"
+    ],
+    "reasons": [
+      "An allosteric inhibitor binds at a separate regulatory site. The drawing places malonate at the substrate-binding site.",
+      "The diagram shows competition for the active site and no permanent modification of the enzyme.",
+      "Malonate resembles succinate and competes with it for the same active site without yielding the product.",
+      "A noncompetitive inhibitor does not need to occupy the same binding site as the substrate."
+    ]
+  },
+  "15": {
+    "accepted": [
+      "D"
+    ],
+    "reasons": [
+      "This drawing pairs the enzyme with a substrate. A substrate is the molecule acted upon.",
+      "The small shape is identified by the key as an inhibitor, rather than a required cofactor.",
+      "This shows the substrate fitting into the active site, an enzyme–substrate complex.",
+      "The key identifies the additional shape in D as a cofactor. A holoenzyme is the enzyme protein with its required cofactor."
+    ]
+  },
+  "16": {
+    "accepted": [
+      "C"
+    ],
+    "reasons": [
+      "The paper treats penetration of the host barrier as preceding genome injection, so the last two labels are reversed here.",
+      "A bacteriophage first attaches to the host. Genome delivery does not occur before adsorption.",
+      "The intended order is adsorption, penetration of the barrier, then genome injection. Some texts use penetration and genome entry as one stage.",
+      "Penetration follows attachment to the host receptor, rather than preceding it."
+    ]
+  },
+  "17": {
+    "accepted": [
+      "C"
+    ],
+    "reasons": [
+      "Viruses are acellular.",
+      "Viruses are acellular and contain a DNA or RNA genome.",
+      "A typical virus particle contains nucleic acid enclosed in a protein capsid. Some also carry an envelope.",
+      "Protein-free infectious RNA is characteristic of viroids, rather than ordinary virus particles."
+    ]
+  },
+  "18": {
+    "accepted": [
+      "D"
+    ],
+    "reasons": [
+      "Lutra lutra belongs to Mustelidae, a different family from the lynx.",
+      "Canis latrans belongs to Canidae. The tree places it on a more distant branch.",
+      "Taxidea taxus is also a mustelid and is farther from the lynx than the cat shown.",
+      "Panthera pardus and the lynx share the family Felidae, the closest relationship among these choices on the given tree."
+    ]
+  },
+  "19": {
+    "accepted": [
+      "A"
+    ],
+    "reasons": [
+      "In the traditional two-kingdom system, fungi and algae were placed with plants, one limitation of the scheme.",
+      "This does not reliably describe the old two-kingdom system. Euglena has both plant-like and animal-like traits and its placement was problematic.",
+      "Prokaryote and eukaryote distinguish types of cellular organisation rather than the two kingdoms Plantae and Animalia.",
+      "The two kingdoms were plants and animals. The system did not separate all organisms into unicellular and multicellular groups."
+    ]
+  },
+  "20": {
+    "accepted": [
+      "C"
+    ],
+    "reasons": [
+      "Feeling better does not show that all bacteria have been cleared or have become weaker.",
+      "Improvement in symptoms does not establish a stronger immune response as a consequence of stopping the medicine.",
+      "The question asks for a possible consequence. Surviving bacteria may allow infection to recur, and resistant bacteria can persist.",
+      "Improvement in symptoms does not show that phagocytes have removed all bacteria."
+    ]
+  },
+  "21": {
+    "accepted": [
+      "D"
+    ],
+    "reasons": [
+      "The usual bacterial chromosome is double stranded rather than single stranded.",
+      "Some bacteria have linear chromosomes, but the standard bacterial nucleoid model in this syllabus has a circular chromosome.",
+      "A typical bacterial genomic chromosome is circular and double stranded.",
+      "A typical bacterial nucleoid contains a circular double-stranded DNA chromosome."
+    ]
+  },
+  "22": {
+    "accepted": [
+      "D"
+    ],
+    "reasons": [
+      "Cilia primarily aid movement and feeding.",
+      "The pellicle helps support the cell shape.",
+      "The oral groove channels food particles toward the cell mouth.",
+      "The contractile vacuole collects and expels excess water, helping freshwater ciliates regulate their water balance."
+    ]
+  },
+  "23": {
+    "accepted": [
+      "D"
+    ],
+    "reasons": [
+      "Pyrrophyta refers to dinoflagellates in the classification used here.",
+      "Phaeophyta consists of brown algae.",
+      "Rhodophyta consists of red algae.",
+      "Spirogyra is a filamentous green alga, classified as Chlorophyta in the taxonomy used for this paper."
+    ]
+  },
+  "24": {
+    "accepted": [
+      "D"
+    ],
+    "reasons": [
+      "Sand flies are commonly associated with transmission of Leishmania, not the African Trypanosoma in this question.",
+      "Fruit flies are not the normal vector for human African trypanosomiasis.",
+      "Houseflies are not the vector for human African trypanosomiasis.",
+      "The tsetse fly is the vector associated with African sleeping sickness caused by Trypanosoma brucei subspecies."
+    ]
+  },
+  "25": {
+    "accepted": [
+      "D"
+    ],
+    "reasons": [
+      "Yeasts commonly reproduce asexually by budding.",
+      "Some fungi reproduce when fragments of hyphae grow independently.",
+      "Many fungi reproduce asexually using spores such as conidia.",
+      "Parthenogenesis is development from an unfertilised egg. It is not one of the standard modes of fungal asexual reproduction."
+    ]
+  },
+  "26": {
+    "accepted": [
+      "B"
+    ],
+    "reasons": [
+      "The ascus is the sac that contains sexual ascospores, not an asexual spore.",
+      "Conidia are asexual spores commonly produced by ascomycetes.",
+      "Zygospores are sexual structures in the traditional zygomycete group.",
+      "A sporangiophore is a stalk that bears a sporangium, rather than a spore."
+    ]
+  },
+  "27": {
+    "accepted": [
+      "B"
+    ],
+    "reasons": [
+      "Ascomycetes usually have septate hyphae and sexual spores in asci.",
+      "Traditional zygomycetes have coenocytic, typically non-septate hyphae and produce non-motile spores in sporangia.",
+      "Basidiomycetes form sexual spores on basidia and usually have septate hyphae.",
+      "Deuteromycota is a historical grouping for fungi with no observed sexual stage, not the group defined by this combination."
+    ]
+  },
+  "28": {
+    "accepted": [
+      "B"
+    ],
+    "reasons": [
+      "Haploid spores also occur in nonvascular plants and therefore do not distinguish this group.",
+      "The prominent and independent sporophyte is consistent with the fern-type vascular life cycle shown.",
+      "Some vascular plants such as ferns have an independent gametophyte, but this feature also occurs in bryophytes.",
+      "Both bryophytes and some vascular plants have antheridia and archegonia."
+    ]
+  },
+  "29": {
+    "accepted": [
+      "D"
+    ],
+    "reasons": [
+      "Marchantia has rhizoids, but hepaticopsids are liverworts, which are nonvascular.",
+      "Funaria is a moss and has rhizoids. It is nonvascular.",
+      "Anthoceros is a nonvascular hornwort and has rhizoids.",
+      "Psilophyton is an early vascular plant placed with the psilopsids in the classification used by this paper. This is the option in the vascular group."
+    ]
+  },
+  "30": {
+    "accepted": [
+      "D"
+    ],
+    "reasons": [
+      "The notochord and dorsal nerve cord are general chordate features rather than specific flight adaptations.",
+      "Tail feathers aid steering, but webbed feet are an adaptation for swimming, not flight.",
+      "Modern birds lack true teeth. A pointed beak is not a general flight adaptation.",
+      "Lightweight pneumatic bones reduce mass, and the keel provides an attachment site for large flight muscles in most flying birds."
+    ]
+  },
+  "31": {
+    "accepted": [
+      "C"
+    ],
+    "reasons": [
+      "The squid-like animal is a cephalopod mollusc.",
+      "An octopus is a cephalopod mollusc, not a chordate.",
+      "A seahorse is a bony fish and therefore a vertebrate chordate.",
+      "The snail-like animal is a gastropod mollusc."
+    ]
+  },
+  "32": {
+    "accepted": [
+      "B"
+    ],
+    "reasons": [
+      "Conversion of pyruvate to ethanol regenerates NAD⁺ and does not directly produce ATP.",
+      "Glycolysis converts glucose to pyruvate and produces ATP by substrate-level phosphorylation.",
+      "Reduction of pyruvate to lactate regenerates NAD⁺ without directly producing additional ATP.",
+      "Release of CO₂ from pyruvate during alcoholic fermentation is not an ATP-producing step."
+    ]
+  },
+  "33": {
+    "accepted": [
+      "C"
+    ],
+    "reasons": [
+      "Each of the three steps makes one NADH per turn. Three would count only one acetyl-CoA, but the figure specifies two.",
+      "Four does not count all three NADH-producing steps across the two turns shown.",
+      "The diagram shows two acetyl-CoA molecules. Steps III, IV and VIII each form one NADH per turn, so two turns produce 2 × 3 = 6 NADH.",
+      "The eight numbered reactions are not all NADH-producing steps. The question identifies three per turn."
+    ]
+  },
+  "34": {
+    "accepted": [
+      "B"
+    ],
+    "reasons": [
+      "The aconitase segment does not reduce FAD.",
+      "Step VI oxidises succinate to fumarate via succinate dehydrogenase and produces FADH₂.",
+      "Conversion of fumarate to malate uses water rather than reducing FAD.",
+      "Oxidation of malate to oxaloacetate produces NADH rather than FADH₂."
+    ]
+  },
+  "35": {
+    "accepted": [
+      "B"
+    ],
+    "reasons": [
+      "The phosphorylation of fructose 6-phosphate consumes ATP.",
+      "Phosphoglycerate kinase transfers a phosphate from 1,3-bisphosphoglycerate to ADP and forms ATP.",
+      "Enolase converts 2-phosphoglycerate into phosphoenolpyruvate by removing water. ATP forms at the following step.",
+      "Phosphorylation of glucose to glucose 6-phosphate uses ATP."
+    ]
+  },
+  "36": {
+    "accepted": [
+      "B"
+    ],
+    "reasons": [
+      "The Calvin cycle occurs in the stroma, whereas the light reactions depend on thylakoid membrane complexes.",
+      "Photosystems, electron carriers and ATP synthase for the light-dependent reactions are associated with the thylakoid membrane.",
+      "The outer envelope does not house the photosystems that drive the light-dependent reactions.",
+      "Intergranum regions can include connecting thylakoid membranes. The named reaction site is the thylakoid membrane itself."
+    ]
+  },
+  "37": {
+    "accepted": [
+      "A"
+    ],
+    "reasons": [
+      "Cyclic flow around photosystem I generates a proton gradient used to make ATP. It does not produce NADPH or oxygen.",
+      "NADPH is produced in linear electron flow, not in the cyclic pathway.",
+      "ATP is produced, but oxygen release requires water splitting at photosystem II.",
+      "Neither NADPH nor oxygen is a product of cyclic flow around photosystem I."
+    ]
+  },
+  "38": {
+    "accepted": [
+      "A"
+    ],
+    "reasons": [
+      "The Casparian strip blocks movement through cell walls and extracellular spaces, interrupting the apoplast route.",
+      "The symplast passes through cytoplasm connected by plasmodesmata and can bypass the cell-wall barrier.",
+      "The vacuolar route involves crossing membranes and does not depend solely on uninterrupted cell-wall flow.",
+      "Transmembrane transport involves crossing plasma membranes rather than continuing only through the wall."
+    ]
+  },
+  "39": {
+    "accepted": [
+      "C"
+    ],
+    "reasons": [
+      "The aortic valve prevents backflow from the aorta into the left ventricle.",
+      "The bicuspid, or mitral, valve lies between the left atrium and left ventricle.",
+      "The tricuspid valve closes between the right atrium and right ventricle during ventricular contraction.",
+      "The pulmonary valve prevents backflow from the pulmonary artery into the right ventricle."
+    ]
+  },
+  "40": {
+    "accepted": [
+      "B"
+    ],
+    "reasons": [
+      "This approximates division. Water potential equals solute potential plus pressure potential.",
+      "−1000 kPa + 600 kPa gives −400 kPa.",
+      "The positive pressure potential offsets only part of the negative solute potential, so the result remains negative.",
+      "This treats the negative solute potential as positive."
+    ]
+  },
+  "41": {
+    "accepted": [
+      "B"
+    ],
+    "reasons": [
+      "The aortic valve contributes to the second sound. The bicuspid valve contributes to the first sound.",
+      "The second heart sound is produced by closure of the aortic and pulmonary semilunar valves.",
+      "Closure of the two atrioventricular valves produces the first sound.",
+      "The pulmonary valve contributes to the second sound, but the tricuspid valve is an atrioventricular valve."
+    ]
+  },
+  "42": {
+    "accepted": [
+      "C"
+    ],
+    "reasons": [
+      "The renal vein drains the kidney into the inferior vena cava rather than collecting most blood from the legs.",
+      "The hepatic veins drain the liver into the inferior vena cava.",
+      "The common iliac veins join to form the inferior vena cava, which returns lower-body blood to the right atrium.",
+      "The superior vena cava primarily drains the head, upper limbs and upper thorax."
+    ]
+  },
+  "43": {
+    "accepted": [
+      "A"
+    ],
+    "reasons": [
+      "In the paper’s simplified model, regurgitation raises left atrial pressure during systole and partly unloads the left ventricle. Actual ventricular pressures depend on severity and timing.",
+      "Backflow adds blood to the left atrium during systole, so a fall in left atrial pressure is not the expected effect.",
+      "The rise in left atrial pressure is consistent with regurgitation. An increase in ventricular pressure does not follow from the simplified leakage model.",
+      "The backflow raises left atrial pressure rather than lowering it."
+    ]
+  },
+  "44": {
+    "accepted": [
+      "D"
+    ],
+    "reasons": [
+      "This is the result of dividing the two values, not multiplying them.",
+      "30 is their difference, not the amount of blood pumped per minute.",
+      "Adding the two numbers combines different units and does not give cardiac output.",
+      "120 beats/min × 90 cm³/beat = 10,800 cm³/min, or 10.8 L/min."
+    ]
+  },
+  "45": {
+    "accepted": [
+      "C"
+    ],
+    "reasons": [
+      "The characteristic phosphorus-deficiency pattern in the choices includes dark leaves and purple pigmentation rather than yellow-white wilting.",
+      "Dead terminal buds and brittle tissues are more typical of calcium-related problems than this phosphorus pattern.",
+      "Phosphorus deficiency commonly restricts growth and can produce dark green leaves with purple pigmentation.",
+      "This does not match the characteristic combination of purple margins and restricted growth asked about here."
+    ]
+  },
+  "46": {
+    "accepted": [
+      "B"
+    ],
+    "reasons": [
+      "The rectum is at the end of the large intestine, far from the ileal junction.",
+      "The ileocolic or ileocaecal valve lies where the terminal ileum joins the caecum.",
+      "The transverse colon comes after the ascending colon, beyond the junction.",
+      "The descending colon lies farther downstream in the large intestine."
+    ]
+  },
+  "47": {
+    "accepted": [
+      "C"
+    ],
+    "reasons": [
+      "The scenario does not combine chronic smoke exposure and polluted air.",
+      "Lower oxygen pressure can affect performance at altitude, but training can trigger acclimatisation.",
+      "Long-term smoking and polluted air can both damage airways and gas-exchange surfaces, making this the strongest risk scenario listed.",
+      "Visits to altitude can cause temporary effects, but the question asks about the strongest long-term reduction among the stated scenarios."
+    ]
+  },
+  "48": {
+    "accepted": [
+      "C"
+    ],
+    "reasons": [
+      "Lower pH and higher temperature both shift the curve to the right rather than to the left.",
+      "Higher temperature shifts the curve right, but higher pH shifts it left. The changes oppose each other.",
+      "Higher pH and lower temperature both increase haemoglobin’s oxygen affinity and shift the curve left.",
+      "Lower pH favours a right shift, but lower temperature favours a left shift."
+    ]
+  },
+  "49": {
+    "accepted": [
+      "A",
+      "C"
+    ],
+    "reasons": [
+      "Macrophages can present processed antigens to helper T cells through MHC II.",
+      "Antibodies are secreted by plasma cells, which develop from B cells.",
+      "Activated macrophages also release signalling molecules that recruit other immune cells. Both A and C describe macrophage functions.",
+      "Memory cells are produced from activated lymphocytes, not macrophages."
+    ]
+  },
+  "50": {
+    "accepted": [
+      "D"
+    ],
+    "reasons": [
+      "Active natural immunity follows infection and requires the person to produce their own immune response.",
+      "Passive natural immunity occurs when antibodies are transferred naturally, such as from mother to child.",
+      "Vaccination can induce artificial active immunity. The stem describes injection of ready-made antibodies.",
+      "The antibodies are supplied directly and by medical intervention, so the protection is passive and artificial."
+    ]
+  }
+}

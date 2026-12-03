@@ -27,7 +27,11 @@ describe('Source-checked Maths corrections', () => {
     for (const summary of getAllStandardPapers().filter(p => p.paperCode.startsWith('MTH-') && p.paperCode.endsWith('-P1'))) {
       const paper = getFallbackPaper(summary.paperCode)!;
       for (const q of gradablePracticeQuestions(paper.paperCode, paper.questions)) {
-        expect(sourcePracticeQuestion(q).options.filter(o => o.isCorrect)).toHaveLength(1);
+        const correct = sourcePracticeQuestion(q).options.filter(o => o.isCorrect);
+        // Scanned senior papers can print more than one defensible key; those
+        // questions score any listed answer instead of a single option.
+        if (q.sourceRegion.score_accepted_options) expect(correct.length).toBeGreaterThanOrEqual(1);
+        else expect(correct).toHaveLength(1);
       }
     }
   });

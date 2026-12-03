@@ -166,7 +166,7 @@ export default function AssessmentResultsPage({ params }: { params: Promise<{ id
             {error}
           </p>
           <Link
-            href={result?.educatorView ? '/dashboard/teacher' : '/dashboard/student'}
+            href="/dashboard/student"
             style={{
               padding: '0.65rem 1.25rem',
               borderRadius: '10px',
@@ -214,7 +214,7 @@ export default function AssessmentResultsPage({ params }: { params: Promise<{ id
       }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.75rem' }}>
           <Link
-            href="/dashboard/student"
+            href={result.educatorView ? '/dashboard/teacher' : '/dashboard/student'}
             style={{
               padding: '0.4rem',
               borderRadius: '8px',
@@ -267,7 +267,7 @@ export default function AssessmentResultsPage({ params }: { params: Promise<{ id
           </Link>}
 
           <Link
-            href="/dashboard/student"
+            href={result.educatorView ? '/dashboard/teacher' : '/dashboard/student'}
             style={{
               display: 'flex',
               alignItems: 'center',

@@ -1839,7 +1839,8 @@ function QuestionBankModal({
         page: String(page), boardId,
         classLevel: selectedClass,
         subject,
-        difficulty: difficultyFilter
+        difficulty: difficultyFilter,
+        ...(search.trim() ? { search: search.trim() } : {})
       });
       const res = await fetch(`/api/questions/bank?${params.toString()}`);
       const data = await res.json();

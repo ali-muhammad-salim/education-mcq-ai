@@ -7,6 +7,7 @@ import type { BoardInfo, ClassDefinition } from '@/lib/boardCatalog';
 import type { SubjectMeta } from '@/lib/subjectMetadata';
 import MathText from '@/components/MathText';
 import StructuredContent from '@/components/StructuredContent';
+import QuestionDiagram from '@/components/QuestionDiagram';
 import { uniqueQuestions } from '@/lib/uniqueQuestions';
 import type { ChapterUnitData, TheorySectionMode } from '@/components/ChapterTheoryPracticeClient';
 
@@ -77,10 +78,10 @@ export default function ChapterTheoryUnitClient({ board, classDef, meta, baseUrl
           {board.fullName}
         </h1>
         <div style={{ fontSize: '0.9rem', marginTop: '3px' }}>
-          SECONDARY SCHOOL CERTIFICATE · {classDef.name}
+          {classDef.level >= 11 ? 'HIGHER SECONDARY SCHOOL CERTIFICATE' : 'SECONDARY SCHOOL CERTIFICATE'} · {classDef.name}
         </div>
         <div style={{ fontSize: '0.9rem', marginTop: '3px' }}>
-          {paperQuestionsOnly ? 'MODEL EXAMINATION PAPER (THEORY)' : examYears.length > 0 && items.some(item => !item.examYear)
+          {paperQuestionsOnly ? 'CHAPTER PRACTICE FROM BOARD PAPERS' : examYears.length > 0 && items.some(item => !item.examYear)
             ? 'EXAMINATION AND SUPPLEMENTARY PRACTICE (THEORY)'
             : examYears.length > 1
             ? `ANNUAL EXAMINATIONS ${examYears[0]} & ${examYears[examYears.length - 1]} (THEORY)`
@@ -283,10 +284,9 @@ export default function ChapterTheoryUnitClient({ board, classDef, meta, baseUrl
 
                   {item.diagramUrl && (
                     <div style={{ textAlign: 'center', margin: '1rem 0' }}>
-                      <img
+                      <QuestionDiagram
                         src={item.diagramUrl}
                         alt={`Diagram for ${item.questionNumber}`}
-                        style={{ maxWidth: '100%', maxHeight: '260px', objectFit: 'contain', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '6px', background: '#ffffff' }}
                       />
                     </div>
                   )}
@@ -298,7 +298,7 @@ export default function ChapterTheoryUnitClient({ board, classDef, meta, baseUrl
                     </div>
                   )}
 
-                  <button
+                  {item.solution && <button
                     type="button"
                     onClick={() => toggleReveal(item.id)}
                     style={{
@@ -315,9 +315,9 @@ export default function ChapterTheoryUnitClient({ board, classDef, meta, baseUrl
                     }}
                   >
                     {isOpen ? 'Hide Worked Solution' : 'Show Worked Solution & Marking Steps'}
-                  </button>
+                  </button>}
 
-                  {isOpen && (
+                  {item.solution && isOpen && (
                     <div style={{ background: '#f0fdf4', border: '1.5px solid #86efac', borderRadius: '6px', padding: '1.15rem' }}>
                       {item.rubric && item.rubric.length > 0 && (
                         <div style={{ marginBottom: '0.85rem', paddingBottom: '0.75rem', borderBottom: '1px solid #bbf7d0' }}>
@@ -460,10 +460,9 @@ export default function ChapterTheoryUnitClient({ board, classDef, meta, baseUrl
 
                   {item.diagramUrl && (
                     <div style={{ textAlign: 'center', margin: '1rem 0' }}>
-                      <img
+                      <QuestionDiagram
                         src={item.diagramUrl}
                         alt={`Diagram for ${item.questionNumber}`}
-                        style={{ maxWidth: '100%', maxHeight: '280px', objectFit: 'contain', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '6px', background: '#ffffff' }}
                       />
                     </div>
                   )}
@@ -490,7 +489,9 @@ export default function ChapterTheoryUnitClient({ board, classDef, meta, baseUrl
                     />
                   </div>
 
-                  {(!paperQuestionsOnly || item.solutionOrigin === 'supplied_resource') && <button
+                  {item.markingNotesHref && item.sourceNote && <p><StructuredContent text={item.sourceNote} /></p>}
+                  {item.markingNotesHref && <a href={item.markingNotesHref} target="_blank" rel="noopener noreferrer">Open official checking hints and worked examples (PDF)</a>}
+                  {(!item.markingNotesHref || item.modelAnswer) && (!paperQuestionsOnly || item.modelAnswer) && <button
                     type="button"
                     onClick={() => toggleReveal(item.id)}
                     style={{
@@ -506,7 +507,7 @@ export default function ChapterTheoryUnitClient({ board, classDef, meta, baseUrl
                       marginBottom: isOpen ? '0.85rem' : 0,
                     }}
                   >
-                    {item.solutionOrigin === 'supplied_resource'
+                    {item.solutionOrigin
                       ? (isOpen ? 'Hide solution' : 'Show solution')
                       : (isOpen ? 'Hide Solution & E-Marking Notes' : 'Show Solution, Rubric & E-Marking Notes')}
                   </button>}
@@ -530,7 +531,7 @@ export default function ChapterTheoryUnitClient({ board, classDef, meta, baseUrl
 
                       <div style={{ background: '#f0fdf4', border: '1.5px solid #86efac', borderRadius: '6px', padding: '1.15rem' }}>
                         <div style={{ fontFamily: SANS, fontSize: '0.8rem', fontWeight: 800, color: '#166534', marginBottom: '0.45rem' }}>
-                          {item.solutionOrigin ? 'SUPPLEMENTARY WORKED SOLUTION' : '✓ MODEL SOLUTION (Full Marks Guidance)'}
+                          {item.solutionOrigin === 'independently_worked' ? 'RISELEARNER WORKED SOLUTION' : item.solutionOrigin ? 'SUPPLEMENTARY WORKED SOLUTION' : '✓ MODEL SOLUTION (Full Marks Guidance)'}
                         </div>
                         <div style={{ fontSize: '0.98rem', color: '#14532d', lineHeight: 1.7, whiteSpace: 'pre-line' }}>
                           <StructuredContent text={item.modelAnswer} />

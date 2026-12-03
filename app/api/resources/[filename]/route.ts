@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
+import { ApiError, apiError } from '@/lib/api';
 
 export const dynamic = 'force-dynamic';
 
@@ -10,7 +11,12 @@ export async function GET(
 ) {
   try {
     const resolvedParams = await Promise.resolve(params);
-    let filename = decodeURIComponent(resolvedParams.filename);
+    let filename: string;
+    try {
+      filename = decodeURIComponent(resolvedParams.filename);
+    } catch {
+      throw new ApiError(400, 'INVALID_FILENAME', 'Invalid resource filename.');
+    }
 
     if (!filename.endsWith('.json')) {
       filename += '.json';
@@ -158,7 +164,7 @@ export async function GET(
       fileName: safeFilename,
       data,
     });
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message || 'Error processing resource' }, { status: 500 });
+  } catch (error: unknown) {
+    return apiError(error);
   }
 }

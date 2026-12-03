@@ -319,10 +319,8 @@ export function useSecureExam({
         await removeExam(cacheKey.current).catch(() => undefined);
         setSubmitted({ quizId: active.quizId, attemptId: active.id });
       } catch (failure) {
-        // Offline-resilient local completion: remove active draft cache or queue online sync
-        await removeExam(cacheKey.current).catch(() => undefined);
-        setSubmitted({ quizId: active.quizId, attemptId: active.id });
-        setError(failure instanceof Error ? failure.message : 'Submitted locally; syncing online when connected.');
+        // Keep the IndexedDB draft intact so local answers survive until an online retry succeeds.
+        setError(failure instanceof Error ? failure.message : 'Unable to submit right now. Your answers are saved locally; retry when connected.');
         finishing.current = false;
       }
     },
@@ -356,7 +354,7 @@ export function useSecureExam({
     window.addEventListener('beforeunload', unload);
     const visibility = () => {
       if (document.hidden && exam.settings.tabMonitoringEnabled)
-        void request('/api/quizzes/' + exam.quizId + '/attempt/event', {
+        void request('/api/quizzes/' + encodeURIComponent(exam.quizId) + '/attempt/event', {
           attemptId: exam.id,
           eventType: 'TAB_HIDDEN',
           eventId: crypto.randomUUID(),
@@ -398,6 +396,11 @@ export function useSecureExam({
   }, []);
 
   const flushTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => {
+    return () => {
+      if (flushTimer.current) clearTimeout(flushTimer.current);
+    };
+  }, []);
   function answer(questionIndex: number, payload: AnswerPayload) {
     const active = current.current,
       question = active?.questions[questionIndex];

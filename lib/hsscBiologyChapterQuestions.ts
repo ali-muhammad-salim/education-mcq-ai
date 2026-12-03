@@ -21,6 +21,52 @@ const chapters = {
   },
 };
 
+// Printed variants of the same task. Diagram labels, data and the answer meaning
+// were checked before grouping, since similar stems can use different figures.
+const reviewedBiologyRepeats = new Map([
+  ['biology-XI-1', 'BIO-XI-2023-P1-q3'],
+  ['biology-XI-2', 'BIO-XI-2018-P1-q3'],
+  ['biology-XI-5', 'BIO-XI-2019-P1-q4'],
+  ['BIO-XI-2025-P1-q7', 'BIO-XI-2019-P1-q5'],
+  ['biology-XI-15', 'BIO-XI-2017-P1-q5'],
+  ['BIO-XI-2026-P1-q14', 'BIO-XI-2021-P1-q4'],
+  ['BIO-XI-2023-P1-q8', 'BIO-XI-2019-P1-q6'],
+  ['biology-XI-10', 'BIO-XI-2018-P1-q6'],
+  ['biology-XI-12', 'BIO-XI-2018-P1-q7'],
+  ['biology-XI-19', 'BIO-XI-2019-P1-q12', 'BIO-XI-2017-P1-q8'],
+  ['BIO-XI-2025-P1-q21', 'BIO-XI-2018-P1-q9'],
+  ['biology-XI-20', 'BIO-XI-2018-P1-q10'],
+  ['biology-XI-21', 'BIO-XI-2017-P1-q10'],
+  ['BIO-XI-2026-P1-q22', 'BIO-XI-2018-P1-q14'],
+  ['biology-XI-25', 'BIO-XI-2018-P1-q16'],
+  ['biology-XI-27', 'BIO-XI-2017-P1-q17'],
+  ['BIO-XI-2025-P1-q27', 'BIO-XI-2022-P1-q17'],
+  ['biology-XI-28', 'BIO-XI-2018-P1-q18'],
+  ['BIO-XI-2026-P1-q28', 'BIO-XI-2023-P1-q31', 'BIO-XI-2019-P1-q17'],
+  ['BIO-XI-2024-P1-q34', 'BIO-XI-2017-P1-q18'],
+  ['BIO-XI-2023-P1-q30', 'BIO-XI-2019-P1-q18'],
+  ['BIO-XI-2022-P1-q26', 'BIO-XI-2017-P1-q19'],
+  ['BIO-XI-2025-P1-q16', 'BIO-XI-2019-P1-q21'],
+  ['BIO-XI-2025-P1-q17', 'BIO-XI-2019-P1-q22'],
+  ['BIO-XI-2025-P1-q43', 'BIO-XI-2019-P1-q29'],
+  ['BIO-XI-2024-P1-q16', 'BIO-XI-2019-P1-q20'],
+  ['BIO-XI-2021-P1-q40', 'BIO-XI-2017-P1-q25'],
+  ['BIO-XI-2025-P1-q39', 'BIO-XI-2024-P1-q40'],
+  ['BIO-XI-2021-P1-q7', 'BIO-XI-2018-P1-q19'],
+  ['biology-XI-33', 'BIO-XI-2018-P1-q20'],
+  ['biology-XI-34', 'BIO-XI-2018-P1-q21'],
+  ['BIO-XI-2026-P1-q32', 'BIO-XI-2023-P1-q38', 'BIO-XI-2019-P1-q25'],
+  ['biology-XI-45', 'BIO-XI-2018-P1-q23'],
+  ['biology-XI-48', 'BIO-XI-2018-P1-q25'],
+  ['BIO-XI-2022-P1-q41', 'BIO-XI-2019-P1-q31', 'BIO-XI-2017-P1-q24'],
+  ['BIO-XI-2021-P1-q42', 'BIO-XI-2017-P1-q26'],
+  ['biology-XI-38', 'BIO-XI-2023-P1-q47'],
+  ['biology-XI-41', 'BIO-XI-2018-P1-q28'],
+  ['biology-XI-42', 'BIO-XI-2018-P1-q30'],
+  ['BIO-XI-2026-P1-q38', 'BIO-XI-2021-P1-q43'],
+  ['biology-XI-44', 'BIO-XI-2019-P1-q33', 'BIO-XI-2017-P1-q29'],
+].flatMap(group => group.map(id => [id, group[0]] as const)));
+
 export function hsscBiologyQuestionChapter(grade: 11 | 12, part: number, question: number, alternative?: number) {
   const mapping = chapters[grade];
   if (part === 1) return mapping.mcqs[question - 1];
@@ -64,6 +110,15 @@ export function hsscBiologyChapterMcqs(board: string, grade: number, subject: st
       code: resource.slug, title: resource.title, session: 'Study resource', year: null, paper: 'I',
       href: resource.href, chapterOnly: true, studyResource: true,
       questions: biologyStudyResourceQuiz(resource),
+    });
+  }
+  for (const paper of papers) {
+    paper.questions = paper.questions.map(question => {
+      const duplicateKey = reviewedBiologyRepeats.get(question.id);
+      return duplicateKey ? {
+        ...question,
+        sourceRegion: { ...question.sourceRegion, current_syllabus_reviewed: true, reviewed_duplicate_key: duplicateKey },
+      } : question;
     });
   }
   return {

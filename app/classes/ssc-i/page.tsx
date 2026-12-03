@@ -103,13 +103,13 @@ export default function SSC1Page() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: '1.5rem' }}>
         {[
           { name: 'Physics', code: 'PHY-IX', desc: 'Syllabus, 40 MCQs, CRQs, Practicals & Pacing Guide', ready: true, href: '/classes/ssc-i/physics' },
-          { name: 'Mathematics', code: 'MTH-IX', desc: 'Algebra, Geometry, Trigonometry & Past Papers', ready: false, href: '/syllabus' },
-          { name: 'Chemistry', code: 'CHM-IX', desc: 'Atomic Structure, Chemical Bonding & Solutions', ready: false, href: '/syllabus' },
+          { name: 'Mathematics', code: 'MTH-IX', desc: 'Algebra, Geometry, Trigonometry & Past Papers', ready: false, href: '/akueb/IX/mathematics' },
+          { name: 'Chemistry', code: 'CHM-IX', desc: 'Atomic Structure, Chemical Bonding & Solutions', ready: false, href: '/akueb/IX/chemistry' },
           { name: 'Biology', code: 'BIO-IX', desc: 'Cell Biology, Biodiversity, Bioenergetics', ready: true, href: '/akueb/IX/biology' },
-          { name: 'Computer Science', code: 'CSC-IX', desc: 'Computer Systems, Networks, Programming Logic', ready: false, href: '/syllabus' },
-          { name: 'English Compulsory', code: 'ENG-IX', desc: 'Reading Comprehension, Essay & Formal Letters', ready: false, href: '/syllabus' },
-          { name: 'Urdu Compulsory', code: 'URD-IX', desc: 'Nazm, Ghazal, Grammar & Creative Writing', ready: false, href: '/syllabus' },
-          { name: 'Islamiyat / Ethics', code: 'ISL-IX', desc: 'Quranic Passages, Hadith, Seerah & Islamic History', ready: false, href: '/syllabus' },
+          { name: 'Computer Science', code: 'CSC-IX', desc: 'Computer Systems, Networks, Programming Logic', ready: false, href: '/akueb/IX/computer-science' },
+          { name: 'English Compulsory', code: 'ENG-IX', desc: 'Reading Comprehension, Essay & Formal Letters', ready: false, href: '/akueb/IX/english' },
+          { name: 'Urdu Compulsory', code: 'URD-IX', desc: 'Nazm, Ghazal, Grammar & Creative Writing', ready: false, href: '/akueb/IX/urdu' },
+          { name: 'Islamiyat / Ethics', code: 'ISL-IX', desc: 'Quranic Passages, Hadith, Seerah & Islamic History', ready: false, href: '/akueb/IX/islamiat' },
         ].map((sub, idx) => (
           <div key={idx} className="card" style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.75rem' }}>
@@ -136,7 +136,7 @@ export default function SSC1Page() {
                 fontSize: '0.9rem'
               }}
             >
-              {sub.ready ? 'View Physics Hub →' : 'Browse Syllabus'}
+              {sub.ready ? `View ${sub.name} Hub →` : 'Browse Subject Hub'}
             </Link>
           </div>
         ))}

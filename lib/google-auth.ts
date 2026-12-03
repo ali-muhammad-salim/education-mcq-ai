@@ -55,7 +55,7 @@ export function getGoogleClientSecret(): string | undefined {
   // Dynamic search across process.env for keys with extra spaces or different casing
   for (const [key, val] of Object.entries(process.env)) {
     const cleanKey = key.trim().toUpperCase();
-    if (cleanKey.includes('GOOGLE') && (cleanKey.includes('SECRET') || cleanKey.includes('KEY'))) {
+    if (cleanKey.includes('GOOGLE') && cleanKey.includes('SECRET')) {
       if (val && val.trim().length > 0) return val.trim();
     }
   }

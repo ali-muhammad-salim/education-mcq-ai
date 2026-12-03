@@ -51,6 +51,7 @@ export interface ChapterUnitData {
     diagramUrl?: string;
     rubric?: Array<{ marks: number; description: string }>;
     modelAnswer: string;
+    markingNotesHref?: string;
     solutionOrigin?: string;
     sourceNote?: string;
     choiceInstruction?: string;
@@ -79,6 +80,7 @@ export interface ChapterUnitData {
     diagramUrl?: string;
     rubric?: Array<{ marks: number; description: string }>;
     modelAnswer: string;
+    markingNotesHref?: string;
     solutionOrigin?: string;
     sourceNote?: string;
     choiceInstruction?: string;
@@ -284,7 +286,12 @@ export default function ChapterTheoryPracticeClient({
 
           <button
             type="button"
-            onClick={() => setSelectedUnitNum(null)}
+            onClick={() => {
+              setSelectedUnitNum(null);
+              if (typeof document !== 'undefined') {
+                document.getElementById('chapter-directory')?.scrollIntoView({ behavior: 'smooth' });
+              }
+            }}
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -334,7 +341,7 @@ export default function ChapterTheoryPracticeClient({
       {/* Chapter Directory Cards */}
       {meta.slug === 'mathematics' && !totalItemsCount ? (
         <p>{mode === 'erqs' ? 'The reviewed Mathematics papers have no separately labelled extended-response questions. Their written questions are available under Chapter-wise CRQs.' : 'No reviewed questions are available in this section yet.'}</p>
-      ) : <div style={{ marginBottom: '2rem' }}>
+      ) : <div id="chapter-directory" style={{ marginBottom: '2rem' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1rem' }}>
           <div>
             <h2 style={{ fontSize: '1.3rem', fontWeight: 800, color: '#111827', margin: 0 }}>

@@ -103,13 +103,13 @@ export default function SSC2Page() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: '1.5rem' }}>
         {[
           { name: 'Physics', code: 'PHY-X', desc: 'Syllabus, 40 MCQs, CRQs, Pacing Guide & References', ready: true, href: '/classes/ssc-ii/physics' },
-          { name: 'Mathematics', code: 'MTH-X', desc: 'Matrices, Sets, Statistics, Practical Geometry', ready: false, href: '/syllabus' },
-          { name: 'Chemistry', code: 'CHM-X', desc: 'Chemical Equilibrium, Acids & Bases, Hydrocarbons', ready: false, href: '/syllabus' },
+          { name: 'Mathematics', code: 'MTH-X', desc: 'Matrices, Sets, Statistics, Practical Geometry', ready: false, href: '/akueb/X/mathematics' },
+          { name: 'Chemistry', code: 'CHM-X', desc: 'Chemical Equilibrium, Acids & Bases, Hydrocarbons', ready: false, href: '/akueb/X/chemistry' },
           { name: 'Biology', code: 'BIO-X', desc: 'Homeostasis, Inheritance and Biotechnology', ready: true, href: '/akueb/X/biology' },
-          { name: 'Computer Science', code: 'CSC-X', desc: 'C / Python Programming, Algorithms, Database Systems', ready: false, href: '/syllabus' },
-          { name: 'English Compulsory', code: 'ENG-X', desc: 'Critical Reading, Argumentative Writing & Synthesis', ready: false, href: '/syllabus' },
-          { name: 'Urdu Compulsory', code: 'URD-X', desc: 'Literature Comprehension, Grammar & Essays', ready: false, href: '/syllabus' },
-          { name: 'Pakistan Studies', code: 'PKS-X', desc: 'Ideology of Pakistan, History, Geography & Economy', ready: false, href: '/syllabus' },
+          { name: 'Computer Science', code: 'CSC-X', desc: 'C / Python Programming, Algorithms, Database Systems', ready: false, href: '/akueb/X/computer-science' },
+          { name: 'English Compulsory', code: 'ENG-X', desc: 'Critical Reading, Argumentative Writing & Synthesis', ready: false, href: '/akueb/X/english' },
+          { name: 'Urdu Compulsory', code: 'URD-X', desc: 'Literature Comprehension, Grammar & Essays', ready: false, href: '/akueb/X/urdu' },
+          { name: 'Pakistan Studies', code: 'PKS-X', desc: 'Ideology of Pakistan, History, Geography & Economy', ready: false, href: '/akueb/X/pakistan-studies' },
         ].map((sub, idx) => (
           <div key={idx} className="card" style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.75rem' }}>
@@ -136,7 +136,7 @@ export default function SSC2Page() {
                 fontSize: '0.9rem'
               }}
             >
-              {sub.ready ? 'View Physics Hub →' : 'Browse Syllabus'}
+              {sub.ready ? `View ${sub.name} Hub →` : 'Browse Subject Hub'}
             </Link>
           </div>
         ))}

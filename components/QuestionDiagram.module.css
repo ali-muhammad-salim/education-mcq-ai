@@ -1,0 +1,105 @@
+.thumbnail {
+  position: relative;
+  display: block;
+  inline-size: fit-content;
+  max-inline-size: min(100%, 280px);
+  margin-inline: auto;
+  box-sizing: border-box;
+  padding: .3rem;
+  border: 1px solid #cbd5e1;
+  border-radius: .5rem;
+  background: #fff;
+  vertical-align: top;
+  cursor: zoom-in;
+}
+
+.image {
+  display: block;
+  max-inline-size: 100%;
+  max-block-size: min(150px, 28dvh);
+  inline-size: auto;
+  block-size: auto;
+  object-fit: contain;
+}
+
+.zoom {
+  position: absolute;
+  inset-inline-end: .45rem;
+  inset-block-end: .45rem;
+  display: grid;
+  place-items: center;
+  padding: .25rem;
+  border-radius: .3rem;
+  background: #142235;
+  color: white;
+  pointer-events: none;
+}
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  box-sizing: border-box;
+  inline-size: min(92vw, 950px);
+  block-size: fit-content;
+  max-block-size: 90dvh;
+  padding: .5rem;
+  border: 1px solid #cbd5e1;
+  border-radius: .75rem;
+  background: #fff;
+  color: #111827;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.dialog::backdrop {
+  background: rgb(8 15 26 / 82%);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  padding-block-end: .4rem;
+}
+
+.control {
+  display: grid;
+  place-items: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0 .5rem;
+  border: 0;
+  border-radius: .45rem;
+  background: #edf2f7;
+  color: #111827;
+  cursor: pointer;
+}
+
+.control:disabled {
+  cursor: default;
+  opacity: .45;
+}
+
+.close {
+  margin-inline-start: auto;
+}
+
+.viewport {
+  max-block-size: min(72dvh, 760px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.fullSize {
+  display: block;
+  max-inline-size: none;
+  object-fit: contain;
+}
+
+.thumbnail:focus-visible,
+.control:focus-visible,
+.viewport:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}

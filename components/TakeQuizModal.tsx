@@ -13,9 +13,10 @@ import AuthModal from '@/components/AuthModal';
 import { useDialog } from '@/lib/use-dialog';
 import { useSecureExam } from '@/lib/use-secure-exam';
 import { z } from 'zod';
-import StructuredContent from '@/components/StructuredContent';
+import StructuredContent, { QuestionOptionContent } from '@/components/StructuredContent';
 import styles from '@/components/rise/quiz.module.css';
 import { resolveQuestionDiagram } from '@/lib/diagramResolver';
+import QuestionDiagram from '@/components/QuestionDiagram';
 import { decryptQuestionReveal } from '@/lib/quiz-crypto';
 import { paperScoringAnswers, paperChoices, paperMetadata } from '@/lib/paperPresentation';
 import {
@@ -100,9 +101,9 @@ export default function TakeQuizModal({
   paperCode,
   questions
 }: TakeQuizModalProps) {
-  const officialDuration = /^PHY-IX-201[78]-P1(?:-MCQS-\d+)?$/i.test(paperCode) ? 35 : /^(?:CS-XI|PHY-IX)-2019-P1(?:-MCQS-\d+)?$/i.test(paperCode) ? 45 : /^(?:CS-XI-2021|BIO-XI-202[12])-P1(?:-MCQS-\d+)?$/i.test(paperCode) ? 130 : /^(?:CS-XII?(?:-20\d{2})?|BIO-XII?-MODEL-20\d{2}|BIO-XI-202[345])-P1(?:-MCQS-\d+)?$/i.test(paperCode) ? 90 : /^(?:BIO-(?:IX|X)-2022|PHY-IX-202[12])-P1(?:-MCQS-\d+)?$/i.test(paperCode) ? 100
+  const officialDuration = /^PHY-IX-201[78]-P1(?:-MCQS-\d+)?$/i.test(paperCode) ? 35 : /^(?:CS-XI|PHY-IX|CHM-XII)-2019-P1(?:-MCQS-\d+)?$/i.test(paperCode) ? 45 : /^(?:CS-XI-2021|BIO-XI-202[12]|CHM-XII?-202[12])-P1(?:-MCQS-\d+)?$/i.test(paperCode) ? 130 : /^(?:CS-XII?(?:-20\d{2})?|BIO-XII?-MODEL-20\d{2}|BIO-XI-202[345]|CHM-XII?-(?:MODEL-)?20\d{2}|MTH-XII?-MODEL-20\d{2})-P1(?:-MCQS-\d+)?$/i.test(paperCode) ? 90 : /^(?:BIO-(?:IX|X)-2022|PHY-IX-202[12])-P1(?:-MCQS-\d+)?$/i.test(paperCode) ? 100
     : /^(?:PHY-IX-202[36]|BIO-(?:IX-(?:MODEL-2026|2024)|X-(?:MODEL-2027|2023|2025)))-P1(?:-MCQS-\d+)?$/i.test(paperCode)
-      ? 70 : /^MTH-(?:(?:IX|X)-2026|X)-P1$/i.test(paperCode) ? 80 : /^(?:PHY|BIO)-XI-201[78]-P1(?:-MCQS-\d+)?$/i.test(paperCode) ? 40 : /^PHY-XI-202[12]-P1$/i.test(paperCode) ? 130 : 50;
+      ? 70 : /^MTH-(?:(?:IX|X)-2026|X)-P1$/i.test(paperCode) ? 80 : /^(?:(?:PHY|BIO)-XI-201[78]|CHM-XII?-201[78])-P1(?:-MCQS-\d+)?$/i.test(paperCode) ? 40 : /^PHY-XI-202[12]-P1$/i.test(paperCode) ? 130 : 50;
   // Navigation / Phase State: 'auth' -> 'setup' -> 'active' -> 'completed'
   const [phase, setPhase] = useState<'auth' | 'setup' | 'active' | 'completed'>('setup');
   const [showFinishConfirmModal, setShowFinishConfirmModal] = useState<boolean>(false);
@@ -392,45 +393,47 @@ export default function TakeQuizModal({
     return () => clearInterval(interval);
   }, [phase, currentIndex, activeQuestions, userSelections, showFinishConfirmModal, showSwitchAuditModal, bookmarkedQuestions, engine]);
 
-  // Keyboard Shortcuts during Active Quiz (A/B/C/D or 1/2/3/4 to answer, ArrowLeft/ArrowRight to navigate, B to bookmark)
-  useEffect(() => {
+  // Keyboard Shortcuts during Active Quiz (A/B/C/D or 1/2/3/4 to answer, ArrowLeft/ArrowRight to navigate, F to bookmark)
+  const keyDownHandlerRef = useRef<(e: KeyboardEvent) => void>(() => undefined);
+  keyDownHandlerRef.current = (e: KeyboardEvent) => {
     if (phase !== 'active' || !isOpen || showFinishConfirmModal) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      const tag = (e.target as HTMLElement)?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-      const keyUpper = e.key.toUpperCase();
-      if (e.key === 'F5' || ((e.ctrlKey || e.metaKey) && keyUpper === 'R')) {
+    const tag = (e.target as HTMLElement)?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    const keyUpper = e.key.toUpperCase();
+    if (e.key === 'F5' || ((e.ctrlKey || e.metaKey) && keyUpper === 'R')) {
+      e.preventDefault();
+      setShowFinishConfirmModal(true);
+      return;
+    }
+    const q = activeQuestions[currentIndex];
+    if (!q) return;
+    if (['A', 'B', 'C', 'D'].includes(keyUpper) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      if (!userSelections[String(q.displayNumber)] && q.options[keyUpper]) {
         e.preventDefault();
-        setShowFinishConfirmModal(true);
-        return;
+        handleSelectAnswer(q.displayNumber, keyUpper);
       }
-      const q = activeQuestions[currentIndex];
-      if (!q) return;
-      if (['A', 'B', 'C', 'D'].includes(keyUpper) && !e.ctrlKey && !e.metaKey && !e.altKey) {
-        if (!userSelections[String(q.displayNumber)] && q.options[keyUpper]) {
-          e.preventDefault();
-          handleSelectAnswer(q.displayNumber, keyUpper);
-        }
-      } else if (['1', '2', '3', '4'].includes(e.key) && !e.ctrlKey && !e.metaKey) {
-        const letter = String.fromCharCode(64 + Number(e.key));
-        if (!userSelections[String(q.displayNumber)] && q.options[letter]) {
-          e.preventDefault();
-          handleSelectAnswer(q.displayNumber, letter);
-        }
-      } else if (e.key === 'ArrowRight') {
+    } else if (['1', '2', '3', '4'].includes(e.key) && !e.ctrlKey && !e.metaKey) {
+      const letter = String.fromCharCode(64 + Number(e.key));
+      if (!userSelections[String(q.displayNumber)] && q.options[letter]) {
         e.preventDefault();
-        setCurrentIndex(prev => Math.min(activeQuestions.length - 1, prev + 1));
-      } else if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        setCurrentIndex(prev => Math.max(0, prev - 1));
-      } else if (keyUpper === 'F' && !e.ctrlKey && !e.metaKey) {
-        e.preventDefault();
-        toggleBookmark(q.displayNumber);
+        handleSelectAnswer(q.displayNumber, letter);
       }
-    };
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      setCurrentIndex(prev => Math.min(activeQuestions.length - 1, prev + 1));
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      setCurrentIndex(prev => Math.max(0, prev - 1));
+    } else if (keyUpper === 'F' && !e.ctrlKey && !e.metaKey) {
+      e.preventDefault();
+      toggleBookmark(q.displayNumber);
+    }
+  };
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => keyDownHandlerRef.current(e);
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  });
+  }, []);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -479,6 +482,39 @@ export default function TakeQuizModal({
   useEffect(() => {
     setTabSwitchCount(engine.tabSwitchCount);
   }, [engine.tabSwitchCount]);
+
+  // Track window departure and return timestamps locally for the audit modal.
+  const tabLeftAtRef = useRef<number | null>(null);
+  useEffect(() => {
+    if (!isOpen || phase !== 'active' || typeof document === 'undefined') {
+      tabLeftAtRef.current = null;
+      return;
+    }
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        if (tabLeftAtRef.current === null) {
+          tabLeftAtRef.current = Date.now();
+        }
+      } else if (tabLeftAtRef.current !== null) {
+        const leftMs = tabLeftAtRef.current;
+        const returnedMs = Date.now();
+        tabLeftAtRef.current = null;
+        const durationSeconds = Math.max(1, Math.round((returnedMs - leftMs) / 1000));
+        setLastSwitchDuration(durationSeconds);
+        setTabSwitchLogs(prev => [
+          ...prev,
+          {
+            index: prev.length + 1,
+            leftAt: new Date(leftMs).toLocaleTimeString(),
+            returnedAt: new Date(returnedMs).toLocaleTimeString(),
+            durationSeconds,
+          },
+        ]);
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', onVisibilityChange);
+  }, [isOpen, phase]);
 
   const revealQuestionOnDemand = useCallback(
     (qId: string, encryptedBlob?: string, stemText?: string, currentOptions?: Record<string, string>) => {
@@ -1971,7 +2007,7 @@ export default function TakeQuizModal({
                     currentQ
                   );
                   if (!rawDiagramSrc) return null;
-                  const cachedSrc = getCachedDiagramSrc(rawDiagramSrc);
+                  const cachedSrc = getCachedDiagramSrc(rawDiagramSrc) ?? rawDiagramSrc;
                   const failKey = `${currentQ.displayNumber}:${rawDiagramSrc}`;
                   const hasFailed = Boolean(diagramLoadFailed[failKey]);
 
@@ -2011,16 +2047,16 @@ export default function TakeQuizModal({
 
                   return (
                     <div className={styles.figure}>
-                      <img
+                      <QuestionDiagram
                         key={`${cachedSrc}-${diagramRetryTick}`}
                         src={cachedSrc}
                         alt={`Diagram for Question ${currentQ.displayNumber}`}
+                        loading="eager"
                         fetchPriority="high"
                         decoding="sync"
                         onError={() => {
                           setDiagramLoadFailed(prev => ({ ...prev, [failKey]: true }));
                         }}
-                        className={styles.figureImg}
                       />
                     </div>
                   );
@@ -2047,9 +2083,8 @@ export default function TakeQuizModal({
                       tone = ` ${styles.optionChosen}`;
                     }
 
-                    return (
+                    return <QuestionOptionContent key={key} text={String(optText)} letter={key}>{label => (
                       <button
-                        key={key}
                         type="button"
                         onClick={() => handleSelectAnswer(currentQ.displayNumber, key)}
                         disabled={isAnswered}
@@ -2057,7 +2092,7 @@ export default function TakeQuizModal({
                       >
                         <span aria-hidden="true" className={styles.bubble}>{key}</span>
                         <div className={styles.optionText}>
-                          <StructuredContent text={String(optText)} />
+                          {label}
                         </div>
 
                         {/* Peer Popularity Percentage Pill on Reveal */}
@@ -2072,7 +2107,7 @@ export default function TakeQuizModal({
                         {isAnswered && isRightAnswer && <CheckCircle2 aria-hidden="true" size={20} />}
                         {isAnswered && isChosen && !isRightAnswer && <XCircle aria-hidden="true" size={20} />}
                       </button>
-                    );
+                    )}</QuestionOptionContent>;
                   })}
                 </div>
 
@@ -2180,6 +2215,27 @@ export default function TakeQuizModal({
                   >
                     <X size={16} />
                   </button>
+                </div>
+                <div style={{ padding: '0 0 1rem', fontSize: '0.88rem', color: 'var(--text-color)' }}>
+                  <p style={{ margin: '0 0 0.75rem', color: 'var(--text-light)' }}>
+                    Window departures: <strong>{tabSwitchCount}</strong> · Recorded away time: <strong>{totalAwayTime}s</strong>
+                    {screenshotAttemptCount > 0 ? ` · Screenshot/copy alerts: ${screenshotAttemptCount}` : ''}
+                  </p>
+                  {tabSwitchLogs.length === 0 ? (
+                    <p style={{ margin: 0, color: 'var(--text-light)' }}>
+                      {tabSwitchCount > 0
+                        ? 'Tab-switch events are logged on your server attempt record.'
+                        : 'No tab switches or window departures recorded during this session.'}
+                    </p>
+                  ) : (
+                    <ul style={{ margin: 0, paddingLeft: '1.1rem', maxHeight: '220px', overflowY: 'auto', display: 'grid', gap: '0.35rem' }}>
+                      {tabSwitchLogs.map(log => (
+                        <li key={log.index}>
+                          #{log.index}: left {log.leftAt}, returned {log.returnedAt} ({log.durationSeconds}s away)
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
                 <button
                   onClick={() => setShowSwitchAuditModal(false)}

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
+import { apiError } from '@/lib/api';
 
 export const dynamic = 'force-dynamic';
 
@@ -115,7 +116,7 @@ export async function GET(request: Request) {
       classXCount: manifest.filter(m => m.classLevel === 'Class X').length,
       resources: manifest,
     });
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 });
+  } catch (error: unknown) {
+    return apiError(error);
   }
 }

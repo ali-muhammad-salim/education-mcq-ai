@@ -3,7 +3,8 @@
 import React, { useState } from 'react';
 import { ArrowLeft, Award, BookOpen, CheckCircle2, Eye, EyeOff, Pencil, XCircle } from 'lucide-react';
 import MathText from '@/components/MathText';
-import StructuredContent from '@/components/StructuredContent';
+import StructuredContent, { QuestionOptionContent } from '@/components/StructuredContent';
+import QuestionDiagram from '@/components/QuestionDiagram';
 import McqOptionReasons from '@/components/McqOptionReasons';
 import styles from './Practice.module.css';
 
@@ -348,20 +349,9 @@ export default function McqPracticeSheet({
 
                 {item.diagram && (
                   <div style={{ textAlign: 'center', margin: '1.25rem 0', marginLeft: '2.5rem' }}>
-                    <img
+                    <QuestionDiagram
                       src={item.diagram}
                       alt={`Diagram for Question ${idx + 1}`}
-                      onError={(e) => { e.currentTarget.style.display = 'none'; }}
-                      style={{
-                        maxWidth: '100%',
-                        maxHeight: '300px',
-                        objectFit: 'contain',
-                        border: '1.5px solid #d1d5db',
-                        borderRadius: '8px',
-                        padding: '8px',
-                        background: '#ffffff',
-                        boxShadow: '0 2px 8px rgba(0,0,0,0.06)'
-                      }}
                     />
                   </div>
                 )}
@@ -374,9 +364,8 @@ export default function McqPracticeSheet({
                         const optText = optionsObj[optKey];
                         if (!optText) return null;
                         const isSelected = selectedOpt === optKey;
-                        return (
+                        return <QuestionOptionContent key={optKey} text={String(optText)} letter={optKey}>{label => (
                           <button
-                            key={optKey}
                             type="button"
                             disabled={isChecked}
                             onClick={() => selectOption(rowKey, optKey)}
@@ -395,9 +384,9 @@ export default function McqPracticeSheet({
                             }}
                           >
                             <strong style={{ color: isSelected ? '#0b5e4a' : '#111827' }}>{optKey}.</strong>
-                            <div style={{ flexGrow: 1, minWidth: 0 }}><StructuredContent text={String(optText)} /></div>
+                            <div style={{ flexGrow: 1, minWidth: 0 }}>{label}</div>
                           </button>
-                        );
+                        )}</QuestionOptionContent>;
                       })}
                     </div>
                   ) : (

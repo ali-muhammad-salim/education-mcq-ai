@@ -2,9 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import {
   getBaseUrl,
   getGoogleOAuthUrl,
-  isGoogleAuthEnabled,
-  getGoogleClientId,
-  getGoogleClientSecret
+  isGoogleAuthEnabled
 } from '@/lib/google-auth';
 
 export async function GET(req: NextRequest) {
@@ -48,7 +46,7 @@ export async function GET(req: NextRequest) {
     console.error('Failed to initiate Google OAuth:', err);
     const baseUrl = getBaseUrl(req);
     return NextResponse.redirect(
-      new URL(`/?auth_error=${encodeURIComponent(err.message || 'google_auth_failed')}`, baseUrl)
+      new URL('/?auth_error=google_auth_failed', baseUrl)
     );
   }
 }

@@ -1,0 +1,63 @@
+'use client';
+
+import { useRef, useState, type ComponentPropsWithoutRef } from 'react';
+import { X, ZoomIn, ZoomOut } from 'lucide-react';
+import styles from './QuestionDiagram.module.css';
+
+type Props = Omit<ComponentPropsWithoutRef<'img'>, 'src' | 'alt'> & {
+  src: string;
+  alt: string;
+};
+
+export default function QuestionDiagram({ src, alt, className, loading = 'lazy', ...imageProps }: Props) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+  const [zoom, setZoom] = useState(100);
+
+  return <>
+    <button type="button" className={styles.thumbnail} aria-haspopup="dialog"
+      aria-label={alt ? `Enlarge ${alt}` : 'Enlarge diagram'} onClick={event => {
+        event.currentTarget.focus({ preventScroll: true });
+        dialog.current?.showModal();
+        setZoom(100);
+        setOpen(true);
+      }}>
+      <img {...imageProps} src={src} alt={alt} loading={loading}
+        className={className ? `${styles.image} ${className}` : styles.image} />
+      <span className={styles.zoom} aria-hidden="true"><ZoomIn size={16} /></span>
+    </button>
+    <dialog ref={dialog} className={styles.dialog} aria-label="Enlarged diagram"
+      onClose={() => setOpen(false)}
+      onKeyDown={event => {
+        event.stopPropagation();
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          event.currentTarget.close();
+        }
+      }}
+      onClick={event => {
+        if (event.target === event.currentTarget) event.currentTarget.close();
+      }}>
+      <div className={styles.toolbar}>
+        <button type="button" className={styles.control} aria-label="Zoom out" disabled={zoom === 100}
+          onClick={() => setZoom(Math.max(100, zoom - 50))}>
+          <ZoomOut size={18} aria-hidden="true" />
+        </button>
+        <button type="button" className={styles.control} aria-label={`Reset zoom to fit. Current zoom ${zoom}%`}
+          onClick={() => setZoom(100)}>{zoom}%</button>
+        <button type="button" className={styles.control} aria-label="Zoom in" disabled={zoom === 300}
+          onClick={() => setZoom(Math.min(300, zoom + 50))}>
+          <ZoomIn size={18} aria-hidden="true" />
+        </button>
+        <button type="button" className={`${styles.control} ${styles.close}`} aria-label="Close diagram" autoFocus
+          onClick={() => dialog.current?.close()}>
+          <X size={20} aria-hidden="true" />
+        </button>
+      </div>
+      {open && <div className={styles.viewport} tabIndex={zoom > 100 ? 0 : undefined} aria-label="Diagram preview">
+        <img src={src} alt={alt} className={styles.fullSize}
+          style={{ inlineSize: `${zoom}%`, blockSize: `min(${zoom * .72}dvh, ${zoom * 7.6}px)` }} />
+      </div>}
+    </dialog>
+  </>;
+}

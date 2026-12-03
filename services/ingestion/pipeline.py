@@ -645,6 +645,7 @@ class IngestionPipeline:
         }
 
         enriched_regions: list[PageRegion] = []
+        vision_by_region: dict[str, dict] = {}
         vision_calls = 0
 
         for region in raw_regions:
@@ -661,6 +662,7 @@ class IngestionPipeline:
                 if vision_data:
                     region.vision_used = True
                     vision_calls += 1
+                    vision_by_region[region.region_id] = vision_data
                     # Override text from vision if it provided better text
                     if "text" in vision_data and vision_data["text"]:
                         region.text = vision_data["text"]
@@ -677,7 +679,7 @@ class IngestionPipeline:
 
         for region in enriched_regions:
             raw_block = block_by_region.get(region.region_id)
-            vision_data = {}
+            vision_data = vision_by_region.get(region.region_id, {})
 
             if region.type == RegionType.FORMULA:
                 formula = extract_formula(region, vision_data)

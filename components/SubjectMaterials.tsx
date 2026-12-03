@@ -1,3 +1,5 @@
+import { hsscChemistryChapterTheory } from '@/lib/hsscChemistryPapers';
+import { hsscChemistrySyllabus } from '@/lib/hsscChemistrySyllabus';
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import {
@@ -23,6 +25,8 @@ import { hsscComputerScienceResources } from "@/lib/hsscComputerScienceResources
 import { hsscComputerScienceSyllabus } from "@/lib/hsscComputerScienceSyllabus";
 import { hsscPhysicsSyllabus } from '@/lib/hsscPhysicsSyllabus';
 import { hsscPhysicsResources } from '@/lib/hsscPhysicsResources';
+import { hsscMathematicsChapterTheory } from '@/lib/hsscMathematicsAnnual';
+import { hsscMathematicsSyllabus } from "@/lib/hsscMathematicsSyllabus";
 import { hsscBiologySyllabus } from '@/lib/hsscBiologySyllabus';
 import { hsscBiologyChapterTheory } from '@/lib/hsscBiologyChapterQuestions';
 import { sscBiologySyllabus } from '@/lib/sscBiologySyllabus';
@@ -49,6 +53,8 @@ export default async function SubjectMaterials({
     ?? hsscComputerScienceSyllabus(scope.board.id, scope.classDef.level, scope.meta.slug);
   const computerScience = hsscComputerScienceResources(scope.board.id, scope.classDef.level, scope.meta.slug);
   const senior = hsscPhysicsResources(scope.board.id, scope.classDef.level, scope.meta.slug);
+  const seniorChemistry = hsscChemistrySyllabus(scope.board.id, scope.classDef.level, scope.meta.slug);
+  const seniorMathematics = hsscMathematicsSyllabus(scope.board.id, scope.classDef.level, scope.meta.slug);
   const seniorBiology = hsscBiologySyllabus(scope.board.id, scope.classDef.level, scope.meta.slug);
   const biology = sscBiologySyllabus(scope.board.id, scope.classDef.level, scope.meta.slug);
   const ssc = scope.board.id === "akueb" && (scope.classDef.level === 9 || scope.classDef.level === 10);
@@ -59,8 +65,8 @@ export default async function SubjectMaterials({
   const includeStandard = scope.board.id === "akueb";
   const [documents, chapters, models, pastPapers] = await Promise.all([
     subjectMaterialTypes(params.board, params.class, params.subject).catch(error => {
-      if (mathematics && mathematicsStoreUnavailable(error)) return new Set<string>();
-      if ((hssc || biology || seniorBiology) && error.name === "PrismaClientInitializationError") return new Set<string>();
+      if ((mathematics || seniorMathematics || seniorChemistry || seniorBiology) && mathematicsStoreUnavailable(error)) return new Set<string>();
+      if ((hssc || biology) && error.name === "PrismaClientInitializationError") return new Set<string>();
       throw error;
     }),
     studyChapters(scope),
@@ -69,7 +75,9 @@ export default async function SubjectMaterials({
   ]);
   const [chapterMcqs, mappedTheory] = await Promise.all([
     mathematics || computerScience || biology ? mappedChapterGroups(scope.board.shortCode, scope.classDef.level, scope.meta.title) : [],
-    seniorBiology ? hsscBiologyChapterTheory(scope.board.id, scope.classDef.level, scope.meta.slug) ?? []
+    seniorChemistry ? hsscChemistryChapterTheory(scope.board.id, scope.classDef.level, scope.meta.slug) ?? []
+      : seniorMathematics ? hsscMathematicsChapterTheory(scope.board.id, scope.classDef.level, scope.meta.slug) ?? []
+      : seniorBiology ? hsscBiologyChapterTheory(scope.board.id, scope.classDef.level, scope.meta.slug) ?? []
       : sscComputerScience ? sscComputerScienceTheory(scope.classDef.level === 9 ? 9 : 10)
       : mathematics || computerScience || biology || chemistry ? mappedTheoryUnits(scope.board.shortCode, scope.classDef.level, scope.meta.title) : [],
   ]).catch(error => {
@@ -87,7 +95,7 @@ export default async function SubjectMaterials({
     {
       label: "Syllabus",
       href: scope.baseUrl + "/syllabus",
-      pending: !biology && !seniorBiology && !hssc && !legacy && !sscComputerScience && !chemistry && !mathematics && !available("syllabus"),
+      pending: !biology && !seniorBiology && !seniorChemistry && !seniorMathematics && !hssc && !legacy && !sscComputerScience && !chemistry && !mathematics && !available("syllabus"),
       group: "papers",
     },
     {
@@ -106,10 +114,10 @@ export default async function SubjectMaterials({
     {
       label: "Books & resource guides",
       href: scope.baseUrl + "/books",
-      pending: !senior && !legacy && !chemistry && !available("textbook"),
+      pending: !senior && !seniorChemistry && !legacy && !chemistry && !available("textbook"),
       group: "papers",
     },
-    ...(hssc || biology || seniorBiology ? [{
+    ...(hssc || biology || seniorBiology || seniorMathematics || seniorChemistry ? [{
       label: "Chapters & learning outcomes",
       href: scope.baseUrl + "/study",
       group: "study" as Group,
@@ -164,7 +172,7 @@ export default async function SubjectMaterials({
     {
       label: "MCQs (Chapter-wise, Past Papers & Full Book)",
       href: scope.baseUrl + "/mcqs",
-      pending: !computerScience && !seniorBiology && !senior && !legacy && !sscComputerScience && !chemistry && !mathematicsMcqs && !chapterMcqs.length && !available("mcq"),
+      pending: !computerScience && !seniorBiology && !seniorChemistry && !seniorMathematics && !senior && !legacy && !sscComputerScience && !chemistry && !mathematicsMcqs && !chapterMcqs.length && !available("mcq"),
       group: "practice",
     },
     ...(['crqs', 'erqs', 'numericals'] as const).filter(mode => mappedTheory.some(unit => unit[mode].length > 0)).map(mode => ({
@@ -221,7 +229,7 @@ export default async function SubjectMaterials({
     {
       label: "Practicals",
       href: scope.baseUrl + "/practicals",
-      pending: !biology && !seniorBiology && !hssc && !legacy && !sscComputerScience && !chemistry && !available('practical_paper'),
+      pending: !biology && !seniorBiology && !seniorChemistry && !hssc && !legacy && !sscComputerScience && !chemistry && !available('practical_paper'),
       group: "lab",
     },
     ...(scope.baseUrl === physicsIxWorkshop.subjectHref
@@ -237,6 +245,16 @@ export default async function SubjectMaterials({
     ...(seniorBiology && scope.classDef.level === 11 ? hsscBiologyStudyResources.map(resource => ({
       label: resource.title, href: resource.href, group: 'support' as Group, pending: false,
     })) : []),
+    ...(seniorChemistry ? [
+      { label: 'Teaching & learning resource guide (PDF)', href: seniorChemistry.guide, group: 'support' as Group },
+      { label: 'Instructional pacing guide (PDF)', href: seniorChemistry.pacing, group: 'support' as Group },
+      { label: 'Earlier syllabus concept map', href: seniorChemistry.conceptMap, group: 'support' as Group },
+    ] : []),
+    ...(seniorMathematics ? [{
+      label: 'Instructional pacing guide (PDF)',
+      href: `/materials/hssc/mathematics/mathematics-${scope.classDef.roman.toLowerCase()}-pacing-guide.pdf`,
+      group: 'support' as Group,
+    }] : []),
     ...Object.entries(supportingMaterialLabels)
       .filter(([kind]) => kind !== 'practical_paper' && available(kind))
       .map(([kind, label]) => ({
