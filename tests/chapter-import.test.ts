@@ -339,7 +339,8 @@ describe('Automatic reviewed imports in chapter materials', () => {
     mocks.topic.mockImplementation(async ({ where }) => topics.find(chapter => chapter.id === where.id));
     const listed = (await mappedChapterGroups('AKU-EB', 10, 'Biology')).flatMap(group => group.questions)
       .filter(q => q.paperCode === 'BIO-X-2026-P1');
-    expect(listed).toHaveLength(40);
+    expect(listed).toHaveLength(39);
+    expect(listed.some(q => q.rawQuestionNumber === '22')).toBe(false);
     expect(listed.find(q => q.rawQuestionNumber === '6')).toMatchObject({ unitNumber: 12, correctOption: 'A' });
     expect(listed.find(q => q.rawQuestionNumber === '38')?.sourceRegion.single_answer_review_required).toBe(true);
     const quiz = await mappedChapterQuestions('19');
@@ -384,9 +385,10 @@ describe('Automatic reviewed imports in chapter materials', () => {
       expect(content.options?.every(option => option.feedback)).toBe(true);
     }
     const theory = await mappedTheoryUnits('AKU-EB', 9, 'Biology');
-    expect(theory.flatMap(unit => unit.crqs).filter(q => q.examYear === 2026)).toHaveLength(6);
-    expect(theory.flatMap(unit => unit.erqs).filter(q => q.examYear === 2026)).toHaveLength(4);
-    expect(theory.find(unit => unit.unitNumber === 9)?.erqs.find(q => q.examYear === 2026)?.sourceHref).toContain('#question-8b');
+    const is2026Annual = (question: { sourceHref: string }) => question.sourceHref.startsWith('/past-papers/BIO-IX-2026-P2#');
+    expect(theory.flatMap(unit => unit.crqs).filter(is2026Annual)).toHaveLength(6);
+    expect(theory.flatMap(unit => unit.erqs).filter(is2026Annual)).toHaveLength(4);
+    expect(theory.find(unit => unit.unitNumber === 9)?.erqs.find(is2026Annual)?.sourceHref).toContain('#question-8b');
     const mcqs2019 = listed.filter(q => q.paperCode === 'BIO-IX-2019-P1');
     expect(mcqs2019).toHaveLength(30);
     expect(new Set(mcqs2019.map(q => q.id)).size).toBe(30);
@@ -397,11 +399,11 @@ describe('Automatic reviewed imports in chapter materials', () => {
       expect(content.acceptAnyCorrectOption).toBe(true);
       expect(content.options?.filter(option => option.isCorrect).map(option => option.id)).toEqual(answers);
     }
-    expect(theory.flatMap(unit => unit.crqs).filter(q => q.examYear === 2019)).toHaveLength(6);
-    expect(theory.flatMap(unit => unit.erqs).filter(q => q.examYear === 2019)).toHaveLength(4);
+    expect(theory.flatMap(unit => unit.crqs).filter(q => q.sourceHref.startsWith('/past-papers/BIO-IX-2019-P2#'))).toHaveLength(6);
+    expect(theory.flatMap(unit => unit.erqs).filter(q => q.sourceHref.startsWith('/past-papers/BIO-IX-2019-P2#'))).toHaveLength(4);
     expect(listed.filter(q => q.paperCode === 'BIO-IX-2018-P1')).toHaveLength(21);
-    expect(theory.flatMap(unit => unit.crqs).filter(q => q.examYear === 2018)).toHaveLength(8);
-    expect(theory.flatMap(unit => unit.erqs).filter(q => q.examYear === 2018)).toHaveLength(4);
+    expect(theory.flatMap(unit => unit.crqs).filter(q => q.sourceHref.startsWith('/past-papers/BIO-IX-2018-P2#'))).toHaveLength(8);
+    expect(theory.flatMap(unit => unit.erqs).filter(q => q.sourceHref.startsWith('/past-papers/BIO-IX-2018-P2#'))).toHaveLength(4);
     const paper2018 = getFallbackPaper('BIO-IX-2018-P1')!;
     expect(paper2018.questions).toHaveLength(25);
     const energy = sourceChoiceContent(paper2018.questions[7]);
@@ -414,8 +416,8 @@ describe('Automatic reviewed imports in chapter materials', () => {
     expect(emulsification).toHaveLength(2);
     expect(groupDuplicateQuestions(emulsification, q => q)).toEqual([emulsification]);
     expect(listed.filter(q => q.paperCode === 'BIO-IX-2017-P1')).toHaveLength(21);
-    expect(theory.flatMap(unit => unit.crqs).filter(q => q.examYear === 2017)).toHaveLength(7);
-    expect(theory.flatMap(unit => unit.erqs).filter(q => q.examYear === 2017)).toHaveLength(2);
+    expect(theory.flatMap(unit => unit.crqs).filter(q => q.sourceHref.startsWith('/past-papers/BIO-IX-2017-P2#'))).toHaveLength(7);
+    expect(theory.flatMap(unit => unit.erqs).filter(q => q.sourceHref.startsWith('/past-papers/BIO-IX-2017-P2#'))).toHaveLength(2);
     const paper2017 = getFallbackPaper('BIO-IX-2017-P1')!;
     expect(paper2017.questions).toHaveLength(25);
     expect(paper2017.questions.every(q => q.sourceRegion.option_feedback?.length === 4)).toBe(true);
@@ -438,8 +440,8 @@ describe('Automatic reviewed imports in chapter materials', () => {
     mocks.topic.mockImplementation(async ({ where }) => gradeTenTopics.find(chapter => chapter.id === where.id));
     const gradeTenTheory = await mappedTheoryUnits('AKU-EB', 10, 'Biology');
     expect(gradeTenTheory.map(unit => [unit.unitNumber, unit.crqs.filter(q => q.examYear !== 2017 && q.sourceHref.startsWith('/past-papers/BIO-IX-')).map(q => q.questionNumber)])).toEqual([[11, ['3']], [15, ['2']], [17, ['3']]]);
-    expect(gradeTenTheory.flatMap(unit => unit.crqs).filter(q => q.examYear === 2017).map(q => q.questionNumber)).toEqual(['3']);
-    expect(gradeTenTheory.flatMap(unit => unit.erqs).filter(q => q.examYear === 2017).map(q => q.questionNumber)).toEqual(['8a', '9a']);
+    expect(gradeTenTheory.flatMap(unit => unit.crqs).filter(q => q.sourceHref.startsWith('/past-papers/BIO-IX-2017-P2#')).map(q => q.questionNumber)).toEqual(['3']);
+    expect(gradeTenTheory.flatMap(unit => unit.erqs).filter(q => q.sourceHref.startsWith('/past-papers/BIO-IX-2017-P2#')).map(q => q.questionNumber)).toEqual(['8a', '9a']);
     const gradeTenMcqs = (await mappedChapterGroups('AKU-EB', 10, 'Biology')).flatMap(group => group.questions);
     for (const paperCode of ['BIO-IX-2017-P1', 'BIO-IX-2018-P1']) {
       expect(gradeTenMcqs.filter(q => q.paperCode === paperCode).map(q => q.rawQuestionNumber)).toEqual(['12', '13', '14', '15']);

@@ -1,6 +1,5 @@
 'use client';
 
-import { paperCropUrl } from '@/lib/paperCropUrl';
 import React, { useState } from 'react';
 import { ArrowLeft, Award, BookOpen, CheckCircle2, Eye, EyeOff, Pencil, XCircle } from 'lucide-react';
 import MathText from '@/components/MathText';
@@ -40,6 +39,7 @@ interface McqPracticeSheetProps {
   onSearch: (value: string) => void;
   onTakeQuiz: () => void;
   readOnly?: boolean;
+  showCognitiveFilters?: boolean;
 }
 
 const FILTERS: { id: PracticeFilter; label: string }[] = [
@@ -70,6 +70,7 @@ export default function McqPracticeSheet({
   onSearch,
   onTakeQuiz,
   readOnly = false,
+  showCognitiveFilters = true,
 }: McqPracticeSheetProps) {
   const [revealedAnswers, setRevealedAnswers] = useState<Record<string, boolean>>({});
   const [showAllAnswers, setShowAllAnswers] = useState(false);
@@ -201,7 +202,7 @@ export default function McqPracticeSheet({
             minHeight: '44px'
           }}
         />
-        {FILTERS.filter(f => !readOnly || f.id === 'all' || f.id === 'diagram').map(f => (
+        {showCognitiveFilters && FILTERS.filter(f => !readOnly || f.id === 'all' || f.id === 'diagram').map(f => (
           <button
             key={f.id}
             type="button"
@@ -326,9 +327,9 @@ export default function McqPracticeSheet({
                 </div>
 
                 {item.diagram && (
-                  <div style={{ textAlign: 'center', margin: '1.25rem 0', marginLeft: '2.5rem' }}>
+                  <div className={styles.questionFigure}>
                     <QuestionDiagram
-                      src={paperCropUrl(item.diagram)}
+                      src={item.diagram}
                       alt={`Diagram for Question ${idx + 1}`}
                     />
                   </div>

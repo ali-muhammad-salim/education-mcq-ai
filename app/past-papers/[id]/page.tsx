@@ -9,7 +9,8 @@ import styles from "@/components/MaterialLayout.module.css";
 import { studyScope } from "@/services/study/navigation";
 import prisma from "@/lib/prisma";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { englishPaperDirectory } from '@/lib/sscEnglish';
 import PaperViewerClient from "./PaperViewerClient";
 import PaperResourceNav from "@/components/PaperResourceNav";
 import { combinedChemistryXArchives, getFallbackPaper } from "@/lib/paperDataService";
@@ -73,6 +74,8 @@ export default async function PastPaperDetailPage({ params }: PageProps) {
   const resolvedParams = await Promise.resolve(params);
   const rawId = resolvedParams.id;
   const cleanId = (rawId || "").replace(/\.html?$/i, "").trim();
+  const english = englishPaperDirectory.find(paper => paper.paperCode === cleanId.toUpperCase());
+  if (english) redirect(english.href);
   const bundledPaper = getFallbackPaper(cleanId);
 
   // Search by UUID or by paperCode
@@ -131,7 +134,8 @@ export default async function PastPaperDetailPage({ params }: PageProps) {
     : fallback?.paperCode === 'PHY-IX-2022-P1' ? physicsIx2022Tabs
     : fallback?.paperCode === 'PHY-X-2022-P1' ? physicsX2022Tabs
     : fallback?.paperCode === 'PHY-X-2021-P1' ? physicsX2021Tabs : undefined;
-  if (fallback && (chemistryModel || mathematicsXModel || mathematics2026Tabs || seniorPaperTabs || chemistry2026Tabs || earlyChemistryTabs || combinedChemistry || biologyIx2026 || classX2026Subject || biologyIx2021 || biologyIxArchive || xiBiologyArchive || seniorBiology2026Tabs || physics2026Tabs || physicsTabs || combinedPhysicsTabs) && !paper?.sourceDocumentId) {
+  const sscBiologyPaper = /^BIO-(?:IX|X)-(?:MODEL-)?20\d{2}-P[12]$/.test(fallback?.paperCode ?? '');
+  if (fallback && (sscBiologyPaper || chemistryModel || mathematicsXModel || mathematics2026Tabs || seniorPaperTabs || chemistry2026Tabs || earlyChemistryTabs || combinedChemistry || biologyIx2026 || classX2026Subject || biologyIx2021 || biologyIxArchive || xiBiologyArchive || seniorBiology2026Tabs || physics2026Tabs || physicsTabs || combinedPhysicsTabs) && !paper?.sourceDocumentId) {
     paper = fallback;
   } else if (!paper) {
     if (fallback) {

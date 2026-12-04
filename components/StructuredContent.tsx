@@ -1,6 +1,5 @@
 'use client';
 
-import { paperCropUrl } from '@/lib/paperCropUrl';
 import React from 'react';
 import MathText from '@/components/MathText';
 import CodeSnippet from '@/components/CodeSnippet';
@@ -109,7 +108,7 @@ export default function StructuredContent({ text, className = '', style = {} }: 
   if (!text) return null;
   const image = imageLine.exec(text);
   if (image) {
-    return <QuestionDiagram src={paperCropUrl(image[2])} alt={image[1]} className={className} style={style} />;
+    return <QuestionDiagram src={image[2]} alt={image[1]} className={className} style={style} />;
   }
   const blocks = contentBlocks(text);
   if (blocks.some(block => block.kind === 'code') || blocks.length > 1) {

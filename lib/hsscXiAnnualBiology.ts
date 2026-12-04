@@ -286,4 +286,5 @@ function annualArchive(year: AnnualYear) {
 
 export const biologyXiAnnualArchives = biologyXiAnnualYears.map(annualArchive);
 export const biologyXiAnnualPapers = biologyXiAnnualArchives.flatMap(archive => archive.papers);
+export const biologyXiAnnual2026Review = annualArchive(2026).papers;
 export { biologyXiAnnualChapter };

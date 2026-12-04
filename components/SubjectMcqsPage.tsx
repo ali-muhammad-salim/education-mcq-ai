@@ -36,8 +36,7 @@ import { hsscBiologyChapterMcqs } from '@/lib/hsscBiologyChapterQuestions';
 import HsscMcqsClient from '@/app/[board]/[class]/[subject]/mcqs/HsscMcqsClient';
 import { sscBiologySyllabus } from '@/lib/sscBiologySyllabus';
 import type { HsscMcqsData } from '@/lib/hsscMcqsData';
-import prisma from '@/lib/prisma';
-import { paperAnswer, paperChoices, paperMetadata } from '@/lib/paperPresentation';
+import { paperAnswer, paperChoices } from '@/lib/paperPresentation';
 import { combinedChemistryXArchives, getAllStandardPapers, getFallbackPaper } from '@/lib/paperDataService';
 import { physicsIx2026Papers } from '@/lib/physicsIx2026Papers';
 import { physicsX2017Papers } from '@/lib/physicsX2017Papers';
@@ -55,6 +54,8 @@ import { physicsIx2018Papers } from '@/lib/physicsIx2018Papers';
 import { physicsIx2017Papers } from '@/lib/physicsIx2017Papers';
 import { physicsIx2022Paper } from '@/lib/physicsIx2022Paper';
 import { physicsIx2021Paper } from '@/lib/physicsIx2021Paper';
+import SscEnglishMaterials from '@/components/SscEnglishMaterials';
+import { sscEnglishRoman } from '@/lib/sscEnglish';
 
 interface PageProps {
   params: Promise<{ board: string; class: string; subject: string }>;
@@ -75,6 +76,8 @@ export default async function SubjectMcqsPage({ params, category, chapter }: Pag
   if (!board) notFound();
   const classDef = CLASS_DEFINITIONS[classRoman];
   const meta = getSubjectMeta(rawSubject);
+  const english = sscEnglishRoman(board.id, classDef.level, meta.slug);
+  if (english) return <SscEnglishMaterials roman={english} section="mcqs" skill={chapter} />;
   const hssc = hsscPhysicsResources(boardId, classDef.level, meta.slug) ?? hsscComputerScienceResources(boardId, classDef.level, meta.slug);
   const biology = sscBiologySyllabus(boardId, classDef.level, meta.slug);
   const base = `/${board.id}/${classRoman}/${meta.slug}`;
@@ -109,24 +112,18 @@ export default async function SubjectMcqsPage({ params, category, chapter }: Pag
       const papers = [...sources.values()];
       // A historical Biology question may now belong to the other grade.
       // Chapter pools follow that mapping while full papers retain their original scope.
-      const localAnnualPapers = papers.filter(paper => paper.year !== null && !paper.chapterOnly);
-      if (localAnnualPapers.length) {
-        const crossGrade = await prisma.pastPaperQuestion.findMany({
-          where: {
-            pastPaper: { paperCode: { in: localAnnualPapers.map(paper => paper.code) }, sourceDocumentId: null },
-            syllabusVersion: { isLatest: true, subject: { name: 'Biology', academicClass: { level: { not: classDef.level } } } },
-            verified: true, questionType: 'MULTIPLE_CHOICE',
-          },
-          include: { pastPaper: { select: { paperCode: true } } },
-        });
-        for (const q of crossGrade) {
-          const paper = sources.get(q.pastPaper.paperCode ?? '');
-          const region = paperMetadata(q.sourceRegion);
-          const correct = paperAnswer(region, paperChoices(region.choices));
-          if (paper && correct) paper.questions.push({
+      for (const paper of papers.filter(item => item.year !== null && !item.chapterOnly)) {
+        const original = getFallbackPaper(paper.code);
+        if (!original) continue;
+        const included = new Set(paper.questions.map(question => question.questionNumber));
+        for (const q of original.questions) {
+          if (q.questionType !== 'MULTIPLE_CHOICE' || included.has(q.questionNumber)) continue;
+          const meta = q.sourceRegion;
+          if (!paperAnswer(meta, paperChoices(meta.choices)) && !meta.single_answer_review_required) continue;
+          paper.questions.push({
             id: q.id, questionNumber: q.questionNumber, questionText: q.questionText,
-            questionType: q.questionType, marks: q.marks ?? 1, difficulty: q.difficulty ?? undefined,
-            diagramBased: q.diagramBased, sourceRegion: { ...region, correct_answer: correct },
+            questionType: q.questionType, marks: q.marks, difficulty: q.difficulty,
+            diagramBased: q.diagramBased, sourceRegion: meta,
           });
         }
       }

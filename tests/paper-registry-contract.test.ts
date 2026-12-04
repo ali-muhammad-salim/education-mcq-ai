@@ -84,7 +84,13 @@ describe('paper registry contracts', () => {
       const row = rows[i];
       const meta = q.sourceRegion;
       expect(q.questionNumber).toBe(mcq ? row.number : row[0]);
-      expect(q.questionText).toBe(mcq ? row.stem : row[model ? 4 : 6]);
+      const sourceStem = mcq ? row.stem : row[model ? 4 : 6];
+      if (q.questionText !== sourceStem && mcq) {
+        expect(q.questionText.startsWith(sourceStem + '\n\n|')).toBe(true);
+        expect(meta.quiz_stem).toBe(q.questionText);
+      } else {
+        expect(q.questionText).toBe(sourceStem);
+      }
       expect(q.marks).toBe(mcq ? 1 : row[2]);
       expect(meta.pageNumber).toBe(mcq ? row.page : row[1]);
       expect(meta.current_mapping?.map(m => m.code)).toEqual(mcq ? [row.code] : model ? row[3] : [row[3]]);

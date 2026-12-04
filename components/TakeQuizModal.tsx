@@ -94,6 +94,7 @@ interface TakeQuizModalProps {
   paperTitle: string;
   paperCode: string;
   questions: Question[];
+  listeningAudioUrl?: string;
 }
 
 export default function TakeQuizModal({
@@ -101,7 +102,8 @@ export default function TakeQuizModal({
   onClose,
   paperTitle: initialPaperTitle,
   paperCode,
-  questions
+  questions,
+  listeningAudioUrl,
 }: TakeQuizModalProps) {
   const officialDuration = /^PHY-IX-201[78]-P1(?:-MCQS-\d+)?$/i.test(paperCode) ? 35 : /^(?:CS-XI|PHY-IX|CHM-XII)-2019-P1(?:-MCQS-\d+)?$/i.test(paperCode) ? 45 : /^(?:CS-XI-2021|BIO-XI-202[12]|CHM-XII?-202[12])-P1(?:-MCQS-\d+)?$/i.test(paperCode) ? 130 : /^(?:CS-XII?(?:-20\d{2})?|BIO-XII?-MODEL-20\d{2}|BIO-XI-202[345]|CHM-XII?-(?:MODEL-)?20\d{2}|MTH-XII?-MODEL-20\d{2})-P1(?:-MCQS-\d+)?$/i.test(paperCode) ? 90 : /^(?:BIO-(?:IX|X)-2022|PHY-IX-202[12])-P1(?:-MCQS-\d+)?$/i.test(paperCode) ? 100
     : /^(?:PHY-IX-202[36]|BIO-(?:IX-(?:MODEL-2026|2024)|X-(?:MODEL-2027|2023|2025)))-P1(?:-MCQS-\d+)?$/i.test(paperCode)
@@ -1994,6 +1996,8 @@ export default function TakeQuizModal({
               >
                <div className={styles.bodyInner}>
                 {/* Question Stem Text */}
+                {listeningAudioUrl && <audio controls preload="metadata" src={listeningAudioUrl}
+                  aria-label="Listening practice recording" style={{ width: '100%', marginBottom: '0.75rem' }} />}
                 <div className={styles.stem}>
                   <span className={styles.stemNum}>Q{currentQ.displayNumber}.</span>
                   <StructuredContent text={currentQ.questionText} />

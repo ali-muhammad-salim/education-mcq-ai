@@ -89,7 +89,7 @@ const biologyWritten: WrittenQuestion[] = [
   },
   {
     number: '3', page: 3, marks: 3, outcome: '14.1.4',
-    stem: 'Compare bone and cartilage in terms of their cells and texture. Explain why a fracture usually heals more quickly than damaged cartilage.',
+    stem: 'Compare bone and cartilage by completing the table.\n\n| Feature | Bone | Cartilage |\n| --- | --- | --- |\n| Cells | | |\n| Texture | | |\n\nExplain why a broken bone usually heals more quickly than damaged cartilage.',
     answer: '| Feature | Bone | Cartilage |\n| --- | --- | --- |\n| Cells | Osteocytes | Chondrocytes |\n| Texture | Hard, rigid and mineralised | Firm, smooth and more flexible |\n\nBone has a blood supply that delivers nutrients and repair cells. Cartilage has little or no direct blood supply, so repair tends to be slower.',
   },
   {
@@ -158,6 +158,10 @@ function buildPapers(subject: 'Computer Science' | 'Biology', mcqs: Mcq[], writt
           syllabus_reviewed: true,
           in_syllabus: true,
           cognitive_level: outcome.cognitiveLevel,
+        } : biology ? {
+          current_syllabus_reviewed: true,
+          syllabus_reviewed: true,
+          mapping_status: 'NO_DIRECT_OUTCOME',
         } : {}),
         choice_instruction: alternative ? `Attempt either ${number[0]}(a) or ${number[0]}(b).` : undefined,
       },
@@ -175,6 +179,8 @@ function buildPapers(subject: 'Computer Science' | 'Biology', mcqs: Mcq[], writt
       cognitive_level: 'level' in row ? row.level : undefined,
       single_answer_review_required: row.answer === null,
       explanation: row.explanation,
+      mapping_reason: 'mappingNote' in row ? row.mappingNote : undefined,
+      option_feedback: 'feedback' in row ? Object.entries(row.feedback).map(([key, reason]) => ({ key, reason })) : undefined,
       diagramUrl: figure(row.figure),
       pageNumber: row.page,
     })) : written.map(row => question(2, row.number, row.stem, row.marks, row.outcome, {

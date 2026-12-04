@@ -74,7 +74,7 @@ describe('Biology X annual 2024 source import and verification', () => {
     expect(q3.topics?.[0]?.topic.topicNumber).toBe('11');
 
     const q18 = papers[0].questions[17];
-    expect(q18.sourceRegion.current_slo).toBe('15.3.3');
+    expect(q18.sourceRegion.current_slo).toBe('15.3.5');
     expect(q18.topics?.[0]?.topic.topicNumber).toBe('15');
 
     const q27 = papers[0].questions[26];

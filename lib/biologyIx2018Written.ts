@@ -20,7 +20,7 @@ export const biologyIx2018Written: BiologyIxWritten[] = [
     hints: 'Plot humidity itself, with a numerical scale. Days identify measurements and do not belong on the horizontal axis for this comparison.',
   },
   {
-    number: '3', page: 4, notesPage: 5, code: '11.3.2', marks: 3, figure: true,
+    number: '3', page: 4, notesPage: 5, code: '11.3.3', marks: 3, figure: true,
     stem: 'The figure shows a cell with four chromosomes. Draw the arrangement of its chromosomes during prophase I, metaphase I and metaphase II of meiosis.',
     solution: '![Chromosome arrangements for prophase I, metaphase I and metaphase II](/paper-crops/BIO-IX-2018-P2/q3-solution.webp)\n\n**Prophase I.** Two pairs of duplicated homologues line up side by side and can form chiasmata. **Metaphase I.** The homologous pairs align at the equator of one cell. **Metaphase II.** In each of two haploid cells, two duplicated chromosomes line up individually at the equator.',
     hints: 'Draw the chromosome arrangements. Show paired homologues in metaphase I and individually aligned chromosomes in each haploid cell in metaphase II.',

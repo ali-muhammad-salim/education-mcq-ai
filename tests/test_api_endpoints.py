@@ -104,4 +104,3 @@ def test_start_training_not_configured(monkeypatch):
     client, headers = _authed_client(monkeypatch)
     response = client.post("/api/training/start", json={"baseModel": "Qwen3-7B"}, headers=headers)
     assert response.status_code == 501
-

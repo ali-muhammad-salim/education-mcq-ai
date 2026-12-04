@@ -30,7 +30,7 @@ test('2026 Biology questions use one current chapter, preserve written alternati
   for (const paper of hsscBiology2026Papers) {
     if (paper.paperCode.endsWith('-P1')) {
       const gradable = gradablePracticeQuestions(paper.paperCode, paper.questions);
-      expect(gradable).toHaveLength(paper.academicClass.level === 11 ? 46 : 47);
+      expect(gradable).toHaveLength(paper.academicClass.level === 11 ? 50 : 47);
       for (const question of paper.questions) {
         const matches = banks.flatMap(bank => bank.units.filter(unit =>
           unit.groups.some(group => group.questionIds.includes(question.id))));

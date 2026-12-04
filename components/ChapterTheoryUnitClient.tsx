@@ -1,6 +1,5 @@
 'use client';
 
-import { paperCropUrl } from '@/lib/paperCropUrl';
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, Eye, EyeOff, Lightbulb, Play } from 'lucide-react';
@@ -286,7 +285,7 @@ export default function ChapterTheoryUnitClient({ board, classDef, meta, baseUrl
                   {item.diagramUrl && (
                     <div style={{ textAlign: 'center', margin: '1rem 0' }}>
                       <QuestionDiagram
-                        src={paperCropUrl(item.diagramUrl)}
+                        src={item.diagramUrl}
                         alt={`Diagram for ${item.questionNumber}`}
                       />
                     </div>

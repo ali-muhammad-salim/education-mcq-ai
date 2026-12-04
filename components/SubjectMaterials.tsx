@@ -32,8 +32,11 @@ import { hsscBiologySyllabus } from '@/lib/hsscBiologySyllabus';
 import { hsscBiologyChapterTheory } from '@/lib/hsscBiologyChapterQuestions';
 import { sscBiologySyllabus } from '@/lib/sscBiologySyllabus';
 import { sscComputerScienceTheory } from '@/lib/sscComputerScienceTheory';
+import { sscEnglishRoman } from '@/lib/sscEnglish';
 
 type Group = "papers" | "practice" | "study" | "lab" | "support";
+type SubjectItem = { label: string; href: string; pending?: boolean; group: Group };
+type SubjectScope = NonNullable<ReturnType<typeof studyScope>>;
 
 const GROUPS: { id: Group; title: string; note: string; icon: typeof FileText }[] = [
   { id: "papers", title: "Papers & syllabus", note: "Board documents", icon: FileText },
@@ -50,6 +53,19 @@ export default async function SubjectMaterials({
 }) {
   const scope = studyScope(params.board, params.class, params.subject);
   if (!scope) notFound();
+  const english = sscEnglishRoman(scope.board.id, scope.classDef.level, scope.meta.slug);
+  if (english) {
+    const base = scope.baseUrl;
+    return <SubjectHub scope={scope} items={[
+      { label: "Syllabus", href: base + "/syllabus", group: "papers" },
+      { label: "Model papers", href: base + "/model-papers", group: "papers" },
+      { label: "Past papers", href: base + "/pastpapers", group: "papers" },
+      { label: "MCQs by skill", href: base + "/mcqs/chapter-wise", group: "practice" },
+      { label: "Reading CRQs", href: base + "/crqs", group: "practice" },
+      { label: "Writing ERQs", href: base + "/erqs", group: "practice" },
+      { label: "Listening & other resources", href: base + "/resources/other", group: "support" },
+    ]} />;
+  }
   const hssc = hsscPhysicsSyllabus(scope.board.id, scope.classDef.level, scope.meta.slug)
     ?? hsscComputerScienceSyllabus(scope.board.id, scope.classDef.level, scope.meta.slug);
   const computerScience = hsscComputerScienceResources(scope.board.id, scope.classDef.level, scope.meta.slug);
@@ -87,12 +103,7 @@ export default async function SubjectMaterials({
   });
   const available = (kind: string) => documents.has(kind);
   const mathematicsMcqs = mathematics && [...models, ...pastPapers].some(paper => /-P1$/.test(paper.paperCode ?? '') && paper._count.questions > 0);
-  const items: {
-    label: string;
-    href: string;
-    pending?: boolean;
-    group: Group;
-  }[] = [
+  const items: SubjectItem[] = [
     {
       label: "Syllabus",
       href: scope.baseUrl + "/syllabus",
@@ -266,8 +277,11 @@ export default async function SubjectMaterials({
         group: "support" as Group,
       })),
   ];
-  const visibleItems = biology ? items.filter(item => !item.pending) : items;
-  const ready = visibleItems.filter((item) => !item.pending).length;
+  return <SubjectHub scope={scope} items={biology ? items.filter(item => !item.pending) : items} />;
+}
+
+function SubjectHub({ scope, items }: { scope: SubjectScope; items: SubjectItem[] }) {
+  const ready = items.filter((item) => !item.pending).length;
   return (
     <div className="rise-ui">
       <section className={styles.shell}>
@@ -295,7 +309,7 @@ export default async function SubjectMaterials({
             <span className={styles.metaItem}>
               <span className={styles.metaKey}>Available now</span>
               <span className={styles.metaValue} data-r-num>
-                {ready} of {visibleItems.length} resources
+                {ready} of {items.length} resources
               </span>
             </span>
           </div>
@@ -314,7 +328,7 @@ export default async function SubjectMaterials({
 
         <div className={styles.groups}>
           {GROUPS.map((group) => {
-            const groupItems = visibleItems.filter((item) => item.group === group.id);
+            const groupItems = items.filter((item) => item.group === group.id);
             if (!groupItems.length) return null;
             const Icon = group.icon;
             const live = groupItems.filter((item) => !item.pending).length;

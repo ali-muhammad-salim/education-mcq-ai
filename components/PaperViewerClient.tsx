@@ -1,6 +1,5 @@
 'use client';
 
-import { paperCropUrl } from '@/lib/paperCropUrl';
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import {
@@ -796,7 +795,7 @@ export default function PaperViewerClient({ paper, questions: sourceQuestions, b
                       return (secondDiagram ? [diagramSrc, secondDiagram] : [diagramSrc]).map((src, index) => (
                         <div key={src} data-question-block style={{ textAlign: 'center', margin: '1.25rem 0', marginLeft: '2.5rem' }}>
                           <QuestionDiagram
-                            src={paperCropUrl(src)}
+                            src={src}
                             alt={`Diagram for Question ${qNum}${secondDiagram ? (index === 0 ? 'a' : 'b') : ''}`}
                           />
                         </div>

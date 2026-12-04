@@ -9,11 +9,14 @@ function question(item: SourceItem, component: 'P1' | 'P2'): QuestionData {
   const number = String(item.questionNumber);
   const choice = 'options' in item;
   const mapped = item.current_mapping[0];
+  const accepted = choice && /^[A-D](?:,\s*[A-D])+$/.test(item.official_answer)
+    ? item.official_answer.split(',').map(letter => letter.trim())
+    : undefined;
   return {
     id: `bio-ix-2023-${component.toLowerCase()}-q${number}`,
     questionNumber: number,
     questionText: choice ? item.stem : item.questionText,
-    questionType: choice ? 'MULTIPLE_CHOICE' : 'CONSTRUCTED_RESPONSE',
+    questionType: choice ? 'MULTIPLE_CHOICE' : item.choiceGroup ? 'EXTENDED_RESPONSE' : 'CONSTRUCTED_RESPONSE',
     marks: item.marks,
     difficulty: item.cognitiveLevel,
     isDiagram: item.isDiagram,
@@ -22,11 +25,14 @@ function question(item: SourceItem, component: 'P1' | 'P2'): QuestionData {
       choices: choice ? item.options : undefined,
       correct_answer: choice ? item.correctOption : undefined,
       official_answer: choice ? item.official_answer : undefined,
+      accepted_options: accepted,
+      score_accepted_options: accepted ? true : undefined,
       solved_correct_option: choice ? item.solved_correct_option : undefined,
       answer_status: choice ? item.answerStatus : 'SUPPLEMENTARY_SOLUTION',
       answer_origin: choice ? item.answer_origin : undefined,
       answer_review_note: choice ? item.answer_review_note : undefined,
       explanation: choice ? item.explanation : undefined,
+      option_feedback: choice ? item.option_feedback : undefined,
       model_answer: choice ? undefined : item.modelAnswer,
       model_answer_origin: choice ? undefined : (item as any).modelAnswerOrigin,
       official_marking_notes: choice ? undefined : item.officialMarkingNotes,

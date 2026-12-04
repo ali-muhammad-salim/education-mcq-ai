@@ -21,6 +21,7 @@ import { physicsUnit17Resource } from '@/lib/physicsUnit17Resources';
 import { sscComputerScienceMcqReview } from '@/lib/sscComputerScienceMcqReview';
 import { groupDuplicateQuestions, uniqueQuestions } from '@/lib/uniqueQuestions';
 import { hsscBiologyModelQuizPaper } from '@/lib/hsscBiologyModelPapers';
+import { englishQuizPaper } from '@/lib/sscEnglish';
 
 export const quizInclude = { settings: true, questions: { orderBy: { orderIndex: 'asc' as const } }, teacher: { select: { name: true } } } satisfies Prisma.QuizInclude;
 export type LoadedQuiz = Prisma.QuizGetPayload<{ include: typeof quizInclude }>;
@@ -93,7 +94,11 @@ export async function resolveQuiz(identifier: string): Promise<LoadedQuiz> {
   if(chapter){
     const {topic,questions}=await mappedChapterQuestions(chapter[1],chapter[2].toUpperCase());
     if(!questions.length)throw new ApiError(404,'CHAPTER_QUESTIONS_UNAVAILABLE','No reviewed questions are available for this chapter filter.');
-    const content=uniqueQuestions(questions).map(sourceChoiceContent);
+    const content = uniqueQuestions(questions).map(question =>
+      sourceChoiceContent(question.pastPaper.sourceHash === null && !question.pastPaper.sourceDocumentId
+        ? { ...question, id: undefined }
+        : question),
+    );
     const hash=(await import('node:crypto')).createHash('sha256').update(JSON.stringify(content)).digest('hex').slice(0,24);
     const id='practice-chapter-'+hash;
     const owner=await prisma.user.upsert({where:{email:'practice-content@system.invalid'},update:{},create:{email:'practice-content@system.invalid',name:'Practice Library',role:'TEACHER',status:'SUSPENDED'}});
@@ -127,36 +132,6 @@ export async function resolveQuiz(identifier: string): Promise<LoadedQuiz> {
       },
     });
   }
-  const biologyPaper = /^(BIO-(?:IX-(?:MODEL-2026|2022|2023|2024)|X-(?:MODEL-2027|2017|2018|2019|2021|2022|2023|2024|2025))-P1)(?:-MCQS-\d+)?$/.exec(key);
-  if (biologyPaper) {
-    const paper = await prisma.pastPaper.findFirst({
-      where: { paperCode: biologyPaper[1], sourceDocumentId: null, ...chapterPaperWhere },
-      include: {
-        sourceDocument: { select: { catalogMetadata: true } },
-        questions: {
-          where: { verified: true, questionType: 'MULTIPLE_CHOICE', syllabusVersion: { isLatest: true, subject: { name: 'Biology' } } },
-        },
-      },
-    });
-    if (!paper || !chapterPaperIsPublished(paper) || !paper.questions.length) {
-      throw new ApiError(404, 'QUIZ_NOT_FOUND', 'No reviewed Biology questions are available for this paper.');
-    }
-    const content = uniqueQuestions(paper.questions.sort((a, b) => Number(a.questionNumber) - Number(b.questionNumber))).map(sourceChoiceContent);
-    const hash = createHash('sha256').update(JSON.stringify(content)).digest('hex').slice(0, 24);
-    const id = 'practice-biology-' + hash;
-    const owner = await prisma.user.upsert({ where: { email: 'practice-content@system.invalid' }, update: {}, create: { email: 'practice-content@system.invalid', name: 'Practice Library', role: 'TEACHER', status: 'SUSPENDED' } });
-    return prisma.quiz.upsert({
-      where: { id }, update: {}, include: quizInclude,
-      create: {
-        id, code: id, teacherId: owner.id, subjectId: paper.subjectId, classId: paper.classId,
-        title: paper.title, status: 'PUBLISHED', visibility: 'PUBLIC', durationMin: paper.examYear === 2022 ? 100 : 70,
-        totalMarks: content.reduce((total, question) => total + question.marks, 0),
-        questions: { create: content.map((q, i) => ({ orderIndex: i + 1, marks: q.marks, questionData: q })) },
-        settings: { create: { maxAttempts: 100, allowRetries: true, showCorrectAnswers: true, immediateFeedback: true, tabMonitoringEnabled: false } },
-      },
-    });
-  }
-
   // Support multi-paper Unit / Chapter / Cognitive timed quizzes (Model + 2025 + 2024)
   const unitMatch = /^(PHY|CS|CHM|MTH)-(IX|X)-UNIT-(\d{1,2})-(ALL|PAST)-(ALL|R|U|A|DIAGRAM)$/.exec(key);
   if (unitMatch) {
@@ -243,14 +218,15 @@ export async function resolveQuiz(identifier: string): Promise<LoadedQuiz> {
   }
 
   const subset = /^((?:PHY|CS|CHM|MTH)-(?:IX|X|XI|XII)(?:-20\d{2})?-P1)-SET-([0-9-]+)$/.exec(key);
-  const paperCode = subset?.[1] || practiceCodes[key] || key.replace(/^((?:PHY-X-(?:201[7-9]|202[1-46])|CS-XII?(?:-20\d{2})?|CHM-X-(?:201[7-9]|202[126])|BIO-XI-(?:201[7-9]|202[1-5])|BIO-XII?-2026|BIO-IX-(?:201[7-9]|2021|2026)|BIO-X-2026|(?:MTH|CHM)-XII?-(?:MODEL-)?(?:19|20)\d{2})-P1)-MCQS-\d+$/, '$1');
+  const paperCode = subset?.[1] || practiceCodes[key] || key.replace(/^((?:PHY-X-(?:201[7-9]|202[1-46])|CS-XII?(?:-20\d{2})?|CHM-X-(?:201[7-9]|202[126])|BIO-XI-(?:201[7-9]|202[1-5])|BIO-XII?-2026|BIO-(?:IX|X)-(?:MODEL-)?20\d{2}|(?:MTH|CHM)-XII?-(?:MODEL-)?(?:19|20)\d{2})-P1)-MCQS-\d+$/, '$1');
   const biologyModel = hsscBiologyModelQuizPaper(paperCode);
   const workshop = paperCode === physicsIxWorkshop.quizCode
     ? { title: 'Class IX Physics · ' + physicsIxWorkshop.title, questions: physicsIxWorkshopQuestions, durationMinutes: 55 }
     : undefined;
-  const paper = workshop ?? biologyModel ?? getFallbackPaper(paperCode);
+  const englishPractice = englishQuizPaper(paperCode);
+  const paper = workshop ?? englishPractice ?? biologyModel ?? getFallbackPaper(paperCode);
   const registeredMcqs = paper && paper.questions.length > 0 && paper.questions.every(q => q.questionType === 'MULTIPLE_CHOICE') && getAllStandardPapers().some(p => p.paperCode === paperCode && /-P1$/.test(p.paperCode));
-  if (!allowedPractice.has(paperCode) && !registeredMcqs && !biologyModel && !workshop) throw new ApiError(404, 'QUIZ_NOT_FOUND', 'Assessment not found.');
+  if (!allowedPractice.has(paperCode) && !registeredMcqs && !biologyModel && !workshop && !englishPractice) throw new ApiError(404, 'QUIZ_NOT_FOUND', 'Assessment not found.');
   if (!paper) throw new ApiError(404, 'QUIZ_NOT_FOUND', 'Practice paper not found.');
   const seniorScannedPaper = /^(?:MTH|CHM)-XII?-(?:MODEL-)?(?:19|20)\d{2}-P1$/.test(paperCode);
   let source = gradablePracticeQuestions(paperCode, paper.questions);
@@ -264,15 +240,15 @@ export async function resolveQuiz(identifier: string): Promise<LoadedQuiz> {
   }
   if (key.includes('KINEMATICS') || key.includes('WAVES')) source = source.slice(0, 15);
   const questions = uniqueQuestions(source).map((q, i) => {
-    const content = { ...sourcePracticeQuestion(q), ...(workshop && { provenance: 'IMPORTED' as const }) };
+    const content = { ...sourcePracticeQuestion(q), ...((workshop || englishPractice) && { provenance: 'IMPORTED' as const }) };
     return { orderIndex: i + 1, marks: content.marks, questionData: content };
   });
   // A suspended, passwordless content owner can never authenticate.
   const owner = await prisma.user.upsert({ where: { email: 'practice-content@system.invalid' }, update: {}, create: { email: 'practice-content@system.invalid', name: 'Practice Library', role: 'TEACHER', status: 'SUSPENDED' } });
-  const hasPaperTiming = /^(?:PHY-X-(?:201[7-9]|202[1-46])|(?:PHY|BIO|CS)-IX-2026|(?:BIO|CS)-X-2026|MTH-(?:(?:IX|X)-2026|X)|BIO-IX-(?:201[7-9]|2021))-P1$/.test(paperCode) || /^CHM-(?:IX(?:-2026)?|X(?:-(?:201[7-9]|202[126]))?)-P1$/.test(paperCode) || /^(?:(?:PHY|CS)-XII?(?:-(?:201[7-9]|202[1-5]))?|BIO-XI-(?:201[7-9]|202[1-5])|BIO-XII?-2026)-P1$/.test(paperCode);
+  const hasPaperTiming = /^(?:PHY-X-(?:201[7-9]|202[1-46])|(?:PHY|BIO|CS)-IX-2026|(?:BIO|CS)-X-2026|MTH-(?:(?:IX|X)-2026|X)|BIO-(?:IX|X)-(?:MODEL-)?20\d{2})-P1$/.test(paperCode) || /^CHM-(?:IX(?:-2026)?|X(?:-(?:201[7-9]|202[126]))?)-P1$/.test(paperCode) || /^(?:(?:PHY|CS)-XII?(?:-(?:201[7-9]|202[1-5]))?|BIO-XI-(?:201[7-9]|202[1-5])|BIO-XII?-2026)-P1$/.test(paperCode);
   const academic = paperCode.startsWith('MTH-') || hasPaperTiming ? await prisma.pastPaper.findFirst({ where: { paperCode }, select: { classId: true, subjectId: true } }) : null;
   // Revised content starts a fresh quiz so existing attempts keep their frozen questions.
-  const revision = workshop || biologyModel || questions.length !== source.length || paperCode.startsWith('MTH-') || hasPaperTiming || seniorScannedPaper || /^CS-(IX|X)(-\d{4})?-P1$/.test(paperCode)
+  const revision = workshop || englishPractice || biologyModel || questions.length !== source.length || paperCode.startsWith('MTH-') || hasPaperTiming || seniorScannedPaper || /^CS-(IX|X)(-\d{4})?-P1$/.test(paperCode)
     ? '-' + createHash('sha256').update(JSON.stringify(questions)).digest('hex').slice(0, 16)
     : '';
   return prisma.quiz.upsert({ where: { id: `practice-${key}${revision}` }, update: academic || {}, include: quizInclude,
@@ -281,10 +257,27 @@ export async function resolveQuiz(identifier: string): Promise<LoadedQuiz> {
 }
 
 export async function assertQuizAccess(quiz: LoadedQuiz, user: AuthUser | null, taking = false, db: Prisma.TransactionClient = prisma) {
-  if(quiz.id.startsWith('practice-chapter-') || quiz.id.startsWith('practice-biology-')){
-    const ids=quiz.questions.map(q=>(q.questionData as Record<string,Prisma.JsonValue>).sourceQuestionId).filter((id):id is string=>typeof id==='string');
-    const sources=await db.pastPaperQuestion.findMany({where:{id:{in:ids},verified:true,syllabusVersion:{isLatest:true,OR:[{sourceDocumentId:null},{sourceDocument:publicMaterialWhere}]},pastPaper:chapterPaperWhere},select:{pastPaperId:true,pastPaper:{select:{id:true,sourceDocumentId:true,sourceHash:true,verificationStatus:true,sourceDocument:{select:{catalogMetadata:true,totalPages:true,_count:{select:{artifacts:true}}}}}}}});
-    if(ids.length!==quiz.questions.length||sources.length!==ids.length||sources.some(q=>{const d=q.pastPaper.sourceDocument;return !chapterPaperIsPublished(q.pastPaper)||(d&&d.totalPages!==d._count.artifacts);}))throw new ApiError(404,'CHAPTER_SOURCE_CHANGED','The chapter source or syllabus changed. Start a fresh chapter practice.');
+  if (quiz.id.startsWith('practice-chapter-') || quiz.id.startsWith('practice-biology-')) {
+    const content = quiz.questions.map(q => q.questionData as Record<string, Prisma.JsonValue>);
+    const ids = content.map(q => q.sourceQuestionId).filter((id): id is string => typeof id === 'string');
+    const bundled = content.filter(q => !q.sourceQuestionId);
+    const versions = [...new Set(bundled.map(q => q.syllabusVersionId))];
+    const [sources, currentVersions] = await Promise.all([
+      ids.length ? db.pastPaperQuestion.findMany({
+        where: { id: { in: ids }, verified: true, syllabusVersion: { isLatest: true },
+          pastPaper: chapterPaperWhere },
+        select: { pastPaper: { select: { id: true, sourceDocumentId: true, sourceHash: true, verificationStatus: true,
+          sourceDocument: { select: { catalogMetadata: true, totalPages: true, _count: { select: { artifacts: true } } } } } } },
+      }) : [],
+      versions.length && versions.every((id): id is string => typeof id === 'string')
+        ? db.syllabusVersion.findMany({ where: { id: { in: versions }, isLatest: true }, select: { id: true } })
+        : [],
+    ]);
+    if ((bundled.length && !quiz.id.startsWith('practice-chapter-')) || currentVersions.length !== versions.length
+      || sources.length !== ids.length || sources.some(q => {
+        const doc = q.pastPaper.sourceDocument;
+        return !chapterPaperIsPublished(q.pastPaper) || Boolean(doc && doc.totalPages !== doc._count.artifacts);
+      })) throw new ApiError(404, 'CHAPTER_SOURCE_CHANGED', 'The chapter source or syllabus changed. Start a fresh chapter practice.');
   }
   if(quiz.sourceDocumentId){
     const source=await db.knowledgeDocument.findFirst({where:{...publicMaterialWhere,id:quiz.sourceDocumentId},select:{catalogMetadata:true,totalPages:true,_count:{select:{artifacts:true}}}});

@@ -1,3 +1,5 @@
+import { presentSscBiologyQuestion } from '@/lib/sscBiologyPresentation';
+import { englishArchivedPaper, englishPaperDirectory } from '@/lib/sscEnglish';
 import { hsscChemistryPapers } from '@/lib/hsscChemistryPapers';
 import { hsscComputerScience2019Papers } from '@/lib/hsscComputerScience2019';
 import { hsscComputerScience2021Papers } from '@/lib/hsscComputerScience2021';
@@ -847,6 +849,7 @@ function computeSpecPaper(code: string): PaperData | null {
 export const combinedChemistryXArchives = [chemistryX2017, chemistryX2018, chemistryX2019, chemistryX2021, chemistryX2022];
 
 function computeFallbackPaper(code: string): PaperData | null {
+  if (code.startsWith('ENG-')) return englishArchivedPaper(code) ?? null;
   const computerScienceX2026 = computerScienceX2026Papers.find(paper => paper.paperCode === code);
   if (computerScienceX2026) return computerScienceX2026;
   if (code === computerScienceIx2026PaperI.paperCode) return computerScienceIx2026PaperI;
@@ -871,7 +874,8 @@ function computeFallbackPaper(code: string): PaperData | null {
   const biology = allBiologyPapers.find(paper => paper.paperCode === code);
   if (biology) return { ...biology, questions: biology.questions.map(question => {
     const key = classX2026DuplicateKey(code, question.questionNumber);
-    return key ? { ...question, sourceRegion: { ...question.sourceRegion, reviewed_duplicate_key: key } } : question;
+    const reviewed = key ? { ...question, sourceRegion: { ...question.sourceRegion, reviewed_duplicate_key: key } } : question;
+    return presentSscBiologyQuestion(code, reviewed);
   }) };
   const seniorChemistry = hsscChemistryPapers.find(paper => paper.paperCode === code);
   if (seniorChemistry) return seniorChemistry;
@@ -3380,6 +3384,9 @@ export function getAllStandardPapers(): Array<{
   _count: { questions: number };
 }> {
   const basePapers = [
+    ...englishPaperDirectory.map(({ id, paperCode, examSession, examYear, title, fileUrl, academicClass, subject, _count }) => ({
+      id, paperCode, examSession, examYear, title, fileUrl, academicClass, subject, _count,
+    })),
     ...[computerScienceIx2026PaperI, computerScienceIx2026PaperII, ...computerScienceX2026Papers].map(paper => ({
       id: paper.id, paperCode: paper.paperCode, title: paper.title,
       examSession: paper.examSession!, examYear: paper.examYear,

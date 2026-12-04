@@ -11,7 +11,13 @@
       "D": "cardiac and nerve cells."
     },
     "answer": "D",
-    "explanation": "Cardiac cells and nerve cells are diploid somatic cells. Sperm and egg cells are haploid."
+    "explanation": "Cardiac cells and nerve cells are diploid somatic cells. Sperm and egg cells are haploid.",
+    "feedback": {
+      "A": "Both are haploid gametes with one set of chromosomes.",
+      "B": "The egg is haploid even though the cardiac cell is diploid.",
+      "C": "The sperm is haploid even though the nerve cell is diploid.",
+      "D": "Cardiac and nerve cells are both diploid somatic cells."
+    }
   },
   {
     "number": 2,
@@ -26,7 +32,13 @@
     },
     "answer": "A",
     "explanation": "The labelled crossing point between non-sister chromatids is a chiasma.",
-    "figure": "q2"
+    "figure": "q2",
+    "feedback": {
+      "A": "The crossover point between non-sister chromatids is a chiasma.",
+      "B": "A centromere holds sister chromatids together.",
+      "C": "A kinetochore is the protein complex where spindle microtubules attach.",
+      "D": "A spindle fibre moves chromosomes and is not the crossing point."
+    }
   },
   {
     "number": 3,
@@ -40,7 +52,13 @@
       "D": "spindle fibres."
     },
     "answer": "D",
-    "explanation": "Spindle fibres attach at the kinetochores in the centromere region and align chromosomes at the metaphase plate."
+    "explanation": "Spindle fibres attach at the kinetochores in the centromere region and align chromosomes at the metaphase plate.",
+    "feedback": {
+      "A": "Chromatin is the DNA–protein material that makes up chromosomes.",
+      "B": "Ribosomes synthesise proteins.",
+      "C": "Mitochondria release energy for the cell and do not attach to kinetochores.",
+      "D": "Spindle fibres attach at kinetochores and position chromosomes at the metaphase plate."
+    }
   },
   {
     "number": 4,
@@ -54,13 +72,19 @@
       "D": "where the cell prepares enzymes for protein synthesis."
     },
     "answer": "B",
-    "explanation": "A cell in G₀ has exited the active cell cycle and is not dividing."
+    "explanation": "A cell in G₀ has exited the active cell cycle and is not dividing.",
+    "feedback": {
+      "A": "The cell enters mitosis directly from G₂, not from G₀.",
+      "B": "In G₀, the cell has exited the active division cycle.",
+      "C": "DNA is copied in the S phase.",
+      "D": "Protein synthesis can continue in G₀, but it does not define the stage."
+    }
   },
   {
     "number": 5,
     "page": 3,
     "outcome": "12.4.2",
-    "stem": "What are X and Y in this pathway for the movement of urine?\n\nNephron → collecting duct → X → Y → ureter",
+    "stem": "What are X and Y in this pathway for the movement of urine?\n\nNephron → collecting duct → X → Y → ureter\n\n| Option | X | Y |\n| --- | --- | --- |\n| A | renal artery | renal vein |\n| B | renal vein | renal artery |\n| C | renal pyramid | renal pelvis |\n| D | renal pelvis | renal pyramid |",
     "choices": {
       "A": "X: renal artery. Y: renal vein.",
       "B": "X: renal vein. Y: renal artery.",
@@ -68,7 +92,13 @@
       "D": "X: renal pelvis. Y: renal pyramid."
     },
     "answer": "C",
-    "explanation": "Collecting ducts within a renal pyramid drain towards the renal pelvis through the calyces. Urine then moves into the ureter."
+    "explanation": "Collecting ducts within a renal pyramid drain towards the renal pelvis through the calyces. Urine then moves into the ureter.",
+    "feedback": {
+      "A": "The renal artery and vein carry blood, not urine.",
+      "B": "Neither blood vessel is part of the urine pathway.",
+      "C": "Collecting ducts run through the renal pyramids and drain towards the renal pelvis.",
+      "D": "This reverses the order of the pyramid and pelvis."
+    }
   },
   {
     "number": 6,
@@ -83,7 +113,13 @@
     },
     "answer": "A",
     "explanation": "Urea diffuses from blood through the dialysis membrane into the dialysate.",
-    "figure": "q6"
+    "figure": "q6",
+    "feedback": {
+      "A": "Urea diffuses out of the blood into the dialysate.",
+      "B": "Dialysate is formulated to limit net glucose loss.",
+      "C": "Dialysis is designed to remove wastes while retaining useful small solutes as far as practical.",
+      "D": "Electrolyte levels can be adjusted, but urea is the waste deliberately reduced in this comparison."
+    }
   },
   {
     "number": 7,
@@ -97,7 +133,13 @@
       "D": "letting them evaporate through the stomata."
     },
     "answer": "B",
-    "explanation": "Plants can deposit resins and gums in older tissues."
+    "explanation": "Plants can deposit resins and gums in older tissues.",
+    "feedback": {
+      "A": "Vacuoles can sequester some wastes, but deposition in old tissues is the disposal mechanism specified here.",
+      "B": "Plants deposit some resins and gums in older tissues that can later be shed.",
+      "C": "Phloem transports organic solutes, but transport alone does not eliminate stored gums and resins.",
+      "D": "Nonvolatile gums and resins do not evaporate through stomata."
+    }
   },
   {
     "number": 8,
@@ -111,7 +153,13 @@
       "D": "presence of numerous stomata on the upper surface of leaves."
     },
     "answer": "D",
-    "explanation": "Stomata on the upper, air-facing surface allow a floating leaf to exchange gases."
+    "explanation": "Stomata on the upper, air-facing surface allow a floating leaf to exchange gases.",
+    "feedback": {
+      "A": "A thick cuticle is typical of plants adapted to reduce water loss.",
+      "B": "Hair-covered stomata reduce water loss and are associated with dry habitats.",
+      "C": "Spines reduce exposed surface area and are typical of xerophytes.",
+      "D": "Upper-surface stomata open to air while the lower surface is in contact with water."
+    }
   },
   {
     "number": 9,
@@ -125,7 +173,13 @@
       "D": "contraction of erector muscles."
     },
     "answer": "A",
-    "explanation": "Skin blood vessels dilate in warm conditions, increasing heat loss at the surface."
+    "explanation": "Skin blood vessels dilate in warm conditions, increasing heat loss at the surface.",
+    "feedback": {
+      "A": "Vasodilation increases skin blood flow and helps release heat.",
+      "B": "Vasoconstriction reduces skin blood flow and conserves heat.",
+      "C": "Sebum lubricates skin and hair, rather than changing skin blood flow.",
+      "D": "Erector muscles raise hairs, a response associated with cold."
+    }
   },
   {
     "number": 10,
@@ -139,7 +193,13 @@
       "D": "thyroxin."
     },
     "answer": "A",
-    "explanation": "Acromegaly is associated with excess growth hormone, also called somatotrophin, in adults."
+    "explanation": "Acromegaly is associated with excess growth hormone, also called somatotrophin, in adults.",
+    "feedback": {
+      "A": "Excess somatotrophin in adults causes acromegaly.",
+      "B": "Vasopressin helps regulate water balance.",
+      "C": "Calcitonin helps regulate blood calcium.",
+      "D": "Thyroxin helps regulate metabolic rate."
+    }
   },
   {
     "number": 11,
@@ -153,7 +213,13 @@
       "D": "semi-circular canals."
     },
     "answer": "A",
-    "explanation": "The cochlea contains the hair cells that detect sound."
+    "explanation": "The cochlea contains the hair cells that detect sound.",
+    "feedback": {
+      "A": "Hearing receptors are hair cells in the cochlea.",
+      "B": "The pinna collects sound waves.",
+      "C": "The Eustachian tube equalises pressure across the eardrum.",
+      "D": "Semicircular canals detect rotational movement for balance."
+    }
   },
   {
     "number": 12,
@@ -167,7 +233,13 @@
       "D": "short sightedness."
     },
     "answer": "D",
-    "explanation": "Seeing nearby objects clearly while distant objects are blurred is characteristic of short-sightedness."
+    "explanation": "Seeing nearby objects clearly while distant objects are blurred is characteristic of short-sightedness.",
+    "feedback": {
+      "A": "Glaucoma damages the optic nerve and is not the usual explanation for isolated distance blur.",
+      "B": "Long-sightedness typically makes near focus harder.",
+      "C": "Colour blindness affects colour discrimination.",
+      "D": "Short-sightedness blurs distant objects while near vision can remain clear."
+    }
   },
   {
     "number": 13,
@@ -182,13 +254,19 @@
     },
     "answer": "D",
     "explanation": "The arrow points to the medulla oblongata, the lower part of the brainstem.",
-    "figure": "q13"
+    "figure": "q13",
+    "feedback": {
+      "A": "The thalamus is above the brainstem and relays sensory signals.",
+      "B": "The cerebellum is the lobed structure behind the brainstem.",
+      "C": "The hypothalamus is under the thalamus and above the labelled brainstem region.",
+      "D": "The arrow points to the medulla oblongata in the lower brainstem."
+    }
   },
   {
     "number": 14,
     "page": 5,
     "outcome": "13.3.2",
-    "stem": "Which row correctly compares the structures of sensory and motor neurons?",
+    "stem": "Which row correctly compares the structures of sensory and motor neurons?\n\n| Option | Sensory neuron | Motor neuron |\n| --- | --- | --- |\n| A | Short dendrites and long axons | Long dendrites and short axons |\n| B | Long dendrites and axons | Long dendrites and short axons |\n| C | Long dendrites and short axons | Short dendrites and long axons |\n| D | Short dendrites and axons | Short dendrites and long axons |",
     "choices": {
       "A": "Sensory: short dendrites and long axons. Motor: long dendrites and short axons.",
       "B": "Sensory: long dendrites and axons. Motor: long dendrites and short axons.",
@@ -196,7 +274,13 @@
       "D": "Sensory: short dendrites and axons. Motor: short dendrites and long axons."
     },
     "answer": "C",
-    "explanation": "The textbook comparison uses a long sensory dendron and short sensory axon, versus short motor dendrites and a long motor axon."
+    "explanation": "The textbook comparison uses a long sensory dendron and short sensory axon, versus short motor dendrites and a long motor axon.",
+    "feedback": {
+      "A": "The lengths are reversed for both neuron types in the textbook model.",
+      "B": "The sensory axon and motor dendrites are described as long, contrary to the textbook model.",
+      "C": "The textbook model shows a long sensory dendron and short axon, and short motor dendrites and a long motor axon.",
+      "D": "The motor comparison fits the model, but the sensory dendron should be long."
+    }
   },
   {
     "number": 15,
@@ -210,7 +294,13 @@
       "D": "running on track."
     },
     "answer": "B",
-    "explanation": "Blinking can occur involuntarily, including as a reflex. The other examples are deliberate actions."
+    "explanation": "Blinking can occur involuntarily, including as a reflex. The other examples are deliberate actions.",
+    "feedback": {
+      "A": "Writing notes is generally voluntary.",
+      "B": "Blinking can occur as an involuntary reflex.",
+      "C": "Throwing a ball is generally voluntary.",
+      "D": "Running on a track is generally voluntary."
+    }
   },
   {
     "number": 16,
@@ -225,7 +315,13 @@
     },
     "answer": "C",
     "explanation": "Y marks the oviduct, where the egg and sperm meet.",
-    "figure": "q16"
+    "figure": "q16",
+    "feedback": {
+      "A": "W labels an ovary, which releases the egg.",
+      "B": "X labels a lower part of the reproductive tract, away from the site of fertilisation.",
+      "C": "Y labels the oviduct, where fertilisation normally occurs.",
+      "D": "Z labels the uterine region, where development follows implantation."
+    }
   },
   {
     "number": 17,
@@ -240,7 +336,13 @@
     },
     "answer": "C",
     "explanation": "Parthenogenesis is development from an unfertilised egg.",
-    "figure": "q17"
+    "figure": "q17",
+    "feedback": {
+      "A": "Fission divides one organism into separate individuals.",
+      "B": "Regeneration replaces or regrows a missing part.",
+      "C": "The male drone grows from an unfertilised egg by parthenogenesis.",
+      "D": "Sexual reproduction involves fusion of gametes, which the diagram explicitly rules out."
+    }
   },
   {
     "number": 18,
@@ -254,7 +356,13 @@
       "D": "animal produced from a single somatic cell."
     },
     "answer": "D",
-    "explanation": "An animal produced using genetic material from a single somatic cell exemplifies cloning."
+    "explanation": "An animal produced using genetic material from a single somatic cell exemplifies cloning.",
+    "feedback": {
+      "A": "Ordinary embryo formation after fertilisation combines genetic material from two gametes.",
+      "B": "A lizard regrows part of its own body rather than making another individual.",
+      "C": "Germination starts growth of an existing seed embryo.",
+      "D": "A new animal produced using a single somatic cell's genetic material is an example of cloning."
+    }
   },
   {
     "number": 19,
@@ -268,7 +376,13 @@
       "D": "plumule."
     },
     "answer": "C",
-    "explanation": "The tegmen is the inner layer of the seed coat. The testa is the outer layer."
+    "explanation": "The tegmen is the inner layer of the seed coat. The testa is the outer layer.",
+    "feedback": {
+      "A": "The testa is the outer seed-coat layer.",
+      "B": "The radicle is the embryonic root.",
+      "C": "The tegmen is the inner seed-coat layer.",
+      "D": "The plumule is the embryonic shoot."
+    }
   },
   {
     "number": 20,
@@ -282,7 +396,13 @@
       "D": "II and III."
     },
     "answer": "C",
-    "explanation": "In hypogeal germination, the cotyledons stay underground and do not become photosynthetic. The epicotyl elongates."
+    "explanation": "In hypogeal germination, the cotyledons stay underground and do not become photosynthetic. The epicotyl elongates.",
+    "feedback": {
+      "A": "I is true, but III is true as well.",
+      "B": "The hypocotyl does not form the lifting arch in the usual hypogeal pattern.",
+      "C": "The cotyledons stay underground and do not become photosynthetic.",
+      "D": "II is false, while true statement I is omitted."
+    }
   },
   {
     "number": 21,
@@ -296,13 +416,19 @@
       "D": "the bones become weak and porous."
     },
     "answer": "B",
-    "explanation": "Cartilage breakdown describes osteoarthritis, the intended example. Arthritis is a broader term for joint inflammation."
+    "explanation": "Cartilage breakdown describes osteoarthritis, the intended example. Arthritis is a broader term for joint inflammation.",
+    "feedback": {
+      "A": "Tendon failure is a tendon injury, not cartilage degeneration in a joint.",
+      "B": "Cartilage breakdown is characteristic of osteoarthritis, the intended example of arthritis.",
+      "C": "Displaced ligaments are not the defining change in osteoarthritis.",
+      "D": "Weak and porous bone is characteristic of osteoporosis."
+    }
   },
   {
     "number": 22,
     "page": 7,
-    "outcome": "14.4.2",
-    "stem": "What is the correct sequence of bone healing after a fracture?",
+    "outcome": null,
+    "stem": "What is the correct sequence of bone healing after a fracture?\n\n| Option | Step 1 | Step 2 | Step 3 | Step 4 |\n| --- | --- | --- | --- | --- |\n| A | Blood clot | soft callus | hard callus | bone remodelling |\n| B | Soft callus | blood clot | hard callus | bone remodelling |\n| C | Hard callus | bone remodelling | soft callus | blood clot |\n| D | Bone remodelling | hard callus | soft callus | blood clot |",
     "choices": {
       "A": "Blood clot → soft callus → hard callus → bone remodelling",
       "B": "Soft callus → blood clot → hard callus → bone remodelling",
@@ -310,7 +436,14 @@
       "D": "Bone remodelling → hard callus → soft callus → blood clot"
     },
     "answer": "A",
-    "explanation": "A fracture develops a blood clot, then a soft callus, then a hard callus. The bone remodels afterwards."
+    "explanation": "A fracture develops a blood clot, then a soft callus, then a hard callus. The bone remodels afterwards.",
+    "feedback": {
+      "A": "A clot forms first, then soft callus and hard callus, followed by remodelling.",
+      "B": "A clot forms before the soft callus.",
+      "C": "Hard callus and remodelling occur after the clot and soft callus.",
+      "D": "Remodelling is the last stage."
+    },
+    "mappingNote": "Unit 14 covers bone structure, disorders and fracture risk. The syllabus does not specify the sequence of stages in fracture healing."
   },
   {
     "number": 23,
@@ -325,7 +458,13 @@
     },
     "answer": "C",
     "explanation": "The labelled skull suture is a fibrous, immovable joint.",
-    "figure": "q23"
+    "figure": "q23",
+    "feedback": {
+      "A": "A hinge joint permits bending around one axis.",
+      "B": "A synovial joint contains a joint cavity, unlike the labelled suture.",
+      "C": "The arrow identifies skull sutures, which are fibrous and essentially immovable.",
+      "D": "Cartilaginous joints join bones with cartilage, unlike skull sutures."
+    }
   },
   {
     "number": 24,
@@ -340,13 +479,19 @@
     },
     "answer": "C",
     "explanation": "C is in the first generation of a cross between pure-breeding parents carrying different alleles, so it has one allele from each parent.",
-    "figure": "q24"
+    "figure": "q24",
+    "feedback": {
+      "A": "A is a pure-breeding parent and is homozygous.",
+      "B": "B is the other pure-breeding parent and is homozygous.",
+      "C": "C receives one allele from each of the pure-breeding parents with different fur colours.",
+      "D": "D shows the recessive phenotype and therefore has two recessive alleles in this cross."
+    }
   },
   {
     "number": 25,
     "page": 8,
     "outcome": "16.2.5",
-    "stem": "Which sequence, written from 3′ to 5′, is complementary to the DNA strand shown?",
+    "stem": "The given DNA strand runs 5′-ATGTACTCAG-3′. Which sequence, written from 3′ to 5′, is complementary to this strand?",
     "choices": {
       "A": "3′-TACGAGGTTC-5′",
       "B": "3′-TACATGAGTC-5′",
@@ -355,7 +500,12 @@
     },
     "answer": "B",
     "explanation": "Each A pairs with T and each C pairs with G. The antiparallel complement of 5′-ATGTACTCAG-3′ is 3′-TACATGAGTC-5′.",
-    "figure": "q25"
+    "feedback": {
+      "A": "Positions 4–5 do not pair correctly with the template.",
+      "B": "Every base is paired correctly and the strand runs 3′ to 5′ opposite the template.",
+      "C": "Positions 5–9 include bases that do not match the template.",
+      "D": "Positions 3–6 include bases that do not match the template."
+    }
   },
   {
     "number": 26,
@@ -369,7 +519,13 @@
       "D": "RR x RR."
     },
     "answer": "B",
-    "explanation": "The F₂ generation comes from crossing two F₁ heterozygotes, Rr × Rr."
+    "explanation": "The F₂ generation comes from crossing two F₁ heterozygotes, Rr × Rr.",
+    "feedback": {
+      "A": "Two homozygous recessive plants do not represent the F₁ plants.",
+      "B": "The F₂ generation is produced by crossing two Rr F₁ plants.",
+      "C": "Rr × rr is a test cross with a recessive parent.",
+      "D": "Two homozygous dominant plants do not represent the F₁ plants."
+    }
   },
   {
     "number": 27,
@@ -383,7 +539,13 @@
       "D": "cross between yellow-seeded and green-seeded pea plant produce yellow-seeded plants."
     },
     "answer": "B",
-    "explanation": "Pink offspring show an intermediate phenotype between red and white, characteristic of incomplete dominance."
+    "explanation": "Pink offspring show an intermediate phenotype between red and white, characteristic of incomplete dominance.",
+    "feedback": {
+      "A": "Roan coat colour is an example of codominance, with both colours visible.",
+      "B": "Pink is intermediate between the red and white parent phenotypes.",
+      "C": "Black offspring show the phenotype of one parent, consistent with dominance.",
+      "D": "Yellow offspring show the phenotype of one parent, consistent with dominance."
+    }
   },
   {
     "number": 28,
@@ -397,7 +559,13 @@
       "D": "right or left handedness."
     },
     "answer": "A",
-    "explanation": "Height varies over a range rather than falling into a small set of categories."
+    "explanation": "Height varies over a range rather than falling into a small set of categories.",
+    "feedback": {
+      "A": "Height is measured along a continuous range.",
+      "B": "The categories in this example do not form a measured continuum.",
+      "C": "The printed example uses attached versus unattached as categories.",
+      "D": "The choices here describe categories rather than a measurement along a scale."
+    }
   },
   {
     "number": 29,
@@ -411,7 +579,13 @@
       "D": "independent assortment."
     },
     "answer": "B",
-    "explanation": "Competition can influence selection. It does not create genetic variation as mutation, crossing over or independent assortment do."
+    "explanation": "Competition can influence selection. It does not create genetic variation as mutation, crossing over or independent assortment do.",
+    "feedback": {
+      "A": "Mutations create new variants and are a source of genetic variation.",
+      "B": "Competition affects which organisms do well, but it does not generate genetic variation.",
+      "C": "Crossing over changes combinations of alleles.",
+      "D": "Independent assortment produces different chromosome combinations in gametes."
+    }
   },
   {
     "number": 30,
@@ -425,7 +599,13 @@
       "D": "Energy flows from both grass and snake to rabbit."
     },
     "answer": "B",
-    "explanation": "Grass is the producer. The rabbit eats grass and the snake eats the rabbit."
+    "explanation": "Grass is the producer. The rabbit eats grass and the snake eats the rabbit.",
+    "feedback": {
+      "A": "Energy does not flow from snake back to the grass through this feeding chain.",
+      "B": "Grass captures energy, the rabbit eats the grass and the snake eats the rabbit.",
+      "C": "The rabbit does not supply the grass with energy through feeding.",
+      "D": "The rabbit eats grass and does not eat the snake in this chain."
+    }
   },
   {
     "number": 31,
@@ -439,12 +619,18 @@
       "D": "rabbit."
     },
     "answer": "B",
-    "explanation": "A hawk can be a tertiary consumer when it preys on a secondary consumer, such as a snake."
+    "explanation": "A hawk can be a tertiary consumer when it preys on a secondary consumer, such as a snake.",
+    "feedback": {
+      "A": "A cow eating plants is a primary consumer.",
+      "B": "A hawk can be a tertiary consumer when it eats a secondary consumer, such as a snake.",
+      "C": "A parrot feeding on seeds or fruit is a primary consumer.",
+      "D": "A rabbit eating grass is a primary consumer."
+    }
   },
   {
     "number": 32,
     "page": 10,
-    "outcome": "17.1.2",
+    "outcome": "17.1.1",
     "stem": "Which term describes all the living and non-living components shown interacting in this diagram?",
     "choices": {
       "A": "species.",
@@ -454,7 +640,13 @@
     },
     "answer": "B",
     "explanation": "An ecosystem includes organisms and the non-living environment with which they interact.",
-    "figure": "q32"
+    "figure": "q32",
+    "feedback": {
+      "A": "A species is one kind of organism.",
+      "B": "An ecosystem includes living organisms and the non-living conditions with which they interact.",
+      "C": "A population contains members of one species in an area.",
+      "D": "A community includes living populations but excludes the non-living environment."
+    }
   },
   {
     "number": 33,
@@ -468,7 +660,13 @@
       "D": "organisms of the different species living in a specific area."
     },
     "answer": "C",
-    "explanation": "A population consists of individuals of the same species living in a given area."
+    "explanation": "A population consists of individuals of the same species living in a given area.",
+    "feedback": {
+      "A": "Abiotic factors are non-living environmental components.",
+      "B": "Soil types are abiotic factors.",
+      "C": "A population comprises individuals of one species living in a particular area.",
+      "D": "Populations of different species together form a community."
+    }
   },
   {
     "number": 34,
@@ -482,7 +680,13 @@
       "D": "water."
     },
     "answer": "A",
-    "explanation": "Much of the energy transferred at each trophic level is released as heat during metabolism."
+    "explanation": "Much of the energy transferred at each trophic level is released as heat during metabolism.",
+    "feedback": {
+      "A": "Energy is dissipated as heat during respiration and other metabolic processes.",
+      "B": "Light is an energy input for photosynthesis, not the main form of energy lost by organisms.",
+      "C": "Sound is not the main route of energy dissipation.",
+      "D": "Water is matter, not the main form in which energy is lost."
+    }
   },
   {
     "number": 35,
@@ -496,13 +700,19 @@
       "D": "endonuclease."
     },
     "answer": "A",
-    "explanation": "DNA ligase joins DNA fragments by forming bonds in their sugar-phosphate backbones."
+    "explanation": "DNA ligase joins DNA fragments by forming bonds in their sugar-phosphate backbones.",
+    "feedback": {
+      "A": "DNA ligase joins DNA fragments by sealing the sugar-phosphate backbone.",
+      "B": "Lipase breaks down lipids.",
+      "C": "Amylase breaks down starch.",
+      "D": "An endonuclease cuts nucleic acids rather than joining the fragments."
+    }
   },
   {
     "number": 36,
     "page": 11,
     "outcome": "18.2.1",
-    "stem": "The figure shows alcoholic fermentation in yeast. What are the two products labelled X and Y?",
+    "stem": "The figure shows alcoholic fermentation in yeast. What are the two products labelled X and Y?\n\n| Option | X | Y |\n| --- | --- | --- |\n| A | oxygen | alcohol |\n| B | alcohol | oxygen |\n| C | carbon dioxide | oxygen |\n| D | carbon dioxide | alcohol |",
     "choices": {
       "A": "X: oxygen. Y: alcohol.",
       "B": "X: alcohol. Y: oxygen.",
@@ -511,7 +721,13 @@
     },
     "answer": "D",
     "explanation": "Alcoholic fermentation in yeast releases carbon dioxide and forms ethanol.",
-    "figure": "q36"
+    "figure": "q36",
+    "feedback": {
+      "A": "Alcohol is formed, but oxygen is not released.",
+      "B": "Neither oxygen nor the order in this row fits the reaction.",
+      "C": "Carbon dioxide is released, but Y is ethanol rather than oxygen.",
+      "D": "X is carbon dioxide and Y is ethanol."
+    }
   },
   {
     "number": 37,
@@ -525,13 +741,19 @@
       "D": "increase the number of seeds in fruits."
     },
     "answer": "A",
-    "explanation": "Improving resistance to disease is a recognised agricultural application of genetic engineering."
+    "explanation": "Improving resistance to disease is a recognised agricultural application of genetic engineering.",
+    "feedback": {
+      "A": "Disease resistance is a recognised agricultural goal of genetic engineering.",
+      "B": "Herbicide-tolerant crops are developed to increase tolerance, not decrease it.",
+      "C": "Delayed spoilage can extend fruit shelf life, rather than reduce it.",
+      "D": "Increasing seed number in fruit is not the usual intended application in this comparison."
+    }
   },
   {
     "number": 38,
     "page": 11,
     "outcome": "19.2.1",
-    "stem": "Which row matches the effects of marijuana as framed in the printed question?",
+    "stem": "Which row matches the effects of marijuana as framed in the printed question?\n\n| Option | Causes hallucination | Stimulant | Addiction | Decreases sperm production |\n| --- | --- | --- | --- | --- |\n| A | ✓ | ✓ | ✓ | ✗ |\n| B | ✓ | ✗ | ✓ | ✓ |\n| C | ✓ | ✗ | ✗ | ✓ |\n| D | ✗ | ✓ | ✓ | ✗ |",
     "choices": {
       "A": "Hallucinations, stimulant and addiction. No decrease in sperm production.",
       "B": "Hallucinations, addiction and decreased sperm production. No stimulant effect.",
@@ -539,7 +761,13 @@
       "D": "Stimulant and addiction. No hallucinations or decrease in sperm production."
     },
     "answer": null,
-    "explanation": "The listed effects are framed as fixed yes-or-no properties. Dependence and perceptual effects can occur, but these choices make overgeneralised claims about cannabis and sperm production."
+    "explanation": "The listed effects are framed as fixed yes-or-no properties. Dependence and perceptual effects can occur, but these choices make overgeneralised claims about cannabis and sperm production.",
+    "feedback": {
+      "A": "This row treats stimulant effects and the absence of sperm effects as categorical claims.",
+      "B": "Dependence and perceptual effects can occur, but this row makes a categorical claim about sperm production.",
+      "C": "The row rules out dependence, which can occur.",
+      "D": "This row rules out perceptual effects and frames stimulant effects as categorical."
+    }
   },
   {
     "number": 39,
@@ -553,13 +781,19 @@
       "D": "peripheral nervous system."
     },
     "answer": "C",
-    "explanation": "Addictive drugs act on reward circuits in the brain, which is part of the central nervous system."
+    "explanation": "Addictive drugs act on reward circuits in the brain, which is part of the central nervous system.",
+    "feedback": {
+      "A": "The digestive system does not contain the brain circuits responsible for the reward response.",
+      "B": "Hormones can affect behaviour, but this question concerns the brain reward pathways.",
+      "C": "The brain reward pathways are in the central nervous system.",
+      "D": "Peripheral nerves are outside the brain and spinal cord."
+    }
   },
   {
     "number": 40,
     "page": 12,
     "outcome": "19.1.3",
-    "stem": "Which row correctly matches an antibiotic with its source?",
+    "stem": "Which row correctly matches an antibiotic with its source?\n\n| Option | Antibiotic | Source |\n| --- | --- | --- |\n| A | tetracycline | bacteria |\n| B | penicillin | plant |\n| C | tetracycline | fungi |\n| D | penicillin | bacteria |",
     "choices": {
       "A": "Tetracycline — bacteria",
       "B": "Penicillin — plants",
@@ -567,6 +801,12 @@
       "D": "Penicillin — bacteria"
     },
     "answer": "A",
-    "explanation": "Tetracycline antibiotics were originally obtained from Streptomyces bacteria. Penicillin is associated with Penicillium fungi."
+    "explanation": "Tetracycline antibiotics were originally obtained from Streptomyces bacteria. Penicillin is associated with Penicillium fungi.",
+    "feedback": {
+      "A": "Tetracycline antibiotics were originally obtained from Streptomyces bacteria.",
+      "B": "Penicillin was obtained from a mould, not a plant.",
+      "C": "Tetracycline was obtained from bacteria, not fungi.",
+      "D": "Penicillin was obtained from Penicillium mould, not bacteria."
+    }
   }
 ]

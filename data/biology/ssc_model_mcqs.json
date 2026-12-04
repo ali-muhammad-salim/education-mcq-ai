@@ -322,10 +322,10 @@
       "page": 7,
       "stem": "Consider the given cubes as cells. The cubes have side lengths of 1 cm, 2 cm and 3 cm. The graph that CORRECTLY represents the relationship between the side length of cells and their surface area to volume ratio is\n\n(Note: Graphs are not to scale.)",
       "choices": [
-        "Graph A",
-        "Graph B",
-        "Graph C",
-        "Graph D"
+        "![Graph A](/materials/ssc/biology/biology-model-paper-ix-paper-i-q16-a.png)",
+        "![Graph B](/materials/ssc/biology/biology-model-paper-ix-paper-i-q16-b.png)",
+        "![Graph C](/materials/ssc/biology/biology-model-paper-ix-paper-i-q16-c.png)",
+        "![Graph D](/materials/ssc/biology/biology-model-paper-ix-paper-i-q16-d.png)"
       ],
       "code": "4.4.2",
       "answer": "A",
@@ -448,10 +448,10 @@
       "page": 9,
       "stem": "Which of the given graphs CORRECTLY represents the activity of pepsin and trypsin at their respective optimum pH?",
       "choices": [
-        "Graph A",
-        "Graph B",
-        "Graph C",
-        "Graph D"
+        "![Graph A](/materials/ssc/biology/biology-model-paper-ix-paper-i-q22-a.png)",
+        "![Graph B](/materials/ssc/biology/biology-model-paper-ix-paper-i-q22-b.png)",
+        "![Graph C](/materials/ssc/biology/biology-model-paper-ix-paper-i-q22-c.png)",
+        "![Graph D](/materials/ssc/biology/biology-model-paper-ix-paper-i-q22-d.png)"
       ],
       "code": "6.2.3",
       "answer": "D",
@@ -462,7 +462,7 @@
         "Shows trypsin peaking in an acidic range.",
         "Shows the low-pH pepsin peak and alkaline trypsin peak."
       ],
-      "diagram": true
+      "diagram": false
     },
     {
       "number": "23",
@@ -1059,10 +1059,10 @@
       "page": 5,
       "stem": "The diagram that shows the CORRECT pathway for a spinal reflex action is",
       "choices": [
-        "Diagram A",
-        "Diagram B",
-        "Diagram C",
-        "Diagram D"
+        "![Diagram A](/materials/ssc/biology/biology-model-paper-x-paper-i-q11-a.png)",
+        "![Diagram B](/materials/ssc/biology/biology-model-paper-x-paper-i-q11-b.png)",
+        "![Diagram C](/materials/ssc/biology/biology-model-paper-x-paper-i-q11-c.png)",
+        "![Diagram D](/materials/ssc/biology/biology-model-paper-x-paper-i-q11-d.png)"
       ],
       "code": "13.3.13",
       "answer": "A",
@@ -1073,7 +1073,7 @@
         "The pathway runs the wrong way between the receptor and cord.",
         "The added descending arrow incorrectly suggests a command from the brain is required."
       ],
-      "diagram": true
+      "diagram": false
     },
     {
       "number": "12",
@@ -1437,10 +1437,10 @@
       "page": 10,
       "stem": "The given diagram illustrates the Mendel’s law of independent assortment. After the completion of meiosis, the types of gametes formed would be",
       "choices": [
-        "Diagram A",
-        "Diagram B",
-        "Diagram C",
-        "Diagram D"
+        "![Diagram A](/materials/ssc/biology/biology-model-paper-x-paper-i-q29-a.png)",
+        "![Diagram B](/materials/ssc/biology/biology-model-paper-x-paper-i-q29-b.png)",
+        "![Diagram C](/materials/ssc/biology/biology-model-paper-x-paper-i-q29-c.png)",
+        "![Diagram D](/materials/ssc/biology/biology-model-paper-x-paper-i-q29-d.png)"
       ],
       "code": "16.5.2",
       "answer": "A",
