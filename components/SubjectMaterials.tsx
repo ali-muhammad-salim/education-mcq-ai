@@ -33,6 +33,7 @@ import { hsscBiologyChapterTheory } from '@/lib/hsscBiologyChapterQuestions';
 import { sscBiologySyllabus } from '@/lib/sscBiologySyllabus';
 import { sscComputerScienceTheory } from '@/lib/sscComputerScienceTheory';
 import { sscEnglishRoman } from '@/lib/sscEnglish';
+import { sscUrduRoman } from '@/lib/sscUrdu';
 
 type Group = "papers" | "practice" | "study" | "lab" | "support";
 type SubjectItem = { label: string; href: string; pending?: boolean; group: Group };
@@ -54,7 +55,8 @@ export default async function SubjectMaterials({
   const scope = studyScope(params.board, params.class, params.subject);
   if (!scope) notFound();
   const english = sscEnglishRoman(scope.board.id, scope.classDef.level, scope.meta.slug);
-  if (english) {
+  const urdu = sscUrduRoman(scope.board.id, scope.classDef.level, scope.meta.slug);
+  if (english || urdu) {
     const base = scope.baseUrl;
     return <SubjectHub scope={scope} items={[
       { label: "Syllabus", href: base + "/syllabus", group: "papers" },

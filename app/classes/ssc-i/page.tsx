@@ -108,7 +108,7 @@ export default function SSC1Page() {
           { name: 'Biology', code: 'BIO-IX', desc: 'Cell Biology, Biodiversity, Bioenergetics', ready: true, href: '/akueb/IX/biology' },
           { name: 'Computer Science', code: 'CSC-IX', desc: 'Computer Systems, Networks, Programming Logic', ready: false, href: '/akueb/IX/computer-science' },
           { name: 'English Compulsory', code: 'ENG-IX', desc: 'Listening, reading, essays and formal letters', ready: true, href: '/akueb/IX/english-compulsory' },
-          { name: 'Urdu Compulsory', code: 'URD-IX', desc: 'Nazm, Ghazal, Grammar & Creative Writing', ready: false, href: '/akueb/IX/urdu' },
+          { name: 'Urdu Compulsory', code: 'URD-IX', desc: 'Nazm, Ghazal, Grammar & Creative Writing', ready: true, href: '/akueb/IX/urdu-compulsory' },
           { name: 'Islamiyat / Ethics', code: 'ISL-IX', desc: 'Quranic Passages, Hadith, Seerah & Islamic History', ready: false, href: '/akueb/IX/islamiat' },
         ].map((sub, idx) => (
           <div key={idx} className="card" style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>

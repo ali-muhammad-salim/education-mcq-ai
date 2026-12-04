@@ -5,7 +5,7 @@ export default async function Page({
   searchParams,
 }: {
   params: Promise<{ board: string; class: string; subject: string }>;
-  searchParams: Promise<{ view?: string; after?: string; source?: string }>;
+  searchParams: Promise<{ view?: string; after?: string; source?: string; practice?: string }>;
 }) {
   return (
     <SubjectResourceList
@@ -14,6 +14,7 @@ export default async function Page({
       guide={(await searchParams).view === "guide"}
       after={(await searchParams).after}
       source={(await searchParams).source}
+      practice={(await searchParams).practice}
     />
   );
 }

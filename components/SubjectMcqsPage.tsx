@@ -56,6 +56,8 @@ import { physicsIx2022Paper } from '@/lib/physicsIx2022Paper';
 import { physicsIx2021Paper } from '@/lib/physicsIx2021Paper';
 import SscEnglishMaterials from '@/components/SscEnglishMaterials';
 import { sscEnglishRoman } from '@/lib/sscEnglish';
+import SscUrduMaterials from '@/components/SscUrduMaterials';
+import { sscUrduRoman } from '@/lib/sscUrdu';
 
 interface PageProps {
   params: Promise<{ board: string; class: string; subject: string }>;
@@ -78,6 +80,8 @@ export default async function SubjectMcqsPage({ params, category, chapter }: Pag
   const meta = getSubjectMeta(rawSubject);
   const english = sscEnglishRoman(board.id, classDef.level, meta.slug);
   if (english) return <SscEnglishMaterials roman={english} section="mcqs" skill={chapter} />;
+  const urdu = sscUrduRoman(board.id, classDef.level, meta.slug);
+  if (urdu) return <SscUrduMaterials roman={urdu} section="mcqs" skill={chapter} />;
   const hssc = hsscPhysicsResources(boardId, classDef.level, meta.slug) ?? hsscComputerScienceResources(boardId, classDef.level, meta.slug);
   const biology = sscBiologySyllabus(boardId, classDef.level, meta.slug);
   const base = `/${board.id}/${classRoman}/${meta.slug}`;

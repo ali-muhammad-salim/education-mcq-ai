@@ -78,7 +78,7 @@ export async function getClassSubjects(
     ?? hsscBiologySyllabus(boardInfo.id, classDef.level, "biology");
   const ssc = boardInfo.id === "akueb" && ["IX", "X"].includes(classRoman);
   const bundledSubjects = ssc
-    ? ["physics", "computer-science", "chemistry", "mathematics", "biology", "english-compulsory"]
+    ? ["physics", "computer-science", "chemistry", "mathematics", "biology", "english-compulsory", "urdu-compulsory"]
     : [
       ...(hssc ? ["physics"] : []),
       ...(computerScience ? ["computer-science"] : []),

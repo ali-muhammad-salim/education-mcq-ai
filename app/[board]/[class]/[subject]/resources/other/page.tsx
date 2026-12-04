@@ -9,6 +9,8 @@ import { hsscBiologyStudyResources } from '@/lib/hsscBiologyStudyResources';
 import { studyScope } from '@/services/study/navigation';
 import SscEnglishMaterials from '@/components/SscEnglishMaterials';
 import { sscEnglishRoman } from '@/lib/sscEnglish';
+import SscUrduMaterials from '@/components/SscUrduMaterials';
+import { sscUrduRoman } from '@/lib/sscUrdu';
 
 export default async function Page({ params, searchParams }: {
   params: Promise<{ board: string; class: string; subject: string }>;
@@ -20,6 +22,8 @@ export default async function Page({ params, searchParams }: {
   if (resolved) {
     const english = sscEnglishRoman(resolved.board.id, resolved.classDef.level, resolved.meta.slug);
     if (english) return <SscEnglishMaterials roman={english} section="resources/other" sourceId={(await searchParams).source} />;
+    const urdu = sscUrduRoman(resolved.board.id, resolved.classDef.level, resolved.meta.slug);
+    if (urdu) return <SscUrduMaterials roman={urdu} section="resources/other" sourceId={(await searchParams).source} />;
   }
   if (resolved?.board.id === 'akueb' && resolved.meta.slug === 'biology' && (grade === 11 || grade === 12)) {
     const { roman, base, guideHref, earlierGuide, conceptMap } = hsscBiologyLearningResources(grade);

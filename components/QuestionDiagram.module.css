@@ -86,6 +86,7 @@
 }
 
 .viewport {
+  container-type: inline-size;
   max-block-size: min(72dvh, 760px);
   overflow: auto;
   overscroll-behavior: contain;
@@ -93,8 +94,10 @@
 
 .fullSize {
   display: block;
+  inline-size: calc(min(100cqw, min(72dvh, 760px) * var(--diagram-ratio, 1)) * var(--diagram-scale));
+  block-size: auto;
   max-inline-size: none;
-  object-fit: contain;
+  margin-inline: auto;
 }
 
 .thumbnail:focus-visible,

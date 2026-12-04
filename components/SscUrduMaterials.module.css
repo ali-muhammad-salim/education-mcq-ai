@@ -1,0 +1,30 @@
+.scrollRow {
+  flex-wrap: nowrap;
+  align-items: stretch;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding: 2px 2px 5px;
+}
+
+.scrollRow > a {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.exercise [lang="ur"] {
+  font-family: "Noto Nastaliq Urdu", "Noto Naskh Arabic", "Urdu Typesetting", Tahoma, sans-serif;
+  line-height: 1.9;
+}
+
+.audio {
+  width: 100%;
+}
+
+.exercise {
+  margin-block-start: 1rem;
+  padding: 0 1rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--card-bg);
+}
