@@ -1,5 +1,6 @@
 import { presentSscBiologyQuestion } from '@/lib/sscBiologyPresentation';
 import { englishArchivedPaper, englishPaperDirectory } from '@/lib/sscEnglish';
+import { urduArchivedPaper, urduPaperDirectory } from '@/lib/sscUrdu';
 import { hsscChemistryPapers } from '@/lib/hsscChemistryPapers';
 import { hsscComputerScience2019Papers } from '@/lib/hsscComputerScience2019';
 import { hsscComputerScience2021Papers } from '@/lib/hsscComputerScience2021';
@@ -850,6 +851,7 @@ export const combinedChemistryXArchives = [chemistryX2017, chemistryX2018, chemi
 
 function computeFallbackPaper(code: string): PaperData | null {
   if (code.startsWith('ENG-')) return englishArchivedPaper(code) ?? null;
+  if (code.startsWith('URD-')) return urduArchivedPaper(code) ?? null;
   const computerScienceX2026 = computerScienceX2026Papers.find(paper => paper.paperCode === code);
   if (computerScienceX2026) return computerScienceX2026;
   if (code === computerScienceIx2026PaperI.paperCode) return computerScienceIx2026PaperI;
@@ -3384,7 +3386,7 @@ export function getAllStandardPapers(): Array<{
   _count: { questions: number };
 }> {
   const basePapers = [
-    ...englishPaperDirectory.map(({ id, paperCode, examSession, examYear, title, fileUrl, academicClass, subject, _count }) => ({
+    ...[...englishPaperDirectory, ...urduPaperDirectory].map(({ id, paperCode, examSession, examYear, title, fileUrl, academicClass, subject, _count }) => ({
       id, paperCode, examSession, examYear, title, fileUrl, academicClass, subject, _count,
     })),
     ...[computerScienceIx2026PaperI, computerScienceIx2026PaperII, ...computerScienceX2026Papers].map(paper => ({

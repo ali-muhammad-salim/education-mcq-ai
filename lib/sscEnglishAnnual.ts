@@ -16,6 +16,9 @@ export type EnglishAnnualMcq = {
   section: string;
   publishedKey?: string;
   acceptedChoices: string[];
+  stem?: string;
+  options?: readonly [string, string, string, string];
+  compareSource?: boolean;
 };
 
 export type EnglishAnnualWritten = {
@@ -24,6 +27,11 @@ export type EnglishAnnualWritten = {
   passagePage?: number;
   type: 'crqs' | 'erqs';
   label: string;
+  prompt?: string;
+  points?: string[];
+  marks?: number;
+  figure?: { src: string; alt: string };
+  compareSource?: boolean;
 };
 
 export type EnglishAnnualFilter = EnglishQuizSkill | 'crqs' | 'erqs';

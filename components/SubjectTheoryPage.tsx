@@ -13,6 +13,8 @@ import { hsscBiologyChapterTheory } from '@/lib/hsscBiologyChapterQuestions';
 import { mappedChapterGroups, mappedTheoryUnits } from '@/services/materials/practice';
 import SscEnglishMaterials from '@/components/SscEnglishMaterials';
 import { sscEnglishRoman } from '@/lib/sscEnglish';
+import SscUrduMaterials from '@/components/SscUrduMaterials';
+import { sscUrduRoman } from '@/lib/sscUrdu';
 
 interface PageProps {
   params: Promise<{ board: string; class: string; subject: string }>;
@@ -40,6 +42,10 @@ export default async function SubjectTheoryPage({ params, mode }: PageProps) {
   const english = sscEnglishRoman(board.id, classDef.level, meta.slug);
   if (english && (mode === 'crqs' || mode === 'erqs' || mode === 'notes')) {
     return <SscEnglishMaterials roman={english} section={mode === 'notes' ? 'syllabus' : mode} />;
+  }
+  const urdu = sscUrduRoman(board.id, classDef.level, meta.slug);
+  if (urdu && (mode === 'crqs' || mode === 'erqs' || mode === 'notes')) {
+    return <SscUrduMaterials roman={urdu} section={mode === 'notes' ? 'syllabus' : mode} />;
   }
   const baseUrl = `/${board.id}/${classRoman}/${meta.slug}`;
 

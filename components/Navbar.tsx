@@ -95,7 +95,7 @@ const CLASS_SUBJECTS: Record<string, { label: string; subLabel: string; roman: s
       { name: 'Mathematics', slug: 'mathematics', icon: '📐', badge: 'Coming Soon', isReady: false },
       { name: 'Computer Science', slug: 'computer-science', icon: '💻', badge: 'Solved Papers & SLOs', highlight: true, isReady: true },
       { name: 'English Compulsory', slug: 'english-compulsory', icon: '📖', isReady: true },
-      { name: 'Urdu Compulsory', slug: 'urdu', icon: '✍️', badge: 'Coming Soon', isReady: false },
+      { name: 'Urdu Compulsory', slug: 'urdu-compulsory', icon: '✍️', isReady: true },
       { name: 'Islamiyat / Ethics', slug: 'islamiyat', icon: '🕌', badge: 'Coming Soon', isReady: false },
       { name: 'Pakistan Studies', slug: 'pakistan-studies', icon: '🇵🇰', badge: 'Coming Soon', isReady: false },
     ]
@@ -112,7 +112,7 @@ const CLASS_SUBJECTS: Record<string, { label: string; subLabel: string; roman: s
       { name: 'Mathematics', slug: 'mathematics', icon: '📐', badge: 'Coming Soon', isReady: false },
       { name: 'Computer Science', slug: 'computer-science', icon: '💻', badge: 'Solved Papers & SLOs', highlight: true, isReady: true },
       { name: 'English Compulsory', slug: 'english-compulsory', icon: '📖', isReady: true },
-      { name: 'Urdu Compulsory', slug: 'urdu', icon: '✍️', badge: 'Coming Soon', isReady: false },
+      { name: 'Urdu Compulsory', slug: 'urdu-compulsory', icon: '✍️', isReady: true },
       { name: 'Islamiyat / Ethics', slug: 'islamiyat', icon: '🕌', badge: 'Coming Soon', isReady: false },
       { name: 'Pakistan Studies', slug: 'pakistan-studies', icon: '🇵🇰', badge: 'Coming Soon', isReady: false },
     ]

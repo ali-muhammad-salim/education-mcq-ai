@@ -11,6 +11,7 @@ import prisma from "@/lib/prisma";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { englishPaperDirectory } from '@/lib/sscEnglish';
+import { urduPaperDirectory } from '@/lib/sscUrdu';
 import PaperViewerClient from "./PaperViewerClient";
 import PaperResourceNav from "@/components/PaperResourceNav";
 import { combinedChemistryXArchives, getFallbackPaper } from "@/lib/paperDataService";
@@ -74,8 +75,8 @@ export default async function PastPaperDetailPage({ params }: PageProps) {
   const resolvedParams = await Promise.resolve(params);
   const rawId = resolvedParams.id;
   const cleanId = (rawId || "").replace(/\.html?$/i, "").trim();
-  const english = englishPaperDirectory.find(paper => paper.paperCode === cleanId.toUpperCase());
-  if (english) redirect(english.href);
+  const languagePaper = [...englishPaperDirectory, ...urduPaperDirectory].find(paper => paper.paperCode === cleanId.toUpperCase());
+  if (languagePaper) redirect(languagePaper.href);
   const bundledPaper = getFallbackPaper(cleanId);
 
   // Search by UUID or by paperCode

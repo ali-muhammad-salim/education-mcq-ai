@@ -1,6 +1,8 @@
 import { hsscChemistrySyllabus } from '@/lib/hsscChemistrySyllabus';
 import SscEnglishMaterials from '@/components/SscEnglishMaterials';
 import { sscEnglishRoman } from '@/lib/sscEnglish';
+import SscUrduMaterials from '@/components/SscUrduMaterials';
+import { sscUrduRoman } from '@/lib/sscUrdu';
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import DocumentViews from "@/components/DocumentViews";
@@ -28,15 +30,18 @@ import { sscChemistryIxSections } from "@/lib/sscChemistrySyllabus";
 import { hsscMathematicsSyllabus } from "@/lib/hsscMathematicsSyllabus";
 export const dynamic = "force-dynamic";
 export default async function Page({
-  params,
+  params, searchParams,
 }: {
   params: Promise<{ board: string; class: string; subject: string }>;
+  searchParams?: Promise<{ source?: string }>;
 }) {
   const raw = await params,
     scope = studyScope(raw.board, raw.class, raw.subject);
   if (!scope) notFound();
   const english = sscEnglishRoman(scope.board.id, scope.classDef.level, scope.meta.slug);
   if (english) return <SscEnglishMaterials roman={english} section="syllabus" />;
+  const urdu = sscUrduRoman(scope.board.id, scope.classDef.level, scope.meta.slug);
+  if (urdu) return <SscUrduMaterials roman={urdu} section="syllabus" sourceId={(await searchParams)?.source} />;
   const hssc = hsscPhysicsSyllabus(scope.board.id, scope.classDef.level, scope.meta.slug);
   const computerScience = hsscComputerScienceSyllabus(scope.board.id, scope.classDef.level, scope.meta.slug);
   const biology = sscBiologySyllabus(scope.board.id, scope.classDef.level, scope.meta.slug);

@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, type ComponentPropsWithoutRef } from 'react';
+import { useRef, useState, type ComponentPropsWithoutRef, type CSSProperties } from 'react';
 import { X, ZoomIn, ZoomOut } from 'lucide-react';
 import { paperCropUrl } from '@/lib/paperCropUrl';
 import styles from './QuestionDiagram.module.css';
@@ -15,6 +15,7 @@ export default function QuestionDiagram({ src, alt, className, loading = 'lazy',
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const [zoom, setZoom] = useState(100);
+  const [ratio, setRatio] = useState<number>();
 
   return <>
     <button type="button" className={styles.thumbnail} aria-haspopup="dialog"
@@ -25,6 +26,11 @@ export default function QuestionDiagram({ src, alt, className, loading = 'lazy',
         setOpen(true);
       }}>
       <img {...imageProps} src={imageUrl} alt={alt} loading={loading}
+        onLoad={event => {
+          const { naturalWidth, naturalHeight } = event.currentTarget;
+          if (naturalHeight) setRatio(naturalWidth / naturalHeight);
+          imageProps.onLoad?.(event);
+        }}
         className={className ? `${styles.image} ${className}` : styles.image} />
       <span className={styles.zoom} aria-hidden="true"><ZoomIn size={16} /></span>
     </button>
@@ -58,7 +64,7 @@ export default function QuestionDiagram({ src, alt, className, loading = 'lazy',
       </div>
       {open && <div className={styles.viewport} tabIndex={zoom > 100 ? 0 : undefined} aria-label="Diagram preview">
         <img src={imageUrl} alt={alt} className={styles.fullSize}
-          style={{ inlineSize: `${zoom}%`, blockSize: `min(${zoom * .72}dvh, ${zoom * 7.6}px)` }} />
+          style={{ '--diagram-scale': zoom / 100, '--diagram-ratio': ratio } as CSSProperties} />
       </div>}
     </dialog>
   </>;

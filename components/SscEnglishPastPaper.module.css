@@ -9,6 +9,10 @@
   min-width: 0;
 }
 
+.original {
+  scroll-margin-top: 5rem;
+}
+
 .frame {
   height: min(72dvh, 780px);
   min-height: 300px;
@@ -39,6 +43,7 @@
 }
 
 .answers {
+  min-inline-size: 0;
   margin: 0;
   border: 0;
   padding: 0;
@@ -68,6 +73,31 @@
   accent-color: var(--primary-color);
 }
 
+.digitalChoices {
+  display: grid;
+  gap: .4rem;
+  margin-block: .55rem;
+}
+
+.digitalChoices .choice {
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  min-width: 0;
+}
+
+.digitalChoices .choice:has(input:checked) {
+  border-color: var(--primary-color);
+  background: var(--surface-muted);
+}
+
+.digitalChoices .urduText {
+  flex: 1;
+}
+
+.figure {
+  text-align: center;
+}
+
 .feedback {
   margin-top: .5rem;
   font-size: .95rem;
@@ -85,6 +115,38 @@
   color: var(--text-color);
   background: var(--card-bg);
   font: inherit;
+}
+
+.urduText,
+.response[lang="ur"] {
+  font-family: "Noto Nastaliq Urdu", "Noto Naskh Arabic", "Urdu Typesetting", Tahoma, sans-serif;
+  font-size: 1.12rem;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.urduText {
+  white-space: pre-wrap;
+}
+
+.sourceText {
+  min-inline-size: 0;
+  margin-block: .6rem;
+  padding: .65rem .8rem;
+  border-inline-start: 3px solid var(--primary-color);
+  border-radius: 6px;
+  background: var(--surface-muted);
+}
+
+.sourceText summary {
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 44px;
+  align-content: center;
+}
+
+.sourceText [lang="ur"] > div + div {
+  margin-block-start: .25em;
 }
 
 @media (min-width: 820px) {
