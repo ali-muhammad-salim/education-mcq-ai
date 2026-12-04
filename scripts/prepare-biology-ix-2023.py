@@ -614,7 +614,7 @@ CRQS_DATA = [
         'cognitiveLevel': 'A',
         'grade': 9,
         'questionText': "Consider the given graph.\n\nUsing the information in the given graph,\na. identify the dependent and independent variables. (2 Marks)\nb. interpret the trend in population. (1 Mark)",
-        'modelAnswer': "a. Dependent and independent variables:\n- **Dependent variable**: Population (in billions) [plotted on the y-axis, responding variable]\n- **Independent variable**: Year (or Time in years) [plotted on the x-axis, manipulated/predictor variable]\n\nb. Trend in population:\n- From 1750 to 1950, human population grew at a very slow and gradual rate; after 1950, human population experienced rapid, steep, and exponential growth, reaching projected levels over 6 billion by 2050.",
+        'modelAnswer': "a. Dependent and independent variables:\n- **Dependent variable**: Population (in billions) [plotted on the y-axis, responding variable]\n- **Independent variable**: Year (or Time in years) [plotted on the x-axis, manipulated/predictor variable]\n\nb. Trend in population:\n- The population rises gradually in the earlier part of the graph and more rapidly after about 1950. The final plotted point is a little over 4 billion.",
         'officialMarkingNotes': "Part a (2 marks): 1 mark for identifying 'Population' (or Population/billion) as the dependent variable; 1 mark for identifying 'Year' (or Time) as the independent variable.\nPart b (1 mark): 1 mark for describing the overall trend: e.g. population increases over time; slow increase from 1750 to 1950 followed by sharp/rapid/exponential increase after 1950.",
         'diagramUrl': '/paper-crops/BIO-IX-2023-P2/q2_population_graph.png',
         'isDiagram': True
@@ -859,8 +859,8 @@ def prepare():
     crops_p2_dir = ROOT / 'public/paper-crops/BIO-IX-2023-P2'
     crops_p2_dir.mkdir(parents=True, exist_ok=True)
     p2_crop_specs = {
-        '2': (1, (60, 110, 500, 280), 'q2_population_graph.png'),
-        '4': (3, (60, 85, 520, 250), 'q4_breathing_graph.png'),
+        '2': (1, (37, 293, 351, 527), 'q2_population_graph.png'),
+        '4': (3, (33, 141, 314, 283), 'q4_breathing_graph.png'),
         '7b': (5, (65, 225, 230, 365), 'q7b_blood_vessels.png'),
     }
     for q_str, (p_idx, rect, fname) in p2_crop_specs.items():

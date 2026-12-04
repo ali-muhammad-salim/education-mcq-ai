@@ -39,6 +39,7 @@ interface McqPracticeSheetProps {
   onSearch: (value: string) => void;
   onTakeQuiz: () => void;
   readOnly?: boolean;
+  showCognitiveFilters?: boolean;
 }
 
 const FILTERS: { id: PracticeFilter; label: string }[] = [
@@ -69,6 +70,7 @@ export default function McqPracticeSheet({
   onSearch,
   onTakeQuiz,
   readOnly = false,
+  showCognitiveFilters = true,
 }: McqPracticeSheetProps) {
   const [revealedAnswers, setRevealedAnswers] = useState<Record<string, boolean>>({});
   const [showAllAnswers, setShowAllAnswers] = useState(false);
@@ -200,7 +202,7 @@ export default function McqPracticeSheet({
             minHeight: '44px'
           }}
         />
-        {FILTERS.filter(f => !readOnly || f.id === 'all' || f.id === 'diagram').map(f => (
+        {showCognitiveFilters && FILTERS.filter(f => !readOnly || f.id === 'all' || f.id === 'diagram').map(f => (
           <button
             key={f.id}
             type="button"

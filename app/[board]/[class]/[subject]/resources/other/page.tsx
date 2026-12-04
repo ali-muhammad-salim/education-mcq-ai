@@ -7,13 +7,20 @@ import { mathematicsXResources, mathematicsXSubjectHref } from '@/lib/mathematic
 import { hsscBiologyLearningResources } from '@/lib/hsscBiologyLearningResources';
 import { hsscBiologyStudyResources } from '@/lib/hsscBiologyStudyResources';
 import { studyScope } from '@/services/study/navigation';
+import SscEnglishMaterials from '@/components/SscEnglishMaterials';
+import { sscEnglishRoman } from '@/lib/sscEnglish';
 
-export default async function Page({ params }: {
+export default async function Page({ params, searchParams }: {
   params: Promise<{ board: string; class: string; subject: string }>;
+  searchParams: Promise<{ source?: string }>;
 }) {
   const scope = await params;
   const resolved = studyScope(scope.board, scope.class, scope.subject);
   const grade = resolved?.classDef.level;
+  if (resolved) {
+    const english = sscEnglishRoman(resolved.board.id, resolved.classDef.level, resolved.meta.slug);
+    if (english) return <SscEnglishMaterials roman={english} section="resources/other" sourceId={(await searchParams).source} />;
+  }
   if (resolved?.board.id === 'akueb' && resolved.meta.slug === 'biology' && (grade === 11 || grade === 12)) {
     const { roman, base, guideHref, earlierGuide, conceptMap } = hsscBiologyLearningResources(grade);
     const items = [

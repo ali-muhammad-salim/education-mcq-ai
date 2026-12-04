@@ -8,11 +8,22 @@ root = Path(__file__).resolve().parents[1]
 materials = root / 'public/materials/ssc/biology'
 written = json.loads((root / 'data/biology/ssc_model_written.json').read_text(encoding='utf-8'))
 mcqs = json.loads((root / 'data/biology/ssc_model_mcq_crops.json').read_text(encoding='utf-8'))
-# These questions have a stimulus figure and a separate panel of options.
-split_regions = {
-    ('IX', 'i', '16'): [(115, 104, 332, 208), (68, 270, 570, 747)],
-    ('X', 'i', '29'): [(68, 111, 505, 263), (68, 309, 505, 675)],
+# The printed graph/diagram grids use a separate image for each option.
+option_regions = {
+    ('IX', '16'): [(91, 283, 324, 474), (342, 283, 562, 474), (79, 518, 321, 713), (338, 518, 562, 713)],
+    ('IX', '22'): [(94, 145, 319, 311), (333, 145, 558, 311), (94, 367, 320, 534), (333, 367, 558, 534)],
+    ('X', '11'): [(106, 340, 326, 459), (335, 340, 551, 459), (106, 488, 326, 619), (335, 488, 551, 619)],
+    ('X', '29'): [(94, 313, 250, 460), (299, 314, 468, 463), (94, 494, 254, 640), (297, 492, 467, 639)],
 }
+stimulus_regions = {
+    ('IX', '16'): (115, 113, 330, 212),
+    ('X', '29'): (71, 113, 504, 262),
+}
+
+def save_region(source, box, filename):
+    region = pymupdf.Rect(box)
+    assert source.rect.contains(region), filename
+    source.get_pixmap(matrix=pymupdf.Matrix(2, 2), clip=region).save(materials / filename)
 
 for grade, questions in written.items():
     written_crops = {row[0]: [row[1], *row[6]] for row in questions if len(row) == 7}
@@ -21,17 +32,12 @@ for grade, questions in written.items():
         with pymupdf.open(materials / f'{stem}.pdf') as paper:
             for number, (page, *coordinates) in crops.items():
                 source = paper[page - 1]
-                regions = [pymupdf.Rect(box) for box in split_regions.get((grade, part, number), [coordinates])]
-                assert all(source.rect.contains(region) for region in regions), (grade, part, number)
-                if len(regions) == 1:
-                    pixmap = source.get_pixmap(matrix=pymupdf.Matrix(2, 2), clip=regions[0])
-                else:
-                    with pymupdf.open() as combined:
-                        width = max(region.width for region in regions)
-                        canvas = combined.new_page(width=width, height=sum(region.height for region in regions) + 8)
-                        top = 0
-                        for region in regions:
-                            canvas.show_pdf_page(pymupdf.Rect(0, top, region.width, top + region.height), paper, page - 1, clip=region)
-                            top += region.height + 8
-                        pixmap = canvas.get_pixmap(matrix=pymupdf.Matrix(2, 2))
-                pixmap.save(materials / f'{stem}-q{number}.png')
+                panels = option_regions.get((grade, number)) if part == 'i' else None
+                if panels is None:
+                    save_region(source, coordinates, f'{stem}-q{number}.png')
+                    continue
+                for letter, box in zip('abcd', panels):
+                    save_region(source, box, f'{stem}-q{number}-{letter}.png')
+                stimulus = stimulus_regions.get((grade, number))
+                if stimulus:
+                    save_region(source, stimulus, f'{stem}-q{number}.png')

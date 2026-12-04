@@ -47,7 +47,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 1,
     "unitName": "Introduction to Biology",
-    "sloText": "differentiate among the levels of organisation of life (sub- atomic particles, atom, molecules, organelles, cells, tissues, organs, organ systems, organism, population, community, ecosystem, biosphere);"
+    "sloText": "differentiate among the levels of organisation of life (sub- atomic particles, atom, molecules, organelles, cells, tissues, organs, organ systems, organism, population, community, ecosystem, biosphere);",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "Tissues are groups of cells organised for a function."
+      },
+      {
+        "key": "B",
+        "reason": "DNA is found in cells, but is itself a molecule."
+      },
+      {
+        "key": "C",
+        "reason": "DNA is present in organelles, but is not an organelle."
+      },
+      {
+        "key": "D",
+        "reason": "DNA (deoxyribonucleic acid) is a biological macromolecule composed of nucleotide sub-units, which places it at the molecular level of biological organisation. Tissue level refers to groups of similar cells, cellular level refers to individual cells, and organelle level refers to specialised sub-cellular structures like mitochondria."
+      }
+    ]
   },
   {
     "questionNumber": 2,
@@ -97,7 +115,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 1,
     "unitName": "Introduction to Biology",
-    "sloText": "relate biology to other branches of science, i.e., biophysics, biochemistry, biostatistics, biomathematics (biometry), biogeography, bio-economics, computational biology and biotechnology;"
+    "sloText": "relate biology to other branches of science, i.e., biophysics, biochemistry, biostatistics, biomathematics (biometry), biogeography, bio-economics, computational biology and biotechnology;",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "The image shows living organisms across regions rather than chemical reactions."
+      },
+      {
+        "key": "B",
+        "reason": "The image displays a globe illustrating the geographical distribution of various animal and plant species across continents, depicting biogeography (the relationship of biology with geography). Chemistry relates to biochemical molecules, economics deals with cost-benefit analysis of biological yields, and mathematics relates to statistical analysis of biological data."
+      },
+      {
+        "key": "C",
+        "reason": "The image does not show costs, production or markets."
+      },
+      {
+        "key": "D",
+        "reason": "The image is about spatial distribution rather than numerical analysis."
+      }
+    ]
   },
   {
     "questionNumber": 3,
@@ -147,7 +183,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 2,
     "unitName": "Solving a Biological Problem",
-    "sloText": "design a solution for a biological problem by following the scientific method:\na. formulate a working hypothesis,\nb. write instructions for conducting investigations or following a procedure,\nc. design an appropriate experiment with a control group, dependent, independent and constant variables,\nd. organise data appropriately using techniques such as tables and graphs,\ne. plot a bar graph, line graph and pie chart from the given set of biological data,\nf. interpret bar graph, line graph, pie chart, scatter plot chart and histogram from the given set of biological data,\ng. analyse data to make predictions, decisions or make conclusions;"
+    "sloText": "design a solution for a biological problem by following the scientific method:\na. formulate a working hypothesis,\nb. write instructions for conducting investigations or following a procedure,\nc. design an appropriate experiment with a control group, dependent, independent and constant variables,\nd. organise data appropriately using techniques such as tables and graphs,\ne. plot a bar graph, line graph and pie chart from the given set of biological data,\nf. interpret bar graph, line graph, pie chart, scatter plot chart and histogram from the given set of biological data,\ng. analyse data to make predictions, decisions or make conclusions;",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "Mixing the patient's urine with glucose would change the sample and gives no healthy baseline."
+      },
+      {
+        "key": "B",
+        "reason": "In a controlled diagnostic experiment testing urine for pathology, the control group must provide a physiological baseline without the pathological condition; mixing Benedict's reagent with a healthy individual's urine (which normally contains no detectable glucose) acts as the negative control. Testing diabetic patient urine represents the experimental group, while pure glucose solution is a positive standard rather than a physiological control group."
+      },
+      {
+        "key": "C",
+        "reason": "This repeats the experimental group."
+      },
+      {
+        "key": "D",
+        "reason": "A glucose solution can be a positive reagent control, but does not provide the requested healthy comparison."
+      }
+    ]
   },
   {
     "questionNumber": 4,
@@ -197,7 +251,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 2,
     "unitName": "Solving a Biological Problem",
-    "sloText": "explain steps involved in the biological method, i.e., recognition of a biological problem, observation (qualitative and quantitative), building up hypotheses via inductive and deductive reasoning, deducing, devising experiments, inferring and reporting results, proposing theory and putting forward law/ principle (malaria can be taken as an example);"
+    "sloText": "explain steps involved in the biological method, i.e., recognition of a biological problem, observation (qualitative and quantitative), building up hypotheses via inductive and deductive reasoning, deducing, devising experiments, inferring and reporting results, proposing theory and putting forward law/ principle (malaria can be taken as an example);",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "A pair means a count of two."
+      },
+      {
+        "key": "B",
+        "reason": "A pair of antennae is a numerical count."
+      },
+      {
+        "key": "C",
+        "reason": "Three segments is a numerical measurement."
+      },
+      {
+        "key": "D",
+        "reason": "Qualitative observations describe qualities, characteristics, or visual appearances that cannot be measured or expressed as numerical counts (such as describing wing patterns as similar). Options A, B, and C involve numerical counts ('a pair' = 2, 'three segments' = 3), making them quantitative observations."
+      }
+    ]
   },
   {
     "questionNumber": 5,
@@ -247,7 +319,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 3,
     "unitName": "Biodiversity",
-    "sloText": "explain the hierarchical structure of classification from species to kingdom (species, genus, family, order, class, division/ phyla, kingdom);"
+    "sloText": "explain the hierarchical structure of classification from species to kingdom (species, genus, family, order, class, division/ phyla, kingdom);",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "II is the fungal division or phylum."
+      },
+      {
+        "key": "B",
+        "reason": "In fungal taxonomic hierarchy: I is Kingdom (Fungi), II is Division/Phylum (Basidiomycota ending in -mycota), III is Class (Homobasidiomycetae ending in -mycetes/-mycetae), IV is Order (Agaricales ending in -ales), and V is Family (Amanitaceae ending in -aceae). Thus, Class corresponds to level III (option B)."
+      },
+      {
+        "key": "C",
+        "reason": "IV is the order."
+      },
+      {
+        "key": "D",
+        "reason": "V is the family."
+      }
+    ]
   },
   {
     "questionNumber": 6,
@@ -297,7 +387,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 3,
     "unitName": "Biodiversity",
-    "sloText": "describe the general structure of virus;"
+    "sloText": "describe the general structure of virus;",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "Viruses are non-cellular (sub-cellular) infectious particles that lack metabolic machinery and cellular organelles, including ribosomes. They rely entirely on host ribosomes to translate viral proteins. Options B, C, and D are all accurate defining characteristics of viruses."
+      },
+      {
+        "key": "B",
+        "reason": "Viruses need living host cells, so this is a characteristic rather than the exception."
+      },
+      {
+        "key": "C",
+        "reason": "Viruses are subcellular particles."
+      },
+      {
+        "key": "D",
+        "reason": "Viruses reproduce only using living host cells."
+      }
+    ]
   },
   {
     "questionNumber": 7,
@@ -347,7 +455,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 3,
     "unitName": "Biodiversity",
-    "sloText": "explain the hierarchical structure of classification from species to kingdom (species, genus, family, order, class, division/ phyla, kingdom);"
+    "sloText": "explain the hierarchical structure of classification from species to kingdom (species, genus, family, order, class, division/ phyla, kingdom);",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "Orders distinguish groups within a class."
+      },
+      {
+        "key": "B",
+        "reason": "A genus identifies a much narrower group than a kingdom."
+      },
+      {
+        "key": "C",
+        "reason": "Families are narrower groups that can distinguish related vertebrates."
+      },
+      {
+        "key": "D",
+        "reason": "Kingdom is the highest and broadest taxon listed; all vertebrates belong to the exact same kingdom (Animalia) and phylum (Chordata), so Kingdom Animalia cannot differentiate among different vertebrates. Lower taxonomic ranks such as order, family, and genus contain progressively fewer organisms and readily differentiate vertebrate groups."
+      }
+    ]
   },
   {
     "questionNumber": 8,
@@ -397,7 +523,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 3,
     "unitName": "Biodiversity",
-    "sloText": "differentiate among invertebrates (sycon, jellyfish, tapeworm, roundworm, earthworm, snail, butterfly and sea star) based on their salient features;"
+    "sloText": "differentiate among invertebrates (sycon, jellyfish, tapeworm, roundworm, earthworm, snail, butterfly and sea star) based on their salient features;",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "Soft tissue alone does not distinguish a sponge from a jellyfish."
+      },
+      {
+        "key": "B",
+        "reason": "Sycon is a sponge belonging to Phylum Porifera, characterized by numerous minute pores (ostia) throughout its body wall. Jellyfish belong to Phylum Cnidaria and possess an umbrella-shaped bell (medusa) with tentacles and stinging cnidocytes, but lack pores."
+      },
+      {
+        "key": "C",
+        "reason": "Tentacles are characteristic of jellyfish."
+      },
+      {
+        "key": "D",
+        "reason": "An umbrella-shaped bell is typical of many jellyfish."
+      }
+    ]
   },
   {
     "questionNumber": 9,
@@ -447,7 +591,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 8,
     "unitName": "Nutrition and Digestion",
-    "sloText": "describe the absorption of nutrients, i.e., sugars, amino acids, mineral salts, vitamins, glycerol and fatty acids through intestinal villi;"
+    "sloText": "describe the absorption of nutrients, i.e., sugars, amino acids, mineral salts, vitamins, glycerol and fatty acids through intestinal villi;",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "Intestinal villi absorb nutrients through simple sugars, amino acids, and fatty acids; smaller nutrient molecules (represented by single block units A) readily pass across the epithelial lining and microvilli into blood capillaries and lacteals much more efficiently than larger unbroken oligomers or polymers."
+      },
+      {
+        "key": "B",
+        "reason": "The dimer represents joined units that normally require further digestion in this model."
+      },
+      {
+        "key": "C",
+        "reason": "The trimer represents a chain of three units rather than a simple absorbable unit."
+      },
+      {
+        "key": "D",
+        "reason": "The polymer is too large to represent an immediately absorbable unit."
+      }
+    ]
   },
   {
     "questionNumber": 10,
@@ -497,7 +659,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 4,
     "unitName": "Cells and Tissues",
-    "sloText": "describe cell specialisation and its importance for the efficient functioning of complex organisms;"
+    "sloText": "describe cell specialisation and its importance for the efficient functioning of complex organisms;",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "Cellular differentiation and specialization adapt a cell's shape, internal structure, and size to suit its specific location and physiological function (e.g. red blood cells are biconcave to maximize gas exchange, nerve cells have long axons to conduct impulses). All somatic cells share identical genomic DNA, and phospholipid orientation remains universally bilayered."
+      },
+      {
+        "key": "B",
+        "reason": "Cells often share the same DNA but can have very different shapes and functions."
+      },
+      {
+        "key": "C",
+        "reason": "Amino-acid count does not determine the specialised cell structure."
+      },
+      {
+        "key": "D",
+        "reason": "Membrane phospholipids form a bilayer in many cells and do not explain the different forms."
+      }
+    ]
   },
   {
     "questionNumber": 11,
@@ -547,7 +727,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 4,
     "unitName": "Cells and Tissues",
-    "sloText": "explain structure, composition and functions of the sub-cellular components of a eukaryotic cell (cell wall, plasma membrane, nucleus, cytoplasm, cytoskeleton, Golgi bodies, mitochondria, vacuole, ribosomes, endoplasmic reticulum, lysosomes, peroxisomes, centrioles and plastids) with the help of diagrams/ photomicrographs;"
+    "sloText": "explain structure, composition and functions of the sub-cellular components of a eukaryotic cell (cell wall, plasma membrane, nucleus, cytoplasm, cytoskeleton, Golgi bodies, mitochondria, vacuole, ribosomes, endoplasmic reticulum, lysosomes, peroxisomes, centrioles and plastids) with the help of diagrams/ photomicrographs;",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "Mitochondria supply energy but do not sort and package secreted proteins."
+      },
+      {
+        "key": "B",
+        "reason": "Ribosomes are the primary sites of protein synthesis (translation), and the Golgi apparatus is responsible for modifying, sorting, and packaging these newly synthesized proteins into secretory vesicles for exocytosis. Secretory cells therefore possess extensive rough ER with ribosomes and abundant Golgi bodies."
+      },
+      {
+        "key": "C",
+        "reason": "Neither is the main site of protein synthesis and packaging."
+      },
+      {
+        "key": "D",
+        "reason": "Centrioles help organise microtubules and vacuoles do not make proteins."
+      }
+    ]
   },
   {
     "questionNumber": 12,
@@ -597,7 +795,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 4,
     "unitName": "Cells and Tissues",
-    "sloText": "explain structure, composition and functions of the sub-cellular components of a eukaryotic cell (cell wall, plasma membrane, nucleus, cytoplasm, cytoskeleton, Golgi bodies, mitochondria, vacuole, ribosomes, endoplasmic reticulum, lysosomes, peroxisomes, centrioles and plastids) with the help of diagrams/ photomicrographs;"
+    "sloText": "explain structure, composition and functions of the sub-cellular components of a eukaryotic cell (cell wall, plasma membrane, nucleus, cytoplasm, cytoskeleton, Golgi bodies, mitochondria, vacuole, ribosomes, endoplasmic reticulum, lysosomes, peroxisomes, centrioles and plastids) with the help of diagrams/ photomicrographs;",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "Frog epithelial cells lack the large central vacuole typical of plant cells."
+      },
+      {
+        "key": "B",
+        "reason": "The nucleus is the largest and most prominent organelle in animal cells (typically 5–10 µm in diameter) and readily absorbs basic stains like haematoxylin or methylene blue, making it clearly visible under compound light microscopes. Centrioles, ribosomes, and animal vacuoles are sub-microscopic and require electron microscopy."
+      },
+      {
+        "key": "C",
+        "reason": "Centrioles are too small to be prominent in an ordinary stained light-microscope view."
+      },
+      {
+        "key": "D",
+        "reason": "Individual ribosomes are below the resolution of a light microscope."
+      }
+    ]
   },
   {
     "questionNumber": 13,
@@ -647,7 +863,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 4,
     "unitName": "Cells and Tissues",
-    "sloText": "describe the significance of passive transport and active transport, i.e.:\na. facilitated diffusion: transport of glucose,\nb. diffusion: gaseous exchange in plants and animals,\nc. osmosis: water absorption by root hair cell,\nd. active transport: sodium-potassium pump in nerve cells, uptake of glucose in the intestinal cells of humans and mineral ions into root hair cells of plants;"
+    "sloText": "describe the significance of passive transport and active transport, i.e.:\na. facilitated diffusion: transport of glucose,\nb. diffusion: gaseous exchange in plants and animals,\nc. osmosis: water absorption by root hair cell,\nd. active transport: sodium-potassium pump in nerve cells, uptake of glucose in the intestinal cells of humans and mineral ions into root hair cells of plants;",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "Oxygen can pass through the bilayer and potassium ions require a protein pathway, the reverse of these routes."
+      },
+      {
+        "key": "B",
+        "reason": "Water can pass through membrane channels, but potassium still requires a protein pathway, unlike Y's route."
+      },
+      {
+        "key": "C",
+        "reason": "Glucose is poorly soluble in the lipid interior and cannot use the simple bilayer route shown for Y."
+      },
+      {
+        "key": "D",
+        "reason": "Diagram I illustrates facilitated diffusion or transport through an integral carrier/channel membrane protein, which is required for large polar molecules like glucose (X). Diagram II depicts simple diffusion directly across the hydrophobic phospholipid bilayer, which is characteristic of small non-polar molecules like oxygen ($O_2$, Y)."
+      }
+    ]
   },
   {
     "questionNumber": 14,
@@ -697,7 +931,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 4,
     "unitName": "Cells and Tissues",
-    "sloText": "explain structure, composition and functions of the sub-cellular components of a eukaryotic cell (cell wall, plasma membrane, nucleus, cytoplasm, cytoskeleton, Golgi bodies, mitochondria, vacuole, ribosomes, endoplasmic reticulum, lysosomes, peroxisomes, centrioles and plastids) with the help of diagrams/ photomicrographs;"
+    "sloText": "explain structure, composition and functions of the sub-cellular components of a eukaryotic cell (cell wall, plasma membrane, nucleus, cytoplasm, cytoskeleton, Golgi bodies, mitochondria, vacuole, ribosomes, endoplasmic reticulum, lysosomes, peroxisomes, centrioles and plastids) with the help of diagrams/ photomicrographs;",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "Changes in sugar account for sweetness, not the yellow pigmentation."
+      },
+      {
+        "key": "B",
+        "reason": "During ripening, chloroplasts can develop into chromoplasts rather than the reverse."
+      },
+      {
+        "key": "C",
+        "reason": "Enzymes in the seed embryo do not directly explain the fruit-wall colour change."
+      },
+      {
+        "key": "D",
+        "reason": "During fruit ripening, green chlorophyll pigments inside chloroplasts degrade while chromoplasts synthesize and accumulate yellow, orange, and red carotenoid pigments, imparting the yellow color to the mango fruit wall. Option B has the plastid conversion reversed."
+      }
+    ]
   },
   {
     "questionNumber": 15,
@@ -747,7 +999,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 7,
     "unitName": "Bioenergetics",
-    "sloText": "describe the events of light dependent reaction of photosynthesis including its location in chloroplast, absorption of light energy by photosystem-II, photolysis of water, release of oxygen gas as a byproduct, electron transport chain, ATP synthesis, excitation in photosystem-I and formation of NADPH2 ;"
+    "sloText": "describe the events of light dependent reaction of photosynthesis including its location in chloroplast, absorption of light energy by photosystem-II, photolysis of water, release of oxygen gas as a byproduct, electron transport chain, ATP synthesis, excitation in photosystem-I and formation of NADPH2 ;",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "ATP transfers energy rather than acting as the original electron donor."
+      },
+      {
+        "key": "B",
+        "reason": "The relevant acceptor is NADP⁺ and it is not the original electron source."
+      },
+      {
+        "key": "C",
+        "reason": "Photolysis of water molecules ($2H_2O \\rightarrow 4H^+ + 4e^- + O_2$) provides electrons that replenish Photosystem II. These energized electrons flow down the photosynthetic electron transport chain to Photosystem I and ultimately reduce $NADP^+$ to $NADPH$."
+      },
+      {
+        "key": "D",
+        "reason": "Carbon dioxide is reduced during carbon fixation rather than donating these electrons."
+      }
+    ]
   },
   {
     "questionNumber": 16,
@@ -797,7 +1067,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 7,
     "unitName": "Bioenergetics",
-    "sloText": "explain the removal of oxygen debt after exercise, with respect to:\na. continuation of fast heart rate to transport lactic acid in the blood from the muscles to the liver,\nb. continuation of deeper and faster breathing to supply oxygen for aerobic respiration of lactic acid,\nc. aerobic respiration of lactic acid in the liver;"
+    "sloText": "explain the removal of oxygen debt after exercise, with respect to:\na. continuation of fast heart rate to transport lactic acid in the blood from the muscles to the liver,\nb. continuation of deeper and faster breathing to supply oxygen for aerobic respiration of lactic acid,\nc. aerobic respiration of lactic acid in the liver;",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "Villi absorb nutrients and do not provide the main clearance pathway for lactate."
+      },
+      {
+        "key": "B",
+        "reason": "Lactic acid produced during anaerobic glycolysis in peripheral tissues is transported via blood to the liver, where it is converted back into pyruvate and glucose via the Cori cycle (gluconeogenesis). Severe liver dysfunction prevents clearance of lactate, causing systemic lactic acid buildup (lactic acidosis)."
+      },
+      {
+        "key": "C",
+        "reason": "Digestive enzymes act in digestion and do not clear lactate from the bloodstream."
+      },
+      {
+        "key": "D",
+        "reason": "Mucus-producing cells protect the stomach lining rather than processing lactate."
+      }
+    ]
   },
   {
     "questionNumber": 17,
@@ -847,7 +1135,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 7,
     "unitName": "Bioenergetics",
-    "sloText": "explain the effect of temperature, light intensity and carbon dioxide concentration in limiting the rate of photosynthesis;"
+    "sloText": "explain the effect of temperature, light intensity and carbon dioxide concentration in limiting the rate of photosynthesis;",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "The rate increases by 5 units over this interval."
+      },
+      {
+        "key": "B",
+        "reason": "Calculating the rate changes between successive intervals: from 0.00% to 0.02% the rate increases by $5 - 0 = 5$; from 0.02% to 0.04% the rate increases by $16 - 5 = 11$; from 0.04% to 0.06% the rate increases by $19 - 16 = 3$; from 0.06% to 0.08% it increases by $20 - 19 = 1$. The largest rate increase occurs between 0.02% and 0.04% (Option B)."
+      },
+      {
+        "key": "C",
+        "reason": "The increase after 0.04% is smaller than the increase of 11 units in the preceding interval."
+      },
+      {
+        "key": "D",
+        "reason": "The last interval has a smaller gain than 0.02% to 0.04%."
+      }
+    ]
   },
   {
     "questionNumber": 18,
@@ -897,7 +1203,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 7,
     "unitName": "Bioenergetics",
-    "sloText": "describe light independent reactions as a cyclic process including its location in chloroplast, the substances required, i.e., carbon dioxide, pentose sugar, ATP and NADPH2 and the products, i.e., 3 carbon sugar which eventually converts into 6 carbon sugar;"
+    "sloText": "describe light independent reactions as a cyclic process including its location in chloroplast, the substances required, i.e., carbon dioxide, pentose sugar, ATP and NADPH2 and the products, i.e., 3 carbon sugar which eventually converts into 6 carbon sugar;",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "The light-independent reactions of photosynthesis (Calvin cycle) and the carbon-fixing enzyme RuBisCO are dissolved within the aqueous fluid matrix of the chloroplast, known as the stroma. The granum, thylakoid membrane, and lumen house the light-dependent electron transport complexes."
+      },
+      {
+        "key": "B",
+        "reason": "Grana are stacks of thylakoids associated with the light reactions."
+      },
+      {
+        "key": "C",
+        "reason": "The lumen is where protons accumulate during the light reactions."
+      },
+      {
+        "key": "D",
+        "reason": "Thylakoid membranes contain the photosystems and electron transport proteins."
+      }
+    ]
   },
   {
     "questionNumber": 19,
@@ -947,7 +1271,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 7,
     "unitName": "Bioenergetics",
-    "sloText": "describe the process of the electron transport chain (ETC), including its location, specific reactants, products and its role in ATP production during cellular respiration;"
+    "sloText": "describe the process of the electron transport chain (ETC), including its location, specific reactants, products and its role in ATP production during cellular respiration;",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "ATP synthesis coupled to electron transport chains operates via chemiosmosis across membranes: the inner mitochondrial membrane (cristae) during cellular respiration, and the thylakoid membrane of chloroplasts during photophosphorylation. The stroma and mitochondrial matrix are soluble fluid compartments, not the sites of the electron transport chains."
+      },
+      {
+        "key": "B",
+        "reason": "The mitochondrial matrix is not the membrane that houses the respiratory electron transport chain."
+      },
+      {
+        "key": "C",
+        "reason": "The stroma is where carbon fixation takes place, not where the thylakoid gradient is established."
+      },
+      {
+        "key": "D",
+        "reason": "Both are compartments beside the membranes, not the two membrane sites named by I and II."
+      }
+    ]
   },
   {
     "questionNumber": 20,
@@ -997,7 +1339,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 7,
     "unitName": "Bioenergetics",
-    "sloText": "describe the events of light dependent reaction of photosynthesis including its location in chloroplast, absorption of light energy by photosystem-II, photolysis of water, release of oxygen gas as a byproduct, electron transport chain, ATP synthesis, excitation in photosystem-I and formation of NADPH2 ;"
+    "sloText": "describe the events of light dependent reaction of photosynthesis including its location in chloroplast, absorption of light energy by photosystem-II, photolysis of water, release of oxygen gas as a byproduct, electron transport chain, ATP synthesis, excitation in photosystem-I and formation of NADPH2 ;",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "Water is split at photosystem II rather than by NADPH."
+      },
+      {
+        "key": "B",
+        "reason": "Light absorbed by photosystems excites chlorophyll electrons."
+      },
+      {
+        "key": "C",
+        "reason": "NADPH acts as an energy-rich electron and hydrogen carrier generated during light-dependent reactions that delivers reducing equivalents to the Calvin cycle (light-independent reactions) in the stroma to reduce 3-phosphoglycerate into G3P (glucose precursor)."
+      },
+      {
+        "key": "D",
+        "reason": "Pigments absorb light, while NADPH carries reducing power."
+      }
+    ]
   },
   {
     "questionNumber": 21,
@@ -1047,7 +1407,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 5,
     "unitName": "Gaseous Exchange",
-    "sloText": "explain the adaptations of alveoli for efficient gaseous exchange;"
+    "sloText": "explain the adaptations of alveoli for efficient gaseous exchange;",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "A large surface area increases diffusion capacity."
+      },
+      {
+        "key": "B",
+        "reason": "Blood flow maintains concentration gradients across the exchange surface."
+      },
+      {
+        "key": "C",
+        "reason": "A moist lining allows gases to dissolve before crossing the surface."
+      },
+      {
+        "key": "D",
+        "reason": "Alveoli are lined by an extremely thin, flat monolayer of simple squamous epithelial cells (type I pneumocytes) to minimize diffusion distance. They are not drum-shaped (columnar or cuboidal). Large surface area, dense capillary perfusion (continuous blood flow), and moist surfaces are all vital adaptations facilitating gas diffusion."
+      }
+    ]
   },
   {
     "questionNumber": 22,
@@ -1097,7 +1475,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 5,
     "unitName": "Gaseous Exchange",
-    "sloText": "describe causes, symptoms, treatment and prevention of the following respiratory diseases:\na. bronchitis,\nb. emphysema,\nc. pneumonia,\nd. asthma,\ne. lung cancer;"
+    "sloText": "describe causes, symptoms, treatment and prevention of the following respiratory diseases:\na. bronchitis,\nb. emphysema,\nc. pneumonia,\nd. asthma,\ne. lung cancer;",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "Asthma typically involves airflow obstruction and wheezing, rather than pus-filled alveoli."
+      },
+      {
+        "key": "B",
+        "reason": "Pneumonia is an acute inflammatory infection of one or both lungs caused by bacteria, viruses, or fungi, leading to alveoli filling with pus and inflammatory fluid, manifesting as high fever, chills, and productive cough with sputum. Asthma is an allergic bronchoconstriction, emphysema involves breakdown of alveolar walls, and lung cancer involves malignant tissue masses."
+      },
+      {
+        "key": "C",
+        "reason": "These findings point to infection in the question, rather than identifying a tumour."
+      },
+      {
+        "key": "D",
+        "reason": "Emphysema damages alveolar walls rather than filling the alveoli with pus as described."
+      }
+    ]
   },
   {
     "questionNumber": 23,
@@ -1147,7 +1543,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 5,
     "unitName": "Gaseous Exchange",
-    "sloText": "relate the structure of each part of human respiratory system with its function i.e., nasal passages, pharynx, larynx, glottis, trachea, bronchi, bronchioles, alveoli, lungs, pleural membranes, thoracic cavity, ribs, sternum, external and internal intercostal muscles and diaphragm;"
+    "sloText": "relate the structure of each part of human respiratory system with its function i.e., nasal passages, pharynx, larynx, glottis, trachea, bronchi, bronchioles, alveoli, lungs, pleural membranes, thoracic cavity, ribs, sternum, external and internal intercostal muscles and diaphragm;",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "The larynx (voice box) is a cartilaginous chamber situated anteriorly in the neck connecting the pharynx above to the trachea below. Bronchi arise from the bifurcation at the lower end of trachea, the esophagus belongs to the digestive system, and the pyloric sphincter guards the stomach outlet."
+      },
+      {
+        "key": "B",
+        "reason": "Bronchi branch from the trachea lower in the airway."
+      },
+      {
+        "key": "C",
+        "reason": "The oesophagus carries food to the stomach."
+      },
+      {
+        "key": "D",
+        "reason": "The pyloric sphincter regulates exit from the stomach."
+      }
+    ]
   },
   {
     "questionNumber": 24,
@@ -1197,7 +1611,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 5,
     "unitName": "Gaseous Exchange",
-    "sloText": "analyse the effects of smoking on the lungs and circulatory system."
+    "sloText": "analyse the effects of smoking on the lungs and circulatory system.",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "Allergic reactions are not the principal mechanism of carbon monoxide toxicity."
+      },
+      {
+        "key": "B",
+        "reason": "Other components of smoke damage cilia, while carbon monoxide interferes with oxygen transport."
+      },
+      {
+        "key": "C",
+        "reason": "Carbon monoxide binds to the iron atom in haemoglobin with an affinity approximately 200–250 times greater than oxygen, forming carboxyhaemoglobin ($HbCO$) and drastically impairing the oxygen-carrying capacity of the blood. Cilia destruction and mucus oversecretion are caused by cigarette tar and particulate matter."
+      },
+      {
+        "key": "D",
+        "reason": "Mucus changes can occur with smoke exposure but do not explain carbon monoxide's main effect."
+      }
+    ]
   },
   {
     "questionNumber": 25,
@@ -1247,7 +1679,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 5,
     "unitName": "Gaseous Exchange",
-    "sloText": "describe mechanism of breathing (inhalation and exhalation) with reference to the role of ribs, internal and external intercostal muscles and diaphragm in producing volume and pressure changes in the thorax leading to the ventilation of lungs;"
+    "sloText": "describe mechanism of breathing (inhalation and exhalation) with reference to the role of ribs, internal and external intercostal muscles and diaphragm in producing volume and pressure changes in the thorax leading to the ventilation of lungs;",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "Thoracic volume decreases when the diaphragm relaxes."
+      },
+      {
+        "key": "B",
+        "reason": "Pressure in the lungs rises briefly as thoracic volume falls."
+      },
+      {
+        "key": "C",
+        "reason": "When the diaphragm muscle relaxes, it returns to its upward-curving dome position. This decreases thoracic volume, which increases intrapulmonary pressure above atmospheric pressure, driving the expulsion of air out of the lungs (exhalation). Inhalation occurs when the diaphragm contracts and flattens."
+      },
+      {
+        "key": "D",
+        "reason": "Inflation takes place during inhalation as the diaphragm contracts."
+      }
+    ]
   },
   {
     "questionNumber": 26,
@@ -1297,7 +1747,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 6,
     "unitName": "Enzymes",
-    "sloText": "describe the role of enzymes as biological catalysts;"
+    "sloText": "describe the role of enzymes as biological catalysts;",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "Enzymes have different optimum pH values."
+      },
+      {
+        "key": "B",
+        "reason": "Enzymes are biological catalysts that lower activation energy, accelerating biochemical reactions by up to millions of times (high catalytic turnover rate). This enables cells to neutralize potentially lethal toxins (e.g. catalase converting $H_2O_2$ into $H_2O$ and $O_2$) before toxic metabolites can accumulate."
+      },
+      {
+        "key": "C",
+        "reason": "Small quantities can be effective, but the question asks why the conversion proceeds rapidly."
+      },
+      {
+        "key": "D",
+        "reason": "Sensitivity to conditions does not explain the increased rate under suitable conditions."
+      }
+    ]
   },
   {
     "questionNumber": 27,
@@ -1347,7 +1815,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 6,
     "unitName": "Enzymes",
-    "sloText": "compare catabolic and anabolic reactions in terms of energy requirement, molecular changes, significance and examples;"
+    "sloText": "compare catabolic and anabolic reactions in terms of energy requirement, molecular changes, significance and examples;",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "Glycolysis breaks down glucose and is catabolic."
+      },
+      {
+        "key": "B",
+        "reason": "Hydrolysis breaks bonds using water."
+      },
+      {
+        "key": "C",
+        "reason": "Emulsification disperses fat into droplets without building larger molecules."
+      },
+      {
+        "key": "D",
+        "reason": "Anabolism comprises biosynthetic reactions that consume energy to assemble complex organic molecules from simpler precursors. Photosynthesis is a quintessential anabolic pathway ($6CO_2 + 6H_2O \\rightarrow C_6H_{12}O_6 + 6O_2$). Glycolysis and hydrolysis are catabolic breakdown processes, and emulsification is physical dispersion of fats."
+      }
+    ]
   },
   {
     "questionNumber": 28,
@@ -1397,7 +1883,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 6,
     "unitName": "Enzymes",
-    "sloText": "illustrate the effect of pH on enzyme activity;"
+    "sloText": "illustrate the effect of pH on enzyme activity;",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "Tube I does not show the shortest digestion time."
+      },
+      {
+        "key": "B",
+        "reason": "Tube II takes longer than the fastest tube."
+      },
+      {
+        "key": "C",
+        "reason": "Tube III takes longer than the fastest tube."
+      },
+      {
+        "key": "D",
+        "reason": "The optimum pH of an enzyme is the pH at which its reaction rate is fastest, meaning it requires the shortest time to completely hydrolyze the substrate. In test tube IV (pH 7), complete breakdown occurs in only 60 seconds, which is faster than in test tubes I, II, or III."
+      }
+    ]
   },
   {
     "questionNumber": 29,
@@ -1447,7 +1951,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 8,
     "unitName": "Nutrition and Digestion",
-    "sloText": "classify minerals into macronutrients (carbon, hydrogen, oxygen, nitrogen, phosphorus, potassium, calcium, magnesium and sulphur) and micro-nutrients (boron, chlorine, manganese, iron, zinc, copper and molybdenum);"
+    "sloText": "classify minerals into macronutrients (carbon, hydrogen, oxygen, nitrogen, phosphorus, potassium, calcium, magnesium and sulphur) and micro-nutrients (boron, chlorine, manganese, iron, zinc, copper and molybdenum);",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "Carbon is a structural element in organic molecules, not the ion moved to regulate guard-cell water potential."
+      },
+      {
+        "key": "B",
+        "reason": "Nitrogen is needed for molecules such as amino acids but is not the guard-cell ion asked for."
+      },
+      {
+        "key": "C",
+        "reason": "Potassium ions ($K^+$) play an essential role in stomatal regulation: active transport of $K^+$ into guard cells lowers their water potential, drawing in water by osmosis to become turgid and open the stomatal pore; efflux of $K^+$ causes flaccidity and closure. Nitrogen builds proteins, carbon forms organic backbones, and magnesium anchors chlorophyll."
+      },
+      {
+        "key": "D",
+        "reason": "Magnesium is part of chlorophyll, not the main ion used in this mechanism."
+      }
+    ]
   },
   {
     "questionNumber": 30,
@@ -1497,7 +2019,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 8,
     "unitName": "Nutrition and Digestion",
-    "sloText": "analyse different scenarios to identify the specific nutrient deficiencies based on symptoms and lifestyle factors;"
+    "sloText": "analyse different scenarios to identify the specific nutrient deficiencies based on symptoms and lifestyle factors;",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "A shortage of fat does not explain the pattern of low stool bulk in the question."
+      },
+      {
+        "key": "B",
+        "reason": "Dietary fibre (roughage) is indigestible plant cellulose that retains water and adds bulk to fecal matter, stimulating gastrointestinal peristalsis. Prolonged deficiency in dietary fibre causes hard dry stools, leading to chronic constipation, swollen anal veins (haemorrhoids), and aggravated irritable bowel syndrome."
+      },
+      {
+        "key": "C",
+        "reason": "A shortage of protein mainly affects growth and tissue maintenance."
+      },
+      {
+        "key": "D",
+        "reason": "Digestible carbohydrate supplies energy, but the relevant part of the diet is indigestible fibre."
+      }
+    ]
   },
   {
     "questionNumber": 31,
@@ -1547,7 +2087,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 8,
     "unitName": "Nutrition and Digestion",
-    "sloText": "describe the action of enzymes in specific regions of the alimentary canal with respect to their substrates and products;"
+    "sloText": "describe the action of enzymes in specific regions of the alimentary canal with respect to their substrates and products;",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "In the digestive system, enzyme I demonstrates peak catalytic activity in strongly acidic conditions (pH 1.5–2.0), corresponding to pepsin in the stomach. Enzyme II demonstrates peak catalytic activity at near-neutral pH (pH 6.8–7.0), corresponding to salivary amylase in the mouth."
+      },
+      {
+        "key": "B",
+        "reason": "The first curve peaks at an acidic pH, not near the pH of the mouth."
+      },
+      {
+        "key": "C",
+        "reason": "This reverses the acidic and less acidic curves."
+      },
+      {
+        "key": "D",
+        "reason": "The first enzyme fits the acidic stomach rather than the more alkaline duodenum."
+      }
+    ]
   },
   {
     "questionNumber": 32,
@@ -1597,7 +2155,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 8,
     "unitName": "Nutrition and Digestion",
-    "sloText": "explain the structure and digestive functions of organs and glands associated with the alimentary canal (gut/ gastrointestinal tract), i.e., salivary glands, liver, gall bladder and pancreas;"
+    "sloText": "explain the structure and digestive functions of organs and glands associated with the alimentary canal (gut/ gastrointestinal tract), i.e., salivary glands, liver, gall bladder and pancreas;",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "The liver produces bile but does not secrete the amylase and lipase combination asked for."
+      },
+      {
+        "key": "B",
+        "reason": "The pancreas secretes pancreatic juice containing digestive enzymes including pancreatic amylase (for carbohydrates) and pancreatic lipase (for lipids). In pancreatic inflammation (pancreatitis) or injury, these digestive enzymes leak directly into the bloodstream, showing elevated serum levels. Liver produces bile, esophagus produces mucus, and large intestine produces no digestive enzymes."
+      },
+      {
+        "key": "C",
+        "reason": "The oesophagus transports food without secreting pancreatic digestive enzymes."
+      },
+      {
+        "key": "D",
+        "reason": "The large intestine mainly absorbs water and salts, rather than supplying these enzymes."
+      }
+    ]
   },
   {
     "questionNumber": 33,
@@ -1647,7 +2223,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 8,
     "unitName": "Nutrition and Digestion",
-    "sloText": "describe that nitrogen is important in protein synthesis and magnesium for chlorophyll formation;"
+    "sloText": "describe that nitrogen is important in protein synthesis and magnesium for chlorophyll formation;",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "Zinc is a micronutrient, but does not supply the nitrogen in amino acids."
+      },
+      {
+        "key": "B",
+        "reason": "Nitrogen (absorbed mainly as nitrate ions, $NO_3^-$) is a fundamental elemental constituent of the amino group ($-NH_2$) present in all amino acids. Amino acids are the building blocks of proteins, so nitrate deficiency directly suppresses protein synthesis and limits vegetative growth."
+      },
+      {
+        "key": "C",
+        "reason": "Copper is a micronutrient and does not supply amino nitrogen."
+      },
+      {
+        "key": "D",
+        "reason": "Magnesium is important for chlorophyll but does not supply amino nitrogen."
+      }
+    ]
   },
   {
     "questionNumber": 34,
@@ -1697,7 +2291,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 8,
     "unitName": "Nutrition and Digestion",
-    "sloText": "explain the significance of ingestion, digestion, absorption, assimilation or egestion;"
+    "sloText": "explain the significance of ingestion, digestion, absorption, assimilation or egestion;",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "X marks movement across the gut wall, not chemical breakdown."
+      },
+      {
+        "key": "B",
+        "reason": "Y marks the use of absorbed molecules by cells, not dispersion of fat."
+      },
+      {
+        "key": "C",
+        "reason": "Neither label matches this row: X is absorption and Y is assimilation."
+      },
+      {
+        "key": "D",
+        "reason": "In the human digestive tract, process X represents the movement of digested end-products from the intestinal lumen (gut) across the epithelial mucosa into the bloodstream, which is defined as absorption. Process Y represents the uptake and metabolic incorporation of these circulating nutrients from blood vessels into body cells for growth, repair, or energy, which is defined as assimilation."
+      }
+    ]
   },
   {
     "questionNumber": 35,
@@ -1747,7 +2359,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 4,
     "unitName": "Cells and Tissues",
-    "sloText": "describe the significance of passive transport and active transport, i.e.:\na. facilitated diffusion: transport of glucose,\nb. diffusion: gaseous exchange in plants and animals,\nc. osmosis: water absorption by root hair cell,\nd. active transport: sodium-potassium pump in nerve cells, uptake of glucose in the intestinal cells of humans and mineral ions into root hair cells of plants;"
+    "sloText": "describe the significance of passive transport and active transport, i.e.:\na. facilitated diffusion: transport of glucose,\nb. diffusion: gaseous exchange in plants and animals,\nc. osmosis: water absorption by root hair cell,\nd. active transport: sodium-potassium pump in nerve cells, uptake of glucose in the intestinal cells of humans and mineral ions into root hair cells of plants;",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "Osmosis moves water across a selectively permeable membrane, not mineral ions against their concentration gradient."
+      },
+      {
+        "key": "B",
+        "reason": "When mineral ions move from a region of lower concentration in soil solution to a region of higher concentration inside root hair cells, they must move against their electrochemical concentration gradient. This requires metabolic energy (ATP) through carrier proteins via active transport. Simple and facilitated diffusion only operate down concentration gradients."
+      },
+      {
+        "key": "C",
+        "reason": "Simple diffusion moves particles down a concentration gradient."
+      },
+      {
+        "key": "D",
+        "reason": "Facilitated diffusion uses membrane proteins but still moves down a gradient."
+      }
+    ]
   },
   {
     "questionNumber": 36,
@@ -1797,7 +2427,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 9,
     "unitName": "Transport",
-    "sloText": "explain the blood group systems, i.e., ABO and Rh;"
+    "sloText": "explain the blood group systems, i.e., ABO and Rh;",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "A and AB red cells carry A antigen, while group B can receive B red cells."
+      },
+      {
+        "key": "B",
+        "reason": "The O entry is correct, but the entries for A and B are reversed."
+      },
+      {
+        "key": "C",
+        "reason": "The B entry is correct, but AB red cells carry A antigen and O red cells lack it."
+      },
+      {
+        "key": "D",
+        "reason": "An individual with blood group B possesses B antigens on their erythrocytes and anti-A antibodies in their blood plasma. Donating blood of group A or AB would introduce A antigens that react with anti-A antibodies, causing fatal agglutination. Only homologous group B red blood cells and universal donor group O (lacking A and B antigens) are immunologically compatible (Option D)."
+      }
+    ]
   },
   {
     "questionNumber": 37,
@@ -1847,7 +2495,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 9,
     "unitName": "Transport",
-    "sloText": "illustrate the transfer of materials between capillaries and tissue fluid;"
+    "sloText": "illustrate the transfer of materials between capillaries and tissue fluid;",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "At the capillary bed: Z represents essential nutrients and oxygen (such as glucose) diffusing out of arterial capillaries into tissue fluid to nourish cells; Y represents metabolic end-products (such as carbon dioxide and nitrogenous wastes) diffusing from tissue cells back into venous capillaries; and X represents white blood cells (leukocytes) migrating through capillary walls via diapedesis into interstitial spaces to combat infections."
+      },
+      {
+        "key": "B",
+        "reason": "This swaps waste moving into the capillary with white blood cells moving out."
+      },
+      {
+        "key": "C",
+        "reason": "The diagram does not show red blood cells moving out into tissue fluid."
+      },
+      {
+        "key": "D",
+        "reason": "Glucose moves out towards cells, while wastes return into the capillary."
+      }
+    ]
   },
   {
     "questionNumber": 38,
@@ -1897,7 +2563,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 9,
     "unitName": "Transport",
-    "sloText": "describe temperature, light, wind, surface area and humidity as the factors affecting the rate of transpiration;"
+    "sloText": "describe temperature, light, wind, surface area and humidity as the factors affecting the rate of transpiration;",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "High humidity reduces evaporation, and low temperature usually slows it."
+      },
+      {
+        "key": "B",
+        "reason": "Transpiration is driven by the water vapor concentration gradient between the internal intercellular spaces of the leaf and the external atmosphere. Low relative atmospheric humidity creates a steep gradient for rapid diffusion outward, while high temperature increases the kinetic energy and vapor pressure of water molecules, maximally accelerating transpiration."
+      },
+      {
+        "key": "C",
+        "reason": "High humidity opposes the effect of high temperature."
+      },
+      {
+        "key": "D",
+        "reason": "Low humidity favours transpiration, but low temperature is less favourable than the warm condition in row B."
+      }
+    ]
   },
   {
     "questionNumber": 39,
@@ -1947,7 +2631,25 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 9,
     "unitName": "Transport",
-    "sloText": "identify the components of the mammalian heart, including the pericardium, muscular wall, septum, left and right ventricles, atria, atrioventricular and semilunar valves and associated blood vessels;"
+    "sloText": "identify the components of the mammalian heart, including the pericardium, muscular wall, septum, left and right ventricles, atria, atrioventricular and semilunar valves and associated blood vessels;",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "In mammalian double circulation, oxygenated blood returning from the pulmonary capillaries travels via the four pulmonary veins directly into the left atrium of the heart. The right atrium receives deoxygenated systemic venous blood via the superior and inferior vena cavae."
+      },
+      {
+        "key": "B",
+        "reason": "The right atrium receives blood from systemic veins."
+      },
+      {
+        "key": "C",
+        "reason": "Blood enters the left atrium before passing to the left ventricle."
+      },
+      {
+        "key": "D",
+        "reason": "The right ventricle pumps blood towards the lungs rather than receiving it from them."
+      }
+    ]
   },
   {
     "questionNumber": 40,
@@ -1997,6 +2699,24 @@
     "syllabusEdition": "2025 SSC Biology",
     "unitNumber": 9,
     "unitName": "Transport",
-    "sloText": "explain the functioning of heart in terms of the contraction of atria and ventricles and the action of the valves in a heartbeat;"
+    "sloText": "explain the functioning of heart in terms of the contraction of atria and ventricles and the action of the valves in a heartbeat;",
+    "option_feedback": [
+      {
+        "key": "A",
+        "reason": "The diagram illustrates cardiac joint diastole (complete cardiac diastole), during which both atrial and ventricular myocardium are relaxed (event I), allowing passive blood inflow, while aortic and pulmonary semilunar valves remain tightly closed (event II) to prevent arterial backflow into the ventricles. Events I and II occur simultaneously (Option A)."
+      },
+      {
+        "key": "B",
+        "reason": "The muscles are relaxed, but the valve state in IV does not match the diagram."
+      },
+      {
+        "key": "C",
+        "reason": "The semilunar valves are closed, but the atria are not contracting in this phase."
+      },
+      {
+        "key": "D",
+        "reason": "The contraction and valve statements do not match this relaxed phase."
+      }
+    ]
   }
 ]

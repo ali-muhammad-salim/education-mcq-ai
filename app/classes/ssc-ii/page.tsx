@@ -107,7 +107,7 @@ export default function SSC2Page() {
           { name: 'Chemistry', code: 'CHM-X', desc: 'Chemical Equilibrium, Acids & Bases, Hydrocarbons', ready: false, href: '/akueb/X/chemistry' },
           { name: 'Biology', code: 'BIO-X', desc: 'Homeostasis, Inheritance and Biotechnology', ready: true, href: '/akueb/X/biology' },
           { name: 'Computer Science', code: 'CSC-X', desc: 'C / Python Programming, Algorithms, Database Systems', ready: false, href: '/akueb/X/computer-science' },
-          { name: 'English Compulsory', code: 'ENG-X', desc: 'Critical Reading, Argumentative Writing & Synthesis', ready: false, href: '/akueb/X/english' },
+          { name: 'English Compulsory', code: 'ENG-X', desc: 'Listening, critical reading and argumentative writing', ready: true, href: '/akueb/X/english-compulsory' },
           { name: 'Urdu Compulsory', code: 'URD-X', desc: 'Literature Comprehension, Grammar & Essays', ready: false, href: '/akueb/X/urdu' },
           { name: 'Pakistan Studies', code: 'PKS-X', desc: 'Ideology of Pakistan, History, Geography & Economy', ready: false, href: '/akueb/X/pakistan-studies' },
         ].map((sub, idx) => (

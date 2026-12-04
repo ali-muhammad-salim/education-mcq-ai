@@ -11,6 +11,8 @@ import { sscComputerScienceTheory } from '@/lib/sscComputerScienceTheory';
 import { hsscMathematicsChapterTheory } from '@/lib/hsscMathematicsAnnual';
 import { hsscBiologyChapterTheory } from '@/lib/hsscBiologyChapterQuestions';
 import { mappedChapterGroups, mappedTheoryUnits } from '@/services/materials/practice';
+import SscEnglishMaterials from '@/components/SscEnglishMaterials';
+import { sscEnglishRoman } from '@/lib/sscEnglish';
 
 interface PageProps {
   params: Promise<{ board: string; class: string; subject: string }>;
@@ -35,6 +37,10 @@ export default async function SubjectTheoryPage({ params, mode }: PageProps) {
 
   const classDef = CLASS_DEFINITIONS[classRoman];
   const meta = getSubjectMeta(rawSubject);
+  const english = sscEnglishRoman(board.id, classDef.level, meta.slug);
+  if (english && (mode === 'crqs' || mode === 'erqs' || mode === 'notes')) {
+    return <SscEnglishMaterials roman={english} section={mode === 'notes' ? 'syllabus' : mode} />;
+  }
   const baseUrl = `/${board.id}/${classRoman}/${meta.slug}`;
 
   const seniorBiology = mode === 'notes' ? null : hsscBiologyChapterTheory(boardId, classDef.level, meta.slug);

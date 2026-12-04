@@ -57,6 +57,8 @@ import { chemistryX2017Notes } from '@/lib/chemistryX2017';
 import { biologyIx2021Tabs } from '@/lib/biologyIx2021';
 import { biologyIxAnnualArchives } from '@/lib/biologyPapers';
 import { biology2022Archive, biology2024Archive, biologyX2017Archive, biologyX2018Archive, biologyX2019Archive, biologyX2021Archive, biologyX2022Archive, biologyX2023Archive, biologyX2024Archive, biologyX2025Archive } from '@/lib/biology2024Resources';
+import SscEnglishMaterials from '@/components/SscEnglishMaterials';
+import { sscEnglishRoman } from '@/lib/sscEnglish';
 
 export default async function SubjectResourceList({
   params,
@@ -64,15 +66,22 @@ export default async function SubjectResourceList({
   guide = false,
   pacing = false,
   after = "",
+  source,
+  practice,
 }: {
   params: { board: string; class: string; subject: string };
   type: "model_paper" | "past_paper" | "textbook";
   guide?: boolean;
   pacing?: boolean;
   after?: string;
+  source?: string;
+  practice?: string;
 }) {
   const scope = studyScope(params.board, params.class, params.subject);
   if (!scope) notFound();
+  const english = sscEnglishRoman(scope.board.id, scope.classDef.level, scope.meta.slug);
+  if (english) return <SscEnglishMaterials roman={english} sourceId={source} practice={practice}
+    section={type === 'model_paper' ? 'model-papers' : type === 'past_paper' ? 'pastpapers' : 'resources/other'} />;
   const seniorChemistry = hsscChemistrySyllabus(scope.board.id, scope.classDef.level, scope.meta.slug);
   const computerScience = hsscComputerScienceResources(scope.board.id, scope.classDef.level, scope.meta.slug);
   const hssc = hsscPhysicsResources(scope.board.id, scope.classDef.level, scope.meta.slug);

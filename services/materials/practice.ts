@@ -12,7 +12,7 @@ import { isBundledMathematics, mathematicsStoreUnavailable } from './mathematics
 import { chemistryX2019PaperII } from '@/lib/chemistryX2019';
 import { chemistryX2018PaperII } from '@/lib/chemistryX2018';
 import { chemistryX2017PaperII } from '@/lib/chemistryX2017';
-import { biologyIxAnnualArchives } from '@/lib/biologyPapers';
+import { bundledSscBiologyChapterPapers, sscBiologyChapterMappings, sscBiologyHasDiagram } from '@/lib/sscBiologyChapterPapers';
 import { classX2026DuplicateKey } from '@/lib/classX2026Papers';
 import { syllabusLevel } from '@/lib/syllabusPresentation';
 import { normalizeQuestion } from '@/services/assessment/scoring';
@@ -50,21 +50,23 @@ async function chapterSourceQuestions(topicId: string, questionTypes: string[], 
     && (grade === 9 || grade === 10)
     && version.fileUrl === `/materials/ssc/chemistry/ssc-${grade - 8}/chemistry-ssc-full-syllabus-2025.pdf`
     ? `CHM-${grade === 9 ? 'IX' : 'X'}` : null;
+  const bundledBiology = !version.sourceDocumentId && version.subject.name === 'Biology'
+    && version.fileUrl === '/materials/ssc/biology/biology-ssc-syllabus-2025.pdf'
+    && (grade === 9 || grade === 10);
   const bundledPaperCodes = chemModelPrefix ? [
     chemModelPrefix + '-P1', chemModelPrefix + '-P2',
     ...combinedChemistryXArchives.map(archive => archive.paper.paperCode),
     ...[chemistryX2017PaperII, chemistryX2018PaperII, chemistryX2019PaperII, ...chemistryIx2026Papers, ...chemistryX2026Papers].filter(paper => paper.academicClass.level === grade).map(paper => paper.paperCode),
   ]
-    : !version.sourceDocumentId && (grade === 9 || grade === 10) && version.subject.name === 'Biology'
-      && version.fileUrl === '/materials/ssc/biology/biology-ssc-syllabus-2025.pdf'
-      ? [
-        ...biologyIxAnnualArchives.flatMap(archive => archive.papers.map(paper => paper.paperCode)),
-        'BIO-IX-2021-P1', 'BIO-IX-2026-P1', 'BIO-IX-2026-P2',
-        ...(grade === 10 ? ['BIO-X-2026-P1', 'BIO-X-2026-P2'] : []),
-      ]
-      : [];
+    : bundledBiology ? bundledSscBiologyChapterPapers.map(paper => paper.paperCode) : [];
   if (version.sourceDocumentId && !await prisma.knowledgeDocument.findFirst({ where: { ...publicMaterialWhere, id: version.sourceDocumentId }, select: { id: true } })) throw new ApiError(404, 'CURRICULUM_WITHDRAWN', 'This curriculum source is awaiting review.');
-  const paperWhere = supplementalMathematics ? {
+  const paperWhere = bundledBiology ? {
+    AND: [chapterPaperWhere, { OR: [
+      { sourceDocumentId: { not: null } },
+      { paperCode: null },
+      { paperCode: { notIn: bundledPaperCodes } },
+    ] }],
+  } : supplementalMathematics ? {
     AND: [chapterPaperWhere, { OR: [{ paperCode: null }, { paperCode: { notIn: [...bundledMathematicsPaperCodes] } }] }],
   } : chapterPaperWhere;
   const rows = await prisma.pastPaperQuestion.findMany({ where: { verified: true, syllabusVersionId: version.id, questionType: { in: questionTypes }, topics: { some: { topicId } }, pastPaper: paperWhere }, include: { pastPaper: { select: { id: true, paperCode: true, examYear: true, examType: true, academicClass: { select: { level: true } }, title: true, sourceDocumentId: true, sourceHash: true, verificationStatus: true, sourceDocument: { select: { catalogMetadata: true } } } } }, orderBy: [{ createdAt: 'asc' }, { id: 'asc' }], take: 301 });
@@ -94,8 +96,13 @@ async function chapterSourceQuestions(topicId: string, questionTypes: string[], 
     for (const paperCode of bundledPaperCodes) {
       const paper = getFallbackPaper(paperCode)!;
       for (const q of paper.questions) {
-        if (!questionTypes.includes(q.questionType) || q.topics?.[0]?.topic?.topicNumber !== Number(topic.topicNumber)
-          || paperMetadata(q.sourceRegion).mapping_scope?.grade !== grade) continue;
+        if (!questionTypes.includes(q.questionType)) continue;
+        const unitNumber = Number(topic.topicNumber);
+        const biologicalMappings = bundledBiology ? sscBiologyChapterMappings(q, grade, unitNumber) : undefined;
+        const inChapter = biologicalMappings
+          ? biologicalMappings.length > 0
+          : Number(q.topics?.[0]?.topic?.topicNumber) === unitNumber && q.sourceRegion.mapping_scope?.grade === grade;
+        if (!inChapter) continue;
         questions.push({
           id: q.id, questionNumber: q.questionNumber, questionText: q.questionText, questionType: q.questionType,
           marks: q.marks, syllabusVersionId: version.id, numericalOrConceptual: null,
@@ -104,7 +111,17 @@ async function chapterSourceQuestions(topicId: string, questionTypes: string[], 
             academicClass: { level: paper.academicClass.level }, title: paper.title, sourceDocumentId: null,
             sourceDocument: null, sourceHash: null, verificationStatus: 'REVIEWED_WITH_SOURCE_NOTES',
           },
-          sourceRegion: { ...q.sourceRegion, in_syllabus: true, out_of_syllabus: false },
+          sourceRegion: {
+            ...q.sourceRegion,
+            ...(biologicalMappings && {
+              current_slo: biologicalMappings[0].code,
+              current_mapping: biologicalMappings,
+              mapping_scope: { board: 'AKU-EB', grade, subject: 'Biology' },
+              diagramBased: sscBiologyHasDiagram(q),
+            }),
+            in_syllabus: true,
+            out_of_syllabus: false,
+          },
         });
       }
     }
@@ -235,6 +252,7 @@ async function databaseTheoryUnits(board: string, grade: number, subject: string
     const result = await chapterSourceQuestions(topic.id, ['CONSTRUCTED_RESPONSE', 'EXTENDED_RESPONSE'], supplemental).catch(error => { if (error instanceof ApiError && error.status === 404) return null; throw error; });
     if (!result?.questions.length) continue;
     const unit: ChapterUnitData = { unitNumber: Number(topic.topicNumber), name: topic.name, subtopics: topic.subtopics.map(s => s.name), sloCount: topic.subtopics.reduce((sum, s) => sum + s.slos.length, 0), definitions: [], crqs: [], erqs: [], numericals: [] };
+    const writtenRepeats = new Map<string, ChapterUnitData['crqs'][number]>();
     for (const q of result.questions) {
       const meta = paperMetadata(q.sourceRegion);
       const item: ChapterUnitData['crqs'][number] = {
@@ -249,6 +267,16 @@ async function databaseTheoryUnits(board: string, grade: number, subject: string
         solutionOrigin: meta.model_answer_origin, sourceNote: meta.answer_review_note,
         choiceInstruction: meta.choice_instruction,
       };
+      const duplicateKey = typeof meta.reviewed_duplicate_key === 'string' ? meta.reviewed_duplicate_key : undefined;
+      if (subject.toLowerCase() === 'biology' && duplicateKey) {
+        const key = q.questionType + ':' + duplicateKey;
+        const first = writtenRepeats.get(key);
+        if (first) {
+          (first.additionalSources ??= []).push({ title: item.sourceTitle, href: item.sourceHref });
+          continue;
+        }
+        writtenRepeats.set(key, item);
+      }
       (q.questionType === 'EXTENDED_RESPONSE' ? unit.erqs : unit.crqs).push(item);
       if (meta.is_numerical === true || q.numericalOrConceptual === 'NUMERICAL') unit.numericals.push({ ...item, problem: item.questionText, solution: item.modelAnswer });
     }

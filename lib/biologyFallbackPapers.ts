@@ -38,10 +38,11 @@ function mapping(codes: string[], grade?: number, basePairing = false) {
 function question(paperCode: string, number: string, text: string, marks: number,
   linked: ReturnType<typeof mapping>, meta: QuestionData['sourceRegion'], mcq: boolean, extended: boolean): QuestionData {
   const first = linked[0];
+  const hasFigure = Boolean(meta.diagramUrl || Object.values(meta.choices ?? {}).some(choice => choice.startsWith('![')));
   return {
     id: `${paperCode.toLowerCase()}-q${number}`, questionNumber: number, questionText: text, marks,
     questionType: mcq ? 'MULTIPLE_CHOICE' : extended ? 'EXTENDED_RESPONSE' : 'CONSTRUCTED_RESPONSE',
-    difficulty: meta.cognitive_level, isDiagram: Boolean(meta.diagramUrl), diagramBased: Boolean(meta.diagramUrl),
+    difficulty: meta.cognitive_level, isDiagram: hasFigure, diagramBased: hasFigure,
     sourceRegion: {
       ...meta, current_slo: first.code, current_mapping: linked.map(o => ({
         code: o.code, description: o.description, topic: o.topic, grade: o.grade,
@@ -68,10 +69,16 @@ function mcqMeta(row: Mcq, model: boolean): QuestionData['sourceRegion'] {
 
 function paper(roman: 'IX' | 'X', year: number, model: boolean, part: number, fileUrl: string, questions: QuestionData[]): PaperData {
   const code = `BIO-${roman}-${model ? 'MODEL-' : ''}${year}-P${part}`;
+  const combined = !model && year === 2022 && part === 1;
   return {
     id: code, paperCode: code, title: `Biology Class ${roman} ${model ? 'Model' : year} Paper ${part === 1 ? 'I' : 'II'}`,
     examYear: year, examSession: model ? 'Model Examination' : 'Annual Examination',
     examType: model ? 'MODEL_EXAM' : 'ANNUAL', fileUrl,
+    durationMinutes: combined ? 100 : part === 1 ? 70 : 110,
+    totalMarks: combined ? 50 : part === 1 ? 40 : 25,
+    markScalingNote: combined
+      ? 'The paper has 40 theory MCQs and 10 Alternate to Practical MCQs. The board equates the theory score to 65 marks for examination results.'
+      : undefined,
     academicClass: { name: `Class ${roman}`, level: roman === 'IX' ? 9 : 10 },
     subject: { id: `biology-${roman.toLowerCase()}`, name: 'Biology', code: 'BIO' }, questions,
   };
