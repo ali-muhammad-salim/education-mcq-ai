@@ -37,7 +37,7 @@ export default async function ChapterTheoryUnitPage({ params, mode }: PageProps)
   const meta = getSubjectMeta(rawSubject);
   const baseUrl = `/${board.id}/${classRoman}/${meta.slug}`;
 
-  const seniorBiology = hsscBiologyChapterTheory(boardId, classDef.level, meta.slug);
+  const seniorBiology = mode === 'numericals' ? null : hsscBiologyChapterTheory(boardId, classDef.level, meta.slug);
   const seniorChemistry = hsscChemistryChapterTheory(boardId, classDef.level, meta.slug);
   const seniorMathematics = mode === 'crqs' || mode === 'numericals' ? hsscMathematicsChapterTheory(boardId, classDef.level, meta.slug) : null;
   const isSupportedSubject = seniorBiology || seniorMathematics || seniorChemistry || (board.id === 'akueb' && ['IX', 'X'].includes(classRoman) && ['physics', 'computer-science', 'mathematics', 'chemistry', 'biology'].includes(meta.slug));

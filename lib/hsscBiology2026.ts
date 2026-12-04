@@ -4,7 +4,7 @@ import xiWritten from '@/data/biology/hssc_xi_2026_written.json';
 import xiiWritten from '@/data/biology/hssc_xii_2026_written.json';
 import { biologyAnnualFile, biology2026Notes } from '@/lib/hsscBiologyAnnualResources';
 import { hsscBiologySyllabus } from '@/lib/hsscBiologySyllabus';
-import { biologyXiAnnualPapers } from '@/lib/hsscXiAnnualBiology';
+import { biologyXiAnnual2026Review } from '@/lib/hsscXiAnnualBiology';
 import type { PaperData, QuestionData } from '@/lib/paperDataService';
 
 const units = ([11, 12] as const).flatMap(grade =>
@@ -103,7 +103,7 @@ function buildPaper(grade: 11 | 12, part: 1 | 2): PaperData {
   };
   if (grade !== 11) return paper;
 
-  const reviewed = biologyXiAnnualPapers.find(source => source.paperCode === paperCode);
+  const reviewed = biologyXiAnnual2026Review.find(source => source.paperCode === paperCode);
   if (!reviewed) return paper;
   const originalByNumber = new Map(paper.questions.map(row => [row.questionNumber, row]));
   return {
@@ -115,6 +115,7 @@ function buildPaper(grade: 11 | 12, part: 1 | 2): PaperData {
       const unit = units.find(candidate => candidate.unitNumber === unitNumber);
       return {
         ...row,
+        id: original?.id ?? row.id.toLowerCase(),
         topics: unit ? [{ topic: { name: unit.name, topicNumber: String(unitNumber) } }] : original?.topics,
         slos: original?.slos,
         sourceRegion: {

@@ -645,7 +645,7 @@ export default function PaperViewerClient({ paper, questions: sourceQuestions, b
                   ? 'Any option earns practice credit'
                   : sourceAcceptedOptions.length > 0
                   ? `${optionLabel}${!hasBoardAlternates && sourceAcceptedOptions.length > 1 ? 's' : ''}: ${sourceAcceptedOptions.join(', ')}`
-                  : correctKey ? `${independentlyWorked || meta.answer_origin === 'PROJECT_SOLVED' ? 'Independently worked answer' : 'Correct Option'}: ${correctKey}`
+                  : correctKey ? `${independentlyWorked ? 'Independently worked answer' : meta.answer_origin === 'PROJECT_SOLVED' ? 'Worked answer' : 'Correct Option'}: ${correctKey}`
                     : meta.single_answer_review_required ? 'Excluded from single-answer scoring'
                       : meta.answer_status === 'KEY_CONFLICT' ? 'No unique valid answer' : 'Review pending';
                 const answerLabel = independentlyWorked ? 'Independently worked answer'

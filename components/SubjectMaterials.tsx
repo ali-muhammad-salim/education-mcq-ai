@@ -83,7 +83,7 @@ export default async function SubjectMaterials({
   const [documents, chapters, models, pastPapers] = await Promise.all([
     subjectMaterialTypes(params.board, params.class, params.subject).catch(error => {
       if ((mathematics || seniorMathematics || seniorChemistry || seniorBiology) && mathematicsStoreUnavailable(error)) return new Set<string>();
-      if ((hssc || biology) && error.name === "PrismaClientInitializationError") return new Set<string>();
+      if ((hssc || biology || seniorBiology) && error.name === "PrismaClientInitializationError") return new Set<string>();
       throw error;
     }),
     studyChapters(scope),
@@ -126,7 +126,7 @@ export default async function SubjectMaterials({
     {
       label: "Books & resource guides",
       href: scope.baseUrl + "/books",
-      pending: !senior && !seniorBiology && !seniorChemistry && !legacy && !chemistry && !available("textbook"),
+      pending: !senior && !seniorChemistry && !seniorBiology && !legacy && !chemistry && !available("textbook"),
       group: "papers",
     },
     ...(hssc || biology || seniorBiology || seniorMathematics || seniorChemistry ? [{

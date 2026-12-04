@@ -109,7 +109,6 @@ export function hsscBiologyChapterMcqs(board: string, grade: number, subject: st
     });
   }
   for (const { year, papers: [first] } of biologyXiAnnualArchives) {
-    if (year === 2026) continue;
     papers.push({
       code: first.paperCode, title: `${year} Annual Paper I`, session: String(year), year, paper: 'I',
       href: `/past-papers/${first.paperCode}`, chapterOnly: grade === 12,
@@ -127,7 +126,11 @@ export function hsscBiologyChapterMcqs(board: string, grade: number, subject: st
   }
   for (const paper of papers) {
     paper.questions = paper.questions.map(question => {
-      const duplicateKey = reviewedBiologyRepeats.get(question.id);
+      // 2026 questions use lowercase canonical ids while older archives use
+      // uppercase, so normalise the paper code before looking up reviewed repeats.
+      const match = /^(.*)-q(.+)$/i.exec(question.id);
+      const duplicateKey = reviewedBiologyRepeats.get(question.id)
+        ?? reviewedBiologyRepeats.get(match ? `${match[1].toUpperCase()}-q${match[2]}` : question.id.toUpperCase());
       return duplicateKey ? {
         ...question,
         sourceRegion: { ...question.sourceRegion, current_syllabus_reviewed: true, reviewed_duplicate_key: duplicateKey },
@@ -210,7 +213,7 @@ export function hsscBiologyChapterTheory(board: string, grade: number, subject: 
     }
   }
   if (grade === 11) for (const { year, papers: [, second] } of biologyXiAnnualArchives) {
-    if (year === 2026 || !second) continue;
+    if (!second) continue;
     for (const question of second.questions) {
       const unit = biologyXiAnnualChapter(year, question.questionNumber, true);
       if (!unit) continue;

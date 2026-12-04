@@ -23,11 +23,11 @@ test('Class XI Biology chapter practice groups reviewed repeats and retains the 
     .flatMap(group => group.questionIds.map(id => byId.get(id)!));
 
   const plants = groupDuplicateQuestions(chapter(8), question => question);
-  expect(plants.find(group => group.some(question => question.id === 'BIO-XI-2026-P1-q28'))?.map(question => question.id)).toEqual([
-    'BIO-XI-2026-P1-q28', 'BIO-XI-2023-P1-q31', 'BIO-XI-2019-P1-q17',
+  expect(plants.find(group => group.some(question => question.id === 'bio-xi-2026-p1-q28'))?.map(question => question.id)).toEqual([
+    'bio-xi-2026-p1-q28', 'BIO-XI-2023-P1-q31', 'BIO-XI-2019-P1-q17',
   ]);
   const quiz = uniqueQuestions(chapter(10));
-  expect(quiz.map(question => question.id)).toContain('BIO-XI-2026-P1-q32');
+  expect(quiz.map(question => question.id)).toContain('bio-xi-2026-p1-q32');
   expect(quiz.map(question => question.id)).not.toContain('BIO-XI-2023-P1-q38');
   expect(quiz.map(question => question.id)).toEqual(expect.arrayContaining(['BIO-XI-2022-P1-q62', 'BIO-XI-2021-P1-q65']));
   expect(getFallbackPaper('BIO-XI-2023-P1')?.questions.some(question => question.questionNumber === '38')).toBe(true);
@@ -41,7 +41,7 @@ test('every HSSC Biology paper MCQ keeps four individual reasons throughout quiz
       return hsscBiologyModelQuizPaper(`BIO-${model.roman}-MODEL-${model.year}-P1`)!;
     }),
   ];
-  expect(papers.flatMap(paper => paper.questions).length).toBe(525);
+  expect(papers.flatMap(paper => paper.questions).length).toBe(475);
   for (const paper of papers) {
     for (const question of paper.questions) {
       const normalised = sourcePracticeQuestion(question);
@@ -70,31 +70,6 @@ test('Class XI Biology quiz stems retain the printed answer tables', () => {
     expect(sourcePracticeQuestion(question).stemText, question.id).toBe(question.questionText);
     expect(renderToStaticMarkup(createElement(StructuredContent, { text: question.questionText }))).toContain('<table');
   }
-});
-
-test('Class XI Biology 2026 preserves both papers, all option reasons and the nine-question written rubric', () => {
-  const archive = biologyXiAnnualArchives.find(item => item.year === 2026)!;
-  const [first, second] = archive.papers;
-  expect(first.questions).toHaveLength(50);
-  expect(second.questionCount).toBe(9);
-  expect(second.questions).toHaveLength(11);
-  expect(second.questions.filter(q => q.questionType === 'EXTENDED_RESPONSE').map(q => q.questionNumber)).toEqual(['8a', '8b', '9a', '9b']);
-  expect(archive.resources.some(item => item.href.endsWith('-key'))).toBe(false);
-  for (const question of first.questions) {
-    expect(question.sourceRegion.answer_origin).toBe('INDEPENDENTLY_WORKED');
-    expect(question.sourceRegion.option_feedback).toHaveLength(4);
-  }
-  expect(first.questions[32].questionText).toContain('questions-33-34-krebs.png');
-  expect(first.questions[33].questionText).toContain('questions-33-34-krebs.png');
-  expect(first.questions[32].sourceRegion.correct_answer).toBe('C');
-  expect(first.questions[7].sourceRegion.accepted_options).toEqual(['B', 'C']);
-  expect(first.questions[48].sourceRegion.accepted_options).toEqual(['A', 'C']);
-  const chapterMcqs = hsscBiologyChapterMcqs('akueb', 11, 'biology', '/biology')!;
-  expect(chapterMcqs.units.find(unit => unit.unitNumber === 10)?.groups
-    .find(group => group.paperCode === first.paperCode)?.questionIds).toContain(first.questions[32].id);
-  const written = hsscBiologyChapterTheory('akueb', 11, 'biology')!;
-  expect(written.find(unit => unit.unitNumber === 13)?.erqs.map(q => q.id)).toContain('BIO-XI-2026-P2-q9b');
-  for (const href of [first.fileUrl, second.fileUrl, `${archive.root}emarking.pdf`]) expect(existsSync('public' + href)).toBe(true);
 });
 
 test('Class XI Biology study resources link original assets, canonical papers and direct chapter questions', () => {

@@ -12,8 +12,10 @@ import { hsscBiologySyllabus } from '@/lib/hsscBiologySyllabus';
 import { hsscBiologyOptionFeedback } from '@/lib/hsscBiologyOptionFeedback';
 import type { PaperData, QuestionData } from '@/lib/paperDataService';
 
-export const biologyXiAnnualYears = [2026, 2025, 2024, 2023, 2022, 2021, 2019, 2018, 2017] as const;
-type AnnualYear = typeof biologyXiAnnualYears[number];
+// The 2026 annual papers live in lib/hsscBiology2026 with their own canonical
+// question ids, so the archive starts at 2025 to avoid listing them twice.
+export const biologyXiAnnualYears = [2025, 2024, 2023, 2022, 2021, 2019, 2018, 2017] as const;
+type AnnualYear = typeof biologyXiAnnualYears[number] | 2026;
 type AnnualMarkingNote = {
   page: number; originalSlo?: string; hints?: string; overall?: string; better: string; weaker: string;
   images: { better?: string; weaker?: string };
@@ -284,4 +286,5 @@ function annualArchive(year: AnnualYear) {
 
 export const biologyXiAnnualArchives = biologyXiAnnualYears.map(annualArchive);
 export const biologyXiAnnualPapers = biologyXiAnnualArchives.flatMap(archive => archive.papers);
+export const biologyXiAnnual2026Review = annualArchive(2026).papers;
 export { biologyXiAnnualChapter };

@@ -91,9 +91,7 @@ export async function studyChapters(
   scope: NonNullable<ReturnType<typeof studyScope>>,
 ) {
   return storedStudyChapters(scope).catch(error => {
-    const { board, classDef, meta } = scope;
-    const bundled = isBundledMathematics(board.id, classDef.level, meta.slug) || hsscMathematicsSyllabus(board.id, classDef.level, meta.slug) || hsscChemistrySyllabus(board.id, classDef.level, meta.slug) || hsscBiologySyllabus(board.id, classDef.level, meta.slug);
-    if (bundled && mathematicsStoreUnavailable(error)) return syllabusChapters(scope);
+    if ((isBundledMathematics(scope.board.id, scope.classDef.level, scope.meta.slug) || hsscMathematicsSyllabus(scope.board.id, scope.classDef.level, scope.meta.slug) || hsscChemistrySyllabus(scope.board.id, scope.classDef.level, scope.meta.slug) || hsscBiologySyllabus(scope.board.id, scope.classDef.level, scope.meta.slug)) && mathematicsStoreUnavailable(error)) return syllabusChapters(scope);
     throw error;
   });
 }

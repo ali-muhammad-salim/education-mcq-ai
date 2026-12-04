@@ -15,9 +15,10 @@ import { useSecureExam } from '@/lib/use-secure-exam';
 import { z } from 'zod';
 import StructuredContent, { QuestionOptionContent } from '@/components/StructuredContent';
 import styles from '@/components/rise/quiz.module.css';
+import { resolveQuestionDiagram } from '@/lib/diagramResolver';
+import QuestionDiagram from '@/components/QuestionDiagram';
 import { quizQuestionDiagram } from '@/lib/guest-attempts';
 import { paperCropUrl } from '@/lib/paperCropUrl';
-import QuestionDiagram from '@/components/QuestionDiagram';
 import { decryptQuestionReveal } from '@/lib/quiz-crypto';
 import { paperScoringAnswers, paperChoices, paperMetadata } from '@/lib/paperPresentation';
 import {
@@ -2004,9 +2005,14 @@ export default function TakeQuizModal({
 
                 {/* Cropped Diagram / Graph / Circuit with Offline Cache & Retry Fallback */}
                 {(() => {
-                  const diagram = quizQuestionDiagram(currentQ);
-                  if (!diagram) return null;
-                  const rawDiagramSrc = paperCropUrl(diagram);
+                  if (currentQ.diagramBased === false || (currentQ as any).isDiagram === false) return null;
+                  const resolvedDiagram = resolveQuestionDiagram(
+                    paperCode,
+                    currentQ.originalQuestionNumber || currentQ.displayNumber,
+                    currentQ
+                  ) ?? quizQuestionDiagram(currentQ);
+                  if (!resolvedDiagram) return null;
+                  const rawDiagramSrc = paperCropUrl(resolvedDiagram);
                   const cachedSrc = getCachedDiagramSrc(rawDiagramSrc) ?? rawDiagramSrc;
                   const failKey = `${currentQ.displayNumber}:${rawDiagramSrc}`;
                   const hasFailed = Boolean(diagramLoadFailed[failKey]);

@@ -105,7 +105,7 @@ export default async function SubjectResourceList({
     type==='past_paper'?['past_paper','answer_key','e_marking']:type,
     after,
   ).catch(error => {
-    if ((mathematics || seniorBiology || seniorChemistry) && mathematicsStoreUnavailable(error)) return [];
+    if ((mathematics || seniorChemistry || seniorBiology || biologyPractical) && mathematicsStoreUnavailable(error)) return [];
     if ((hssc || computerScience || (biology && type !== "textbook") || sscPhysicsAnnual) && error.name === "PrismaClientInitializationError") return [];
     throw error;
   });
@@ -187,6 +187,11 @@ export default async function SubjectResourceList({
         label: "Practical paper",
         href: scope.baseUrl + "/practicals",
       });
+  } else if (seniorChemistry && type === "textbook" && !after) {
+    items.push(
+      { label: 'Teaching & learning resource guide (PDF)', href: seniorChemistry.guide },
+      { label: 'Instructional pacing guide (PDF)', href: seniorChemistry.pacing },
+    );
   } else if (biologyLearning && type === 'textbook' && !after) {
     items.push({ label: 'Teaching & learning resource guide', href: biologyLearning.guideHref });
   } else if (seniorChemistry && type === "textbook" && !after) {
@@ -218,7 +223,7 @@ export default async function SubjectResourceList({
       where: { subject: { equals: mathematics ? 'Mathematics' : 'Biology', mode: 'insensitive' }, className: scope.classDef.name, boardAssociation: 'AKU-EB' },
       select: { sourceFile: true, publicationYear: true, metadata: true },
     }).catch(error => {
-      if ((mathematics || seniorBiology) && mathematicsStoreUnavailable(error)) return [];
+      if ((mathematics || seniorChemistry || seniorBiology) && mathematicsStoreUnavailable(error)) return [];
       throw error;
     });
     for (const reference of references) {

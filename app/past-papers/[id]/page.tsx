@@ -57,8 +57,8 @@ import { hsscComputerScienceResources } from '@/lib/hsscComputerScienceResources
 import { hsscXiAnnualResources } from '@/lib/hsscXiAnnualPhysics';
 import { computerScienceXi2025Resources } from '@/lib/hsscXiAnnualComputerScience';
 import { biologyXiAnnualArchives } from '@/lib/hsscXiAnnualBiology';
-import { biology2026Tabs } from '@/lib/hsscBiologyAnnualResources';
 import { hsscMathematicsAnnualTabs } from '@/lib/hsscMathematicsAnnual';
+import { biology2026Tabs } from '@/lib/hsscBiologyAnnualResources';
 import { biologyIx2026Tabs } from '@/lib/biologyIx2026';
 import { biologyIx2021Tabs } from '@/lib/biologyIx2021';
 import { biologyIxAnnualArchives } from '@/lib/biologyPapers';

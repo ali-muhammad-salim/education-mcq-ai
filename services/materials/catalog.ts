@@ -33,9 +33,7 @@ export async function subjectPaperListings(
     orderBy: { examYear: 'desc' },
     take: 100,
   }).catch(error => {
-    const { board, classDef, meta } = scope;
-    const seniorBiology = board.id === 'akueb' && meta.slug === 'biology' && [11, 12].includes(classDef.level);
-    if (includeStandard && (seniorBiology || hsscMathematicsSyllabus(board.id, classDef.level, meta.slug) || hsscChemistrySyllabus(board.id, classDef.level, meta.slug) || isBundledMathematics(board.id, classDef.level, meta.slug)) && mathematicsStoreUnavailable(error)) return [];
+    if (includeStandard && (isBundledMathematics(scope.board.id, scope.classDef.level, scope.meta.slug) || hsscMathematicsSyllabus(scope.board.id, scope.classDef.level, scope.meta.slug) || hsscChemistrySyllabus(scope.board.id, scope.classDef.level, scope.meta.slug) || hsscBiologySyllabus(scope.board.id, scope.classDef.level, scope.meta.slug)) && mathematicsStoreUnavailable(error)) return [];
     if (includeStandard && error.name === 'PrismaClientInitializationError') return [];
     throw error;
   });
