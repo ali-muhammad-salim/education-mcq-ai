@@ -1,7 +1,4 @@
-'use client';
-
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'motion/react';
 import type { BoardInfo } from '@/lib/boardCatalog';
 import styles from './home.module.css';
 
@@ -13,7 +10,6 @@ const CLASSES = [
 ] as const;
 
 export default function AnswerSheet({ boards }: { boards: BoardInfo[] }) {
-  const reduced = useReducedMotion();
   const live = boards.filter((b) => b.status === 'ACTIVE').length;
 
   return (
@@ -55,16 +51,9 @@ export default function AnswerSheet({ boards }: { boards: BoardInfo[] }) {
                 </th>
                 {CLASSES.map((c, col) => (
                   <td key={c.roman} className={styles.gridCell}>
-                    <motion.span
-                      initial={reduced ? false : { opacity: 0, scale: 0.6 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{
-                        type: 'spring',
-                        stiffness: 420,
-                        damping: 28,
-                        delay: reduced ? 0 : (row * CLASSES.length + col) * 0.035,
-                      }}
-                      style={{ display: 'inline-flex' }}
+                    <span
+                      className={styles.bubbleReveal}
+                      style={{ animationDelay: `${(row * CLASSES.length + col) * 35}ms` }}
                     >
                       <Link
                         href={`/${board.id}/${c.roman}`}
@@ -75,7 +64,7 @@ export default function AnswerSheet({ boards }: { boards: BoardInfo[] }) {
                           {board.shortCode} class {c.label}
                         </span>
                       </Link>
-                    </motion.span>
+                    </span>
                   </td>
                 ))}
               </tr>

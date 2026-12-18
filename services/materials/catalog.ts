@@ -1,5 +1,4 @@
-import { hsscChemistrySyllabus } from '@/lib/hsscChemistrySyllabus';
-import { hsscBiologySyllabus } from '@/lib/hsscBiologySyllabus';
+import { cache } from 'react';
 import { Prisma } from "@prisma/client";
 import { publicMaterialWhere } from "@/lib/materialVisibility";
 import { z } from "zod";
@@ -9,35 +8,52 @@ import { studyScope } from "@/services/study/navigation";
 import { getSubjectMeta } from "@/lib/subjectMetadata";
 import { materialResourceTypes } from '@/lib/materialTypes';
 import { getAllStandardPapers } from '@/lib/paperDataService';
-import { hsscMathematicsSyllabus } from '@/lib/hsscMathematicsSyllabus';
-import { isBundledMathematics, mathematicsStoreUnavailable } from './mathematicsAvailability';
+import { withOptionalDbFallback } from '@/lib/db-fallback';
 export const materialScopeWhere=(ids:string[]):Prisma.KnowledgeDocumentWhereInput=>({OR:[{subjectId:{in:ids}},...ids.map(id=>({catalogMetadata:{path:['scopeSubjectIds'],array_contains:[id]}}))]});
+
+export const cachedClassSubjects = cache(
+  async (boardShortCode: string, level: number) =>
+    prisma.subject.findMany({
+      where: {
+        academicClass: {
+          level,
+          programme: {
+            board: {
+              shortCode: { equals: boardShortCode, mode: "insensitive" },
+            },
+          },
+        },
+      },
+      select: { id: true, name: true },
+    }),
+);
+
+const cachedStandardPapers = cache(() => getAllStandardPapers());
 
 export async function subjectPaperListings(
   scope: NonNullable<ReturnType<typeof studyScope>>,
   examType: 'MODEL_EXAM' | 'ANNUAL',
   includeStandard: boolean,
 ) {
-  const stored = await prisma.pastPaper.findMany({
-    where: {
-      academicClass: { level: scope.classDef.level, programme: { board: { shortCode: { equals: scope.board.shortCode, mode: 'insensitive' } } } },
-      subject: { name: { equals: scope.meta.title, mode: 'insensitive' } },
-      examType,
-      OR: [{ sourceDocumentId: null }, { sourceDocument: publicMaterialWhere }],
-    },
-    select: {
-      id: true, paperCode: true, title: true, fileUrl: true, examYear: true,
-      sourceDocument: { select: { catalogMetadata: true } },
-      _count: { select: { questions: true } },
-    },
-    orderBy: { examYear: 'desc' },
-    take: 100,
-  }).catch(error => {
-    if (includeStandard && (isBundledMathematics(scope.board.id, scope.classDef.level, scope.meta.slug) || hsscMathematicsSyllabus(scope.board.id, scope.classDef.level, scope.meta.slug) || hsscChemistrySyllabus(scope.board.id, scope.classDef.level, scope.meta.slug) || hsscBiologySyllabus(scope.board.id, scope.classDef.level, scope.meta.slug)) && mathematicsStoreUnavailable(error)) return [];
-    if (includeStandard && error.name === 'PrismaClientInitializationError') return [];
-    throw error;
-  });
-  const standard = includeStandard ? getAllStandardPapers().filter(paper =>
+  const stored = await withOptionalDbFallback(
+    prisma.pastPaper.findMany({
+      where: {
+        academicClass: { level: scope.classDef.level, programme: { board: { shortCode: { equals: scope.board.shortCode, mode: 'insensitive' } } } },
+        subject: { name: { equals: scope.meta.title, mode: 'insensitive' } },
+        examType,
+        OR: [{ sourceDocumentId: null }, { sourceDocument: publicMaterialWhere }],
+      },
+      select: {
+        id: true, paperCode: true, title: true, fileUrl: true, examYear: true,
+        sourceDocument: { select: { catalogMetadata: true } },
+        _count: { select: { questions: true } },
+      },
+      orderBy: { examYear: 'desc' },
+      take: 100,
+    }),
+    [],
+  );
+  const standard = includeStandard ? cachedStandardPapers().filter(paper =>
     paper.academicClass.level === scope.classDef.level &&
     paper.subject.name.toLowerCase() === scope.meta.title.toLowerCase() &&
     /MODEL/i.test(paper.examSession || '') === (examType === 'MODEL_EXAM'),
@@ -92,19 +108,10 @@ export async function subjectMaterials(
 ) {
   const scope = studyScope(rawBoard, rawClass, rawSubject);
   if (!scope) return [];
-  const subjects = await prisma.subject.findMany({
-    where: {
-      academicClass: {
-        level: scope.classDef.level,
-        programme: {
-          board: {
-            shortCode: { equals: scope.board.shortCode, mode: "insensitive" },
-          },
-        },
-      },
-    },
-    select: { id: true, name: true },
-  });
+  const subjects = await cachedClassSubjects(
+    scope.board.shortCode,
+    scope.classDef.level,
+  );
   const ids = subjects
     .filter((s) => getSubjectMeta(s.name).slug === scope.meta.slug)
     .map((s) => s.id);
@@ -143,19 +150,10 @@ export async function subjectMaterialTypes(
 ) {
   const scope = studyScope(rawBoard, rawClass, rawSubject);
   if (!scope) return new Set<string>();
-  const subjects = await prisma.subject.findMany({
-    where: {
-      academicClass: {
-        level: scope.classDef.level,
-        programme: {
-          board: {
-            shortCode: { equals: scope.board.shortCode, mode: "insensitive" },
-          },
-        },
-      },
-    },
-    select: { id: true, name: true },
-  });
+  const subjects = await cachedClassSubjects(
+    scope.board.shortCode,
+    scope.classDef.level,
+  );
   const ids = subjects
     .filter((s) => getSubjectMeta(s.name).slug === scope.meta.slug)
     .map((s) => s.id);

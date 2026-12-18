@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import prisma from "@/lib/prisma";
@@ -11,7 +12,40 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import styles from "@/components/MaterialLayout.module.css";
 import {z} from 'zod';
 import {approvedEnhancement} from '@/services/ingestion/enhancement-review';
+import { withOptionalDbFallback } from '@/lib/db-fallback';
+import {
+  breadcrumbJsonLd,
+  buildPublicMetadata,
+  learningResourceJsonLd,
+  serializeJsonLd,
+} from '@/lib/seo';
+
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const document = await withOptionalDbFallback(
+    () => publicMaterial(id).catch(() => null),
+    null,
+  );
+  if (!document) return {};
+  const subject = document.subject;
+  const grade = subject.academicClass;
+  const metadata = materialMetadata.parse(document.catalogMetadata || {});
+  const title =
+    metadata.title ||
+    `${subject.name} ${document.resourceType.replaceAll("_", " ")}`;
+  return buildPublicMetadata({
+    title: `${title} — ${grade.programme.board.shortCode} ${grade.name} ${subject.name}`,
+    description: `Read ${title} for ${grade.programme.board.shortCode} ${grade.name} ${subject.name} with reviewed source pages, figures, and original PDF access.`,
+    path: `/materials/${encodeURIComponent(id)}`,
+  });
+}
+
 export default async function Page({
   params,
   searchParams,
@@ -46,8 +80,35 @@ export default async function Page({
   const title =
     metadata.title ||
     subject.name + " " + document.resourceType.replaceAll("_", " ");
+  const materialPath = `/materials/${encodeURIComponent(id)}`;
+  const jsonLd = [
+    breadcrumbJsonLd([
+      {
+        name: grade.programme.board.shortCode,
+        path: scope ? `/${scope.board.id}` : "/",
+      },
+      {
+        name: grade.name,
+        path: scope ? `/${scope.board.id}/${scope.classDef.roman}` : "/",
+      },
+      { name: subject.name, path: scope?.baseUrl || "/" },
+      { name: title, path: materialPath },
+    ]),
+    learningResourceJsonLd({
+      name: title,
+      description: `${title} (${grade.programme.board.shortCode} ${grade.name} ${subject.name}) source material on Rise Learner.`,
+      path: materialPath,
+      learningResourceType: document.resourceType.replaceAll("_", " "),
+      educationalLevel: grade.name,
+      about: `${subject.name} Study Material`,
+    }),
+  ];
   return (
     <section className={styles.page}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+      />
       <Breadcrumbs
         items={[
           {

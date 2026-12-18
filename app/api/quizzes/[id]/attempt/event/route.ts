@@ -1,7 +1,7 @@
 import { withAssessmentCapacity } from '@/services/assessment/capacity';
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { requireUser, rateLimit } from '@/lib/security';
-import { apiError, ApiError } from '@/lib/api';
+import { apiError, ApiError, privateJson } from '@/lib/api';
 import prisma from '@/lib/prisma';
 import { z } from 'zod';
 import { lockedTransaction } from '@/repositories/transaction';
@@ -21,7 +21,7 @@ export async function POST(req: NextRequest, context: { params: Promise<{ id: st
       if (input.eventType === 'TAB_HIDDEN' && quiz.settings?.tabMonitoringEnabled) { const updated = await tx.quizAttempt.update({ where: { id: attempt.id }, data: { tabSwitchCount: { increment: 1 } } }); return updated.tabSwitchCount; }
       return attempt.tabSwitchCount;
     });
-    return NextResponse.json({ success: true, tabSwitchCount, warningThreshold: quiz.settings?.tabWarningThreshold ?? 3 });
+    return privateJson({ success: true, tabSwitchCount, warningThreshold: quiz.settings?.tabWarningThreshold ?? 3 });
   } catch (error) { return apiError(error); }
   });
 }

@@ -11,6 +11,7 @@ import { CLASS_DEFINITIONS, SUPPORTED_BOARDS } from '@/lib/boardCatalog';
 import { physicsUnit17ChapterQuestions } from '@/lib/physicsSupplementaryQuestions';
 import { physicsUnit17Resource as resource } from '@/lib/physicsUnit17Resources';
 import { getSubjectMeta } from '@/lib/subjectMetadata';
+import { loadSscMcqDataForSubject } from '@/lib/server/sscMcqBankLoader';
 import { gradeAnswer, normalizeQuestion } from '@/services/assessment/scoring';
 import { resolveQuiz } from '@/services/assessment/service';
 
@@ -63,6 +64,7 @@ test('Unit 17 notes MCQs appear in chapter practice and grade from the reviewed 
     baseUrl: resource.chapterHref,
     questions: modelQuestions,
     annualQuestions: [],
+    preloadedData: loadSscMcqDataForSubject('X', 'physics', { boardId: 'akueb', modelQuestions, annualQuestions: [] }),
     initialCategory: 'chapter_wise',
     initialChapter: resource.mcqSlug,
   }));

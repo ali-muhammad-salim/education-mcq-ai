@@ -1,33 +1,65 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import prisma from '@/lib/prisma';
 import Link from 'next/link';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import StructuredContent from '@/components/StructuredContent';
 import { syllabusDisplayText } from '@/lib/syllabusPresentation';
+import { withOptionalDbFallback } from '@/lib/db-fallback';
+import { buildPublicMetadata } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ subjectId: string }>;
+}): Promise<Metadata> {
+  const { subjectId } = await params;
+  const subject = await withOptionalDbFallback(
+    () =>
+      prisma.subject.findUnique({
+        where: { id: subjectId },
+        select: {
+          name: true,
+          academicClass: { select: { name: true, level: true } },
+        },
+      }),
+    null,
+  );
+  if (!subject) {
+    return { title: 'Syllabus Not Found', robots: { index: false, follow: false } };
+  }
+  return buildPublicMetadata({
+    title: `${subject.name} Class ${subject.academicClass.name} Syllabus & SLOs`,
+    description: `Browse ${subject.name} (Class ${subject.academicClass.name} / Grade ${subject.academicClass.level}) syllabus topics, subtopics, and Student Learning Outcomes (SLOs) on Rise Learner.`,
+    path: `/syllabus/${encodeURIComponent(subjectId)}`,
+  });
+}
 
 export default async function SubjectSyllabusPage({ params }: { params: Promise<{ subjectId: string }> }) {
   const resolvedParams = await Promise.resolve(params);
 
-  let subject: any = null;
-  try {
-    subject = await prisma.subject.findUnique({
-      where: { id: resolvedParams.subjectId },
-      include: {
-        academicClass: {
-          include: { programme: true }
-        },
-        syllabusVersions: {
-          where: { isLatest: true },
-          include: {
-            topics: {
-              orderBy: { topicNumber: 'asc' },
-              include: {
-                subtopics: {
-                  orderBy: { subtopicNum: 'asc' },
-                  include: {
-                    slos: {
-                      orderBy: { code: 'asc' }
+  const subject = await withOptionalDbFallback(
+    () =>
+      prisma.subject.findUnique({
+        where: { id: resolvedParams.subjectId },
+        include: {
+          academicClass: {
+            include: { programme: true }
+          },
+          syllabusVersions: {
+            where: { isLatest: true },
+            include: {
+              topics: {
+                orderBy: { topicNumber: 'asc' },
+                include: {
+                  subtopics: {
+                    orderBy: { subtopicNum: 'asc' },
+                    include: {
+                      slos: {
+                        orderBy: { code: 'asc' }
+                      }
                     }
                   }
                 }
@@ -35,19 +67,12 @@ export default async function SubjectSyllabusPage({ params }: { params: Promise<
             }
           }
         }
-      }
-    });
-  } catch (err) {
-    console.error('Error fetching subject syllabus:', err);
-  }
+      }),
+    null,
+  );
 
   if (!subject) {
-    return (
-      <main>
-        <h1>Subject Not Found</h1>
-        <Link href="/syllabus" className="btn">Back to Syllabus Tracker</Link>
-      </main>
-    );
+    notFound();
   }
 
   const syllabus = subject.syllabusVersions[0];

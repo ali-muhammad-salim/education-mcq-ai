@@ -12,6 +12,33 @@ interface MathTextProps {
   style?: React.CSSProperties;
 }
 
+const KATEX_CACHE_LIMIT = 500;
+const katexHtmlCache = new Map<string, string>();
+
+function renderKatexCached(mathContent: string, displayMode: boolean): string {
+  const cacheKey = `${displayMode ? 'D' : 'I'}:${mathContent}`;
+  const cached = katexHtmlCache.get(cacheKey);
+  if (cached !== undefined) {
+    katexHtmlCache.delete(cacheKey);
+    katexHtmlCache.set(cacheKey, cached);
+    return cached;
+  }
+  const html = katex.renderToString(mathContent, {
+    displayMode,
+    throwOnError: true,
+    trust: false,
+    maxExpand: 1000,
+    maxSize: 50,
+    strict: false,
+  });
+  if (katexHtmlCache.size >= KATEX_CACHE_LIMIT) {
+    const oldestKey = katexHtmlCache.keys().next().value;
+    if (oldestKey !== undefined) katexHtmlCache.delete(oldestKey);
+  }
+  katexHtmlCache.set(cacheKey, html);
+  return html;
+}
+
 // Clean common character encoding corruptions and normalize LaTeX delimiters
 function cleanAndNormalizeMath(text: string): string {
   if (!text) return '';
@@ -117,7 +144,7 @@ function renderInlineMarkdown(segment: string, keyPrefix: string, plain: (text: 
   return nodes;
 }
 
-export default function MathText({ text, className, style }: MathTextProps) {
+const MathText = React.memo(function MathText({ text, className, style }: MathTextProps) {
   if (!text) return null;
 
   const lines = educationalLines(text);
@@ -170,14 +197,7 @@ export default function MathText({ text, className, style }: MathTextProps) {
 
     mathContent = formatExplicitMath(mathContent);
     try {
-      const html = katex.renderToString(mathContent, {
-        displayMode: isDisplayMode,
-        throwOnError: true,
-        trust: false,
-        maxExpand: 1000,
-        maxSize: 50,
-        strict: false
-      });
+      const html = renderKatexCached(mathContent, isDisplayMode);
       parts.push(
         <span
           key={`math-${match.index}`}
@@ -209,4 +229,6 @@ export default function MathText({ text, className, style }: MathTextProps) {
       {renderInlineMarkdown(markdown, 'md', resolve)}
     </span>
   );
-}
+});
+
+export default MathText;

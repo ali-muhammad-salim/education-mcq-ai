@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
+import { paperCropUrl } from '@/lib/paperCropUrl';
+import React, { useEffect, useState } from 'react';
 import { ArrowLeft, Award, BookOpen, CheckCircle2, Eye, EyeOff, Pencil, XCircle } from 'lucide-react';
 import MathText from '@/components/MathText';
 import StructuredContent, { QuestionOptionContent } from '@/components/StructuredContent';
@@ -56,6 +57,8 @@ function feedbackFor(feedback: unknown, key: string): string {
   return String(match?.reason ?? match?.feedback ?? '');
 }
 
+const PAGE_SIZE = 15;
+
 export default function McqPracticeSheet({
   title,
   items,
@@ -77,6 +80,40 @@ export default function McqPracticeSheet({
   const [interactiveMode, setInteractiveMode] = useState(false);
   const [userAnswers, setUserAnswers] = useState<Record<string, string>>({});
   const [checkedAnswers, setCheckedAnswers] = useState<Record<string, boolean>>({});
+  const [visibleCount, setVisibleCount] = useState<number>(items.length);
+
+  useEffect(() => {
+    const computeInitialCount = () => {
+      if (typeof window === 'undefined') return items.length;
+      const rawHash = window.location.hash.replace(/^#/, '');
+      if (rawHash) {
+        const anchorIndex = items.findIndex(item => item.anchor === rawHash);
+        if (anchorIndex >= PAGE_SIZE) {
+          return Math.min(items.length, anchorIndex + 1);
+        }
+        const qMatch = /^question-(\d+)$/i.exec(rawHash);
+        if (qMatch) {
+          const targetNum = Number(qMatch[1]);
+          if (Number.isFinite(targetNum) && targetNum > PAGE_SIZE) {
+            return Math.min(items.length, targetNum);
+          }
+        }
+      }
+      return Math.min(items.length, PAGE_SIZE);
+    };
+
+    setVisibleCount(computeInitialCount());
+
+    const onHashChange = () => {
+      const needed = computeInitialCount();
+      setVisibleCount(prev => Math.max(prev, needed));
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, [items, filter, search]);
+
+  const visibleItems = items.slice(0, visibleCount);
+  const remainingCount = Math.max(0, items.length - visibleCount);
 
   const checkedQuestionCount = items.filter(item => checkedAnswers[item.key]).length;
   const practiceCorrect = items.filter(item => checkedAnswers[item.key] &&
@@ -223,7 +260,11 @@ export default function McqPracticeSheet({
           </button>
         ))}
         <div style={{ flexBasis: '100%', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '0.25rem 0.75rem', fontSize: '0.76rem', color: 'var(--text-light, #4b5563)' }}>
-          <strong role="status">Showing {items.length} {items.length === 1 ? 'question' : 'questions'}</strong>
+          <strong role="status">
+            {remainingCount > 0
+              ? `Showing ${visibleItems.length} of ${items.length} questions`
+              : `Showing ${items.length} ${items.length === 1 ? 'question' : 'questions'}`}
+          </strong>
           {!readOnly && <span>{interactiveMode ? 'Select an option, then check your answer' : 'Turn on Practice to answer questions'}</span>}
         </div>
       </div>
@@ -270,7 +311,7 @@ export default function McqPracticeSheet({
             </button>
           </div>
         ) : (
-          items.map((item, idx) => {
+          visibleItems.map((item, idx) => {
             const rowKey = item.key;
             const isRevealed = revealedAnswers[rowKey];
             const accepted = item.correctOptions ?? (item.correct ? [item.correct] : []);
@@ -295,7 +336,9 @@ export default function McqPracticeSheet({
                   borderRadius: '4px',
                   boxShadow: '0 10px 30px rgba(0,0,0,0.06)',
                   fontFamily: "'Times New Roman', Times, serif, system-ui",
-                  color: '#111827'
+                  color: '#111827',
+                  contentVisibility: 'auto',
+                  containIntrinsicSize: '360px',
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.6rem' }}>
@@ -545,6 +588,53 @@ export default function McqPracticeSheet({
           })
         )}
       </div>
+
+      {remainingCount > 0 && (
+        <div
+          style={{
+            marginTop: '1.25rem',
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'center',
+            gap: '0.75rem',
+          }}
+        >
+          <button
+            type="button"
+            onClick={() => setVisibleCount(prev => Math.min(items.length, prev + PAGE_SIZE))}
+            style={{
+              minHeight: '44px',
+              padding: '0.6rem 1.25rem',
+              borderRadius: '10px',
+              border: '1.5px solid #0b5e4a',
+              background: '#0b5e4a',
+              color: '#ffffff',
+              fontSize: '0.9rem',
+              fontWeight: 700,
+              cursor: 'pointer',
+            }}
+          >
+            Show {Math.min(PAGE_SIZE, remainingCount)} more questions ({remainingCount} remaining)
+          </button>
+          <button
+            type="button"
+            onClick={() => setVisibleCount(items.length)}
+            style={{
+              minHeight: '44px',
+              padding: '0.6rem 1.15rem',
+              borderRadius: '10px',
+              border: '1.5px solid var(--border-color, #cbd5e1)',
+              background: 'var(--card-bg, #ffffff)',
+              color: 'var(--text-color, #111827)',
+              fontSize: '0.9rem',
+              fontWeight: 700,
+              cursor: 'pointer',
+            }}
+          >
+            Show all ({items.length})
+          </button>
+        </div>
+      )}
 
       {interactiveMode && (
         <div role="status" style={{ marginTop: '1rem', padding: '1rem 1.5rem', display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center', border: '1.5px solid var(--border-color, #dce5e1)', borderRadius: '12px', background: 'var(--card-bg, #ffffff)', color: 'var(--text-color, #111827)' }}>

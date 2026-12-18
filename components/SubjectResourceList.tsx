@@ -24,7 +24,8 @@ import { hsscComputerScienceResources } from "@/lib/hsscComputerScienceResources
 import {paperLabel, safeDocumentUrl, biologyPaperPdfHref, mergePaperListings} from "@/lib/paperPresentation";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "./Breadcrumbs";
-import MaterialList, { type MaterialItem } from "./MaterialList";
+import { type MaterialItem } from "./MaterialList";
+import EditorialCover, { type EditorialCoverVariant } from "./EditorialCover";
 import DocumentViews from "./DocumentViews";
 import styles from "./MaterialLayout.module.css";
 import { studyScope } from "@/services/study/navigation";
@@ -51,7 +52,7 @@ import { chemistryX2026Notes } from '@/lib/chemistryX2026';
 import { chemistryIx2026Notes } from '@/lib/chemistryIx2026';
 import { mathematicsIx2026Notes } from '@/lib/mathematicsIx2026';
 import { mathematicsX2026Notes } from '@/lib/mathematicsX2026';
-import { mathematicsStoreUnavailable } from '@/services/materials/mathematicsAvailability';
+import { withOptionalDbFallback } from '@/lib/db-fallback';
 import { chemistryX2019Notes } from '@/lib/chemistryX2019';
 import { chemistryX2018Notes } from '@/lib/chemistryX2018';
 import { chemistryX2017Notes } from '@/lib/chemistryX2017';
@@ -106,19 +107,16 @@ export default async function SubjectResourceList({
   const grade = scope.classDef.level;
   const seniorBiology = biology && (grade === 11 || grade === 12);
   const biologyLearning = seniorBiology ? hsscBiologyLearningResources(grade) : undefined;
-  const sscPhysicsAnnual = scope.board.id === 'akueb' && scope.meta.slug === 'physics' &&
-    [9, 10].includes(scope.classDef.level) && type === 'past_paper';
-  const documents = await subjectMaterials(
-    params.board,
-    params.class,
-    params.subject,
-    type==='past_paper'?['past_paper','answer_key','e_marking']:type,
-    after,
-  ).catch(error => {
-    if ((mathematics || seniorChemistry || seniorBiology || biologyPractical) && mathematicsStoreUnavailable(error)) return [];
-    if ((hssc || computerScience || (biology && type !== "textbook") || sscPhysicsAnnual) && error.name === "PrismaClientInitializationError") return [];
-    throw error;
-  });
+  const documents = await withOptionalDbFallback(
+    subjectMaterials(
+      params.board,
+      params.class,
+      params.subject,
+      type==='past_paper'?['past_paper','answer_key','e_marking']:type,
+      after,
+    ),
+    [],
+  );
   const items: MaterialItem[] = documents
     .slice(0, 100)
     .map((doc) => ({
@@ -229,13 +227,13 @@ export default async function SubjectResourceList({
     );
   }
   if ((mathematics || biology) && type === 'past_paper' && !after) {
-    const references = await prisma.book.findMany({
-      where: { subject: { equals: mathematics ? 'Mathematics' : 'Biology', mode: 'insensitive' }, className: scope.classDef.name, boardAssociation: 'AKU-EB' },
-      select: { sourceFile: true, publicationYear: true, metadata: true },
-    }).catch(error => {
-      if ((mathematics || seniorChemistry || seniorBiology) && mathematicsStoreUnavailable(error)) return [];
-      throw error;
-    });
+    const references = await withOptionalDbFallback(
+      prisma.book.findMany({
+        where: { subject: { equals: mathematics ? 'Mathematics' : 'Biology', mode: 'insensitive' }, className: scope.classDef.name, boardAssociation: 'AKU-EB' },
+        select: { sourceFile: true, publicationYear: true, metadata: true },
+      }),
+      [],
+    );
     for (const reference of references) {
       const kind = (reference.metadata as Record<string, unknown> | null)?.resourceType;
       const href = safeDocumentUrl(reference.sourceFile);
@@ -368,7 +366,61 @@ export default async function SubjectResourceList({
           </div>
         </DocumentViews>
       ) : displayItems.length ? (
-        type==='past_paper'?<>{[...new Set(displayItems.map(i=>i.year))].sort((a,b)=>(b||0)-(a||0)).map(year=><section key={year||'other'}><h2 style={{margin:'1.5rem 0 .6rem'}}>{year||'Other resources'}</h2><MaterialList items={displayItems.filter(i=>i.year===year)} /></section>)}</>:<MaterialList items={displayItems} />
+        (() => {
+          const classifyCover = (item: MaterialItem): EditorialCoverVariant => {
+            const text = `${item.label} ${item.href}`.toLowerCase();
+            if (text.includes('emarking') || text.includes('e-marking') || text.includes('marking') || text.includes('answer key') || text.includes('rubric')) {
+              return 'official-marking';
+            }
+            if (type === 'textbook' || text.includes('guide') || text.includes('notes') || text.includes('supplementary') || text.includes('pack')) {
+              return 'rise-pack';
+            }
+            return 'official-paper';
+          };
+
+          const renderCoverGrid = (groupItems: MaterialItem[]) => (
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
+                gap: '0.9rem',
+                marginTop: '0.6rem',
+              }}
+            >
+              {groupItems.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  style={{ textDecoration: 'none', display: 'block', minWidth: 0 }}
+                >
+                  <EditorialCover
+                    variant={classifyCover(item)}
+                    title={item.label}
+                    board={scope.board.shortCode}
+                    classLabel={scope.classDef.name}
+                    subject={scope.meta.title}
+                    year={item.year}
+                  />
+                </Link>
+              ))}
+            </div>
+          );
+
+          return type === 'past_paper' ? (
+            <>
+              {[...new Set(displayItems.map((i) => i.year))]
+                .sort((a, b) => (b || 0) - (a || 0))
+                .map((year) => (
+                  <section key={year || 'other'}>
+                    <h2 style={{ margin: '1.5rem 0 .6rem' }}>{year || 'Other resources'}</h2>
+                    {renderCoverGrid(displayItems.filter((i) => i.year === year))}
+                  </section>
+                ))}
+            </>
+          ) : (
+            renderCoverGrid(displayItems)
+          );
+        })()
       ) : (
         <p className={styles.muted}>Coming soon</p>
       )}

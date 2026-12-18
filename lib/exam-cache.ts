@@ -288,6 +288,19 @@ export function getCachedDiagramSrc(originalUrl?: string): string | undefined {
   return memoryDiagramBlobUrls.get(originalUrl) || originalUrl;
 }
 
+export function revokeDiagramBlobUrls(): void {
+  for (const blobUrl of memoryDiagramBlobUrls.values()) {
+    if (blobUrl.startsWith('blob:')) {
+      try {
+        URL.revokeObjectURL(blobUrl);
+      } catch {
+        // Ignore revocation errors if already revoked or unavailable.
+      }
+    }
+  }
+  memoryDiagramBlobUrls.clear();
+}
+
 export async function cacheSingleDiagramOffline(url: string, priority: 'high' | 'low' = 'low'): Promise<string> {
   if (!url || typeof window === 'undefined') return url;
   const memHit = memoryDiagramBlobUrls.get(url);

@@ -18,6 +18,7 @@ const attemptSchema = z.object({
   quizTitle: z.string(),
   tabSwitchCount: z.number().default(0),
   deadline: z.string(),
+  serverNow: z.number().optional(),
   status: z.string(),
   settings: z.object({ tabMonitoringEnabled: z.boolean() }),
   questions: z.array(
@@ -43,14 +44,37 @@ class RequestError extends Error {
   }
 }
 
-async function request(url: string, body: unknown): Promise<unknown> {
+export function calibrateDeadlineMonoMs(
+  deadlineIso: string,
+  serverNowMs?: number,
+  monoNowMs = typeof performance !== 'undefined' ? performance.now() : Date.now(),
+  wallNowMs = Date.now(),
+): number {
+  const deadlineMs = Date.parse(deadlineIso);
+  if (!Number.isFinite(deadlineMs)) return monoNowMs;
+  const anchorNowMs = typeof serverNowMs === 'number' && Number.isFinite(serverNowMs) ? serverNowMs : wallNowMs;
+  return monoNowMs + (deadlineMs - anchorNowMs);
+}
+
+export function remainingSecondsFromMono(
+  deadlineMonoMs: number,
+  monoNowMs = typeof performance !== 'undefined' ? performance.now() : Date.now(),
+): number {
+  return Math.max(0, Math.ceil((deadlineMonoMs - monoNowMs) / 1000));
+}
+
+export function answerFlushDebounceMs(remainingSec: number): number {
+  return remainingSec <= 10 ? 0 : 1200;
+}
+
+async function request(url: string, body: unknown, timeoutMs = 15000): Promise<unknown> {
   for (let attempt = 0; attempt < 4; attempt++) {
     const response = await fetch(url, {
       method: 'POST',
       keepalive: url.endsWith('/attempt/answer'),
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
-      signal: AbortSignal.timeout(15000),
+      signal: AbortSignal.timeout(timeoutMs),
     });
     const data: unknown = await response.json();
     if ([429, 503].includes(response.status) && attempt < 3) {
@@ -105,6 +129,8 @@ export function useSecureExam({
   const [submitted, setSubmitted] = useState<{ quizId: string; attemptId: string } | null>(null);
   const cacheKey = useRef('');
   const lastSubmitAttempt = useRef(0);
+  const deadlineMonoRef = useRef<number | null>(null);
+  const remainingRef = useRef(0);
   const key = paperCode;
   const guestSource = useRef<{ questions?: GuestQuestionSource[]; title?: string }>({
     questions: guestQuestions,
@@ -138,7 +164,7 @@ export function useSecureExam({
     [persist]
   );
 
-  const flush = useCallback(async () => {
+  const flush = useCallback(async (timeoutMs = 15000) => {
     if (syncing.current) return syncing.current;
     const work = async () => {
       const active = current.current;
@@ -167,7 +193,7 @@ export function useSecureExam({
               questionId: question.id,
               version: answer.version,
               answerPayload: answer.payload,
-            })
+            }, timeoutMs)
           );
           const now = current.current;
           if (now?.id === latest.id) {
@@ -216,6 +242,7 @@ export function useSecureExam({
         previous,
       });
       if (cancelled) return true;
+      deadlineMonoRef.current = calibrateDeadlineMonoMs(local.deadline);
       setTabSwitchCount(0);
       persist(local);
       return true;
@@ -270,6 +297,7 @@ export function useSecureExam({
               setNotice('A newer answer was saved from another tab. The server version was restored.');
           }
         }
+        deadlineMonoRef.current = calibrateDeadlineMonoMs(data.deadline, data.serverNow);
         setTabSwitchCount(data.tabSwitchCount);
         persist({
           ...data,
@@ -286,6 +314,7 @@ export function useSecureExam({
           setError(failure.message);
           if (failure.status === 401) setAuth(true);
         } else if (cached) {
+          deadlineMonoRef.current = calibrateDeadlineMonoMs(cached.deadline);
           current.current = cached;
           setExam(cached);
           setNotice('Offline: your answers are stored on this device and will retry when connected.');
@@ -310,9 +339,13 @@ export function useSecureExam({
         return;
       }
       try {
-        if (!expired && navigator.onLine) {
-          for (let pass = 0; pass < 10 && Object.values(current.current.answers).some(a => a.dirty); pass++)
-            await flush();
+        if (navigator.onLine) {
+          if (!expired) {
+            for (let pass = 0; pass < 10 && Object.values(current.current.answers).some(a => a.dirty); pass++)
+              await flush();
+          } else if (Object.values(current.current.answers).some(a => a.dirty)) {
+            await flush(1500).catch(() => undefined);
+          }
         }
         await request('/api/quizzes/' + encodeURIComponent(active.quizId) + '/attempt/submit', {
           attemptId: active.id,
@@ -331,14 +364,20 @@ export function useSecureExam({
 
   useEffect(() => {
     if (!isOpen || !exam || submitted) return;
+    if (deadlineMonoRef.current === null) {
+      deadlineMonoRef.current = calibrateDeadlineMonoMs(exam.deadline);
+    }
     const sync = () => {
-      if (navigator.onLine && Date.now() < Date.parse(exam.deadline))
+      const activeMono = deadlineMonoRef.current ?? calibrateDeadlineMonoMs(exam.deadline);
+      if (navigator.onLine && remainingSecondsFromMono(activeMono) > 0)
         void flush().catch(failure =>
           setError(failure instanceof Error ? failure.message : 'Answers are pending synchronization.')
         );
     };
     const tick = () => {
-      const seconds = Math.max(0, Math.ceil((Date.parse(exam.deadline) - Date.now()) / 1000));
+      const activeMono = deadlineMonoRef.current ?? calibrateDeadlineMonoMs(exam.deadline);
+      const seconds = remainingSecondsFromMono(activeMono);
+      remainingRef.current = seconds;
       setRemaining(seconds);
       if (!seconds) void submit(true);
     };
@@ -421,11 +460,18 @@ export function useSecureExam({
       },
     });
     if (flushTimer.current) clearTimeout(flushTimer.current);
-    flushTimer.current = setTimeout(() => {
+    const delay = answerFlushDebounceMs(remainingRef.current);
+    if (delay === 0) {
       void flush().catch(failure =>
         setError(failure instanceof Error ? failure.message : 'Your answer is stored locally and will retry.')
       );
-    }, 350);
+    } else {
+      flushTimer.current = setTimeout(() => {
+        void flush().catch(failure =>
+          setError(failure instanceof Error ? failure.message : 'Your answer is stored locally and will retry.')
+        );
+      }, delay);
+    }
   }
 
   const pending = Object.values(exam?.answers || {}).filter(a => a.dirty).length;

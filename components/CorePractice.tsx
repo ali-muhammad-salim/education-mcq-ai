@@ -3,6 +3,7 @@
 import PaperViewSwitch from './PaperViewSwitch';
 import PaperPdfPanel from './PaperPdfPanel';
 import practice from './Practice.module.css';
+import { ProvenanceCallout } from './ProvenanceBadge';
 import PracticeHud from './PracticeHud';
 import { Award, Eye, Pencil, CheckCircle2, XCircle } from 'lucide-react';
 import TakeQuizModal from './TakeQuizModal';
@@ -75,12 +76,12 @@ function Choices({q,lang,base,control,pick,onPick}:{
       <p>{q.reviewNote}</p>
       {q.reference && <a href={q.reference} target="_blank" rel="noreferrer">Reference ↗</a>}
     </details>}
-    {(accepted || q.explanations) && <details className={styles.solution}><summary><Eye size={16} aria-hidden="true"/><span>{accepted ? 'View Solution & Key' : 'View option explanations'}</span><span>Hide Solution</span></summary>
+    {(accepted || q.explanations) && <details className={styles.solution}><summary><Eye size={16} aria-hidden="true"/><span>{accepted ? 'View Solution & Key' : 'View option explanations'}</span><span>Hide Solution</span></summary><ProvenanceCallout tier={q.editorial ? 'rise-worked' : 'rise-explanation'}>
       {accepted ? <p>{accepted.length === 1 ? 'Answer' : 'Accepted answers'} <strong>{accepted.join(' and ')}</strong> · {q.editorial ? 'Worked answer' : source ? <Link href={sourceBase+(source.kind==='model'?'/model-papers':'/pastpapers')+'?source='+source.paper+'#q'+source.n}>Matched to {source.grade && 'Class ' + source.grade + ' · '}{source.year} {source.translated && 'English paper · '}Q{source.n}</Link> : 'Published key'}</p> : <p>Unscored. {q.reviewNote}</p>}
       {q.reason && <p>{q.reason}</p>}
       {q.reference && <a href={q.reference} target="_blank" rel="noreferrer">Reference ↗</a>}
       {q.explanations?.map((reason,i)=><p key={i}><b>{'ABCD'[i]}.</b> <span dir="auto" lang={lang==='Urdu'?'ur':undefined}>{reason}</span></p>)}
-    </details>}
+    </ProvenanceCallout></details>}
   </>;
 }
 

@@ -137,7 +137,7 @@ export default function QuizzesCatalogPage() {
               marginBottom: '1rem'
             }}>
               <Sparkles size={14} color="#fde047" />
-              <span>AKU-EB Practice & Assessment Engine</span>
+              <span>Rise Learner Practice & Assessment Engine (AKU-EB Aligned)</span>
             </div>
 
             <h1 style={{
@@ -449,7 +449,7 @@ export default function QuizzesCatalogPage() {
               {loadError || 'No assessments found matching filter'}
             </h3>
             <p style={{ fontSize: '0.88rem', color: 'var(--text-light, #5a7a6f)', maxWidth: '440px', margin: 0, lineHeight: 1.5 }}>
-              Try adjusting your search keywords, or build a custom test using the unified AKU-EB Quiz Builder.
+              Try adjusting your search keywords, or build a custom test using the Rise Learner Quiz Builder.
             </p>
             <div style={{ display: 'flex', gap: '0.75rem', marginTop: '0.5rem' }}>
               <button

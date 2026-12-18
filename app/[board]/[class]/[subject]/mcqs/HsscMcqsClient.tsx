@@ -2,8 +2,8 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
-import TakeQuizModal from '@/components/TakeQuizModal';
 import QuestionSource from '@/components/QuestionSource';
 import McqPracticeSheet, { type PracticeFilter, type PracticeItem } from '@/components/McqPracticeSheet';
 import { groupDuplicateQuestions, uniqueQuestions } from '@/lib/uniqueQuestions';
@@ -15,6 +15,8 @@ import {
   type PaperEntry, type TierEntry, type UnitEntry,
 } from '@/components/rise/McqHub';
 import type { HsscMcqsData, HsscPaperView, HsscQuizQuestion, HsscUnitView } from '@/lib/hsscMcqsData';
+
+const TakeQuizModal = dynamic(() => import('@/components/TakeQuizModal'), { ssr: false });
 
 interface HsscMcqsClientProps {
   boardName: string;
@@ -502,13 +504,15 @@ export default function HsscMcqsClient({
         </HubSection>
       )}
 
-      <TakeQuizModal
-        isOpen={Boolean(quiz)}
-        onClose={() => setQuiz(null)}
-        paperTitle={quiz?.title || ''}
-        paperCode={quiz?.code || classCode + '-PRACTICE'}
-        questions={quiz?.questions || []}
-      />
+      {quiz && (
+        <TakeQuizModal
+          isOpen
+          onClose={() => setQuiz(null)}
+          paperTitle={quiz.title}
+          paperCode={quiz.code || classCode + '-PRACTICE'}
+          questions={quiz.questions}
+        />
+      )}
     </HubShell>
   );
 }

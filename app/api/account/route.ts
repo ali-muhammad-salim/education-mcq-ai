@@ -1,7 +1,7 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import prisma from '@/lib/prisma';
 import { requireUser, rateLimit } from '@/lib/security';
-import { ApiError, apiError } from '@/lib/api';
+import { ApiError, apiError, privateJson } from '@/lib/api';
 import { sessionTokenHash } from '@/lib/auth';
 import { hashPassword, verifyPassword } from '@/lib/passwords';
 import { z } from 'zod';
@@ -22,7 +22,7 @@ export async function GET(req: NextRequest) {
       prisma.userSession.findMany({ where: activeSessionWhere, orderBy: { createdAt: 'desc' }, take: 20, select: { id: true, token: true, ipAddress: true, userAgent: true, createdAt: true, expiresAt: true } }),
       prisma.userSession.count({ where: activeSessionWhere }),
     ]);
-    return NextResponse.json({
+    return privateJson({
       success: true,
       user: profile,
       teacherRequest: request,
@@ -44,7 +44,7 @@ export async function POST(req: NextRequest) {
       z.object({ action: z.literal('CHANGE_PASSWORD'), currentPassword: z.string().min(1).max(256), newPassword: z.string().min(12).max(256) }),
     ]).parse(await req.json());
     const hash = currentTokenHash(req);
-    const response = NextResponse.json({ success: true });
+    const response = privateJson({ success: true });
 
     if (input.action === 'PROFILE') {
       await prisma.user.update({ where: { id: user.id }, data: { name: input.name } });
@@ -56,7 +56,7 @@ export async function POST(req: NextRequest) {
       if (!target) throw new ApiError(404, 'SESSION_NOT_FOUND', 'That device is already signed out.');
       await prisma.userSession.delete({ where: { id: target.id } });
       const current = target.token === hash;
-      const result = NextResponse.json({ success: true, current });
+      const result = privateJson({ success: true, current });
       if (current) result.cookies.delete('mcqs_session');
       return result;
     } else if (input.action === 'CHANGE_PASSWORD') {

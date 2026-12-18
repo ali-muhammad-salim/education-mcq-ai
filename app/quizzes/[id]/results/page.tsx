@@ -24,6 +24,7 @@ export default function AssessmentResultsPage({ params }: { params: Promise<{ id
   const [result, setResult] = useState<any>(null);
   const [percentileData, setPercentileData] = useState<{ percentile: number | null; sampleSize: number } | null>(null);
   const [expandedExplanation, setExpandedExplanation] = useState<Record<string, boolean>>({});
+  const [reviewFilter, setReviewFilter] = useState<'all' | 'incorrect'>('all');
   useEffect(() => {
     if(result?.status !== 'SUBMITTED' || !attemptId) return;
     let cancelled=false, delay=5000, timer:ReturnType<typeof setTimeout>;
@@ -421,8 +422,14 @@ export default function AssessmentResultsPage({ params }: { params: Promise<{ id
         )}
 
         {/* Question Review Section */}
+        {(() => {
+          const allQuestions: any[] = Array.isArray(result.questions) ? result.questions : [];
+          const incorrectQuestions = allQuestions.filter((q: any) => q.scoreAwarded != null && q.scoreAwarded < q.marks);
+          const visibleQuestions = reviewFilter === 'incorrect' ? incorrectQuestions : allQuestions;
+
+          return (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem' }}>
             <h3 style={{
               fontSize: '1rem',
               fontWeight: 800,
@@ -435,13 +442,68 @@ export default function AssessmentResultsPage({ params }: { params: Promise<{ id
               <BookOpen size={16} color="#0b5e4a" />
               <span>Question Review & Teacher Feedback</span>
             </h3>
-            <span style={{ fontSize: '0.8rem', color: 'var(--text-light, #5a7a6f)', fontWeight: 700 }}>
-              {result.questions.filter((q: any) => q.scoreAwarded === q.marks).length} of {result.questions.length} Correct
-            </span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+              <div role="group" aria-label="Filter reviewed questions" style={{ display: 'inline-flex', gap: '0.4rem' }}>
+                <button
+                  type="button"
+                  aria-pressed={reviewFilter === 'all'}
+                  onClick={() => setReviewFilter('all')}
+                  style={{
+                    minHeight: '44px',
+                    padding: '0.4rem 0.85rem',
+                    borderRadius: '8px',
+                    fontSize: '0.8rem',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    border: reviewFilter === 'all' ? '1.5px solid #0b5e4a' : '1px solid var(--border-color, #cbd5e1)',
+                    backgroundColor: reviewFilter === 'all' ? '#0b5e4a' : 'var(--card-bg, #ffffff)',
+                    color: reviewFilter === 'all' ? '#ffffff' : 'var(--text-color, #2c3e38)',
+                  }}
+                >
+                  All ({allQuestions.length})
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={reviewFilter === 'incorrect'}
+                  onClick={() => setReviewFilter('incorrect')}
+                  style={{
+                    minHeight: '44px',
+                    padding: '0.4rem 0.85rem',
+                    borderRadius: '8px',
+                    fontSize: '0.8rem',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    border: reviewFilter === 'incorrect' ? '1.5px solid #b91c1c' : '1px solid var(--border-color, #cbd5e1)',
+                    backgroundColor: reviewFilter === 'incorrect' ? '#b91c1c' : 'var(--card-bg, #ffffff)',
+                    color: reviewFilter === 'incorrect' ? '#ffffff' : 'var(--text-color, #2c3e38)',
+                  }}
+                >
+                  Incorrect only ({incorrectQuestions.length})
+                </button>
+              </div>
+              <span style={{ fontSize: '0.8rem', color: 'var(--text-light, #5a7a6f)', fontWeight: 700 }}>
+                {allQuestions.filter((q: any) => q.scoreAwarded === q.marks).length} of {allQuestions.length} Correct
+              </span>
+            </div>
           </div>
 
+          {visibleQuestions.length === 0 && reviewFilter === 'incorrect' && (
+            <div style={{
+              backgroundColor: 'var(--card-bg, #ffffff)',
+              border: '1px solid var(--border-color, #dce5e1)',
+              borderRadius: '12px',
+              padding: '1.25rem',
+              fontSize: '0.9rem',
+              color: '#0b5e4a',
+              fontWeight: 700,
+            }}>
+              No incorrect answers in this attempt.
+            </div>
+          )}
+
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            {result.questions.map((q: any, idx: number) => {
+            {visibleQuestions.map((q: any) => {
+              const idx = allQuestions.indexOf(q);
               const awaiting = q.scoreAwarded == null;
               const isCorrect = q.scoreAwarded === q.marks;
               const isPartial = q.scoreAwarded > 0 && q.scoreAwarded < q.marks;
@@ -715,6 +777,8 @@ export default function AssessmentResultsPage({ params }: { params: Promise<{ id
             })}
           </div>
         </div>
+          );
+        })()}
       </div>
     </div>
   );

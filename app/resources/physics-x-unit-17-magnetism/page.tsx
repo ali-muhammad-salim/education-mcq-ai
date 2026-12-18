@@ -2,7 +2,18 @@ import Link from 'next/link';
 import { FileText } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import ContinuousDocument from '@/components/ContinuousDocument';
+import { ProvenanceBadge } from '@/components/ProvenanceBadge';
+import { buildPublicMetadata } from '@/lib/seo';
 import styles from '@/components/MaterialLayout.module.css';
+
+export function generateMetadata() {
+  return buildPublicMetadata({
+    title: 'Class X Physics Unit 17: Magnetism Study Pack (AKU-EB)',
+    description: 'Rise Learner study pack for AKU-EB Class X Physics Unit 17 (Magnetism) with topic notes, chapter MCQs, CRQs, worked numericals, and PDFs.',
+    path: '/resources/physics-x-unit-17-magnetism',
+    keywords: ['AKU-EB', 'Physics', 'Class X', 'Unit 17', 'Magnetism', 'Study Pack'],
+  });
+}
 import { physicsUnit17Resource as resource } from '@/lib/physicsUnit17Resources';
 import navigation from '@/components/ResourceNavigation.module.css';
 
@@ -23,6 +34,16 @@ export default async function Unit17ResourcePage({
         { label: 'Chapter-wise notes', href: resource.chapterHref + '/chapter-notes#unit-17' },
         { label: resource.title, active: true },
       ]} />
+      <div style={{ marginBottom: '0.5rem' }}>
+        <ProvenanceBadge
+          tier="rise-compilation"
+          label="RISE LEARNER UNIT STUDY PACK · AKU-EB ALIGNED"
+          board="AKU-EB"
+          classLabel="Class X"
+          subject="Physics"
+          paper="Unit 17"
+        />
+      </div>
       <h1>Unit 17 · {resource.title}</h1>
       <nav className={navigation.topics} aria-label="Unit 17 topics">
         {resource.topics.map(item => (

@@ -19,6 +19,7 @@ import chem2Past2025 from '@/data/chemistry/ssc2_2025_past_mcqs.json';
 import csPast2025 from '@/data/computer-science/ssc1_2025_past_mcqs.json';
 import csXPast2025 from '@/data/computer-science/ssc2_2025_past_mcqs.json';
 import { mappedChapterGroups, mappedTheoryUnits } from '@/services/materials/practice';
+import { withOptionalDbFallback } from '@/lib/db-fallback';
 import { mcqCategories, type McqCategory } from '@/lib/mcqCategories';
 import { HubDirectory, HubMasthead, HubShell } from '@/components/rise/McqHub';
 import { publishedCurriculum } from '@/services/materials/curriculum';
@@ -59,6 +60,7 @@ import SscEnglishMaterials from '@/components/SscEnglishMaterials';
 import { sscEnglishRoman } from '@/lib/sscEnglish';
 import SscUrduMaterials from '@/components/SscUrduMaterials';
 import { sscUrduRoman } from '@/lib/sscUrdu';
+import { loadSscMcqDataForSubject } from '@/lib/server/sscMcqBankLoader';
 
 interface PageProps {
   params: Promise<{ board: string; class: string; subject: string }>;
@@ -98,7 +100,7 @@ export default async function SubjectMcqsPage({ params, category, chapter }: Pag
     } else if (hssc) {
       data = hsscMcqsData(classDef.level, base, meta.slug);
     } else {
-      const chapters = await mappedChapterGroups(board.shortCode, classDef.level, meta.title);
+      const chapters = await withOptionalDbFallback(mappedChapterGroups(board.shortCode, classDef.level, meta.title), []);
       const mapped = chapters.flatMap(group => group.questions);
       const sources = new Map<string, HsscMcqsData['papers'][number]>();
       for (const q of new Map(mapped.map(q => [q.id, q])).values()) {
@@ -189,7 +191,7 @@ export default async function SubjectMcqsPage({ params, category, chapter }: Pag
   const isChem = board.id === 'akueb' && ['IX', 'X'].includes(classRoman) && meta.slug === 'chemistry';
   const isMath = board.id === 'akueb' && ['IX', 'X'].includes(classRoman) && meta.slug === 'mathematics';
   const legacy = isPhysics || isCs || isChem || isMath;
-  const mappedChapters = category || !legacy || isMath ? await mappedChapterGroups(board.shortCode, classDef.level, meta.title) : [];
+  const mappedChapters = category || !legacy || isMath ? await withOptionalDbFallback(mappedChapterGroups(board.shortCode, classDef.level, meta.title), []) : [];
   if (!legacy && !mappedChapters.length) return <ContentUnavailable title={classDef.name + ' ' + meta.title + ' resources'} />;
   const computerChapterQuestions = isCs && category ? getAllStandardPapers()
     .filter(paper => /^CS-(IX|X)-(?:\d{4}-)?P1$/.test(paper.paperCode))
@@ -222,14 +224,40 @@ export default async function SubjectMcqsPage({ params, category, chapter }: Pag
         }];
       });
     }) : undefined;
-  const mathTheory = isMath || isChem ? await mappedTheoryUnits(board.shortCode, classDef.level, meta.title) : [];
+  const mathTheory = isMath || isChem ? await withOptionalDbFallback(mappedTheoryUnits(board.shortCode, classDef.level, meta.title), []) : [];
   const availableTheorySections = (isMath || isChem)
     ? (['crqs', 'erqs', 'numericals'] as const).filter(section => mathTheory.some(unit => unit[section].length > 0))
     : undefined;
   const baseUrl = `/${board.id}/${classRoman}/${meta.slug}`;
 
   const mcqsData = isCs ? (classRoman === 'IX' ? cs1Mcqs : cs2Mcqs) : isChem ? (classRoman === 'IX' ? chem1Mcqs : chem2Mcqs) : isMath ? (classRoman === 'IX' ? mth1Mcqs : []) : isPhysics ? (classRoman === 'IX' ? ssc1Mcqs : ssc2Mcqs) : [];
-  const answerDecisions = category && isPhysics && classDef.level === 9 ? await publishedAnswerDecisions() : [];
+  const answerDecisions = category && isPhysics && classDef.level === 9 ? await withOptionalDbFallback(publishedAnswerDecisions(), []) : [];
+  const annualQuestionsData = isCs
+    ? classDef.level === 9
+      ? csPast2025
+      : csXPast2025
+    : isChem
+      ? classDef.level === 9
+        ? chem1Past2025
+        : chem2Past2025
+      : isMath
+        ? []
+        : isPhysics
+          ? classDef.level === 9
+            ? past2025.map(q => ({ ...q, ...applyAnswerDecision({}, q.questionNumber, q.stem, q.options, answerDecisions) }))
+            : pastX2025
+          : [];
+  const useReviewedLegacy = category
+    ? isPhysics && !(await withOptionalDbFallback(publishedCurriculum(board.shortCode, classDef.level, meta.title), null))
+    : false;
+  const preloadedData = category
+    ? loadSscMcqDataForSubject(classRoman, meta.slug, {
+        boardId: board.id,
+        useReviewedLegacy,
+        modelQuestions: mcqsData,
+        annualQuestions: annualQuestionsData,
+      })
+    : undefined;
   const categoryDef = category ? mcqCategories.find(item => item.key === category) : undefined;
   const chapterLabel = chapter
     ? decodeURIComponent(chapter).replace(/-/g, ' ').replace(/\b\w/g, letter => letter.toUpperCase())
@@ -267,23 +295,8 @@ export default async function SubjectMcqsPage({ params, category, chapter }: Pag
           meta={meta}
           baseUrl={baseUrl}
           questions={mcqsData}
-          annualQuestions={
-            isCs
-              ? classDef.level === 9
-                ? csPast2025
-                : csXPast2025
-              : isChem
-                ? classDef.level === 9
-                  ? chem1Past2025
-                  : chem2Past2025
-                : isMath
-                  ? []
-                  : isPhysics
-                  ? classDef.level === 9
-                    ? past2025.map(q => ({ ...q, ...applyAnswerDecision({}, q.questionNumber, q.stem, q.options, answerDecisions) }))
-                    : pastX2025
-                  : []
-          }
+          annualQuestions={annualQuestionsData}
+          preloadedData={preloadedData}
           mappedChapters={mappedChapters}
           computerChapterQuestions={computerChapterQuestions}
           availableTheorySections={availableTheorySections}
@@ -293,7 +306,7 @@ export default async function SubjectMcqsPage({ params, category, chapter }: Pag
             .map(p => ({ paperCode: p.paperCode, title: p.title, examYear: p.examYear, count: p.questions.length, model: p.examType === 'MODEL_EXAM' }))}
           initialCategory={category}
           initialChapter={chapter}
-          useReviewedLegacy={isPhysics && !(await publishedCurriculum(board.shortCode, classDef.level, meta.title))}
+          useReviewedLegacy={useReviewedLegacy}
         />
       )}
     </div>

@@ -1,7 +1,7 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import prisma from '@/lib/prisma';
 import { requireUser } from '@/lib/security';
-import { apiError } from '@/lib/api';
+import { apiError, privateJson } from '@/lib/api';
 import { snapshotSchema } from '@/services/assessment/scoring';
 import { resultsReleased } from '@/services/assessment/service';
 import { selfInsightSample } from '@/services/people/data';
@@ -61,7 +61,7 @@ export async function GET(req: NextRequest) {
     const archiveLevel = ROMAN[classrooms[0]?.classroom.classLevel ?? 9] || 'IX';
     const archive = await getClassSubjects('akueb', archiveLevel).catch(() => null);
 
-    return NextResponse.json({ success: true, page, hasMore: totalAttempts + inProgressCount > page * 100, isGuest: false, student: { id: user.id, name: user.name, email: user.email, role: user.role },
+    return privateJson({ success: true, page, hasMore: totalAttempts + inProgressCount > page * 100, isGuest: false, student: { id: user.id, name: user.name, email: user.email, role: user.role },
       metrics: { totalAttempts, inProgressCount, avgPercentage: completedAttempts.some(a => a.percentage !== null) ? Math.round(completedAttempts.reduce((sum, a) => sum + (a.percentage ?? 0), 0) / completedAttempts.filter(a => a.percentage !== null).length) : 0, totalQuizzesAvailable, streakDays: streakFrom(submissionDates.map(s => s.submittedAt)) },
       classrooms: classrooms.map(m => m.classroom), completedAttempts, averageLabel: 'Recent released results', inProgressAttempts: active.map(a => ({ attemptId: a.id, quizId: a.quizId, title: a.quiz.title, deadline: a.deadline, remainingSec: Math.max(0, Math.floor((a.deadline.getTime() - Date.now()) / 1000)) })),
       availableQuizzes: quizzes.map(q => ({ id: q.id, code: q.code, title: q.title, totalMarks: q.totalMarks, durationMin: q.durationMin, questionCount: q._count.questions, teacherName: q.teacher.name })),

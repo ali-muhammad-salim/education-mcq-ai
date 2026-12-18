@@ -1,9 +1,17 @@
+import type { Metadata } from 'next';
 import TakeQuizPageClient from './TakeQuizPageClient';
 import { physicsUnit16Resource } from '@/lib/physicsUnit16Resource';
 import { physicsIxWorkshop } from '@/lib/physicsIxWorkshop';
 import { getFallbackPaper } from '@/lib/paperDataService';
 import { hsscBiologyModelPapers } from '@/lib/hsscBiologyModelPapers';
+import { NOINDEX_ROBOTS } from '@/lib/seo';
+
 export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  title: 'Take Assessment',
+  robots: NOINDEX_ROBOTS,
+};
 export default async function TakeQuizPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const code = id.toUpperCase().replace(/^PRACTICE-(.+?)(?:-(?:NOTES-)?[0-9A-F]{16})?$/, '$1');

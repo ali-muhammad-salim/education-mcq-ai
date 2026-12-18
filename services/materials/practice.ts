@@ -1,6 +1,5 @@
 import { mathematicsSupplementarySourceHref } from '@/lib/mathematicsSupplementary';
 import prisma from '@/lib/prisma';
-import { normalizeBoardId } from '@/lib/boardCatalog';
 import { publicMaterialWhere } from '@/lib/materialVisibility';
 import { paperMetadata, paperChoices, paperAnswer, paperQuestionNumber, paperScoringAnswers } from '@/lib/paperPresentation';
 import { combinedChemistryXArchives, getFallbackPaper } from '@/lib/paperDataService';
@@ -8,7 +7,8 @@ import { chemistryX2026Papers } from '@/lib/chemistryX2026';
 import { chemistryIx2026DuplicateKey, chemistryIx2026Papers } from '@/lib/chemistryIx2026';
 import { mathematicsIx2026DuplicateKey } from '@/lib/mathematicsIx2026';
 import { bundledMathematicsPaperCodes, isMathematicsWorkedQuestion, mathematicsChapterCognitiveLevel, mathematicsChapterSourcesFor, mathematicsChapterSyllabus } from '@/lib/mathematicsChapterPapers';
-import { isBundledMathematics, mathematicsStoreUnavailable } from './mathematicsAvailability';
+import { isBundledMathematics } from './mathematicsAvailability';
+import { withOptionalDbFallback } from '@/lib/db-fallback';
 import { chemistryX2019PaperII } from '@/lib/chemistryX2019';
 import { chemistryX2018PaperII } from '@/lib/chemistryX2018';
 import { chemistryX2017PaperII } from '@/lib/chemistryX2017';
@@ -160,11 +160,7 @@ export async function mappedChapterGroups(board: string, grade: number, subject:
       return questions.length ? [{ id: `mathematics-${grade}-${unit.unitNumber}`, name: unit.name, questions }] : [];
     });
   }
-  const chapters = databaseChapterGroups(board, grade, subject);
-  if (normalizeBoardId(board) === 'akueb' && (grade === 9 || grade === 10) && subject.toLowerCase() === 'computer science') {
-    return optionalPublishedMaterials(chapters);
-  }
-  return chapters;
+  return withOptionalDbFallback(databaseChapterGroups(board, grade, subject), []);
 }
 
 async function databaseChapterGroups(board: string, grade: number, subject: string, supplemental = false) {
@@ -202,12 +198,7 @@ async function databaseChapterGroups(board: string, grade: number, subject: stri
 const mathematicsLevelLabels: Record<string, string> = { R: 'Remembering', U: 'Understanding', A: 'Application' };
 
 async function optionalPublishedMaterials<T>(work: Promise<T[]>): Promise<T[]> {
-  try {
-    return await work;
-  } catch (error) {
-    if (mathematicsStoreUnavailable(error)) return [];
-    throw error;
-  }
+  return withOptionalDbFallback(work, []);
 }
 
 /** Build the theory directory from reviewed syllabus mappings. */
@@ -242,7 +233,7 @@ export async function mappedTheoryUnits(board: string, grade: number, subject: s
       return result;
     });
   }
-  return databaseTheoryUnits(board, grade, subject);
+  return withOptionalDbFallback(databaseTheoryUnits(board, grade, subject), []);
 }
 
 async function databaseTheoryUnits(board: string, grade: number, subject: string, supplemental = false): Promise<ChapterUnitData[]> {

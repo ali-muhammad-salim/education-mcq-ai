@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import ResumeStrip from '@/components/ResumeStrip';
 import {
   AlertCircle, ArrowRight, Award, BarChart3, BookOpen, ChevronRight, Clock, Flame,
   GraduationCap, Layers, ListChecks, LogIn, LogOut, ShieldAlert, Sparkles, Target,
@@ -413,6 +414,8 @@ export default function StudentDashboardPage() {
           </dl>
         </section>
 
+        <ResumeStrip />
+
         {inProgress.length > 0 && (
           <div className={styles.resume}>
             <div className={styles.resumeText}>
@@ -683,6 +686,18 @@ export default function StudentDashboardPage() {
                               </span>
                               <span className={styles.masteryNums}>
                                 {topic.percent}% · {formatMarks(topic.earned)}/{formatMarks(topic.possible)}
+                                {' · '}
+                                <Link
+                                  href={`/mcqs?q=${encodeURIComponent(topic.topic)}`}
+                                  style={{
+                                    color: 'var(--r-emerald, #0b5e4a)',
+                                    fontWeight: 700,
+                                    textDecoration: 'underline',
+                                    textUnderlineOffset: '2px',
+                                  }}
+                                >
+                                  Practice →
+                                </Link>
                               </span>
                             </div>
                             <div

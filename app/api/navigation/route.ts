@@ -28,7 +28,12 @@ export async function GET(req: NextRequest) {
     );
     return NextResponse.json(
       { classes },
-      { headers: { "Cache-Control": "public, max-age=15" } },
+      {
+        headers: {
+          "Cache-Control":
+            "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400",
+        },
+      },
     );
   } catch (error) {
     return apiError(error);

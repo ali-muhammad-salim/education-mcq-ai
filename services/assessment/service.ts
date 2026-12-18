@@ -5,7 +5,7 @@ import { AuthUser } from '@/lib/auth';
 import { getAllStandardPapers, getFallbackPaper, type QuestionData } from '@/lib/paperDataService';
 import { lockedTransaction } from '@/repositories/transaction';
 import { saveAnswerSchema } from '@/lib/validations/assessment';
-import { FrozenQuestion, answerFeedback, gradeAnswer, hasAnswer, normalizeQuestion, snapshotSchema, studentQuestion } from './scoring';
+import { FrozenQuestion, answerFeedback, gradeAnswer, hasAnswer, normalizeQuestion, shouldIncludeQuestionReveal, snapshotSchema, studentQuestion } from './scoring';
 import { z } from 'zod';
 import { randomInt, createHash } from 'node:crypto';
 import { paperAnswer, paperChoices, paperScoringAnswers } from '@/lib/paperPresentation';
@@ -22,6 +22,28 @@ import { sscComputerScienceMcqReview } from '@/lib/sscComputerScienceMcqReview';
 import { groupDuplicateQuestions, uniqueQuestions } from '@/lib/uniqueQuestions';
 import { hsscBiologyModelQuizPaper } from '@/lib/hsscBiologyModelPapers';
 import { englishQuizPaper } from '@/lib/sscEnglish';
+import paperSourceMetadata from '@/data/paper_source_metadata.json';
+
+export function officialPaperDurationMin(
+  paperCode: string,
+  paper: { durationMinutes?: number } | null | undefined,
+  questionCount: number,
+  options: { isSubset?: boolean; defaultOfficialFallback?: number } = {},
+): number {
+  if (!options.isSubset) {
+    if (typeof paper?.durationMinutes === 'number' && paper.durationMinutes > 0) {
+      return paper.durationMinutes;
+    }
+    const metaDuration = (paperSourceMetadata as Record<string, { durationMinutes?: number }>)[paperCode]?.durationMinutes;
+    if (typeof metaDuration === 'number' && metaDuration > 0) {
+      return metaDuration;
+    }
+    if (typeof options.defaultOfficialFallback === 'number' && options.defaultOfficialFallback > 0) {
+      return options.defaultOfficialFallback;
+    }
+  }
+  return questionCount <= 15 ? 20 : 55;
+}
 
 export const quizInclude = { settings: true, questions: { orderBy: { orderIndex: 'asc' as const } }, teacher: { select: { name: true } } } satisfies Prisma.QuizInclude;
 export type LoadedQuiz = Prisma.QuizGetPayload<{ include: typeof quizInclude }>;
@@ -277,8 +299,13 @@ export async function resolveQuiz(identifier: string): Promise<LoadedQuiz> {
   const revision = workshop || englishPractice || biologyModel || questions.length !== source.length || paperCode.startsWith('MTH-') || hasPaperTiming || seniorScannedPaper || /^CS-(IX|X)(-\d{4})?-P1$/.test(paperCode)
     ? '-' + createHash('sha256').update(JSON.stringify(questions)).digest('hex').slice(0, 16)
     : '';
-  return prisma.quiz.upsert({ where: { id: `practice-${key}${revision}` }, update: academic || {}, include: quizInclude,
-    create: { id: `practice-${key}${revision}`, code: `PRACTICE-${key}${revision}`, teacherId: owner.id, ...(academic || {}), title: subset ? paper.title + ' — Selected practice (' + questions.length + ' questions)' : paper.title, status: 'PUBLISHED', visibility: 'PUBLIC', durationMin: !subset && (hasPaperTiming || seniorScannedPaper || biologyModel || workshop) ? paper.durationMinutes ?? 90 : questions.length <= 15 ? 20 : 55,
+  const isSubsetSelection = Boolean(subset) || key.includes('KINEMATICS') || key.includes('WAVES');
+  const durationMin = officialPaperDurationMin(paperCode, paper, questions.length, {
+    isSubset: isSubsetSelection,
+    defaultOfficialFallback: hasPaperTiming || seniorScannedPaper || biologyModel || workshop ? 90 : undefined,
+  });
+  return prisma.quiz.upsert({ where: { id: `practice-${key}${revision}` }, update: { ...(academic || {}), durationMin }, include: quizInclude,
+    create: { id: `practice-${key}${revision}`, code: `PRACTICE-${key}${revision}`, teacherId: owner.id, ...(academic || {}), title: subset ? paper.title + ' — Selected practice (' + questions.length + ' questions)' : paper.title, status: 'PUBLISHED', visibility: 'PUBLIC', durationMin,
       totalMarks: questions.reduce((sum, q) => sum + q.marks, 0), questions: { create: questions }, settings: { create: { maxAttempts: 100, allowRetries: true, showCorrectAnswers: true, immediateFeedback: true, tabMonitoringEnabled: false } } } });
 }
 
@@ -385,12 +412,14 @@ export async function recoverAttempt(identifier: string, user: AuthUser) {
 
 type AttemptWithAnswers = Prisma.QuizAttemptGetPayload<{ include: { answers: true } }>;
 function attemptResponse(attempt: AttemptWithAnswers, quiz: LoadedQuiz) {
+  const serverNow = Date.now();
+  const includeReveal = shouldIncludeQuestionReveal(quiz);
   const questions = getParsedSnapshot(attempt.id, attempt.questionSnapshot, quiz);
-  return { tabSwitchCount: attempt.tabSwitchCount, id: attempt.id, studentId: attempt.studentId, quizId: quiz.id, quizTitle: quiz.title, startedAt: attempt.startedAt, deadline: attempt.deadline,
-    remainingSeconds: Math.max(0, Math.floor((attempt.deadline.getTime() - Date.now()) / 1000)), status: attempt.status,
+  return { tabSwitchCount: attempt.tabSwitchCount, id: attempt.id, studentId: attempt.studentId, quizId: quiz.id, quizTitle: quiz.title, startedAt: attempt.startedAt, deadline: attempt.deadline, serverNow,
+    remainingSeconds: Math.max(0, Math.floor((attempt.deadline.getTime() - serverNow) / 1000)), status: attempt.status,
     settings: { tabMonitoringEnabled: quiz.settings?.tabMonitoringEnabled ?? false },
     answers: Object.fromEntries(attempt.answers.map(a => [a.questionId, { payload: a.answerPayload, version: a.version }])),
-    questions: questions.map(studentQuestion) };
+    questions: questions.map(q => studentQuestion(q, { includeReveal })) };
 }
 
 export async function saveAnswer(identifier: string, user: AuthUser, input: z.infer<typeof saveAnswerSchema>) {

@@ -9,6 +9,7 @@ import {
 import type { BoardInfo, ClassDefinition } from '@/lib/boardCatalog';
 import { filterSyllabus, syllabusLevel, syllabusDisplayText } from '@/lib/syllabusPresentation';
 import StructuredContent from '@/components/StructuredContent';
+import { ProvenanceBadge } from '@/components/ProvenanceBadge';
 import { SubjectMeta } from '@/lib/subjectMetadata';
 import { scrollAndPulse } from '@/lib/anchorPulse';
 import type { hsscComputerScienceSections } from "@/lib/hsscComputerScienceSyllabus";
@@ -49,6 +50,14 @@ export default function SyllabusClient({ board, classDef, meta, baseUrl, units, 
 
   useEffect(() => {
     const followHash = () => {
+      if (window.location.hash === '#practical-list') {
+        const el = document.getElementById('practical-list');
+        if (el instanceof HTMLDetailsElement) {
+          el.open = true;
+          requestAnimationFrame(() => scrollAndPulse('practical-list', 'start'));
+        }
+        return;
+      }
       const practicalMatch = window.location.hash.match(/^#practical-(\d+)$/);
       if (practicalMatch && seniorBiologySections) {
         const target = document.getElementById(`practical-${practicalMatch[1]}`);
@@ -143,15 +152,66 @@ export default function SyllabusClient({ board, classDef, meta, baseUrl, units, 
         <>
           <p>2025 syllabus · Examined from the {chemistryAssessment.firstExam} annual session.</p>
           <details className={styles.scheme}>
-            <summary>Scheme of assessment — {classDef.name} (100 marks)</summary>
+            <summary>
+              <span>Scheme of Assessment — {classDef.name}</span>
+              <span className={styles.schemeSummaryRight}>
+                <span className={styles.schemeSummaryMeta}>100 Marks Total</span>
+                <ChevronDown size={18} className={styles.schemeChevron} aria-hidden="true" />
+              </span>
+            </summary>
             <div className={styles.schemeContent}>
-              <div className={styles.schemeFacts}>
-                <span>Paper I <strong>50 MCQs · 50 marks</strong></span>
-                <span>Paper II <strong>21 CRQ marks · 14 ERQ marks</strong></span>
-                <span>Paper III <strong>Practical · 15 marks</strong></span>
+              <ProvenanceBadge
+                tier="official-paper"
+                label="OFFICIAL AKU-EB SCHEME OF ASSESSMENT"
+                board={board.shortCode}
+                classLabel={classDef.name}
+                subject={meta.title}
+                officialHref={`${pdfUrl}#page=${chemistryAssessment.assessmentPage}`}
+                officialLinkLabel={`Official Table (PDF p. ${chemistryAssessment.assessmentPage})`}
+              />
+              <div className={styles.academicTableWrap}>
+                <table className={styles.academicTable} aria-label={`Paper structure for ${classDef.name} ${meta.title}`}>
+                  <thead>
+                    <tr>
+                      <th>Component</th>
+                      <th>Format &amp; Question Distribution</th>
+                      <th style={{ textAlign: 'right' }}>Marks</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Paper I (Theory — Objective)</strong></td>
+                      <td>50 Multiple Choice Questions (MCQs)</td>
+                      <td className={styles.numCell}>50</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Paper II (Theory — Subjective)</strong></td>
+                      <td>21 CRQ marks + 14 ERQ marks</td>
+                      <td className={styles.numCell}>35</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Paper III (Practical)</strong></td>
+                      <td>Practical examination &amp; endorsed journal</td>
+                      <td className={styles.numCell}>15</td>
+                    </tr>
+                  </tbody>
+                  <tfoot>
+                    <tr className={styles.totalRow}>
+                      <td colSpan={2}>Total Marks ({classDef.name})</td>
+                      <td className={styles.numCell}>100</td>
+                    </tr>
+                  </tfoot>
+                </table>
               </div>
-              <a href={pdfUrl + '#page=' + chemistryAssessment.assessmentPage}>Open the official chapter marks (PDF)</a>
-              <a href={baseUrl + '/practicals'}>Open the practical model paper and activities</a>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
+                <a className={styles.officialPdfLink} href={`${pdfUrl}#page=${chemistryAssessment.assessmentPage}`} target="_blank" rel="noopener noreferrer">
+                  <Download size={15} aria-hidden="true" />
+                  <span>Open Official Chapter Marks (PDF p. {chemistryAssessment.assessmentPage})</span>
+                </a>
+                <Link className={styles.officialPdfLink} href={`${baseUrl}/practicals`}>
+                  <span>Open Practical Model Paper &amp; Activities</span>
+                </Link>
+              </div>
             </div>
           </details>
         </>
@@ -160,14 +220,60 @@ export default function SyllabusClient({ board, classDef, meta, baseUrl, units, 
         <>
           <p>2025 syllabus · Examined from the {mathematicsAssessment.firstExam} annual session.</p>
           <details className={styles.scheme}>
-            <summary>Scheme of Assessment — {classDef.name} (100 marks)</summary>
+            <summary>
+              <span>Scheme of Assessment — {classDef.name}</span>
+              <span className={styles.schemeSummaryRight}>
+                <span className={styles.schemeSummaryMeta}>100 Marks Total</span>
+                <ChevronDown size={18} className={styles.schemeChevron} aria-hidden="true" />
+              </span>
+            </summary>
             <div className={styles.schemeContent}>
-              <div className={styles.schemeFacts}>
-                <span>Paper I <strong>50 MCQs · 50 marks</strong></span>
-                <span>Paper II <strong>CRQs · 50 marks</strong></span>
-                <span>Cognitive weightage <strong>Remember 0–10% · Understand 30–50% · Apply &amp; beyond 40–60%</strong></span>
+              <ProvenanceBadge
+                tier="official-paper"
+                label="OFFICIAL AKU-EB SCHEME OF ASSESSMENT"
+                board={board.shortCode}
+                classLabel={classDef.name}
+                subject={meta.title}
+                officialHref={`${pdfUrl}#page=${mathematicsAssessment.page}`}
+                officialLinkLabel={`Official Table (PDF p. ${mathematicsAssessment.page})`}
+              />
+              <div className={styles.academicTableWrap}>
+                <table className={styles.academicTable} aria-label={`Paper structure for ${classDef.name} ${meta.title}`}>
+                  <thead>
+                    <tr>
+                      <th>Component</th>
+                      <th>Format &amp; Question Distribution</th>
+                      <th style={{ textAlign: 'right' }}>Marks</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Paper I (Theory — Objective)</strong></td>
+                      <td>50 Multiple Choice Questions (MCQs)</td>
+                      <td className={styles.numCell}>50</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Paper II (Theory — Subjective)</strong></td>
+                      <td>Constructed Response Questions (CRQs)</td>
+                      <td className={styles.numCell}>50</td>
+                    </tr>
+                  </tbody>
+                  <tfoot>
+                    <tr className={styles.totalRow}>
+                      <td colSpan={2}>Total Marks ({classDef.name})</td>
+                      <td className={styles.numCell}>100</td>
+                    </tr>
+                  </tfoot>
+                </table>
               </div>
-              <a href={pdfUrl + '#page=' + mathematicsAssessment.page} target="_blank" rel="noopener noreferrer">Open the official chapter marks and question choices (PDF)</a>
+              <div className={styles.cognitiveStrip}>
+                <strong>Cognitive Domain Distribution:</strong>
+                <span>R 0–10% · U 30–50% · A and beyond 40–60%</span>
+              </div>
+              <a className={styles.officialPdfLink} href={`${pdfUrl}#page=${mathematicsAssessment.page}`} target="_blank" rel="noopener noreferrer">
+                <Download size={15} aria-hidden="true" />
+                <span>Open Official Chapter Marks &amp; Choices (PDF p. {mathematicsAssessment.page})</span>
+              </a>
             </div>
           </details>
         </>
@@ -211,68 +317,329 @@ export default function SyllabusClient({ board, classDef, meta, baseUrl, units, 
         {cognitiveOptions.some(option => option.id === 'C') && <span><b>C</b> Creating</span>}
       </div>
 
-      {/* Exam Specification Summary Bar (when available) */}
+      {/* Exam Specification Summary Bar & Practical Activities (Publication-Grade Ruled Tables) */}
       {sections ? (
-        <>
-          <details className={styles.scheme}>
-            <summary>Scheme of Assessment — {classDef.name} ({sections.paperI + sections.paperII + sections.paperIII} marks)</summary>
-            <div className={styles.schemeContent}>
-              <div className={styles.schemeFacts}>
-                <span>Paper I <strong>{sections.paperI} MCQs · {sections.paperI} marks</strong></span>
-                <span>Paper II <strong>CRQs {sections.paperII - 2 * sections.erqMarks} + ERQs {2 * sections.erqMarks} · {sections.paperII} marks</strong></span>
-                <span>Paper III <strong>Practical · {sections.paperIII} marks</strong></span>
-                <span>Cognitive weightage <strong>{sections.cognitiveWeight}</strong></span>
-              </div>
-              <div className={styles.schemeTopics} aria-label="Chapter question allocation">
-                {sections.chapters.map(chapter => (
-                  <div key={chapter.number}>
-                    <strong>{chapter.number}. {units.find(unit => unit.unitNumber === chapter.number)?.name}</strong>
-                    <span>{computerScienceSections && classDef.level === 11 && chapter.number === 8 ? 'Formative assessment' : `${chapter.mcqs} MCQs`}{chapter.crqMarks ? ` · ${computerScienceSections ? chapter.crqMarks / 3 : 1} CRQ(s) (${chapter.crqMarks} marks)` : ''}</span>
+        (() => {
+          const totalMarks = sections.paperI + sections.paperII + sections.paperIII;
+          const erqTotal = sections.erqPairs.length * sections.erqMarks;
+          const crqTotal = sections.paperII - erqTotal;
+          const hasErqs = erqTotal > 0;
+          const hasPracticals = sections.paperIII > 0 || Boolean(practicals?.length);
+          const isHsscLevel = classDef.level >= 11;
+          const hasChemicals = Boolean(
+            practicals?.some(
+              item => 'chemicals' in item && typeof item.chemicals === 'string' && item.chemicals.trim() && item.chemicals.trim() !== '-'
+            )
+          );
+          const findErqPair = (chapterNum: number) =>
+            sections.erqPairs.find(pair => pair.includes(chapterNum));
+
+          return (
+            <>
+              <details className={styles.scheme}>
+                <summary>
+                  <span>Scheme of Assessment — {classDef.name}</span>
+                  <span className={styles.schemeSummaryRight}>
+                    <span className={styles.schemeSummaryMeta}>{totalMarks} Marks Total</span>
+                    <ChevronDown size={18} className={styles.schemeChevron} aria-hidden="true" />
+                  </span>
+                </summary>
+                <div className={styles.schemeContent}>
+                  <ProvenanceBadge
+                    tier="official-paper"
+                    label="OFFICIAL AKU-EB SCHEME OF ASSESSMENT"
+                    board={board.shortCode}
+                    classLabel={classDef.name}
+                    subject={meta.title}
+                    officialHref={`${sections.original}#page=${sections.assessmentPage}`}
+                    officialLinkLabel={`Official Table (PDF p. ${sections.assessmentPage})`}
+                  />
+
+                  {/* Paper Structure Summary Table */}
+                  <div>
+                    <h2 className={styles.schemeSubheading}>Examination Paper Structure</h2>
+                    <div className={styles.academicTableWrap}>
+                      <table className={styles.academicTable} aria-label="Paper structure summary">
+                        <thead>
+                          <tr>
+                            <th>Component</th>
+                            <th>Format &amp; Question Distribution</th>
+                            <th>Duration</th>
+                            <th style={{ textAlign: 'right' }}>Marks</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td><strong>Paper I (Theory — Objective)</strong></td>
+                            <td>{sections.paperI} Multiple Choice Questions (MCQs)</td>
+                            <td>{isHsscLevel ? '75 minutes' : !hasPracticals ? '75 minutes' : '70 minutes'}</td>
+                            <td className={styles.numCell}>{sections.paperI}</td>
+                          </tr>
+                          <tr>
+                            <td><strong>Paper II (Theory — Subjective)</strong></td>
+                            <td>
+                              {hasErqs
+                                ? `CRQs (${crqTotal} marks) + ${sections.erqPairs.length} ERQs (${erqTotal} marks · choose 1 from each pair)`
+                                : `Constructed Response Questions (CRQs — ${crqTotal} marks)`}
+                            </td>
+                            <td>{isHsscLevel ? '125 minutes' : !hasPracticals ? '105 minutes' : '110 minutes'}</td>
+                            <td className={styles.numCell}>{sections.paperII}</td>
+                          </tr>
+                          {sections.paperIII > 0 && (
+                            <tr>
+                              <td><strong>Paper III (Practical)</strong></td>
+                              <td>Practical assessment &amp; school-endorsed practical journal/portfolio</td>
+                              <td>Assessed separately</td>
+                              <td className={styles.numCell}>{sections.paperIII}</td>
+                            </tr>
+                          )}
+                        </tbody>
+                        <tfoot>
+                          <tr className={styles.totalRow}>
+                            <td colSpan={3}>Total Marks ({classDef.name})</td>
+                            <td className={styles.numCell}>{totalMarks}</td>
+                          </tr>
+                        </tfoot>
+                      </table>
+                    </div>
                   </div>
-                ))}
-              </div>
-              <p><strong>ERQs:</strong> Choose one question from each pair, worth {sections.erqMarks} marks each. Chapter pairs: {sections.erqPairs.map(pair => pair[0] === pair[1] ? `two alternatives from chapter ${pair[0]}` : pair.join(' or ')).join('; ')}.</p>
-              <a href={sections.original + '#page=' + sections.assessmentPage} target="_blank" rel="noopener noreferrer">Open the official assessment table (PDF)</a>
-            </div>
-          </details>
-          <details className={styles.scheme}>
-            <summary>Practical Activities — {classDef.name} ({sections.paperIII} marks)</summary>
-            <div className={styles.schemeContent}>
-              <p>Paper III is assessed separately. Bring your practical journal or portfolio, endorsed by your school.</p>
-              {practicals?.length ? <ol className={styles.practicalList}>
-                {practicals.map(item => (
-                  <li key={item.number} id={seniorBiologySections ? `practical-${item.number}` : undefined}>
-                    <p><strong>Chapter {item.chapter}:</strong> {item.activity}</p>
-                    {item.apparatus && <p><strong>Apparatus:</strong> {item.apparatus}</p>}
-                    {'chemicals' in item && typeof item.chemicals === 'string' && item.chemicals && item.chemicals !== '-' && <p><strong>Chemicals:</strong> {item.chemicals}</p>}
-                  </li>
-                ))}
-              </ol> : null}
-              <a href={sections.original + '#page=' + sections.practicalPage} target="_blank" rel="noopener noreferrer">Open the official practical activities (PDF)</a>
-            </div>
-          </details>
-        </>
+
+                  {/* Cognitive Domain Weightage */}
+                  <div className={styles.cognitiveStrip}>
+                    <strong>Cognitive Domain Distribution:</strong>
+                    <span>{sections.cognitiveWeight}</span>
+                  </div>
+
+                  {/* Topic-Wise Marks Distribution Table (Official Table 1 / Table 2 format) */}
+                  <div>
+                    <h2 className={styles.schemeSubheading}>Topic-Wise Marks Distribution</h2>
+                    <div className={styles.academicTableWrap}>
+                      <table className={styles.academicTable} aria-label="Topic-wise marks distribution">
+                        <thead>
+                          <tr>
+                            <th style={{ textAlign: 'center', width: '76px' }}>Topic</th>
+                            <th>Topic Name</th>
+                            <th style={{ textAlign: 'right' }}>MCQs</th>
+                            <th style={{ textAlign: 'right' }}>CRQs</th>
+                            {hasErqs && <th>ERQs (Choice Pairs)</th>}
+                            <th style={{ textAlign: 'right' }}>Topic Marks{hasErqs ? '*' : ''}</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {sections.chapters.map(chapter => {
+                            const unitName = units.find(unit => unit.unitNumber === chapter.number)?.name || `Topic ${chapter.number}`;
+                            const isFormativeOnly = Boolean(
+                              (computerScienceSections && classDef.level === 11 && chapter.number === 8) ||
+                              (!hasPracticals && !hasErqs && chapter.mcqs === 0 && chapter.crqMarks === 0)
+                            );
+                            const pair = findErqPair(chapter.number);
+                            const crqCount = chapter.crqMarks
+                              ? (computerScienceSections || meta.slug === 'computer-science' ? Math.max(1, Math.round(chapter.crqMarks / 3)) : 1)
+                              : 0;
+                            const topicTotal = isFormativeOnly
+                              ? 0
+                              : chapter.mcqs + chapter.crqMarks + (pair ? sections.erqMarks : 0);
+
+                            return (
+                              <tr key={chapter.number}>
+                                <td className={styles.centerCell}>{chapter.number}</td>
+                                <td>
+                                  <button
+                                    type="button"
+                                    className={styles.topicLink}
+                                    onClick={() => jumpToUnit(chapter.number)}
+                                  >
+                                    {unitName}
+                                  </button>
+                                </td>
+                                <td className={styles.numCell}>{isFormativeOnly ? 'FA' : (chapter.mcqs || '—')}</td>
+                                <td className={styles.numCell}>
+                                  {isFormativeOnly ? 'FA' : (chapter.crqMarks ? `${chapter.crqMarks} (${crqCount} CRQ)` : '—')}
+                                </td>
+                                {hasErqs && (
+                                  <td>
+                                    {pair ? (
+                                      <span className={styles.erqBadge}>
+                                        {sections.erqMarks} Marks ·{' '}
+                                        {pair.length === 1 || pair[0] === pair[1]
+                                          ? `Choose 1 of 2 (Topic ${pair[0]})`
+                                          : `Choose 1 of 2 (Topic ${pair[0]} or ${pair[1]})`}
+                                      </span>
+                                    ) : (
+                                      '—'
+                                    )}
+                                  </td>
+                                )}
+                                <td className={styles.numCell}>{isFormativeOnly ? 'FA' : topicTotal}</td>
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                        <tfoot>
+                          <tr className={styles.subtotalRow}>
+                            <td colSpan={2}>Theory Total (Paper I + Paper II)</td>
+                            <td className={styles.numCell}>{sections.paperI}</td>
+                            <td className={styles.numCell}>{crqTotal}</td>
+                            {hasErqs && <td>{erqTotal} Marks ({sections.erqPairs.length} ERQs)</td>}
+                            <td className={styles.numCell}>{sections.paperI + sections.paperII}</td>
+                          </tr>
+                          {sections.paperIII > 0 && (
+                            <tr className={styles.subtotalRow}>
+                              <td colSpan={hasErqs ? 5 : 4}>Practical (Paper III)</td>
+                              <td className={styles.numCell}>{sections.paperIII}</td>
+                            </tr>
+                          )}
+                          <tr className={styles.totalRow}>
+                            <td colSpan={hasErqs ? 5 : 4}>Grand Total ({classDef.name})</td>
+                            <td className={styles.numCell}>{totalMarks}</td>
+                          </tr>
+                        </tfoot>
+                      </table>
+                    </div>
+                  </div>
+
+                  {hasErqs && (
+                    <p className={styles.schemeFootnote}>
+                      *ERQ choice pairs share one {sections.erqMarks}-mark question (candidates choose ONE from TWO in each pair: {sections.erqPairs.map(pair => pair.length === 1 || pair[0] === pair[1] ? `two alternatives from Topic ${pair[0]}` : `Topic ${pair[0]} or Topic ${pair[1]}`).join('; ')}), so individual topic maximums include the optional ERQ while the Theory Total counts each ERQ pair once.
+                    </p>
+                  )}
+
+                  <a
+                    className={styles.officialPdfLink}
+                    href={`${sections.original}#page=${sections.assessmentPage}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Download size={15} aria-hidden="true" />
+                    <span>Open Official Assessment Table (PDF p. {sections.assessmentPage})</span>
+                  </a>
+                </div>
+              </details>
+
+              {hasPracticals && (
+              <details id="practical-list" className={styles.scheme} style={{ scrollMarginTop: '96px' }}>
+                <summary>
+                  <span>List of Practical Activities — {classDef.name}</span>
+                  <span className={styles.schemeSummaryRight}>
+                    <span className={styles.schemeSummaryMeta}>
+                      {practicals?.length ? `${practicals.length} Practicals · ` : ''}{sections.paperIII} Marks
+                    </span>
+                    <ChevronDown size={18} className={styles.schemeChevron} aria-hidden="true" />
+                  </span>
+                </summary>
+                <div className={styles.schemeContent}>
+                  <ProvenanceBadge
+                    tier="official-paper"
+                    label="OFFICIAL AKU-EB PRACTICAL LIST"
+                    board={board.shortCode}
+                    classLabel={classDef.name}
+                    subject={meta.title}
+                    officialHref={`${sections.original}#page=${sections.practicalPage}`}
+                    officialLinkLabel={`Official Practicals (PDF p. ${sections.practicalPage})`}
+                  />
+                  <p className={styles.schemeLead}>
+                    Paper III ({sections.paperIII} marks) is assessed separately. Candidates must bring their practical journal or portfolio endorsed by their school.
+                  </p>
+                  {practicals?.length ? (
+                    <div className={styles.academicTableWrap}>
+                      <table className={styles.academicTable} aria-label={`Practical activities for ${classDef.name} ${meta.title}`}>
+                        <thead>
+                          <tr>
+                            <th style={{ textAlign: 'center', width: '64px' }}>S. No.</th>
+                            <th style={{ width: '175px' }}>Topic</th>
+                            <th>Topic-Wise Practical Activity</th>
+                            <th>Required Apparatus</th>
+                            {hasChemicals && <th>Chemicals</th>}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {practicals.map(item => {
+                            const unitName = units.find(unit => unit.unitNumber === item.chapter)?.name;
+                            const chemicalsText =
+                              'chemicals' in item && typeof item.chemicals === 'string' && item.chemicals.trim() && item.chemicals.trim() !== '-'
+                                ? item.chemicals
+                                : '—';
+                            return (
+                              <tr key={item.number} id={`practical-${item.number}`}>
+                                <td className={styles.centerCell}>{item.number}</td>
+                                <td>
+                                  <button
+                                    type="button"
+                                    className={styles.topicLink}
+                                    onClick={() => jumpToUnit(item.chapter)}
+                                  >
+                                    <span className={styles.topicChip}>Topic {item.chapter}</span>
+                                  </button>
+                                  {unitName && (
+                                    <div style={{ fontSize: '0.76rem', color: 'var(--text-light)', marginTop: '0.25rem' }}>
+                                      {unitName}
+                                    </div>
+                                  )}
+                                </td>
+                                <td className={styles.practicalTitle}>{item.activity}</td>
+                                <td className={styles.apparatusCell}>{item.apparatus || '—'}</td>
+                                {hasChemicals && <td className={styles.apparatusCell}>{chemicalsText}</td>}
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
+                  ) : null}
+                  <a
+                    className={styles.officialPdfLink}
+                    href={`${sections.original}#page=${sections.practicalPage}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Download size={15} aria-hidden="true" />
+                    <span>Open Official Practical Activities (PDF p. {sections.practicalPage})</span>
+                  </a>
+                </div>
+              </details>
+              )}
+            </>
+          );
+        })()
       ) : hasExamSpecs && (
         <details className={styles.scheme}>
-          <summary>Scheme of Assessment — {classDef.name} (75 marks)</summary>
+          <summary>
+            <span>Scheme of Assessment — {classDef.name}</span>
+            <span className={styles.schemeSummaryRight}>
+              <span className={styles.schemeSummaryMeta}>75 Marks Total</span>
+              <ChevronDown size={18} className={styles.schemeChevron} aria-hidden="true" />
+            </span>
+          </summary>
           <div className={styles.schemeContent}>
-            <div className={styles.schemeFacts}>
-              <span>Theory I <strong>40 MCQs · 40 marks</strong></span>
-              <span>Theory II <strong>CRQs 13 + ERQs 12 · 25 marks</strong></span>
-              <span>Practical III <strong>10 marks</strong></span>
-              <span>Cognitive weightage <strong>Remember 0–10% · Understand 30–50% · Apply &amp; beyond 40–60%</strong></span>
-            </div>
-            <div className={styles.schemeTopics} aria-label="Chapter question allocation">
-              {units.map((unit: any) => (
-                <div key={unit.unitNumber}>
-                  <strong>{unit.unitNumber}. {unit.name}</strong>
-                  <span>
-                    {unit.examSpec?.mcqs ?? '—'} MCQs
-                    {unit.examSpec?.crqs ? ` · ${unit.examSpec.crqs} CRQ (${unit.examSpec.crqMarks}m)` : ''}
-                    {unit.examSpec?.erqGroup ? ` · ERQ: ${unit.examSpec.erqGroup}` : ''}
-                  </span>
-                </div>
-              ))}
+            <div className={styles.academicTableWrap}>
+              <table className={styles.academicTable} aria-label="Topic-wise exam specifications">
+                <thead>
+                  <tr>
+                    <th style={{ textAlign: 'center', width: '76px' }}>Topic</th>
+                    <th>Topic Name</th>
+                    <th style={{ textAlign: 'right' }}>MCQs</th>
+                    <th style={{ textAlign: 'right' }}>CRQs</th>
+                    <th>ERQ Group</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {units.map((unit: any) => (
+                    <tr key={unit.unitNumber}>
+                      <td className={styles.centerCell}>{unit.unitNumber}</td>
+                      <td>
+                        <button type="button" className={styles.topicLink} onClick={() => jumpToUnit(unit.unitNumber)}>
+                          {unit.name}
+                        </button>
+                      </td>
+                      <td className={styles.numCell}>{unit.examSpec?.mcqs ?? '—'}</td>
+                      <td className={styles.numCell}>
+                        {unit.examSpec?.crqs ? `${unit.examSpec.crqMarks} (${unit.examSpec.crqs} CRQ)` : '—'}
+                      </td>
+                      <td>{unit.examSpec?.erqGroup ? <span className={styles.erqBadge}>{unit.examSpec.erqGroup}</span> : '—'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </div>
         </details>

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, FileText, ListChecks, Play, BookOpen, Download, FileCheck2 } from 'lucide-react';
 import { SUPPORTED_BOARDS } from '@/lib/boardCatalog';
 import AnswerSheet from '@/components/rise/AnswerSheet';
+import ResumeStrip from '@/components/ResumeStrip';
 import styles from '@/components/rise/home.module.css';
 
 const RESOURCES = [
@@ -61,6 +62,7 @@ export default function Home() {
   return (
     <div className="rise-ui">
       <div className={styles.home}>
+        <ResumeStrip />
         <section className={styles.hero}>
           <div>
             <p className={styles.eyebrow}>

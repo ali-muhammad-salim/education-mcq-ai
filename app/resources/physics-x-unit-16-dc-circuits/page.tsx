@@ -2,7 +2,18 @@ import Link from 'next/link';
 import { FileText } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import ContinuousDocument from '@/components/ContinuousDocument';
+import { ProvenanceBadge } from '@/components/ProvenanceBadge';
+import { buildPublicMetadata } from '@/lib/seo';
 import styles from '@/components/MaterialLayout.module.css';
+
+export function generateMetadata() {
+  return buildPublicMetadata({
+    title: 'Class X Physics Unit 16: D.C. Circuits Study Pack (AKU-EB)',
+    description: 'Rise Learner study pack for AKU-EB Class X Physics Unit 16 (D.C. Circuits) with notes, chapter MCQs, worked numericals, and original PDF.',
+    path: '/resources/physics-x-unit-16-dc-circuits',
+    keywords: ['AKU-EB', 'Physics', 'Class X', 'Unit 16', 'DC Circuits', 'Study Pack'],
+  });
+}
 import { physicsUnit16Resource as resource } from '@/lib/physicsUnit16Resource';
 import { physicsUnit16ChapterQuestions } from '@/lib/physicsUnit16Questions';
 import navigation from '@/components/ResourceNavigation.module.css';
@@ -38,6 +49,16 @@ export default async function Unit16ResourcePage({
         { label: 'Chapter-wise notes', href: classPath + '/chapter-notes#unit-16' },
         { label: 'D.C. Circuits', active: true },
       ]} />
+      <div style={{ marginBottom: '0.5rem' }}>
+        <ProvenanceBadge
+          tier="rise-compilation"
+          label="RISE LEARNER UNIT STUDY PACK · AKU-EB ALIGNED"
+          board="AKU-EB"
+          classLabel="Class X"
+          subject="Physics"
+          paper="Unit 16"
+        />
+      </div>
       <h1>{resource.title}</h1>
       <nav className={navigation.topics} aria-label="D.C. Circuits content">
         {topics.map(topic => (

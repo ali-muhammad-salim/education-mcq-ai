@@ -1,7 +1,7 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { z } from 'zod';
 import prisma from '@/lib/prisma';
-import { ApiError, apiError } from '@/lib/api';
+import { ApiError, apiError, privateJson } from '@/lib/api';
 import { getSessionUser, type AuthUser } from '@/lib/auth';
 import { requireUser } from '@/lib/security';
 import { resultsReleased } from '@/services/assessment/service';
@@ -190,11 +190,11 @@ async function verifiedPercentile(req: NextRequest, id: string, attemptId: strin
   if (!resultsReleased(attempt.quiz.settings, attempt.status !== 'IN_PROGRESS'))
     throw new ApiError(403, 'RESULTS_PENDING', 'Results have not been released.');
   if (attempt.status !== 'GRADED' || attempt.totalScore === null)
-    return NextResponse.json({ success: true, pending: true }, { status: 202 });
+    return privateJson({ success: true, pending: true }, { status: 202 });
 
   const scores = await gradedFirstAttemptScores(attempt.quizId);
   const sampleSize = scores.reduce((total, row) => total + row.count, 0);
-  return NextResponse.json({
+  return privateJson({
     success: true,
     percentile: scorePercentile(attempt.totalScore, scores),
     sampleSize,
@@ -208,7 +208,7 @@ export async function GET(req: NextRequest, context: { params: Promise<{ id: str
     const attemptId = req.nextUrl.searchParams.get('attemptId');
     if (attemptId) return await verifiedPercentile(req, id, attemptId);
     const user = await getSessionUser(req).catch(() => null);
-    return NextResponse.json({ success: true, analytics: await loadAnalytics(id, user) });
+    return privateJson({ success: true, analytics: await loadAnalytics(id, user) });
   } catch (error) {
     return apiError(error);
   }
@@ -271,7 +271,7 @@ export async function POST(req: NextRequest, context: { params: Promise<{ id: st
       );
     }
 
-    return NextResponse.json(response);
+    return privateJson(response);
   } catch (error) {
     return apiError(error);
   }

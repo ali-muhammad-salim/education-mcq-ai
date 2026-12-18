@@ -28,13 +28,22 @@ export default function AuthModal({ isOpen, onClose, onSuccess, initialMode = 'l
   useEffect(()=>{if(mode==='login'&&notice)passwordInput.current?.focus();},[mode,notice]);
   const [googleConfigured, setGoogleConfigured] = useState<boolean | null>(null);
 
-  // Check if Google OAuth is configured
+  // Check if Google OAuth is configured only when the modal is opened
   useEffect(() => {
+    if (!isOpen || googleConfigured !== null) return;
+    let active = true;
     fetch('/api/auth/google?check=1')
       .then(res => res.json())
-      .then(data => setGoogleConfigured(data.enabled))
-      .catch(() => setGoogleConfigured(false));
-  }, []);
+      .then(data => {
+        if (active) setGoogleConfigured(data.enabled);
+      })
+      .catch(() => {
+        if (active) setGoogleConfigured(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [isOpen, googleConfigured]);
 
   // Check if there is an auth_error in URL
   useEffect(() => {

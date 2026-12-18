@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import CoreMaterials, { coreSubject } from '@/components/CoreMaterials';
 import { hsscChemistrySyllabus } from '@/lib/hsscChemistrySyllabus';
 import SscEnglishMaterials from '@/components/SscEnglishMaterials';
@@ -11,6 +12,12 @@ import MaterialList from "@/components/MaterialList";
 import { studyScope } from "@/services/study/navigation";
 import { subjectMaterials } from "@/services/materials/catalog";
 import styles from "@/components/MaterialLayout.module.css";
+import {
+  breadcrumbJsonLd,
+  buildPublicMetadata,
+  learningResourceJsonLd,
+  serializeJsonLd,
+} from "@/lib/seo";
 import physicsIX from "@/data/physics/ssc1_exact_syllabus.json";
 import physicsX from "@/data/physics/ssc2_exact_syllabus.json";
 import csIX from "@/data/computer-science/ssc1_exact_syllabus.json";
@@ -21,7 +28,8 @@ import mathIX from "@/data/mathematics/ssc1_exact_syllabus.json";
 import mathX from "@/data/mathematics/ssc2_exact_syllabus.json";
 import SyllabusClient from "./SyllabusClient";
 import {publishedCurriculum} from '@/services/materials/curriculum';
-import { isBundledMathematics, mathematicsStoreUnavailable } from '@/services/materials/mathematicsAvailability';
+import { isBundledMathematics } from '@/services/materials/mathematicsAvailability';
+import { withOptionalDbFallback } from '@/lib/db-fallback';
 import { hsscComputerScienceSyllabus, hsscComputerScienceSections } from "@/lib/hsscComputerScienceSyllabus";
 import { hsscPhysicsSyllabus } from "@/lib/hsscPhysicsSyllabus";
 import { physicsSyllabusSections } from "@/lib/physicsSyllabusSections";
@@ -30,6 +38,22 @@ import { sscBiologySyllabus } from "@/lib/sscBiologySyllabus";
 import { sscChemistryIxSections } from "@/lib/sscChemistrySyllabus";
 import { hsscMathematicsSyllabus } from "@/lib/hsscMathematicsSyllabus";
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ board: string; class: string; subject: string }>;
+}): Promise<Metadata> {
+  const raw = await params;
+  const scope = studyScope(raw.board, raw.class, raw.subject);
+  if (!scope) return {};
+  return buildPublicMetadata({
+    title: `${scope.board.shortCode} Class ${scope.classDef.level} ${scope.meta.title} Syllabus & SLOs`,
+    description: `Explore the ${scope.board.shortCode} ${scope.classDef.name} (${scope.classDef.stageLabel}) ${scope.meta.title} syllabus, Student Learning Outcomes (SLOs), assessment scheme, and original official PDF.`,
+    path: `${scope.baseUrl}/syllabus`,
+  });
+}
+
 export default async function Page({
   params, searchParams,
 }: {
@@ -52,21 +76,14 @@ export default async function Page({
   const seniorChemistry = hsscChemistrySyllabus(scope.board.id, scope.classDef.level, scope.meta.slug);
   const seniorMathematics = hsscMathematicsSyllabus(scope.board.id, scope.classDef.level, scope.meta.slug);
   const isMathematics = isBundledMathematics(scope.board.id, scope.classDef.level, scope.meta.slug);
-  const compiled = await publishedCurriculum(scope.board.shortCode,scope.classDef.level,scope.meta.title, seniorBiology?.id).catch(error => {
-    if ((isMathematics || seniorMathematics || seniorChemistry || seniorBiology) && mathematicsStoreUnavailable(error)) return null;
-    if ((hssc || biology || seniorBiology || computerScience) && error.name === "PrismaClientInitializationError") return null;
-    throw error;
-  });
-  const docs = await subjectMaterials(
-    raw.board,
-    raw.class,
-    raw.subject,
-    "syllabus",
-  ).catch(error => {
-    if ((isMathematics || seniorMathematics || seniorChemistry || seniorBiology) && mathematicsStoreUnavailable(error)) return [];
-    if ((hssc || biology || seniorBiology || computerScience) && error.name === "PrismaClientInitializationError") return [];
-    throw error;
-  });
+  const compiled = await withOptionalDbFallback(
+    publishedCurriculum(scope.board.shortCode, scope.classDef.level, scope.meta.title, seniorBiology?.id),
+    null,
+  );
+  const docs = await withOptionalDbFallback(
+    subjectMaterials(raw.board, raw.class, raw.subject, "syllabus"),
+    [],
+  );
   const isPhysics =
     scope.board.id === "akueb" &&
     scope.meta.slug === "physics" &&
@@ -115,8 +132,30 @@ export default async function Page({
         : (scope.classDef.level === 9 ? physicsIX : physicsX);
 
 
+  const syllabusPath = `${scope.baseUrl}/syllabus`;
+  const jsonLd = [
+    breadcrumbJsonLd([
+      { name: scope.board.shortCode, path: `/${scope.board.id}` },
+      { name: scope.classDef.name, path: `/${scope.board.id}/${scope.classDef.roman}` },
+      { name: scope.meta.title, path: scope.baseUrl },
+      { name: "Syllabus", path: syllabusPath },
+    ]),
+    learningResourceJsonLd({
+      name: `${scope.board.shortCode} ${scope.classDef.name} ${scope.meta.title} Syllabus & SLOs`,
+      description: `Student Learning Outcomes (SLOs) and curriculum topics for ${scope.board.shortCode} ${scope.classDef.name} ${scope.meta.title}.`,
+      path: syllabusPath,
+      learningResourceType: "Syllabus",
+      educationalLevel: `${scope.classDef.stageLabel} (Class ${scope.classDef.level})`,
+      about: `${scope.board.shortCode} ${scope.meta.title} Syllabus`,
+    }),
+  ];
+
   return (
     <section className={styles.page} style={{maxWidth:1280}}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+      />
       <Breadcrumbs
         items={[
           { label: scope.board.name, href: "/" + scope.board.id },

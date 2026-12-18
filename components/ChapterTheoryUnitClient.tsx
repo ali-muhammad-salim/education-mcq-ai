@@ -2,12 +2,14 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Eye, EyeOff, Lightbulb, Play } from 'lucide-react';
+import { ArrowLeft, ChevronRight, Eye, EyeOff, Lightbulb, Play } from 'lucide-react';
 import type { BoardInfo, ClassDefinition } from '@/lib/boardCatalog';
 import type { SubjectMeta } from '@/lib/subjectMetadata';
 import MathText from '@/components/MathText';
 import StructuredContent from '@/components/StructuredContent';
 import QuestionDiagram from '@/components/QuestionDiagram';
+import { ProvenanceBadge, ProvenanceCallout } from '@/components/ProvenanceBadge';
+import booklet from '@/components/ChapterTheoryBooklet.module.css';
 import { uniqueQuestions } from '@/lib/uniqueQuestions';
 import type { ChapterUnitData, TheorySectionMode } from '@/components/ChapterTheoryPracticeClient';
 
@@ -39,8 +41,8 @@ const SECTION_META: Record<UnitSectionMode, { paperLine: string; kind: string }>
   },
 };
 
-const SERIF = "'Times New Roman', Times, serif";
-const SANS = "'Inter', sans-serif";
+const SERIF = "var(--font-booklet-serif, 'Source Serif 4', Georgia, serif)";
+const SANS = "var(--font-ui-sans, 'Inter', system-ui, sans-serif)";
 
 export default function ChapterTheoryUnitClient({ board, classDef, meta, baseUrl, mode, unit, paperQuestionsOnly = false, hasChapterMcqs = true }: Props) {
   const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
@@ -61,52 +63,49 @@ export default function ChapterTheoryUnitClient({ board, classDef, meta, baseUrl
 
   return (
     <div className="chapter-theory-sheet" style={{ maxWidth: '1280px', margin: '0 auto', padding: '1.5rem 1rem 5rem 1rem', fontFamily: SANS }}>
-      {/* Exam-paper masthead */}
+      {/* Chapter compilation header (distinct from official single-paper covers) */}
       <div
         style={{
           background: 'var(--card-bg, #ffffff)',
-          border: '2px solid var(--text-color, #111827)',
-          borderRadius: '4px',
-          padding: '1.75rem 2rem 1.25rem 2rem',
+          border: '1px solid var(--border-color, #cbd5e1)',
+          borderTop: '4px solid #7c3aed',
+          borderRadius: '8px',
+          padding: '1.35rem 1.65rem 1.2rem 1.65rem',
           marginBottom: '1.25rem',
-          textAlign: 'center',
-          fontFamily: SERIF,
+          fontFamily: SANS,
           color: 'var(--text-color, #111827)',
         }}
       >
-        <h1 style={{ fontFamily: SERIF, color: 'var(--text-color, #111827)', fontSize: '1.05rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', margin: 0, lineHeight: 1.35 }}>
-          {board.fullName}
+        <ProvenanceBadge
+          tier="rise-compilation"
+          board={board.shortCode}
+          classLabel={classDef.name}
+          subject={meta.title}
+          yearSession={examYears.length > 0 ? examYears.join(', ') : undefined}
+        />
+        <h1 style={{ fontFamily: SANS, color: 'var(--text-color, #111827)', fontSize: '1.35rem', fontWeight: 800, margin: '0.65rem 0 0.35rem 0', lineHeight: 1.3 }}>
+          Unit {unit.unitNumber}: {unit.name} — {sectionInfo.paperLine}
         </h1>
-        <div style={{ fontSize: '0.9rem', marginTop: '3px' }}>
-          {classDef.level >= 11 ? 'HIGHER SECONDARY SCHOOL CERTIFICATE' : 'SECONDARY SCHOOL CERTIFICATE'} · {classDef.name}
-        </div>
-        <div style={{ fontSize: '0.9rem', marginTop: '3px' }}>
-          {paperQuestionsOnly ? 'CHAPTER PRACTICE FROM BOARD PAPERS' : examYears.length > 0 && items.some(item => !item.examYear)
-            ? 'EXAMINATION AND SUPPLEMENTARY PRACTICE (THEORY)'
-            : examYears.length > 1
-            ? `ANNUAL EXAMINATIONS ${examYears[0]} & ${examYears[examYears.length - 1]} (THEORY)`
-            : examYears.length === 1
-              ? `ANNUAL EXAMINATIONS ${examYears[0]} (THEORY)`
-              : 'EXAMINATION PREPARATION MATERIAL (THEORY)'}
-        </div>
-        <div style={{ fontSize: '0.95rem', fontWeight: 700, marginTop: '6px' }}>
-          {meta.title} — {sectionInfo.paperLine}
-        </div>
+        <p style={{ fontSize: '0.88rem', color: 'var(--text-light, #475569)', margin: '0 0 0.85rem 0', lineHeight: 1.5 }}>
+          {paperQuestionsOnly
+            ? `Compiled chapter practice from ${board.shortCode} board papers (${classDef.level >= 11 ? 'HSSC' : 'SSC'} · ${classDef.name}) with Rise Learner worked solutions.`
+            : `Independent Rise Learner study compilation aligned to ${board.shortCode} ${classDef.name} ${meta.title} (${examYears.length > 0 ? `past papers ${examYears.join(', ')} & practice` : 'syllabus-aligned theory practice'}).`}
+        </p>
         <div
           style={{
-            marginTop: '0.9rem',
             paddingTop: '0.65rem',
-            borderTop: '1.5px solid var(--text-color, #111827)',
+            borderTop: '1px solid var(--border-color, #e2e8f0)',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
             flexWrap: 'wrap',
             gap: '0.5rem',
+            fontSize: '0.82rem',
           }}
         >
-          <h2 style={{ fontFamily: SERIF, color: 'var(--text-color, #111827)', fontSize: '0.9rem', fontWeight: 700, margin: 0, lineHeight: 1.35 }}>
-            Unit {unit.unitNumber}: {unit.name}
-          </h2>
+          <span style={{ color: 'var(--text-light, #475569)', fontWeight: 600 }}>
+            {board.fullName} · {classDef.level >= 11 ? 'HSSC' : 'SSC'}
+          </span>
           <span style={{ fontFamily: SANS, fontSize: '0.78rem', fontWeight: 700, color: '#0b5e4a' }}>
             {items.length} {sectionInfo.kind} Items{allItemsHaveMarks && ` · ${totalMarks} Marks Total`}
           </span>
@@ -188,48 +187,24 @@ export default function ChapterTheoryUnitClient({ board, classDef, meta, baseUrl
         </div>
       </div>
 
-      {/* Question sheets */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem', fontFamily: SERIF }}>
+      {/* Question sheets: 2-column desktop booklet (68ch + sticky jump rail), single-column mobile */}
+      <div className={booklet.bookletShell}>
+        <div className={booklet.bookletColumn}>
+          <div className={booklet.questionList}>
         {mode === 'numericals'
           ? numericalItems.map((item, index) => {
               const isOpen = showAllSolutions || revealedIds[item.id];
               const sourceReference = `${item.sourceTitle}, original reference ${item.questionNumber}`;
               return (
                 <article
+                  id={`unit-q-${index + 1}`}
                   key={item.id}
-                  style={{
-                    background: 'var(--card-bg, #ffffff)',
-                    border: '1.5px solid var(--text-color, #111827)',
-                    borderRadius: '4px',
-                    padding: '1.5rem 1.75rem',
-                  }}
+                  className={booklet.questionSheet}
                 >
                   {/* Exam header: question number box + source paper + marks */}
-                  <div
-                    style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                      gap: '0.75rem',
-                      flexWrap: 'wrap',
-                      borderBottom: '1.5px solid var(--text-color, #111827)',
-                      paddingBottom: '0.7rem',
-                      marginBottom: '1rem',
-                    }}
-                  >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
-                      <span
-                        style={{
-                          border: '1.5px solid var(--text-color, #111827)',
-                          borderRadius: '3px',
-                          minWidth: '54px',
-                          textAlign: 'center',
-                          padding: '1px 8px',
-                          fontSize: '1.05rem',
-                          fontWeight: 700,
-                          color: 'var(--text-color, #111827)',
-                        }}
-                      >
+                  <div className={booklet.questionHead}>
+                    <div className={booklet.questionMetaGroup}>
+                      <span className={booklet.qNumber}>
                         {`Q.${index + 1}.`}
                       </span>
                       {item.sourceHref ? (
@@ -275,10 +250,14 @@ export default function ChapterTheoryUnitClient({ board, classDef, meta, baseUrl
                       )}
                     </div>
 
-                    {item.marks != null && <span style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-color, #111827)' }}>[{item.marks}]</span>}
+                    {item.marks != null && (
+                      <span className={booklet.marksBadge}>
+                        [{item.marks} {item.marks === 1 ? 'Mark' : 'Marks'}]
+                      </span>
+                    )}
                   </div>
 
-                  <div style={{ fontSize: '1.1rem', fontWeight: 400, color: 'var(--text-color, #1f2937)', lineHeight: 1.7, marginBottom: '0.9rem' }}>
+                  <div className={booklet.questionBody}>
                     <StructuredContent text={item.problem} />
                   </div>
 
@@ -318,13 +297,13 @@ export default function ChapterTheoryUnitClient({ board, classDef, meta, baseUrl
                   </button>}
 
                   {item.solution && isOpen && (
-                    <div style={{ background: '#f0fdf4', border: '1.5px solid #86efac', borderRadius: '6px', padding: '1.15rem' }}>
+                    <ProvenanceCallout tier="rise-explanation">
                       {item.rubric && item.rubric.length > 0 && (
-                        <div style={{ marginBottom: '0.85rem', paddingBottom: '0.75rem', borderBottom: '1px solid #bbf7d0' }}>
-                          <div style={{ fontFamily: SANS, fontSize: '0.82rem', fontWeight: 800, color: '#166534', marginBottom: '0.35rem' }}>
-                            📋 Official Checking Hints (Marking Scheme):
+                        <div style={{ marginBottom: '0.85rem', paddingBottom: '0.75rem', borderBottom: '1px solid rgba(124, 58, 237, 0.2)' }}>
+                          <div style={{ fontFamily: SANS, fontSize: '0.82rem', fontWeight: 800, marginBottom: '0.35rem' }}>
+                            Marking Steps &amp; Checking Guidance:
                           </div>
-                          <ul style={{ margin: 0, paddingLeft: '1.2rem', fontSize: '0.86rem', color: '#14532d', lineHeight: 1.5 }}>
+                          <ul style={{ margin: 0, paddingLeft: '1.2rem', fontSize: '0.86rem', lineHeight: 1.5 }}>
                             {item.rubric.map((r, rIdx) => (
                               <li key={rIdx}>
                                 <MathText text={r.description} />
@@ -333,22 +312,21 @@ export default function ChapterTheoryUnitClient({ board, classDef, meta, baseUrl
                           </ul>
                         </div>
                       )}
-                      <div style={{ fontSize: '0.98rem', color: '#14532d', lineHeight: 1.7, whiteSpace: 'pre-line' }}>
+                      <div style={{ fontSize: '0.98rem', lineHeight: 1.7, whiteSpace: 'pre-line' }}>
                         <StructuredContent text={item.solution} />
                       </div>
                       {item.betterResponseImage && (
                         <div style={{ marginTop: '0.85rem' }}>
-                          <div style={{ fontFamily: SANS, fontSize: '0.78rem', fontWeight: 700, color: '#166534', marginBottom: '0.3rem' }}>
-                            Authentic E-Marking Better Candidate Calculation Script:
+                          <div style={{ marginBottom: '0.35rem' }}>
+                            <ProvenanceBadge tier="official-marking" label="OFFICIAL E-MARKING CANDIDATE SCRIPT" />
                           </div>
-                          <img
+                          <QuestionDiagram
                             src={item.betterResponseImage}
                             alt={`Better candidate calculation for ${item.questionNumber}`}
-                            style={{ maxWidth: '100%', borderRadius: '6px', border: '1px solid #86efac', background: '#ffffff', padding: '4px' }}
                           />
                         </div>
                       )}
-                    </div>
+                    </ProvenanceCallout>
                   )}
                 </article>
               );
@@ -358,40 +336,14 @@ export default function ChapterTheoryUnitClient({ board, classDef, meta, baseUrl
               const sourceReference = `${item.sourceTitle}, original reference ${item.questionNumber}`;
               return (
                 <article
+                  id={`unit-q-${index + 1}`}
                   key={item.id}
-                  style={{
-                    background: 'var(--card-bg, #ffffff)',
-                    border: '1.5px solid var(--text-color, #111827)',
-                    borderRadius: '4px',
-                    padding: '1.5rem 1.75rem',
-                  }}
+                  className={booklet.questionSheet}
                 >
                   {/* Exam header: question number box + source paper + marks */}
-                  <div
-                    style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                      gap: '0.75rem',
-                      flexWrap: 'wrap',
-                      borderBottom: '1.5px solid var(--text-color, #111827)',
-                      paddingBottom: '0.7rem',
-                      marginBottom: '1rem',
-                    }}
-                  >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
-                      <span
-                        style={{
-                          border: '1.5px solid var(--text-color, #111827)',
-                          borderRadius: '3px',
-                          minWidth: '54px',
-                          textAlign: 'center',
-                          padding: '1px 8px',
-                          fontSize: '1.05rem',
-                          fontWeight: 700,
-                          color: 'var(--text-color, #111827)',
-                        }}
-                      >
+                  <div className={booklet.questionHead}>
+                    <div className={booklet.questionMetaGroup}>
+                      <span className={booklet.qNumber}>
                         {`Q.${index + 1}.`}
                       </span>
                       {item.sourceHref ? (
@@ -515,9 +467,12 @@ export default function ChapterTheoryUnitClient({ board, classDef, meta, baseUrl
                   {isOpen && (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
                       {item.rubric && item.rubric.length > 0 && (
-                        <div style={{ fontFamily: SANS, background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '6px', padding: '0.9rem 1.15rem' }}>
-                          <div style={{ fontSize: '0.82rem', fontWeight: 800, color: 'var(--text-color, #0f172a)', marginBottom: '0.35rem' }}>
-                            {item.solutionOrigin === 'project_worked_solution' ? 'Marking guidance' : '📋 Official Checking Hints'} (Marking Rubric · {item.marks} Marks)
+                        <div style={{ fontFamily: SANS, background: 'var(--card-bg, #f8fafc)', border: '1px solid var(--border-color, #cbd5e1)', borderRadius: '6px', padding: '0.9rem 1.15rem' }}>
+                          <div style={{ marginBottom: '0.45rem' }}>
+                            <ProvenanceBadge
+                              tier={item.solutionOrigin ? 'rise-explanation' : 'official-marking'}
+                              label={item.solutionOrigin ? `RISE LEARNER MARKING GUIDANCE · ${item.marks} MARKS` : `OFFICIAL AKU-EB CHECKING HINTS · ${item.marks} MARKS`}
+                            />
                           </div>
                           <ul style={{ margin: 0, paddingLeft: '1.2rem', fontSize: '0.86rem', color: 'var(--text-light, #334155)', lineHeight: 1.5 }}>
                             {item.rubric.map((r, rIdx) => (
@@ -529,32 +484,34 @@ export default function ChapterTheoryUnitClient({ board, classDef, meta, baseUrl
                         </div>
                       )}
 
-                      <div style={{ background: '#f0fdf4', border: '1.5px solid #86efac', borderRadius: '6px', padding: '1.15rem' }}>
-                        <div style={{ fontFamily: SANS, fontSize: '0.8rem', fontWeight: 800, color: '#166534', marginBottom: '0.45rem' }}>
-                          {item.solutionOrigin === 'independently_worked' ? 'RISELEARNER WORKED SOLUTION' : item.solutionOrigin ? 'SUPPLEMENTARY WORKED SOLUTION' : '✓ MODEL SOLUTION (Full Marks Guidance)'}
-                        </div>
-                        <div style={{ fontSize: '0.98rem', color: '#14532d', lineHeight: 1.7, whiteSpace: 'pre-line' }}>
+                      <ProvenanceCallout
+                        tier={item.solutionOrigin === 'independently_worked' || item.solutionOrigin === 'project_worked_solution' ? 'rise-worked' : 'rise-explanation'}
+                        label={item.solutionOrigin === 'independently_worked' ? 'RISE LEARNER WORKED SOLUTION · OFFICIAL KEY NOT PUBLISHED' : item.solutionOrigin ? 'RISE LEARNER SUPPLEMENTARY WORKED SOLUTION' : 'RISE LEARNER MODEL SOLUTION'}
+                      >
+                        <div style={{ fontSize: '0.98rem', lineHeight: 1.7, whiteSpace: 'pre-line' }}>
                           <StructuredContent text={item.modelAnswer} />
                           {item.sourceNote && <p><strong>Source correction:</strong> {item.sourceNote}</p>}
                         </div>
                         {item.betterResponse && item.betterResponse !== item.modelAnswer && (
-                          <p style={{ fontFamily: SANS, margin: '0.7rem 0 0 0', fontSize: '0.85rem', color: '#166534', lineHeight: 1.5 }}>
+                          <p style={{ fontFamily: SANS, margin: '0.7rem 0 0 0', fontSize: '0.85rem', lineHeight: 1.5 }}>
                             <strong>{item.solutionOrigin === 'project_worked_solution' ? 'What a strong answer includes' : 'Examiner Commentary (Better Responses)'}:</strong> {item.betterResponse}
                           </p>
                         )}
                         {item.betterResponseImage && (
                           <div style={{ marginTop: '0.75rem' }}>
-                            <div style={{ fontFamily: SANS, fontSize: '0.76rem', fontWeight: 700, color: '#166534', marginBottom: '0.25rem' }}>
-                              {item.solutionOrigin === 'supplied_resource' ? 'Diagram from the resource' : 'Authentic E-Marking Better Candidate Script:'}
+                            <div style={{ marginBottom: '0.3rem' }}>
+                              <ProvenanceBadge
+                                tier={item.solutionOrigin === 'supplied_resource' ? 'rise-explanation' : 'official-marking'}
+                                label={item.solutionOrigin === 'supplied_resource' ? 'DIAGRAM FROM STUDY RESOURCE' : 'OFFICIAL E-MARKING BETTER CANDIDATE SCRIPT'}
+                              />
                             </div>
-                            <img
+                            <QuestionDiagram
                               src={item.betterResponseImage}
                               alt={item.solutionOrigin === 'supplied_resource' ? `Solution diagram for ${item.questionNumber}` : `Better candidate script for ${item.questionNumber}`}
-                              style={{ maxWidth: '100%', borderRadius: '6px', border: '1px solid #86efac', background: '#ffffff', padding: '4px' }}
                             />
                           </div>
                         )}
-                      </div>
+                      </ProvenanceCallout>
 
                       {(item.weakerResponse || item.weakerResponseImage) && (
                         <div style={{ fontFamily: SANS, background: '#fffbeb', border: '1.5px solid #fde68a', borderRadius: '6px', padding: '1.15rem' }}>
@@ -571,10 +528,9 @@ export default function ChapterTheoryUnitClient({ board, classDef, meta, baseUrl
                               <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#92400e', marginBottom: '0.25rem' }}>
                                 Authentic E-Marking Weaker Candidate Script:
                               </div>
-                              <img
+                              <QuestionDiagram
                                 src={item.weakerResponseImage}
                                 alt={`Weaker candidate script for ${item.questionNumber}`}
-                                style={{ maxWidth: '100%', borderRadius: '6px', border: '1px solid #fcd34d', background: '#ffffff', padding: '4px' }}
                               />
                             </div>
                           )}
@@ -594,6 +550,56 @@ export default function ChapterTheoryUnitClient({ board, classDef, meta, baseUrl
                 </article>
               );
             })}
+          </div>
+
+          {/* NextStepStrip */}
+          <section className={booklet.nextStepStrip} aria-label="Continue studying">
+            <h2 className={booklet.nextStepHeading}>Continue Studying</h2>
+            <div className={booklet.nextStepLinks}>
+              <Link href={baseUrl} className={booklet.nextStepLink}>
+                <span>{meta.title} {classDef.roman} Subject Hub</span>
+                <ChevronRight size={15} aria-hidden="true" />
+              </Link>
+              <Link
+                href={hasChapterMcqs ? `${baseUrl}/mcqs/chapter-wise/unit-${unit.unitNumber}` : `${baseUrl}/mcqs`}
+                className={booklet.nextStepLink}
+              >
+                <span>Unit {unit.unitNumber} Chapter MCQs</span>
+                <ChevronRight size={15} aria-hidden="true" />
+              </Link>
+              <Link href={`${baseUrl}/pastpapers`} className={booklet.nextStepLink}>
+                <span>{meta.title} Past Papers</span>
+                <ChevronRight size={15} aria-hidden="true" />
+              </Link>
+            </div>
+          </section>
+        </div>
+
+        {/* Sticky Question Jump Rail */}
+        <aside className={booklet.jumpRail} aria-label="Question jump navigation">
+          {items.length > 0 && (
+            <div>
+              <h2 className={booklet.railHeading}>Questions (1–{items.length})</h2>
+              <div className={booklet.jumpGrid} style={{ marginTop: '0.5rem' }}>
+                {items.map((item, idx) => (
+                  <a
+                    key={item.id}
+                    href={`#unit-q-${idx + 1}`}
+                    className={booklet.jumpBtn}
+                    aria-label={`Jump to question ${idx + 1}`}
+                  >
+                    {idx + 1}
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+          <div className={booklet.railMeta}>
+            <div><strong>Unit:</strong> {unit.unitNumber}. {unit.name}</div>
+            <div><strong>Section:</strong> {sectionInfo.kind}s</div>
+            <div><strong>Items:</strong> {items.length}{allItemsHaveMarks ? ` · ${totalMarks} Marks` : ''}</div>
+          </div>
+        </aside>
       </div>
     </div>
   );

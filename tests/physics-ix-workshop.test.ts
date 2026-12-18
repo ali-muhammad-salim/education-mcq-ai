@@ -8,6 +8,7 @@ import modelQuestions from '@/data/physics/ssc1_model_mcqs.json';
 import annualQuestions from '@/data/physics/ssc1_2025_past_mcqs.json';
 import { CLASS_DEFINITIONS, SUPPORTED_BOARDS } from '@/lib/boardCatalog';
 import { getSubjectMeta } from '@/lib/subjectMetadata';
+import { loadSscMcqDataForSubject } from '@/lib/server/sscMcqBankLoader';
 import { physicsIxWorkshop as resource, physicsIxWorkshopChapterMcqs, physicsIxWorkshopQuestions } from '@/lib/physicsIxWorkshop';
 import { resolveQuiz } from '@/services/assessment/service';
 import { gradeAnswer, normalizeQuestion } from '@/services/assessment/scoring';
@@ -68,6 +69,7 @@ test('chapter practice combines reviewed duplicates and keeps the source links',
     baseUrl: resource.subjectHref,
     questions: modelQuestions,
     annualQuestions,
+    preloadedData: loadSscMcqDataForSubject('IX', 'physics', { boardId: 'akueb', modelQuestions, annualQuestions }),
     initialCategory: 'chapter_wise',
     initialChapter: 'thermal-physics',
   }));

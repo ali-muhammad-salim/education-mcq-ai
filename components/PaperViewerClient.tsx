@@ -11,13 +11,14 @@ import MathText from '@/components/MathText';
 import StructuredContent, { QuestionOptionContent } from '@/components/StructuredContent';
 import QuestionDiagram from '@/components/QuestionDiagram';
 import { resolveQuestionDiagram } from '@/lib/diagramResolver';
-import DownloadCountdownModal from '@/components/DownloadCountdownModal';
+import { ProvenanceBadge, ProvenanceCallout } from '@/components/ProvenanceBadge';
 import TakeQuizModal from '@/components/TakeQuizModal';
 import PaperPdfPanel from '@/components/PaperPdfPanel';
 import ResourceDocumentNav from '@/components/ResourceDocumentNav';
 import PaperViewSwitch from '@/components/PaperViewSwitch';
 import PracticeHud from '@/components/PracticeHud';
 import practice from '@/components/Practice.module.css';
+import booklet from '@/components/PaperViewerBooklet.module.css';
 import {safePaperOriginal, paperAnswer, paperChoices, paperQuestionNumber, paperScoringAnswers} from '@/lib/paperPresentation';
 import { groupDuplicateQuestions } from '@/lib/uniqueQuestions';
 import {questionSyllabus} from '@/lib/questionSyllabus';
@@ -90,7 +91,6 @@ export default function PaperViewerClient({ paper, questions: sourceQuestions, b
   const [interactiveMode, setInteractiveMode] = useState<boolean>(false);
   const [revealedSolutions, setRevealedSolutions] = useState<Record<string, boolean>>({});
   const [quizModalOpen, setQuizModalOpen] = useState<boolean>(false);
-  const [downloadModalOpen, setDownloadModalOpen] = useState<boolean>(false);
 
   const original = safePaperOriginal(paper.paperCode, paper.fileUrl || pdfUrl);
 
@@ -177,8 +177,32 @@ export default function PaperViewerClient({ paper, questions: sourceQuestions, b
   const hsscComputerScience = /^CS-XII?(?:-20\d{2})?-P[12]$/.test(paper.paperCode || '');
   const hsscBiologyAnnual = /^BIO-XI-(?:201[7-9]|202[1-5])-P[12]$/.test(paper.paperCode || '');
   const isHssc = hsscPhysics || hsscComputerScience || (paper.academicClass?.level ?? 0) >= 11;
-  const gradeLabel = isHssc ? (paper.academicClass?.level === 11 ? 'CLASS XI' : 'CLASS XII') : isGrade9 ? 'CLASS IX' : 'CLASS X';
+  const classRoman = isHssc ? (paper.academicClass?.level === 11 ? 'XI' : 'XII') : isGrade9 ? 'IX' : 'X';
+  const gradeLabel = `CLASS ${classRoman}`;
   const paperName = `${paper.subject?.name || 'Physics'} ${isPractical ? 'Paper III Practical' : isPaper2 ? 'Paper II' : 'Paper I'}`;
+  const subjectSlug = paper.paperCode?.startsWith('MTH-')
+    ? 'mathematics'
+    : paper.paperCode?.startsWith('CS-')
+      ? 'computer-science'
+      : paper.paperCode?.startsWith('CHM-')
+        ? 'chemistry'
+        : paper.paperCode?.startsWith('BIO-')
+          ? 'biology'
+          : (paper.subject?.name || 'physics').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'physics';
+  const companionPaperCode = !isPractical && paper.paperCode
+    ? (isPaper2 ? paper.paperCode.replace(/-P2$/i, '-P1') : paper.paperCode.replace(/-P1$/i, '-P2'))
+    : null;
+  const companionPaperHref = companionPaperCode && companionPaperCode !== paper.paperCode ? `/past-papers/${companionPaperCode}` : null;
+  const resolvedEmarkingHref = paper.markingGuideUrl ?? (
+    /^CS-XI-2019-P[12]$/.test(paper.paperCode || '') ? '/resources/computer-science-xi-2019-emarking'
+    : /^CS-XI-2023-P[12]$/.test(paper.paperCode || '') ? '/resources/computer-science-xi-2023-emarking'
+    : /^CS-XI-2024-P[12]$/.test(paper.paperCode || '') ? '/resources/computer-science-xi-2024-marking'
+    : hsscAnnual ? `/resources/physics-xi-${paper.examYear}-emarking`
+    : (paper.examYear === 2024 || paper.examYear === 2025)
+      ? `/resources/${subjectSlug}-${classRoman.toLowerCase()}-${paper.examYear}-emarking`
+      : null
+  );
+  const subjectHubHref = `/akueb/${classRoman}/${subjectSlug}`;
   const subjectId = paper.subjectId || (paper.subject as any)?.id || '3e6f82ae-95dc-4edb-b806-d75b194a21cd';
 
   const practiceItems = isPaper2 ? [] : questions.map((question, index) => {
@@ -213,6 +237,19 @@ export default function PaperViewerClient({ paper, questions: sourceQuestions, b
           gap: '1rem'
         }}>
           <div>
+            <div style={{ marginBottom: '0.55rem' }}>
+              <ProvenanceBadge
+                tier="official-paper"
+                board={paper.boardCode || 'AKU-EB'}
+                classLabel={gradeLabel}
+                subject={paper.subject?.name || 'Physics'}
+                yearSession={paper.examSession ? `${paper.examYear ?? ''} ${paper.examSession}`.trim() : paper.examYear}
+                paper={isPaper2 ? 'Paper II' : isPractical ? 'Paper III' : 'Paper I'}
+                officialHref={original || undefined}
+                officialLinkLabel="Original Board PDF"
+              />
+            </div>
+
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem', flexWrap: 'wrap' }}>
               {backUrl && (
                 <Link
@@ -286,27 +323,30 @@ export default function PaperViewerClient({ paper, questions: sourceQuestions, b
               </button>
             )}
 
-            <button
-              type="button"
-              onClick={() => original && setDownloadModalOpen(true)}
-              style={{
-                background: !isPaper2 ? '#ffffff' : '#0b5e4a',
-                color: !isPaper2 ? '#0b5e4a' : '#ffffff',
-                border: !isPaper2 ? '1.5px solid #0b5e4a' : 'none',
-                padding: '0.65rem 1.25rem',
-                borderRadius: '8px',
-                fontSize: '0.88rem',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.4rem',
-                fontWeight: 700,
-                cursor: 'pointer',
-                boxShadow: !isPaper2 ? 'none' : '0 2px 8px rgba(11, 94, 74, 0.2)'
-              }}
-            >
-              <Download size={16} />
-              <span>Download Official PDF</span>
-            </button>
+            {original && (
+              <a
+                href={original}
+                download
+                style={{
+                  background: !isPaper2 ? '#ffffff' : '#0b5e4a',
+                  color: !isPaper2 ? '#0b5e4a' : '#ffffff',
+                  border: !isPaper2 ? '1.5px solid #0b5e4a' : 'none',
+                  padding: '0.65rem 1.25rem',
+                  borderRadius: '8px',
+                  fontSize: '0.88rem',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.4rem',
+                  fontWeight: 700,
+                  textDecoration: 'none',
+                  cursor: 'pointer',
+                  boxShadow: !isPaper2 ? 'none' : '0 2px 8px rgba(11, 94, 74, 0.2)'
+                }}
+              >
+                <Download size={16} />
+                <span>Download Official PDF</span>
+              </a>
+            )}
           </div>
         </div>
       )}
@@ -472,137 +512,87 @@ export default function PaperViewerClient({ paper, questions: sourceQuestions, b
             </div>
           )}
 
-          {/* Authentic Examination Paper Replica */}
-          <div style={{
-            background: '#ffffff',
-            border: '2px solid #111827',
-            borderRadius: '4px',
-            boxShadow: '0 10px 30px rgba(0,0,0,0.06)',
-            fontFamily: "'Times New Roman', Times, serif, system-ui",
-            color: '#111827'
-          }}>
-            {/* Examination Cover Header */}
-            <div data-paper-cover style={{
-              padding: '2.5rem 2.5rem 1.75rem',
-              borderBottom: '2px solid #111827',
-              textAlign: 'center',
-              background: '#ffffff'
-            }}>
-              <div style={{ fontSize: '1.05rem', fontWeight: 800, letterSpacing: '0.5px', color: '#111827', marginBottom: '0.35rem' }}>
-                AGA KHAN UNIVERSITY EXAMINATION BOARD
-              </div>
-              <div style={{ fontSize: '1.15rem', fontWeight: 800, letterSpacing: '0.5px', color: '#111827', marginBottom: '0.35rem' }}>
-                {isHssc ? 'HIGHER SECONDARY SCHOOL CERTIFICATE' : 'SECONDARY SCHOOL CERTIFICATE'}
-              </div>
-              <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#111827', marginBottom: '0.35rem' }}>
-                {gradeLabel}
-              </div>
-              <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#111827', marginBottom: '0.4rem' }}>
-                {paper.examSession?.toUpperCase().includes('MODEL') ? (isHssc && paper.examYear ? `MODEL EXAMINATIONS ${paper.examYear} AND ONWARDS` : 'MODEL EXAMINATIONS') : `ANNUAL EXAMINATIONS (THEORY) ${paper.examYear}`}
-              </div>
-              <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#111827', marginBottom: '0.4rem' }}>
-                {paperName}
-              </div>
-              <div style={{ fontSize: '1rem', fontWeight: 800, color: '#111827' }}>
-                {`Time: ${paper.durationMinutes ?? (isPaper2 ? 110 : 70)} minutes     Marks: ${paper.totalMarks ?? (isPaper2 ? 25 : questions.length)}`}
-              </div>
-              {paper.coverNote && <p style={{ marginBottom: 0 }}>{paper.coverNote}</p>}
-
-              {/* Authentic AKU-EB Instructions & Rubric Box */}
-              {!showCorrectAnswers && (!isPractical || paper.instructions) && (
-                <div data-paper-cover-notes style={{
-                  marginTop: '1.5rem',
-                  borderTop: '1.5px solid #111827',
-                  paddingTop: '1.25rem',
-                  textAlign: 'left',
-                  fontFamily: "'Times New Roman', Times, serif, system-ui"
-                }}>
-                  <div style={{ fontWeight: 800, fontSize: '0.98rem', marginBottom: '0.4rem', color: '#111827' }}>
-                    INSTRUCTIONS
+          {/* Exam-Booklet 2-Column Layout: 68ch Serif Booklet + Sticky Question Jump Rail */}
+          <div className={booklet.bookletShell}>
+            <div className={booklet.bookletColumn}>
+              <div className={booklet.bookletSheet}>
+                {/* Compact Unified Provenance Masthead (keeps Q.1 above the fold) */}
+                <div data-paper-cover className={booklet.compactMasthead}>
+                  <div className={booklet.mastheadTopRow}>
+                    <ProvenanceBadge
+                      tier="official-paper"
+                      board={paper.boardCode || 'AKU-EB'}
+                      classLabel={gradeLabel}
+                      subject={paper.subject?.name || 'Physics'}
+                      yearSession={paper.examSession ? `${paper.examYear ?? ''} ${paper.examSession}`.trim() : paper.examYear}
+                      paper={isPaper2 ? 'Paper II' : isPractical ? 'Paper III' : 'Paper I'}
+                      officialHref={original || undefined}
+                      officialLinkLabel="Original Board PDF"
+                    />
                   </div>
-                  <div style={{ fontWeight: 700, fontSize: '0.94rem', marginBottom: '0.6rem', color: '#111827' }}>
-                    Please read the following instructions carefully.
-                  </div>
-                  {paper.instructions ? (
-                    <ol style={{ margin: 0, paddingLeft: '1.25rem', fontSize: '0.92rem', color: '#111827', lineHeight: 1.6 }}>
-                      {paper.instructions.map(instruction => <li key={instruction}><StructuredContent text={instruction} /></li>)}
-                    </ol>
-                  ) : isPaper2 ? (
-                    <div style={{ fontSize: '0.94rem', color: '#111827', lineHeight: 1.6 }}>
-                      <p style={{ margin: '0 0 0.75rem 0' }}>
-                        1. &nbsp;&nbsp;Check your name and school information. Sign if it is accurate.
-                      </p>
-                      <div style={{
-                        maxWidth: '460px',
-                        margin: '0 auto 1rem auto',
-                        border: '1.5px solid #111827',
-                        padding: '0.75rem 1.25rem 2.25rem 1.25rem',
-                        textAlign: 'center',
-                        fontWeight: 800,
-                        fontSize: '0.92rem'
-                      }}>
-                        I agree that this is my name and school.<br />
-                        Candidate&apos;s Signature
-                      </div>
-                      <div style={{ fontWeight: 800, fontSize: '0.96rem', marginBottom: '0.25rem' }}>
-                        RUBRIC
-                      </div>
-                      <p style={{ margin: '0 0 0.5rem 0' }}>
-                        {paper.rubricInstruction || 'Answer the questions according to the choices specified in the original paper and below each question.'}
-                      </p>
-                      <p style={{ margin: '0 0 0.5rem 0' }}>
-                        3. &nbsp;&nbsp;When answering the questions:<br />
-                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Read each question carefully.<br />
-                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Use a black pointer to write your answers. DO NOT write your answers in pencil.<br />
-                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Use a black pencil for diagrams. DO NOT use coloured pencils.<br />
-                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DO NOT use staples, paper clips, glue correcting fluid, or ink erasers.<br />
-                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Complete your answer in the allocated space only. DO NOT write outside the answer box.
-                      </p>
-                      <p style={{ margin: '0 0 0.35rem 0' }}>
-                        4. &nbsp;&nbsp;The marks for the questions are shown in brackets ( ).
-                      </p>
-                      <p style={{ margin: 0 }}>
-                        5. &nbsp;&nbsp;You may use a simple calculator if you wish.
-                      </p>
+                  <div className={booklet.mastheadTopRow}>
+                    <div className={booklet.mastheadTitle}>
+                      {paperName} — {paper.examSession?.toUpperCase().includes('MODEL') ? (isHssc && paper.examYear ? `Model Examinations ${paper.examYear}` : 'Model Examinations') : `Annual Examinations ${paper.examYear ?? ''}`}
                     </div>
-                  ) : (
-                    <ol style={{ margin: 0, paddingLeft: '1.25rem', fontSize: '0.92rem', color: '#111827', lineHeight: 1.6 }}>
-                      <li>Read each question carefully.</li>
-                      <li>Answer the questions on the separate answer sheet provided. DO NOT write your answers on the question paper.</li>
-                      {paper.markScalingNote && <li>{paper.markScalingNote}</li>}
-                      <li>There are 100 answer numbers on the answer sheet. Use answer numbers 1 to {questions.length} only.</li>
-                      <li>In each question there are four choices A, B, C, D. Choose ONE. On the answer grid black out the circle for your choice with a pencil.</li>
-                      <li>If you want to change your answer, ERASE the first answer completely with a rubber, before blacking out a new circle.</li>
-                      <li>DO NOT write anything in the answer grid. The computer only records what is in the circles.</li>
-                      <li>You may use a simple calculator if you wish.</li>
-                    </ol>
+                    <div className={booklet.mastheadSpecs}>
+                      <span>Time: {paper.durationMinutes ?? (isPaper2 ? 110 : 70)} min</span>
+                      <span>Marks: {paper.totalMarks ?? (isPaper2 ? 25 : questions.length)}</span>
+                      {questionCount > 0 && <span>{questionCount} Items</span>}
+                    </div>
+                  </div>
+                  {paper.coverNote && <p style={{ margin: 0, fontSize: '0.86rem', color: '#475569' }}>{paper.coverNote}</p>}
+
+                  {/* Collapsible Original Print Instructions (keeps Q.1 immediately visible) */}
+                  {!showCorrectAnswers && (!isPractical || paper.instructions) && (
+                    <details data-paper-cover-notes className={booklet.instructionsDisclosure}>
+                      <summary className={booklet.instructionsSummary}>
+                        Original AKU-EB Cover Instructions &amp; Rubric
+                      </summary>
+                      <div className={booklet.instructionsBody}>
+                        <div style={{ fontWeight: 700, marginBottom: '0.4rem' }}>
+                          AGA KHAN UNIVERSITY EXAMINATION BOARD · {isHssc ? 'HSSC' : 'SSC'} · {gradeLabel}
+                        </div>
+                        {paper.instructions ? (
+                          <ol style={{ margin: 0, paddingLeft: '1.25rem' }}>
+                            {paper.instructions.map(instruction => <li key={instruction}><StructuredContent text={instruction} /></li>)}
+                          </ol>
+                        ) : isPaper2 ? (
+                          <div>
+                            <p style={{ margin: '0 0 0.5rem 0' }}>
+                              1. Check your name and school information. Sign if it is accurate.
+                            </p>
+                            <p style={{ margin: '0 0 0.5rem 0' }}>
+                              <strong>RUBRIC:</strong> {paper.rubricInstruction || 'Answer the questions according to the choices specified in the original paper and below each question.'}
+                            </p>
+                            <p style={{ margin: '0 0 0.5rem 0' }}>
+                              3. Use a black pointer for answers and a black pencil for diagrams. Complete answers inside the allocated space.
+                            </p>
+                            <p style={{ margin: '0 0 0.35rem 0' }}>
+                              4. The marks for the questions are shown in brackets [ ].
+                            </p>
+                            <p style={{ margin: 0 }}>
+                              5. You may use a simple calculator if you wish.
+                            </p>
+                          </div>
+                        ) : (
+                          <ol style={{ margin: 0, paddingLeft: '1.25rem' }}>
+                            <li>Read each question carefully.</li>
+                            <li>Answer the questions on the separate answer sheet provided. DO NOT write your answers on the question paper.</li>
+                            {paper.markScalingNote && <li>{paper.markScalingNote}</li>}
+                            <li>There are 100 answer numbers on the answer sheet. Use answer numbers 1 to {questions.length} only.</li>
+                            <li>In each question there are four choices A, B, C, D. Choose ONE. On the answer grid black out the circle for your choice with a pencil.</li>
+                            <li>If you want to change your answer, ERASE the first answer completely with a rubber, before blacking out a new circle.</li>
+                            <li>DO NOT write anything in the answer grid. The computer only records what is in the circles.</li>
+                            <li>You may use a simple calculator if you wish.</li>
+                          </ol>
+                        )}
+                      </div>
+                    </details>
                   )}
                 </div>
-              )}
-            </div>
 
-            {/* Running Sub-header Bar */}
-            <div data-paper-subheader style={{
-              background: '#f9fafb',
-              padding: '8px 2.5rem',
-              borderBottom: '1px solid #e5e7eb',
-              display: 'flex',
-              justifyContent: 'space-between',
-              fontSize: '0.82rem',
-              color: '#6b7280',
-              fontFamily: 'system-ui, sans-serif',
-              fontWeight: 600
-            }}>
-              <span>{paperName} &bull; {gradeLabel}{paper.examYear ? ` (${paper.examYear})` : ''}</span>
-              {questionCount > 0 && <span>
-                {showCorrectAnswers
-                  ? paper.answerKeyLabel ?? '⭐ Quick Study Mode: Questions, SLO Mappings & Answer Key'
-                  : `Total ${questionCount} Examination Items`}
-              </span>}
-            </div>
-
-            {/* Questions Listing */}
-            <div data-paper-questions style={{ padding: '2.5rem' }}>
+                {/* Questions Listing */}
+                <div data-paper-questions className={booklet.questionStream}>
               {digitalContent}
               {questions.map((q, idx) => {
                 const meta = parseSourceRegion(q.sourceRegion);
@@ -696,26 +686,24 @@ export default function PaperViewerClient({ paper, questions: sourceQuestions, b
                     })()}
 
                     {/* Question Header & Marks */}
-                    <div data-question-head style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.6rem' }}>
-                      <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', flexGrow: 1, minWidth: 0 }}>
+                    <div data-question-head className={booklet.questionHeadRow}>
+                      <div className={booklet.questionStemGroup}>
                         {(() => {
                           const cleanQ = qNum.replace(/^Q\.?\s*/i, '').replace(/\.$/, '');
                           const displayQ = /^[0-9]+$/.test(cleanQ) ? `Q.${cleanQ}.` : `Q.${cleanQ}`;
                           return (
-                            <span data-question-number style={{ fontSize: '1.15rem', fontWeight: 800, color: '#111827', minWidth: '32px' }}>
+                            <span data-question-number className={booklet.questionNumber}>
                               {displayQ}
                             </span>
                           );
                         })()}
-                        <div data-question-stem style={{ fontSize: '1.1rem', color: '#1f2937', lineHeight: 1.6, flexGrow: 1, minWidth: 0 }}>
+                        <div data-question-stem className={booklet.questionStem}>
                           <StructuredContent text={q.questionText} />
                         </div>
                       </div>
-                      {isPaper2 && (
-                        <span data-question-marks style={{ fontSize: '0.85rem', fontWeight: 800, color: '#111827', background: '#f3f4f6', padding: '3px 8px', borderRadius: '4px', whiteSpace: 'nowrap', marginLeft: '1rem' }}>
-                          (Total {marks} Marks)
-                        </span>
-                      )}
+                      <span data-question-marks className={booklet.marksBadge}>
+                        {isPaper2 ? `[${marks} ${marks === 1 ? 'Mark' : 'Marks'}]` : `[${q.marks ?? 1} ${(q.marks ?? 1) === 1 ? 'Mark' : 'Marks'}]`}
+                      </span>
                     </div>
 
                     {/* Current 2025 Syllabus SLO Badge (or Out of 2025 Syllabus Badge) */}
@@ -921,24 +909,18 @@ export default function PaperViewerClient({ paper, questions: sourceQuestions, b
                       <div data-question-block style={{ marginLeft: '2.5rem', marginTop: '0.5rem', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
                         {showCorrectAnswers ? (
                           /* Quick Study: Automatically Show Solution & Key */
-                          <div style={{
-                            background: '#f0fdf4',
-                            border: '1.5px solid #86efac',
-                            borderRadius: '8px',
-                            padding: '1rem 1.25rem',
-                            color: '#14532d'
-                          }}>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
+                          <ProvenanceCallout
+                            tier={independentlyWorked || meta.answer_origin === 'PROJECT_SOLVED' ? 'rise-worked' : 'rise-explanation'}
+                            summary={
                               <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#166534', background: '#dcfce7', padding: '2px 8px', borderRadius: '4px' }}>
                                 {answerSummary}
                               </span>
-                            </div>
-                            <div style={{ fontSize: '0.92rem', lineHeight: 1.6, color: '#1e3a8a' }}>
-                              <MathText text={betterResponse} />
-                              {meta.answer_review_note && <p><MathText text={meta.answer_review_note} /></p>}
-                              {optionReview}
-                            </div>
-                          </div>
+                            }
+                          >
+                            <MathText text={betterResponse} />
+                            {meta.answer_review_note && <p><MathText text={meta.answer_review_note} /></p>}
+                            {optionReview}
+                          </ProvenanceCallout>
                         ) : (
                           /* Default: Toggleable Solution Button */
                           <div>
@@ -965,25 +947,19 @@ export default function PaperViewerClient({ paper, questions: sourceQuestions, b
                             </button>
 
                             {isSolutionRevealed && (
-                              <div style={{
-                                marginTop: '0.75rem',
-                                background: '#f8fafc',
-                                border: '1px solid #cbd5e1',
-                                borderRadius: '8px',
-                                padding: '1.25rem',
-                                color: '#1e293b'
-                              }}>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
+                              <ProvenanceCallout
+                                tier={independentlyWorked || meta.answer_origin === 'PROJECT_SOLVED' ? 'rise-worked' : 'rise-explanation'}
+                                style={{ marginTop: '0.75rem' }}
+                                summary={
                                   <span style={{ fontSize: '0.85rem', fontWeight: 800, color: '#166534', background: '#dcfce7', padding: '3px 8px', borderRadius: '4px' }}>
                                     {answerSummary}
                                   </span>
-                                </div>
-                                <div style={{ fontSize: '0.92rem', lineHeight: 1.6 }}>
-                                  <MathText text={betterResponse} />
-                                  {meta.answer_review_note && <p role="note"><MathText text={meta.answer_review_note} /></p>}
-                                  {optionReview}
-                                </div>
-                              </div>
+                                }
+                              >
+                                <MathText text={betterResponse} />
+                                {meta.answer_review_note && <p role="note"><MathText text={meta.answer_review_note} /></p>}
+                                {optionReview}
+                              </ProvenanceCallout>
                             )}
                           </div>
                         )}
@@ -1006,12 +982,12 @@ export default function PaperViewerClient({ paper, questions: sourceQuestions, b
                             {item.betterNotes && <StructuredContent text={item.betterNotes} />}
                             {item.better && <figure>
                               <figcaption>Stronger response · board example</figcaption>
-                              <img src={item.better} alt={`Stronger response for question ${item.part}`} loading="lazy" style={{ maxWidth: '100%' }} />
+                              <QuestionDiagram src={item.better} alt={`Stronger response for question ${item.part}`} />
                             </figure>}
                             {item.weakerNotes && <StructuredContent text={item.weakerNotes} />}
                             {item.weaker && <figure>
                               <figcaption>Weaker response · board example</figcaption>
-                              <img src={item.weaker} alt={`Weaker response for question ${item.part}`} loading="lazy" style={{ maxWidth: '100%' }} />
+                              <QuestionDiagram src={item.weaker} alt={`Weaker response for question ${item.part}`} />
                             </figure>}
                           </details>
                         ))}
@@ -1028,7 +1004,7 @@ export default function PaperViewerClient({ paper, questions: sourceQuestions, b
                               <figure key={kind}>
                                 <figcaption>{kind === 'better' ? 'Better' : 'Weaker'} response · original board example</figcaption>
                                 {meta[`${kind}_response`] && <StructuredContent text={meta[`${kind}_response`]} />}
-                                <img src={meta[`${kind}_response_image`]} alt={`${kind} response for question ${qNum}`} style={{ maxWidth: '100%', height: 'auto' }} />
+                                <QuestionDiagram src={meta[`${kind}_response_image`]} alt={`${kind} response for question ${qNum}`} />
                               </figure>
                             ))}
                           </details>
@@ -1051,23 +1027,97 @@ export default function PaperViewerClient({ paper, questions: sourceQuestions, b
             </div>
 
             {interactiveMode && !isPaper2 && <div data-paper-summary role="status" style={{padding:'1rem 1.5rem',display:'flex',gap:'1rem',flexWrap:'wrap',alignItems:'center',borderTop:'1px solid var(--border-color)',color:'var(--text-color)'}}><strong>Answered {practiceAnswered} of {practiceTotal} · {practiceCorrect} correct</strong><button onClick={()=>{setUserAnswers({});setCheckedAnswers({});}} style={{padding:'.65rem 1rem',borderRadius:8,border:'1px solid var(--border-color)',background:'var(--card-bg)',color:'var(--text-color)'}}>Reset practice</button></div>}
-            {/* Examination Booklet Footer */}
-            <div data-paper-footer style={{
-              borderTop: '2px solid #111827',
-              padding: '1.25rem 2.5rem',
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              fontSize: '0.88rem',
-              fontFamily: "'Times New Roman', Times, serif, system-ui",
-              fontWeight: 700,
-              color: '#111827',
-              background: '#ffffff'
-            }}>
-              <span>{paper.printedCode ?? (readOnly || isHssc || paper.paperCode?.startsWith('CS-') || paper.paperCode?.startsWith('CHM-') || paper.paperCode?.startsWith('MTH-') ? paper.paperCode : !isGrade9 ? (isPaper2 ? 'S2502-1721120' : 'S2502-1721110') : paper.examYear === 2024 ? (isPaper2 ? 'S2401-1711120' : 'S2401-1711110') : (isPaper2 ? 'S2501-1711120' : 'S2501-1711110'))}</span>
-              <span style={{ letterSpacing: '1px' }}>END OF PAPER</span>
-              <span>{paperName}</span>
+                {/* Examination Booklet Footer */}
+                <div data-paper-footer style={{
+                  borderTop: '1.5px solid #1f2937',
+                  padding: '1rem 1.5rem',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  flexWrap: 'wrap',
+                  gap: '0.5rem',
+                  fontSize: '0.84rem',
+                  fontFamily: "var(--font-booklet-serif, 'Source Serif 4', Georgia, serif)",
+                  fontWeight: 700,
+                  color: '#111827',
+                  background: '#fbfaf7'
+                }}>
+                  <span>{paper.printedCode ?? (readOnly || isHssc || paper.paperCode?.startsWith('CS-') || paper.paperCode?.startsWith('CHM-') || paper.paperCode?.startsWith('MTH-') ? paper.paperCode : !isGrade9 ? (isPaper2 ? 'S2502-1721120' : 'S2502-1721110') : paper.examYear === 2024 ? (isPaper2 ? 'S2401-1711120' : 'S2401-1711110') : (isPaper2 ? 'S2501-1711120' : 'S2501-1711110'))}</span>
+                  <span style={{ letterSpacing: '1px' }}>END OF PAPER</span>
+                  <span>{paperName}</span>
+                </div>
+              </div>
+
+              {/* NextStepStrip: Guide students to the next relevant resource */}
+              <section className={booklet.nextStepStrip} aria-label="Continue studying">
+                <h2 className={booklet.nextStepHeading}>Continue Studying</h2>
+                <div className={booklet.nextStepLinks}>
+                  {companionPaperHref && (
+                    <Link href={companionPaperHref} className={booklet.nextStepLink}>
+                      <span>{isPaper2 ? 'Practice Paper I (MCQs)' : 'Continue to Paper II (CRQs & ERQs)'}</span>
+                      <ChevronRight size={15} />
+                    </Link>
+                  )}
+                  {resolvedEmarkingHref && (
+                    <Link href={resolvedEmarkingHref} className={booklet.nextStepLink}>
+                      <span>Open E-Marking Notes &amp; Scripts</span>
+                      <ChevronRight size={15} />
+                    </Link>
+                  )}
+                  <Link href={subjectHubHref} className={booklet.nextStepLink}>
+                    <span>{paper.subject?.name || 'Subject'} {classRoman} Hub</span>
+                    <ChevronRight size={15} />
+                  </Link>
+                </div>
+              </section>
             </div>
+
+            {/* Sticky Question Jump Rail & Provenance Metadata */}
+            <aside className={booklet.jumpRail} aria-label="Question jump navigation">
+              {questions.length > 0 && (
+                <div>
+                  <h2 className={booklet.railHeading}>Questions (1–{questions.length})</h2>
+                  <div className={booklet.jumpGrid} style={{ marginTop: '0.5rem' }}>
+                    {questions.map((q, idx) => {
+                      const qNum = q.questionNumber || String(idx + 1);
+                      const cleanLabel = qNum.replace(/^Q\.?\s*/i, '').replace(/\.$/, '');
+                      const meta = parseSourceRegion(q.sourceRegion);
+                      const choices = paperChoices(meta.choices || meta.options || (q as any).options || (q as any).choices || {});
+                      const scoring = paperScoringAnswers(meta, choices);
+                      const selected = userAnswers[qNum];
+                      const checked = checkedAnswers[qNum];
+                      const stateClass = checked
+                        ? (scoring.includes(selected) ? booklet.jumpBtnCorrect : booklet.jumpBtnWrong)
+                        : selected
+                          ? booklet.jumpBtnAnswered
+                          : '';
+                      return (
+                        <a
+                          key={q.id}
+                          href={`#question-${qNum}`}
+                          className={`${booklet.jumpBtn}${stateClass ? ` ${stateClass}` : ''}`}
+                          aria-label={`Jump to question ${cleanLabel}`}
+                        >
+                          {cleanLabel}
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              <div className={booklet.railMetaList}>
+                <div><strong>Code:</strong> {paper.paperCode || 'N/A'}</div>
+                <div><strong>Board:</strong> {paper.boardCode || 'AKU-EB'}</div>
+                <div><strong>Class:</strong> {gradeLabel}</div>
+                <div><strong>Time:</strong> {paper.durationMinutes ?? (isPaper2 ? 110 : 70)} min</div>
+                <div><strong>Marks:</strong> {paper.totalMarks ?? (isPaper2 ? 25 : questions.length)}</div>
+              </div>
+
+              <p className={booklet.railDisclaimer}>
+                Official AKU-EB paper archive. Worked explanations and SLO links are authored independently by Rise Learner.
+              </p>
+            </aside>
           </div>
 
           {interactiveMode && !isPaper2 && (
@@ -1075,15 +1125,6 @@ export default function PaperViewerClient({ paper, questions: sourceQuestions, b
           )}
         </>
       )}
-
-      {/* 5-Second Countdown Download Modal */}
-      {original && <DownloadCountdownModal
-        isOpen={downloadModalOpen}
-        onClose={() => setDownloadModalOpen(false)}
-        pdfUrl={original}
-        paperTitle={paper.title}
-        paperCode={paper.paperCode}
-      />}
 
       {/* Full-featured Take A Quiz Modal */}
       {!readOnly && !isPractical && <TakeQuizModal

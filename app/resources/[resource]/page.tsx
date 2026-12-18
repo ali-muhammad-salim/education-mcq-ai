@@ -1,5 +1,14 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import Trail from '@/components/rise/Trail';
+import { withOptionalDbFallback } from '@/lib/db-fallback';
+import {
+  breadcrumbJsonLd,
+  buildPublicMetadata,
+  learningResourceJsonLd,
+  serializeJsonLd,
+} from '@/lib/seo';
 import { uniqueQuestions } from '@/lib/uniqueQuestions';
 import { sscComputerScienceMapping } from '@/lib/sscComputerScienceSyllabus';
 import DocumentViews from '@/components/DocumentViews';
@@ -217,8 +226,192 @@ const SUPPORTED_RESOURCES = [
   'chemistry-x-pacing-guide',
 ] as const;
 
-export default async function Page({params, searchParams}:{params:Promise<{resource:string}>; searchParams?: Promise<{view?: string}>}) {
-  const {resource}=await params;
+const RESOURCE_SUBJECT_MAP: Record<string, { slug: string; title: string }> = {
+  physics: { slug: 'physics', title: 'Physics' },
+  biology: { slug: 'biology', title: 'Biology' },
+  chemistry: { slug: 'chemistry', title: 'Chemistry' },
+  mathematics: { slug: 'mathematics', title: 'Mathematics' },
+  'computer-science': { slug: 'computer-science', title: 'Computer Science' },
+};
+
+function describeResourceSlug(resource: string) {
+  const study = hsscBiologyStudyResources.find((item) => item.href === '/resources/' + resource);
+  if (study) {
+    return {
+      title: `${study.title} — AKU-EB Class XI Biology`,
+      shortLabel: study.title,
+      description: `Study ${study.title} for AKU-EB Class XI Biology on Rise Learner with worked explanations and source notes.`,
+      resourceType: 'Study Guide',
+      educationalLevel: 'HSSC Part I (Class 11)',
+      year: undefined as string | undefined,
+      trailItems: [
+        { label: 'AKU-EB', href: '/akueb' },
+        { label: 'Class XI', href: '/akueb/XI' },
+        { label: 'Biology', href: '/akueb/XI/biology' },
+        { label: study.title },
+      ],
+      hasOwnBreadcrumb: true,
+    };
+  }
+
+  const seniorBio = biologyAnnualOriginal(resource);
+  if (seniorBio) {
+    const roman = seniorBio.document.grade === 11 ? 'XI' : 'XII';
+    const stage = seniorBio.document.grade === 11 ? 'HSSC Part I (Class 11)' : 'HSSC Part II (Class 12)';
+    return {
+      title: `AKU-EB ${seniorBio.document.title}`,
+      shortLabel: `${seniorBio.document.year} ${seniorBio.document.label}`,
+      description: `Access AKU-EB ${seniorBio.document.title} on Rise Learner with digital reference tables, syllabus links, and original official PDF.`,
+      resourceType: seniorBio.document.slug.endsWith('-key')
+        ? 'Answer Key'
+        : seniorBio.document.slug.endsWith('-emarking')
+          ? 'E-Marking Notes'
+          : 'Past Examination Paper',
+      educationalLevel: stage,
+      year: String(seniorBio.document.year),
+      trailItems: [
+        { label: 'AKU-EB', href: '/akueb' },
+        { label: `Class ${roman}`, href: `/akueb/${roman}` },
+        { label: 'Biology', href: `/akueb/${roman}/biology` },
+        { label: 'Past Papers', href: `/akueb/${roman}/biology/pastpapers` },
+        { label: `${seniorBio.document.year} ${seniorBio.document.label}` },
+      ],
+      hasOwnBreadcrumb: false,
+    };
+  }
+
+  const match = /^(computer-science|physics|biology|chemistry|mathematics)-(ix|x|xi|xii)-(.+)$/i.exec(resource);
+  if (match) {
+    const subj = RESOURCE_SUBJECT_MAP[match[1].toLowerCase()];
+    const roman = match[2].toUpperCase();
+    const rest = match[3].toLowerCase();
+    const yearMatch = /^(20\d{2})-(.+)$/.exec(rest);
+    const year = yearMatch?.[1];
+    const tail = yearMatch?.[2] ?? rest;
+    const kindMap: Record<string, { label: string; type: string; section: 'pastpapers' | 'books' }> = {
+      key: { label: 'Official Answer Key', type: 'Answer Key', section: 'pastpapers' },
+      emarking: { label: 'E-Marking Notes', type: 'E-Marking Notes', section: 'pastpapers' },
+      marking: { label: 'Marking Notes', type: 'E-Marking Notes', section: 'pastpapers' },
+      'paper-i': { label: 'Paper I', type: 'Past Examination Paper', section: 'pastpapers' },
+      'paper-ii': { label: 'Paper II', type: 'Past Examination Paper', section: 'pastpapers' },
+      'resource-guide': { label: 'Teaching & Learning Resource Guide', type: 'Resource Guide', section: 'books' },
+      'pacing-guide': { label: '28-Week Instructional Pacing Guide', type: 'Pacing Guide', section: 'books' },
+    };
+    const kind = kindMap[tail] ?? {
+      label: tail.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
+      type: 'Study Resource',
+      section: 'pastpapers' as const,
+    };
+    const levelMap: Record<string, string> = {
+      IX: 'SSC Part I (Class 9)',
+      X: 'SSC Part II (Class 10)',
+      XI: 'HSSC Part I (Class 11)',
+      XII: 'HSSC Part II (Class 12)',
+    };
+    const shortLabel = year ? `${year} ${kind.label}` : kind.label;
+    const title = `AKU-EB Class ${roman} ${subj.title} ${shortLabel}`;
+    const base = `/akueb/${roman}/${subj.slug}`;
+    return {
+      title,
+      shortLabel,
+      description: `Review ${title} on Rise Learner with structured tables, worked explanations, syllabus SLO links, and original AKU-EB PDF access.`,
+      resourceType: kind.type,
+      educationalLevel: levelMap[roman],
+      year,
+      trailItems: [
+        { label: 'AKU-EB', href: '/akueb' },
+        { label: `Class ${roman}`, href: `/akueb/${roman}` },
+        { label: subj.title, href: base },
+        {
+          label: kind.section === 'books' ? 'Books & Guides' : 'Past Papers',
+          href: `${base}/${kind.section}`,
+        },
+        { label: shortLabel },
+      ],
+      hasOwnBreadcrumb: false,
+    };
+  }
+
+  const fallbackLabel = resource.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+  return {
+    title: `${fallbackLabel} — AKU-EB Study Resource`,
+    shortLabel: fallbackLabel,
+    description: `Study ${fallbackLabel} on Rise Learner with reviewed explanations and official source PDFs.`,
+    resourceType: 'Study Resource',
+    educationalLevel: undefined as string | undefined,
+    year: undefined as string | undefined,
+    trailItems: [
+      { label: 'AKU-EB', href: '/akueb' },
+      { label: 'Resources', href: '/resources' },
+      { label: fallbackLabel },
+    ],
+    hasOwnBreadcrumb: false,
+  };
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ resource: string }>;
+}): Promise<Metadata> {
+  const { resource } = await params;
+  const info = describeResourceSlug(resource);
+  return buildPublicMetadata({
+    title: info.title,
+    description: info.description,
+    path: `/resources/${encodeURIComponent(resource)}`,
+  });
+}
+
+export default async function Page({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ resource: string }>;
+  searchParams?: Promise<{ view?: string }>;
+}) {
+  const { resource } = await params;
+  const body = await renderResourceBody(resource, searchParams);
+  const info = describeResourceSlug(resource);
+  const path = `/resources/${encodeURIComponent(resource)}`;
+  const jsonLd = [
+    breadcrumbJsonLd(
+      info.trailItems.map((item) => ({
+        name: item.label,
+        path: item.href ?? path,
+      })),
+    ),
+    learningResourceJsonLd({
+      name: info.title,
+      description: info.description,
+      path,
+      learningResourceType: info.resourceType,
+      educationalLevel: info.educationalLevel,
+      datePublished: info.year,
+      about: info.title,
+    }),
+  ];
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+      />
+      {!info.hasOwnBreadcrumb && (
+        <div className="rise-ui" style={{ maxWidth: 960, margin: '0 auto', padding: '1rem 1rem 0' }}>
+          <Trail items={info.trailItems} />
+        </div>
+      )}
+      {body}
+    </>
+  );
+}
+
+async function renderResourceBody(
+  resource: string,
+  searchParams?: Promise<{ view?: string }>,
+) {
   const resourceHref = '/resources/' + resource;
   const combinedPhysics = [
     { key: physicsX2021Key, tabs: physicsX2021Tabs, answerKey: physicsX2021AnswerKey, paper: physicsX2021Paper },
@@ -431,10 +624,16 @@ export default async function Page({params, searchParams}:{params:Promise<{resou
       : year === '2023' && grade === 'x' ? { tabs: biologyX2023Archive, root: biologyX2023PdfRoot }
       : year === '2024' && grade === 'x' ? { tabs: biologyX2024Archive, root: biologyX2024PdfRoot }
       : year === '2025' && grade === 'x' ? { tabs: biologyX2025Archive, root: biologyX2025PdfRoot } : null;
-    const paper = localArchive ? await prisma.pastPaper.findFirst({
-      where: { paperCode: code, verificationStatus: 'REVIEWED_WITH_SOURCE_NOTES' },
-      select: { paperCode: true, questions: { select: { id: true, questionNumber: true, questionText: true, sourceRegion: true } } },
-    }) : getFallbackPaper(code);
+    const paper = localArchive
+      ? await withOptionalDbFallback(
+          () =>
+            prisma.pastPaper.findFirst({
+              where: { paperCode: code, verificationStatus: 'REVIEWED_WITH_SOURCE_NOTES' },
+              select: { paperCode: true, questions: { select: { id: true, questionNumber: true, questionText: true, sourceRegion: true } } },
+            }),
+          () => getFallbackPaper(code) ?? null,
+        )
+      : getFallbackPaper(code);
     const original = localArchive ? localArchive.root + 'emarking.pdf'
       : safeDocumentUrl(paperMetadata(paper?.questions[0]?.sourceRegion).original_reference_source);
     if (!paper || !original) notFound();
@@ -686,7 +885,7 @@ export default async function Page({params, searchParams}:{params:Promise<{resou
 
   if (resource === 'physics-ix-2025-key') {
     const title = 'Physics IX · 2025 · Official answer key';
-    const decisions = await publishedAnswerDecisions();
+    const decisions = await withOptionalDbFallback(() => publishedAnswerDecisions(), []);
     return (
       <section className={styles.page}>
         <Link href="/akueb/IX/physics/pastpapers">← Physics past papers</Link>

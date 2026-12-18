@@ -2,76 +2,34 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
 import type { BoardInfo, ClassDefinition } from '@/lib/boardCatalog';
 import { SubjectMeta } from '@/lib/subjectMetadata';
 import { resolveQuestionDiagram } from '@/lib/diagramResolver';
-import past2025 from '@/data/physics/ssc1_2025_past_mcqs.json';
-import past2024 from '@/data/physics/ssc1_2024_past_mcqs.json';
-import csPast2024 from '@/data/computer-science/ssc1_2024_past_mcqs.json';
-import csPast2023 from '@/data/computer-science/ssc1_2023_past_mcqs.json';
-import csPast2022 from '@/data/computer-science/ssc1_2022_past_mcqs.json';
-import csPast2019 from '@/data/computer-science/ssc1_2019_past_mcqs.json';
-import csPast2017 from '@/data/computer-science/ssc1_2017_past_mcqs.json';
-import csXPast2024 from '@/data/computer-science/ssc2_2024_past_mcqs.json';
-import chemPast2024 from '@/data/chemistry/ssc1_2024_past_mcqs.json';
-import csXPast2023 from '@/data/computer-science/ssc2_2023_past_mcqs.json';
-import csXPast2022 from '@/data/computer-science/ssc2_2022_past_mcqs.json';
-import csXPast2019 from '@/data/computer-science/ssc2_2019_past_mcqs.json';
-import csXPast2017 from '@/data/computer-science/ssc2_2017_past_mcqs.json';
-import pastX2025 from '@/data/physics/ssc2_2025_past_mcqs.json';
 import type { McqCategory } from '@/lib/mcqCategories';
-import {
-  annualOriginalReference,
-  annualCurrentMapping,
-  annual2024OriginalReference,
-  annual2024CurrentMapping,
-  annualX2025OriginalReference,
-  csAnnual2024AnswerReviews,
-  csAnnual2023AnswerReviews,
-  csAnnual2022AnswerReviews,
-  csAnnualX2024AnswerReviews,
-  csAnnualX2023AnswerReviews,
-  csAnnualX2019AnswerReviews,
-  annualX2025CurrentMapping,
-} from '@/lib/legacyPaperEvidence';
+import type { PreloadedSscMcqData } from '@/lib/server/sscMcqBankLoader';
 import QuestionSource from '@/components/QuestionSource';
 import McqPracticeSheet, { type PracticeItem } from '@/components/McqPracticeSheet';
-import TakeQuizModal from '@/components/TakeQuizModal';
 import { smartMatch } from '@/lib/smartSearch';
 import { questionSyllabus } from '@/lib/questionSyllabus';
 import { physicsUnit16Resource } from '@/lib/physicsUnit16Resource';
-import { physicsIxWorkshop, physicsIxWorkshopChapterMcqs, physicsIxWorkshopDuplicateKey } from '@/lib/physicsIxWorkshop';
 import { physicsUnit17Resource } from '@/lib/physicsUnit17Resources';
-import { physicsIx2026ChapterMcqs } from '@/lib/physicsIx2026Papers';
-import { physicsX2017ChapterMcqs } from '@/lib/physicsX2017Papers';
-import { physicsX2018ChapterMcqs } from '@/lib/physicsX2018Papers';
-import { physicsX2019ChapterMcqs, physicsX2019ModelDuplicateKeys } from '@/lib/physicsX2019Papers';
-import { physicsX2021ChapterMcqs, physicsX2021ModelDuplicateKeys } from '@/lib/physicsX2021Paper';
-import { physicsX2022ChapterMcqs } from '@/lib/physicsX2022Paper';
-import { physicsX2023ChapterMcqs } from '@/lib/physicsX2023Papers';
-import { physicsX2024ChapterMcqs } from '@/lib/physicsX2024Papers';
-import { physicsX2026ChapterMcqs } from '@/lib/physicsX2026Papers';
-import { physicsIx2023ChapterMcqs } from '@/lib/physicsIx2023Papers';
-import { physicsIx2019ChapterMcqs } from '@/lib/physicsIx2019Papers';
-import { physicsIx2018ChapterMcqs } from '@/lib/physicsIx2018Papers';
-import { physicsIx2017ChapterMcqs } from '@/lib/physicsIx2017Papers';
-import { physicsIx2022ChapterMcqs } from '@/lib/physicsIx2022Paper';
-import { physicsIx2021ChapterMcqs } from '@/lib/physicsIx2021Paper';
 import { paperChoices, paperScoringAnswers } from '@/lib/paperPresentation';
-import { physicsSupplementaryQuestions } from '@/lib/physicsSupplementaryQuestions';
-import { sscComputerScienceMcqReview } from '@/lib/sscComputerScienceMcqReview';
-import { sscComputerScienceMapping, sscComputerScienceUnits } from '@/lib/sscComputerScienceSyllabus';
 import { groupDuplicateQuestions } from '@/lib/uniqueQuestions';
 import {
   HubEmpty, HubMasthead, HubRail, HubSection, HubShell, PaperGrid, TierGrid, UnitBrowser,
   type PaperEntry, type TierEntry, type UnitEntry,
 } from '@/components/rise/McqHub';
 
+const TakeQuizModal = dynamic(() => import('@/components/TakeQuizModal'), { ssr: false });
+const WORKSHOP_QUIZ_CODE = 'PHY-IX-WORKSHOP';
+
 interface Props {
   initialCategory?: McqCategory;
   useReviewedLegacy?: boolean;
   annualQuestions?: any[];
+  preloadedData?: PreloadedSscMcqData;
   mappedChapters?:{id:string;name:string;questions:any[]}[];
   computerChapterQuestions?: any[];
   availableTheorySections?: string[];
@@ -284,7 +242,7 @@ function belongsToUnit(q: any, unit: ChapterDef, isAnnual: boolean): boolean {
   if (/^CS-(IX|X)-/.test(q.paperCode || '')) {
     return (q.sourceRegion || q).current_mapping?.some((outcome: { unitNumber?: number }) => outcome.unitNumber === unit.unitNumber) === true;
   }
-  if (q.paperCode === physicsIxWorkshop.quizCode || q.paperCode === physicsUnit16Resource.quizCode || q.paperCode === physicsUnit17Resource.mcqSourceCode) {
+  if (q.paperCode === WORKSHOP_QUIZ_CODE || q.paperCode === physicsUnit16Resource.quizCode || q.paperCode === physicsUnit17Resource.mcqSourceCode) {
     return q.unitNumber === unit.unitNumber;
   }
   if (q.paperCode === 'PHY-X-P1' && unit.unitNumber === physicsUnit16Resource.unit) {
@@ -298,13 +256,13 @@ function belongsToUnit(q: any, unit: ChapterDef, isAnnual: boolean): boolean {
   return qNum >= unit.qRange[0] && qNum <= unit.qRange[1];
 }
 
-export default function McqsClient({ board, classDef, meta, baseUrl, questions,mappedChapters=[],computerChapterQuestions,availableTheorySections=['crqs','erqs','numericals','chapter-notes'],reviewedPapers=[],initialCategory,useReviewedLegacy=false,annualQuestions=past2025,initialChapter }: Props) {
+export default function McqsClient({ board, classDef, meta, baseUrl, questions, mappedChapters = [], computerChapterQuestions, availableTheorySections = ['crqs', 'erqs', 'numericals', 'chapter-notes'], reviewedPapers = [], initialCategory, annualQuestions = [], preloadedData, initialChapter }: Props) {
   const isCs = meta.slug === 'computer-science';
   const isChem = meta.slug === 'chemistry';
   const isMath = meta.slug === 'mathematics';
-  const isPhysics = !isCs && !isChem && !isMath;
-  const extraChapterQuestions = board.id === 'akueb' && meta.slug === 'physics' && classDef.level === 10
-    ? physicsSupplementaryQuestions : [];
+  const extraChapterQuestions = preloadedData?.extraChapterQuestions ?? [];
+  const csUnitTopics = preloadedData?.csUnitTopics ?? {};
+  const duplicateKeys = preloadedData?.duplicateKeys ?? {};
   const currentMappedQuestions = (isMath || isChem) ? mappedChapters.flatMap(chapter => chapter.questions) : [];
   const subjPrefix = isChem ? 'CHM' : isMath ? 'MTH' : isCs ? 'CS' : 'PHY';
   const chemistryUnits: ChapterDef[] = [];
@@ -328,10 +286,10 @@ export default function McqsClient({ board, classDef, meta, baseUrl, questions,m
   const unitsList = isChem || isMath
     ? chemistryUnits
     : questions.length
-      ? (isCs ? (classDef.roman === 'IX' ? CS_CLASS_IX_UNITS : CS_CLASS_X_UNITS).map(unit => {
-        const official = sscComputerScienceUnits[classDef.roman === 'IX' ? 9 : 10].find(item => item.unitNumber === unit.unitNumber);
-        return { ...unit, topics: official?.subtopics.map(topic => topic.name).join(' · ') ?? unit.topics };
-      }) : (classDef.roman === 'IX' ? CLASS_IX_UNITS : CLASS_X_UNITS))
+      ? (isCs ? (classDef.roman === 'IX' ? CS_CLASS_IX_UNITS : CS_CLASS_X_UNITS).map(unit => ({
+        ...unit,
+        topics: csUnitTopics[unit.unitNumber] ?? unit.topics,
+      })) : (classDef.roman === 'IX' ? CLASS_IX_UNITS : CLASS_X_UNITS))
       : [];
   const initialUnit = initialChapter
     ? unitsList.find(unit => unit.slug === initialChapter || String(unit.unitNumber) === initialChapter) || null
@@ -356,17 +314,7 @@ export default function McqsClient({ board, classDef, meta, baseUrl, questions,m
 
   const [practiceSource, setPracticeSource] = useState<'model' | 'annual' | 'annual2024' | 'annual2023' | 'annual2022' | 'annual2019' | 'annual2017' | 'annual_all' | 'chapter_all'>('chapter_all');
 
-  const eligibleMcqs = (items: any[], year?: number) => isCs
-    ? items.flatMap(q => {
-      const code = `CS-${classDef.roman}${year ? `-${year}` : ''}-P1`;
-      return sscComputerScienceMcqReview(code, q.questionNumber) ? [] : [{
-        ...q,
-        ...sscComputerScienceMapping(code, q.questionNumber, q.out_of_syllabus ? null : q.current_slo, q.stem),
-      }];
-    })
-    : items;
-
-  const mappedModelPool = eligibleMcqs(questions).map((q: any) => ({
+  const mappedModelPool = preloadedData?.mappedModelPool ?? questions.map((q: any) => ({
     ...q,
     paperCode: `${subjPrefix}-${classDef.roman}-P1`,
     sourceTitle: 'Model Paper 1',
@@ -375,18 +323,9 @@ export default function McqsClient({ board, classDef, meta, baseUrl, questions,m
     cognitiveLevel: ({ K: 'Remembering', U: 'Understanding', A: 'Application' } as Record<string, string>)[q.cognitiveLevel] || q.cognitiveLevel,
   }));
 
-  const active2025Raw = classDef.roman === 'X' && isPhysics && !annualQuestions?.length ? pastX2025 : annualQuestions;
-
-  const mapped2025Pool = (classDef.roman === 'IX' || classDef.roman === 'X') && active2025Raw.length > 0
-    ? eligibleMcqs(active2025Raw, 2025).map((q: any) => ({
+  const mapped2025Pool = preloadedData?.mapped2025Pool ?? ((classDef.roman === 'IX' || classDef.roman === 'X') && annualQuestions.length > 0
+    ? annualQuestions.map((q: any) => ({
         ...q,
-        ...(isPhysics ? (classDef.roman === 'IX' ? annualOriginalReference(q.questionNumber) : annualX2025OriginalReference(q.questionNumber)) : {}),
-        ...(q.answer_review_note ? { answer_review_note: q.answer_review_note } : {}),
-        ...(isPhysics && useReviewedLegacy
-          ? (classDef.roman === 'IX'
-              ? annualCurrentMapping(q.questionNumber, q.stem)
-              : annualX2025CurrentMapping(q.questionNumber, q.stem))
-          : {}),
         paperCode: `${subjPrefix}-${classDef.roman}-2025-P1`,
         sourceTitle: '2025 · Annual · Paper 1',
         examYear: 2025,
@@ -394,106 +333,19 @@ export default function McqsClient({ board, classDef, meta, baseUrl, questions,m
         rawQuestionNumber: Number(q.questionNumber),
         cognitiveLevel: ({ K: 'Remembering', U: 'Understanding', A: 'Application' } as Record<string, string>)[q.cognitiveLevel] || q.cognitiveLevel,
       }))
-    : [];
+    : []);
 
-  const active2024Raw = isCs
-    ? eligibleMcqs(classDef.roman === 'IX' ? csPast2024 : csXPast2024, 2024)
-    : isChem
-      ? (classDef.roman === 'IX' ? chemPast2024 : [])
-      : isMath
-        ? []
-        : (classDef.roman === 'IX' ? past2024 : []);
-  const mapped2024Pool = active2024Raw.length > 0
-    ? active2024Raw.map((q: any) => ({
-        ...q,
-        ...(isPhysics && classDef.roman === 'IX' ? annual2024OriginalReference(q.questionNumber) : {}),
-        ...(isCs && classDef.roman === 'IX' && csAnnual2024AnswerReviews[Number(q.questionNumber)]
-          ? { answer_review_note: csAnnual2024AnswerReviews[Number(q.questionNumber)] }
-          : {}),
-        ...(isCs && classDef.roman === 'X' && csAnnualX2024AnswerReviews[Number(q.questionNumber)]
-          ? { answer_review_note: csAnnualX2024AnswerReviews[Number(q.questionNumber)] }
-          : {}),
-        ...(isPhysics && classDef.roman === 'IX' && useReviewedLegacy ? annual2024CurrentMapping(q.questionNumber, q.stem) : {}),
-        paperCode: `${subjPrefix}-${classDef.roman}-2024-P1`,
-        sourceTitle: '2024 · Annual · Paper 1',
-        examYear: 2024,
-        questionNumber: Number(q.questionNumber),
-        rawQuestionNumber: Number(q.questionNumber),
-        cognitiveLevel: ({ K: 'Remembering', U: 'Understanding', A: 'Application' } as Record<string, string>)[q.cognitiveLevel] || q.cognitiveLevel,
-      }))
-    : [];
-
-  const active2023Raw = isCs ? eligibleMcqs(classDef.roman === 'IX' ? csPast2023 : csXPast2023, 2023) : [];
-  const mapped2023Pool = isCs && active2023Raw.length > 0
-    ? active2023Raw.map((q: any) => ({
-        ...q,
-        ...(classDef.roman === 'IX' && csAnnual2023AnswerReviews[Number(q.questionNumber)]
-          ? { answer_review_note: csAnnual2023AnswerReviews[Number(q.questionNumber)] }
-          : {}),
-        ...(classDef.roman === 'X' && csAnnualX2023AnswerReviews[Number(q.questionNumber)]
-          ? { answer_review_note: csAnnualX2023AnswerReviews[Number(q.questionNumber)] }
-          : {}),
-        paperCode: `CS-${classDef.roman}-2023-P1`,
-        sourceTitle: '2023 · Annual · Paper 1',
-        examYear: 2023,
-        questionNumber: Number(q.questionNumber),
-        rawQuestionNumber: Number(q.questionNumber),
-        cognitiveLevel: ({ K: 'Remembering', U: 'Understanding', A: 'Application' } as Record<string, string>)[q.cognitiveLevel] || q.cognitiveLevel,
-      }))
-    : [];
-
-  const active2022Raw = isCs ? eligibleMcqs(classDef.roman === 'IX' ? csPast2022 : csXPast2022, 2022) : [];
-  const mapped2022Pool = isCs && active2022Raw.length > 0
-    ? active2022Raw.map((q: any) => ({
-        ...q,
-        ...(classDef.roman === 'IX' && csAnnual2022AnswerReviews[Number(q.questionNumber)]
-          ? { answer_review_note: csAnnual2022AnswerReviews[Number(q.questionNumber)] }
-          : {}),
-        paperCode: `CS-${classDef.roman}-2022-P1`,
-        sourceTitle: '2022 · Annual · Paper 1 (Theory + ATP)',
-        examYear: 2022,
-        questionNumber: Number(q.questionNumber),
-        rawQuestionNumber: Number(q.questionNumber),
-        cognitiveLevel: ({ K: 'Remembering', U: 'Understanding', A: 'Application' } as Record<string, string>)[q.cognitiveLevel] || q.cognitiveLevel,
-      }))
-    : [];
-
-  const active2019Raw = isCs ? eligibleMcqs(classDef.roman === 'IX' ? csPast2019 : csXPast2019, 2019) : [];
-  const mapped2019Pool = isCs && active2019Raw.length > 0
-    ? active2019Raw.map((q: any) => ({
-        ...q,
-        ...(classDef.roman === 'X' && csAnnualX2019AnswerReviews[Number(q.questionNumber)]
-          ? { answer_review_note: csAnnualX2019AnswerReviews[Number(q.questionNumber)] }
-          : {}),
-        paperCode: `CS-${classDef.roman}-2019-P1`,
-        sourceTitle: '2019 · Annual · Paper 1',
-        examYear: 2019,
-        questionNumber: Number(q.questionNumber),
-        rawQuestionNumber: Number(q.questionNumber),
-        cognitiveLevel: ({ K: 'Remembering', U: 'Understanding', A: 'Application' } as Record<string, string>)[q.cognitiveLevel] || q.cognitiveLevel,
-      }))
-    : [];
-
-  const active2017Raw = isCs ? eligibleMcqs(classDef.roman === 'IX' ? csPast2017 : csXPast2017, 2017) : [];
-  const mapped2017Pool = isCs && active2017Raw.length > 0
-    ? active2017Raw.map((q: any) => ({
-        ...q,
-        paperCode: `CS-${classDef.roman}-2017-P1`,
-        sourceTitle: '2017 · Annual · Paper 1',
-        examYear: 2017,
-        questionNumber: Number(q.questionNumber),
-        rawQuestionNumber: Number(q.questionNumber),
-        cognitiveLevel: ({ K: 'Remembering', U: 'Understanding', A: 'Application' } as Record<string, string>)[q.cognitiveLevel] || q.cognitiveLevel,
-      }))
-    : [];
-
-  const physicsAnnual = meta.slug !== 'physics' ? [] : classDef.roman === 'IX'
-    ? [...physicsIx2026ChapterMcqs, ...physicsIx2023ChapterMcqs, ...physicsIx2022ChapterMcqs, ...physicsIx2021ChapterMcqs, ...physicsIx2019ChapterMcqs, ...physicsIx2018ChapterMcqs, ...physicsIx2017ChapterMcqs]
-    : classDef.roman === 'X' ? [...physicsX2026ChapterMcqs, ...physicsX2024ChapterMcqs, ...physicsX2023ChapterMcqs, ...physicsX2022ChapterMcqs, ...physicsX2021ChapterMcqs, ...physicsX2019ChapterMcqs, ...physicsX2018ChapterMcqs, ...physicsX2017ChapterMcqs] : [];
+  const mapped2024Pool = preloadedData?.mapped2024Pool ?? [];
+  const mapped2023Pool = preloadedData?.mapped2023Pool ?? [];
+  const mapped2022Pool = preloadedData?.mapped2022Pool ?? [];
+  const mapped2019Pool = preloadedData?.mapped2019Pool ?? [];
+  const mapped2017Pool = preloadedData?.mapped2017Pool ?? [];
+  const physicsAnnual = preloadedData?.physicsAnnual ?? [];
+  const workshopChapterMcqs = preloadedData?.workshopChapterMcqs ?? [];
   const combinedChapterPool: any[] = computerChapterQuestions ?? (isMath ? currentMappedQuestions : [
     ...currentMappedQuestions,
     ...physicsAnnual,
-    ...(isPhysics && board.id === 'akueb' && classDef.roman === 'IX' ? physicsIxWorkshopChapterMcqs : []),
+    ...workshopChapterMcqs,
     ...mappedModelPool,
     ...mapped2025Pool.map((q: any) => ({ ...q, questionNumber: 100 + Number(q.rawQuestionNumber) })),
     ...mapped2024Pool.map((q: any) => ({ ...q, questionNumber: 200 + Number(q.rawQuestionNumber) })),
@@ -578,7 +430,8 @@ export default function McqsClient({ board, classDef, meta, baseUrl, questions,m
 
   const withResolvedFigure = (q: any) => {
     const number = q.rawQuestionNumber || q.questionNumber;
-    const workshopDuplicate = physicsIxWorkshopDuplicateKey(q.paperCode, number);
+    const duplicateKey = duplicateKeys[`${q.paperCode}:${number}`];
+    const workshopDuplicate = q.paperCode !== 'PHY-X-P1' ? duplicateKey : undefined;
     return {
       ...q,
       diagramUrl: resolveQuestionDiagram(q.paperCode, number, q),
@@ -586,7 +439,7 @@ export default function McqsClient({ board, classDef, meta, baseUrl, questions,m
         sourceRegion: { ...(q.sourceRegion || q), current_syllabus_reviewed: true, reviewed_duplicate_key: workshopDuplicate },
       }),
       ...(q.paperCode === 'PHY-X-P1' && q.current_syllabus_reviewed && {
-        sourceRegion: { ...q.sourceRegion, current_syllabus_reviewed: true, reviewed_duplicate_key: physicsX2021ModelDuplicateKeys[q.rawQuestionNumber] ?? physicsX2019ModelDuplicateKeys[q.rawQuestionNumber] },
+        sourceRegion: { ...q.sourceRegion, current_syllabus_reviewed: true, reviewed_duplicate_key: duplicateKey },
       }),
     };
   };
@@ -979,14 +832,16 @@ export default function McqsClient({ board, classDef, meta, baseUrl, questions,m
         />
       )}
 
-      {/* Interactive Timed Quiz Modal */}
-      <TakeQuizModal
-        isOpen={quizModalOpen}
-        onClose={() => setQuizModalOpen(false)}
-        paperTitle={practiceTitle}
-        paperCode={activeQuizCode}
-        questions={quizQuestions}
-      />
+      {/* Interactive Timed Quiz Modal (lazy-loaded on open) */}
+      {quizModalOpen && (
+        <TakeQuizModal
+          isOpen={quizModalOpen}
+          onClose={() => setQuizModalOpen(false)}
+          paperTitle={practiceTitle}
+          paperCode={activeQuizCode}
+          questions={quizQuestions}
+        />
+      )}
     </div>
   );
 }

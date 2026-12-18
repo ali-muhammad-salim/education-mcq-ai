@@ -19,7 +19,8 @@ export default function PaperPdfPanel({ url, title, continuous = true }: {
           <span>Original Board Document: <strong>{title}</strong></span>
         </div>
         <a href={url} download style={{ color: 'var(--primary-color)', flexShrink: 0, fontWeight: 700,
-          textDecoration: 'underline', fontSize: '0.82rem' }}>Direct Download ⬇</a>
+          textDecoration: 'underline', fontSize: '0.82rem', display: 'inline-flex', alignItems: 'center',
+          minHeight: '44px', padding: '0 0.5rem' }}>Direct Download ⬇</a>
       </div>
       <div style={{ padding: '1rem' }}><Viewer url={url} title={title} /></div>
     </section>

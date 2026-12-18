@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import EditorialCover from '@/components/EditorialCover';
+import { ProvenanceBadge, ProvenanceCallout } from '@/components/ProvenanceBadge';
 import SscEnglishPastPaper from '@/components/SscEnglishPastPaper';
 import { hasUrduDigitalModel, urduBase, urduPaperText, urduQuestions, urduSkills, urduSources, type UrduRoman, type UrduSkill } from '@/lib/sscUrdu';
 import styles from './MaterialLayout.module.css';
@@ -83,6 +85,24 @@ export default function SscUrduMaterials({ roman, section, sourceId, skill, prac
       { label: 'Urdu Compulsory', href: base }, { label: sections[section], active: true },
     ]} />
     <div>
+      <div style={{ margin: '0.5rem 0 0.75rem' }}>
+        <ProvenanceBadge
+          tier={
+            section === 'mcqs' || section === 'crqs' || section === 'erqs'
+              ? 'rise-compilation'
+              : selected?.kind === 'marking' || selected?.kind === 'key'
+                ? 'official-marking'
+                : 'official-paper'
+          }
+          board="AKU-EB"
+          classLabel={`Class ${roman}`}
+          subject="Urdu Compulsory"
+          yearSession={selected?.year ?? undefined}
+          paper={selected ? selected.label : sections[section]}
+          officialHref={selected ? selected.url : undefined}
+          officialLinkLabel={selected?.kind === 'audio' ? 'Original Recording' : 'Original Board PDF'}
+        />
+      </div>
       <h1>Class {roman} Urdu · {currentSkill ? urduSkills[currentSkill] : sections[section]}</h1>
       <nav className={actionRow} aria-label="Urdu resources">
         {routes.map(item => <Link key={item} href={path(item)} className={styles.button}
@@ -115,15 +135,29 @@ export default function SscUrduMaterials({ roman, section, sourceId, skill, prac
       {!selected && groupedYears.map(year => <section key={year ?? 'other'}>
         {year && <h2>{year}</h2>}
         {section === 'syllabus' && year === 2025 && <p>The 2025 syllabus applies from the 2026 exams for Class IX and the 2027 exams for Class X.</p>}
-        <ul className={styles.list}>
-          {documents.filter(item => item.year === year).map(item => <li key={item.id}>
-            <Link className={styles.row} href={archiveLink(item.id)}>
-              <span className={styles.label}>{item.model && section === 'resources/other' ? 'Model · ' : ''}{item.label}</span>
-              <span className={styles.muted}>{item.kind === 'audio' ? 'Audio'
-                : hasUrduDigitalModel(roman, item) || (!item.model && (item.kind === 'paper-1' || item.kind === 'paper-2')) ? 'Digital + PDF' : 'PDF'}</span>
-            </Link>
-          </li>)}
-        </ul>
+        <div className={urduStyles.coverGrid}>
+          {documents.filter(item => item.year === year).map(item => {
+            const isDigital = hasUrduDigitalModel(roman, item) || (!item.model && (item.kind === 'paper-1' || item.kind === 'paper-2'));
+            const variant = item.kind === 'marking' || item.kind === 'key'
+              ? 'official-marking'
+              : item.kind === 'book' || item.kind === 'transcript' || item.kind === 'instructions'
+                ? 'rise-pack'
+                : 'official-paper';
+            return (
+              <Link key={item.id} className={urduStyles.coverLink} href={archiveLink(item.id)}>
+                <EditorialCover
+                  variant={variant}
+                  title={`${item.model && section === 'resources/other' ? 'Model · ' : ''}${item.label}`}
+                  subtitle={item.kind === 'audio' ? 'Audio Recording' : isDigital ? 'Digital + Original PDF' : 'Original Board PDF'}
+                  board="AKU-EB"
+                  classLabel={`Class ${roman}`}
+                  subject="Urdu"
+                  year={year ?? undefined}
+                />
+              </Link>
+            );
+          })}
+        </div>
       </section>)}
       {section === 'mcqs' && !currentSkill && <ul className={styles.list}>
         {skills.map(item => <li key={item}><Link className={styles.row} href={`${path('mcqs')}/${item}`}>{urduSkills[item]}</Link></li>)}
@@ -135,13 +169,19 @@ export default function SscUrduMaterials({ roman, section, sourceId, skill, prac
           <p lang="ur" dir="rtl"><strong>{multipleChoice[0]}</strong></p>
           <ol type="A" lang="ur" dir="rtl">{multipleChoice[1].map(option => <li key={option}>{option}</li>)}</ol>
           <details><summary>Show answer and explanation</summary>
-            <p>Correct answer: A</p>
-            <ol type="A" lang="ur" dir="rtl">{multipleChoice[2].map(reason => <li key={reason}>{reason}</li>)}</ol>
+            <ProvenanceCallout tier="rise-explanation" style={{ marginTop: '0.5rem' }}>
+              <p>Correct answer: A</p>
+              <ol type="A" lang="ur" dir="rtl">{multipleChoice[2].map(reason => <li key={reason}>{reason}</li>)}</ol>
+            </ProvenanceCallout>
           </details>
         </>}
         {writtenPractice && <>
           <p lang="ur" dir="rtl"><strong>{writtenPractice[0]}</strong></p>
-          <details><summary>Show sample answer</summary><p lang="ur" dir="rtl">{writtenPractice[1]}</p></details>
+          <details><summary>Show sample answer</summary>
+            <ProvenanceCallout tier="rise-explanation" style={{ marginTop: '0.5rem' }}>
+              <p lang="ur" dir="rtl">{writtenPractice[1]}</p>
+            </ProvenanceCallout>
+          </details>
         </>}
       </section>}
       {practiceLabel && <section>
@@ -159,6 +199,17 @@ export default function SscUrduMaterials({ roman, section, sourceId, skill, prac
           })}
         </ul>
       </section>}
+      <section className={urduStyles.nextStepStrip} aria-label="Continue studying">
+        <h2 className={urduStyles.nextStepHeading}>Continue Studying</h2>
+        <div className={urduStyles.nextStepLinks}>
+          {section !== 'pastpapers' && <Link href={path('pastpapers')} className={urduStyles.nextStepLink}>Past papers →</Link>}
+          {section !== 'mcqs' && <Link href={path('mcqs')} className={urduStyles.nextStepLink}>MCQs by skill →</Link>}
+          {section !== 'crqs' && <Link href={path('crqs')} className={urduStyles.nextStepLink}>Reading CRQs →</Link>}
+          {section !== 'erqs' && <Link href={path('erqs')} className={urduStyles.nextStepLink}>Writing ERQs →</Link>}
+          {section !== 'syllabus' && <Link href={path('syllabus')} className={urduStyles.nextStepLink}>Syllabus →</Link>}
+          <Link href={base} className={urduStyles.nextStepLink}>Class {roman} Urdu Hub →</Link>
+        </div>
+      </section>
     </div>
   </div>;
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import Link from 'next/link';
 import {
   Sparkles, CheckCircle2, XCircle, AlertTriangle, Clock,
   ArrowRight, ArrowLeft, ShieldCheck, RotateCcw,
@@ -11,10 +12,28 @@ import MathText from '@/components/MathText';
 import McqOptionReasons from '@/components/McqOptionReasons';
 import AuthModal from '@/components/AuthModal';
 import { useDialog } from '@/lib/use-dialog';
-import { useSecureExam } from '@/lib/use-secure-exam';
+import { remainingSecondsFromMono, useSecureExam } from '@/lib/use-secure-exam';
 import { z } from 'zod';
 import StructuredContent, { QuestionOptionContent } from '@/components/StructuredContent';
 import styles from '@/components/rise/quiz.module.css';
+const PAPER_SUBJECT_SLUGS: Record<string, string> = {
+  PHY: 'physics',
+  CHM: 'chemistry',
+  BIO: 'biology',
+  MTH: 'mathematics',
+  CS: 'computer-science',
+};
+
+function resolveChapterPracticeHref(paperCode: string, topicName: string): string {
+  const match = (paperCode || '').toUpperCase().match(/^(PHY|CHM|BIO|MTH|CS)-(IX|X|XI|XII)\b/);
+  const query = topicName ? `?q=${encodeURIComponent(topicName)}` : '';
+  if (match) {
+    const slug = PAPER_SUBJECT_SLUGS[match[1]];
+    if (slug) return `/akueb/${match[2]}/${slug}/mcqs${query}`;
+  }
+  return `/mcqs${query}`;
+}
+
 import { resolveQuestionDiagram } from '@/lib/diagramResolver';
 import QuestionDiagram from '@/components/QuestionDiagram';
 import { quizQuestionDiagram } from '@/lib/guest-attempts';
@@ -28,6 +47,7 @@ import {
   preloadAllPaperDiagramsOffline,
   getCachedDiagramSrc,
   cacheSingleDiagramOffline,
+  revokeDiagramBlobUrls,
   GUEST_RETENTION_MS,
   type AttemptHistoryEntry,
   type AttemptQuestionReview,
@@ -192,6 +212,8 @@ export default function TakeQuizModal({
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [completionData, setCompletionData] = useState<any>(null);
   const [reviewFilter, setReviewFilter] = useState<'all' | 'attempted' | 'incorrect' | 'unattempted'>('all');
+  const autoFinishedRef = useRef<boolean>(false);
+  const retryDeadlineMonoRef = useRef<number | null>(null);
 
   const engine = useSecureExam({
     isOpen: isOpen && phase === 'active' && !isRetrySubsetMode,
@@ -463,6 +485,9 @@ export default function TakeQuizModal({
       setCurrentIndex(0);
       setShowFinishConfirmModal(false);
       setSelectedHistoryAttempt(null);
+      autoFinishedRef.current = false;
+      retryDeadlineMonoRef.current = null;
+      revokeDiagramBlobUrls();
       return;
     }
     void fetch('/api/auth/me')
@@ -472,6 +497,10 @@ export default function TakeQuizModal({
       })
       .catch(() => undefined);
   }, [isOpen]);
+
+  useEffect(() => () => {
+    revokeDiagramBlobUrls();
+  }, []);
 
   useEffect(() => {
     if (engine.auth) {
@@ -634,6 +663,8 @@ export default function TakeQuizModal({
   const launchQuizSession = (startFresh: boolean) => {
     setShowResumePromptModal(false);
     setIsRetrySubsetMode(false);
+    autoFinishedRef.current = false;
+    retryDeadlineMonoRef.current = null;
     setForceNewAttempt(startFresh);
     if (startFresh) {
       setUserSelections({});
@@ -678,6 +709,9 @@ export default function TakeQuizModal({
       }));
 
     if (filtered.length === 0) return;
+    const retrySeconds = Math.max(10, filtered.length * 2) * 60;
+    autoFinishedRef.current = false;
+    retryDeadlineMonoRef.current = performance.now() + retrySeconds * 1000;
     setIsRetrySubsetMode(true);
     setActiveQuestions(filtered);
     setUserSelections({});
@@ -685,7 +719,7 @@ export default function TakeQuizModal({
     setBookmarkedQuestions([]);
     setCurrentIndex(0);
     setQuizStartTime(Date.now());
-    setTimeLeftSeconds(Math.max(10, filtered.length * 2) * 60);
+    setTimeLeftSeconds(retrySeconds);
     setPhase('active');
   };
 
@@ -777,7 +811,7 @@ export default function TakeQuizModal({
       const acceptedKeys = (revealed?.correctOption || '').split(',').filter(Boolean);
       const correctKey = acceptedKeys[0] || '';
       const correctOptionsText = acceptedKeys.map(key => `(${key}) ${q.options[key] || ''}`).join(' or ');
-      const expl = revealed?.explanation || 'Verified against the official AKU-EB answer key.';
+      const expl = revealed?.explanation || 'Review the worked explanation or official marking scheme where published.';
       const optFb = revealed?.optionFeedback;
       const unitTitle = revealed?.topicName || q.topicName || 'General';
       const isRight = isAttempted && acceptedKeys.includes(chosenKey);
@@ -1043,13 +1077,16 @@ export default function TakeQuizModal({
     if (!isRetrySubsetMode && engine.exam) {
       if (guestAttempt) {
         // Marks the local attempt finished and asks any signed-in tab to replay it.
-        void engine.submit(automatic || engine.remaining <= 0);
+        if (!engine.submitted) void engine.submit(automatic || engine.remaining <= 0);
         return;
       }
       const { quizId, id: attemptId } = engine.exam;
+      const alreadySubmitted = Boolean(engine.submitted);
       void (async () => {
         try {
-          await engine.submit(automatic || engine.remaining <= 0);
+          if (!alreadySubmitted) {
+            await engine.submit(automatic || engine.remaining <= 0);
+          }
           for (let poll = 0; poll < 5; poll++) {
             const response = await fetch(`/api/quizzes/${encodeURIComponent(quizId)}/analytics?attemptId=${encodeURIComponent(attemptId)}`);
             if (response.status === 202) {
@@ -1071,6 +1108,33 @@ export default function TakeQuizModal({
       })();
     }
   };
+
+  const handleConfirmFinishQuizRef = useRef(handleConfirmFinishQuiz);
+  handleConfirmFinishQuizRef.current = handleConfirmFinishQuiz;
+
+  // Transition UI automatically when useSecureExam auto-submits on deadline expiry.
+  useEffect(() => {
+    if (!isOpen || phase !== 'active' || isRetrySubsetMode || !engine.submitted || autoFinishedRef.current) return;
+    autoFinishedRef.current = true;
+    void handleConfirmFinishQuizRef.current(true);
+  }, [isOpen, phase, isRetrySubsetMode, engine.submitted]);
+
+  // Monotonic countdown for Smart Retry subset practice (where useSecureExam is inactive).
+  useEffect(() => {
+    if (!isOpen || phase !== 'active' || !isRetrySubsetMode || !isTimed) return;
+    const tick = () => {
+      if (retryDeadlineMonoRef.current === null) return;
+      const seconds = remainingSecondsFromMono(retryDeadlineMonoRef.current);
+      setTimeLeftSeconds(seconds);
+      if (seconds <= 0 && !autoFinishedRef.current) {
+        autoFinishedRef.current = true;
+        void handleConfirmFinishQuizRef.current(true);
+      }
+    };
+    tick();
+    const interval = setInterval(tick, 1000);
+    return () => clearInterval(interval);
+  }, [isOpen, phase, isRetrySubsetMode, isTimed]);
 
   const dismissScreenshotDefense = () => {
     setScreenshotAlert(false);
@@ -1213,7 +1277,7 @@ export default function TakeQuizModal({
           opacity: 0,
           pointerEvents: 'none'
         }}
-        value={`🔒 [AKU-EB EXAMINATION CONTENT PROTECTED]\nScreen capture is disabled during the active examination.\nCandidate: ${student?.name || 'Proctored Candidate'}\nPaper: ${paperCode}\nTimestamp: ${new Date().toLocaleString()}`}
+        value={`[Rise Learner Practice Assessment]\nScreen capture is paused during timed practice.\nStudent: ${student?.name || 'Practice Student'}\nPaper: ${paperCode}\nTimestamp: ${new Date().toLocaleString()}`}
       />
 
       {/* LIGHT SCREENSHOT & PRIVACY SHIELD */}
@@ -2318,6 +2382,36 @@ export default function TakeQuizModal({
                 </div>
 
                 <p className={styles.verdict}>{completionData.dynamicMessage}</p>
+                {(() => {
+                  const weakest = (completionData.chapterStats || [])
+                    .filter((cs: any) => cs.accuracyPercentage < 75 && cs.topicName)
+                    .sort((a: any, b: any) => a.accuracyPercentage - b.accuracyPercentage)[0];
+                  if (!weakest || (completionData.incorrectCount || 0) <= 0) return null;
+                  return (
+                    <div style={{ marginTop: '0.75rem' }}>
+                      <Link
+                        href={resolveChapterPracticeHref(paperCode, weakest.topicName)}
+                        onClick={onClose}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.45rem',
+                          minHeight: '44px',
+                          padding: '0.5rem 1rem',
+                          borderRadius: '8px',
+                          background: '#0b5e4a',
+                          color: '#ffffff',
+                          fontSize: '0.86rem',
+                          fontWeight: 700,
+                          textDecoration: 'none',
+                        }}
+                      >
+                        <span>Practice Weakest Chapter: {weakest.topicName}</span>
+                        <ArrowRight size={15} aria-hidden="true" />
+                      </Link>
+                    </div>
+                  );
+                })()}
                 {engine.guest && (
                   <p className={styles.meta}>
                     Guest result — kept on this device for 48 hours. Sign in and it uploads to your account automatically.
@@ -2520,22 +2614,41 @@ export default function TakeQuizModal({
                     <h3 className={styles.boardTitle}>Chapter speed and accuracy</h3>
                   </div>
                   <div className={styles.stack}>
-                    {(completionData.chapterStats || []).map((cs: any, idx: number) => (
-                      <div key={idx} className={styles.chapterRow}>
-                        <div>
-                          <div className={styles.chapterName}>{cs.topicName}</div>
-                          <p className={styles.chapterStat}>
-                            {cs.correctQuestions}/{cs.totalQuestions} correct · {cs.accuracyPercentage}% total ·{' '}
-                            {cs.attemptedAccuracyPercentage}% on attempted · {cs.avgTimeSec}s per question
-                          </p>
+                    {(completionData.chapterStats || []).map((cs: any, idx: number) => {
+                      const needsPractice = cs.accuracyPercentage < 75;
+                      const drillHref = resolveChapterPracticeHref(paperCode, cs.topicName || '');
+                      return (
+                        <div key={idx} className={styles.chapterRow}>
+                          <div>
+                            <div className={styles.chapterName}>{cs.topicName}</div>
+                            <p className={styles.chapterStat}>
+                              {cs.correctQuestions}/{cs.totalQuestions} correct · {cs.accuracyPercentage}% total ·{' '}
+                              {cs.attemptedAccuracyPercentage}% on attempted · {cs.avgTimeSec}s per question
+                            </p>
+                          </div>
+                          {needsPractice ? (
+                            <Link
+                              href={drillHref}
+                              onClick={onClose}
+                              className={styles.verdictTag}
+                              style={{
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '0.3rem',
+                                minHeight: '36px',
+                                textDecoration: 'none',
+                              }}
+                            >
+                              <span>Needs practice · Practice →</span>
+                            </Link>
+                          ) : (
+                            <span className={`${styles.verdictTag} ${styles.verdictTagStrong}`}>
+                              Strong
+                            </span>
+                          )}
                         </div>
-                        <span
-                          className={`${styles.verdictTag}${cs.accuracyPercentage >= 75 ? ` ${styles.verdictTagStrong}` : ''}`}
-                        >
-                          {cs.accuracyPercentage >= 75 ? 'Strong' : 'Needs practice'}
-                        </span>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 </div>
               )}

@@ -1,10 +1,11 @@
+import type { Metadata } from "next";
 import { hsscChemistryTabs } from '@/lib/hsscChemistryPapers';
 import { hsscComputerScience2019Resources } from '@/lib/hsscComputerScience2019';
 import { hsscComputerScience2021Resources } from '@/lib/hsscComputerScience2021';
 import { hsscComputerScience2023Resources } from '@/lib/hsscComputerScience2023';
 import React, { Suspense } from "react";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { presentPaperQuestion, paperLabel } from "@/lib/paperPresentation";
+import { presentPaperQuestion, paperLabel, safePaperOriginal } from "@/lib/paperPresentation";
 import styles from "@/components/MaterialLayout.module.css";
 import { studyScope } from "@/services/study/navigation";
 import prisma from "@/lib/prisma";
@@ -12,7 +13,15 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { englishPaperDirectory } from '@/lib/sscEnglish';
 import { urduPaperDirectory } from '@/lib/sscUrdu';
-import PaperViewerClient from "./PaperViewerClient";
+import PaperViewerClient from "@/components/PaperViewerClient";
+import PaperPdfPanel from "@/components/PaperPdfPanel";
+import { FileText, Sparkles } from "lucide-react";
+import {
+  breadcrumbJsonLd,
+  buildPublicMetadata,
+  learningResourceJsonLd,
+  serializeJsonLd,
+} from "@/lib/seo";
 import PaperResourceNav from "@/components/PaperResourceNav";
 import { combinedChemistryXArchives, getFallbackPaper } from "@/lib/paperDataService";
 import { physicsIx2026Tabs } from '@/lib/physicsIx2026Papers';
@@ -49,7 +58,7 @@ import {
   physicsIx2025PaperTabs,
 } from '@/lib/legacyPaperEvidence';
 import { publishedCurriculum } from '@/services/materials/curriculum';
-import { mathematicsStoreUnavailable } from '@/services/materials/mathematicsAvailability';
+import { isDbUnavailableError, withOptionalDbFallback } from '@/lib/db-fallback';
 import { paperResources } from '@/services/materials/references';
 import { publishedAnswerDecisions } from '@/services/materials/legacy-answer-review';
 import { applyAnswerDecision } from '@/lib/legacyAnswerReview';
@@ -69,15 +78,61 @@ export const dynamic = "force-dynamic";
 
 interface PageProps {
   params: Promise<{ id: string }>;
+  searchParams?: Promise<{ view?: string }>;
 }
 
-export default async function PastPaperDetailPage({ params }: PageProps) {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { id } = await params;
+  const cleanId = (id || "").replace(/\.html?$/i, "").trim();
+  const bundled = getFallbackPaper(cleanId);
+  const dbPaper = await withOptionalDbFallback(
+    () =>
+      prisma.pastPaper.findFirst({
+        where: {
+          AND: [
+            { OR: [{ id: cleanId }, { paperCode: cleanId }] },
+            { OR: [{ sourceDocumentId: null }, { sourceDocument: publicMaterialWhere }] },
+          ],
+        },
+        select: {
+          id: true,
+          paperCode: true,
+          title: true,
+          examYear: true,
+          examType: true,
+          academicClass: { select: { name: true, level: true } },
+          subject: { select: { name: true } },
+        },
+      }),
+    null,
+  );
+  const resolved = bundled ?? dbPaper;
+  if (!resolved) return {};
+  const code = resolved.paperCode || resolved.id;
+  const label = paperLabel(resolved.paperCode, resolved.title);
+  const subjectName = resolved.subject?.name || "Study";
+  const className = resolved.academicClass?.name || (resolved.academicClass?.level ? `Class ${resolved.academicClass.level}` : "");
+  const title = `AKU-EB ${className} ${subjectName} — ${label}`.replace(/\s+/g, " ").trim();
+  const description = `Solve ${title} (${code}) on Rise Learner with digital questions, worked solutions, syllabus SLO links, and original AKU-EB PDF access.`;
+  return buildPublicMetadata({
+    title,
+    description,
+    path: `/past-papers/${encodeURIComponent(code)}`,
+  });
+}
+
+export default async function PastPaperDetailPage({ params, searchParams }: PageProps) {
   const resolvedParams = await Promise.resolve(params);
+  const resolvedSearchParams = searchParams ? await Promise.resolve(searchParams) : undefined;
   const rawId = resolvedParams.id;
   const cleanId = (rawId || "").replace(/\.html?$/i, "").trim();
   const languagePaper = [...englishPaperDirectory, ...urduPaperDirectory].find(paper => paper.paperCode === cleanId.toUpperCase());
   if (languagePaper) redirect(languagePaper.href);
   const bundledPaper = getFallbackPaper(cleanId);
+  const isOriginalViewRequested = resolvedSearchParams?.view === "original";
+  const skipDbQuestions = isOriginalViewRequested && Boolean(
+    bundledPaper && safePaperOriginal(bundledPaper.paperCode, bundledPaper.fileUrl),
+  );
 
   // Search by UUID or by paperCode
   let paper: any = null;
@@ -88,16 +143,18 @@ export default async function PastPaperDetailPage({ params }: PageProps) {
         academicClass: { include: { programme: { include: { board: true } } } },
         subject: true,
         sourceDocument:{select:{catalogMetadata:true}},
-        questions: {
-          include: {
-            topics: { include: { topic: true } },
-            slos: { include: { slo: true } },
+        ...(skipDbQuestions ? {} : {
+          questions: {
+            include: {
+              topics: { include: { topic: true } },
+              slos: { include: { slo: true } },
+            },
           },
-        },
+        }),
       },
     });
   } catch (err) {
-    if (!bundledPaper || !mathematicsStoreUnavailable(err)) {
+    if (!bundledPaper || !isDbUnavailableError(err)) {
       console.error("Error fetching past paper detail:", err);
     }
   }
@@ -194,55 +251,62 @@ export default async function PastPaperDetailPage({ params }: PageProps) {
 
   if(paper.sourceDocumentId&&paper.sourceDocument?.catalogMetadata?.compiledPaperId!==paper.id)return notFound();
 
-  // Sort questions numerically
-  if(paper.sourceDocumentId){
-    const active=await prisma.syllabusVersion.findMany({where:{subjectId:paper.subjectId,isLatest:true,OR:[{sourceDocumentId:null},{sourceDocument:publicMaterialWhere}]},select:{id:true}});
-    const allowed=new Set(active.map(v=>v.id));
-    paper.questions=paper.questions.map((q:any)=>({...q,sourceRegion:{...q.sourceRegion,current_syllabus_reviewed:allowed.has(q.sourceRegion?.current_syllabus_version)}}));
-  }
-  const sortedQuestions = [...(paper.questions || [])].sort((a, b) => {
-    const numA =
-      parseFloat(String(a.questionNumber || "").replace(/[^0-9.]/g, "")) || 0;
-    const numB =
-      parseFloat(String(b.questionNumber || "").replace(/[^0-9.]/g, "")) || 0;
-    if (numA !== numB) return numA - numB;
-    return String(a.questionNumber || "").localeCompare(String(b.questionNumber || ""));
-  });
+  const originalPdf = safePaperOriginal(paper.paperCode, paper.fileUrl);
+  const renderOriginalOnly = isOriginalViewRequested && Boolean(originalPdf);
 
-  const legacyAnnual2025 = !paper.sourceDocumentId && paper.paperCode === 'PHY-IX-2025-P1';
-  const legacyAnnual2024 = !paper.sourceDocumentId && paper.paperCode === 'PHY-IX-2024-P1';
-  const useReviewedLegacy = (legacyAnnual2025 || legacyAnnual2024) && !await publishedCurriculum('AKU-EB',9,'Physics');
-  const resources = await paperResources(paper.sourceDocumentId);
-  const answerDecisions = legacyAnnual2025 ? await publishedAnswerDecisions() : [];
-  const displayQuestions = sortedQuestions.map(q => {
-    if (legacyAnnual2025) {
-      return presentPaperQuestion({
-        ...q,
-        sourceRegion: applyAnswerDecision(
-          {
+  const resources = await withOptionalDbFallback(paperResources(paper.sourceDocumentId), []);
+  let displayQuestions: ReturnType<typeof presentPaperQuestion>[] = [];
+
+  if (!renderOriginalOnly) {
+    // Sort questions numerically
+    if(paper.sourceDocumentId){
+      const active=await prisma.syllabusVersion.findMany({where:{subjectId:paper.subjectId,isLatest:true,OR:[{sourceDocumentId:null},{sourceDocument:publicMaterialWhere}]},select:{id:true}});
+      const allowed=new Set(active.map(v=>v.id));
+      paper.questions=paper.questions.map((q:any)=>({...q,sourceRegion:{...q.sourceRegion,current_syllabus_reviewed:allowed.has(q.sourceRegion?.current_syllabus_version)}}));
+    }
+    const sortedQuestions = [...(paper.questions || [])].sort((a, b) => {
+      const numA =
+        parseFloat(String(a.questionNumber || "").replace(/[^0-9.]/g, "")) || 0;
+      const numB =
+        parseFloat(String(b.questionNumber || "").replace(/[^0-9.]/g, "")) || 0;
+      if (numA !== numB) return numA - numB;
+      return String(a.questionNumber || "").localeCompare(String(b.questionNumber || ""));
+    });
+
+    const legacyAnnual2025 = !paper.sourceDocumentId && paper.paperCode === 'PHY-IX-2025-P1';
+    const legacyAnnual2024 = !paper.sourceDocumentId && paper.paperCode === 'PHY-IX-2024-P1';
+    const useReviewedLegacy = (legacyAnnual2025 || legacyAnnual2024) && !await withOptionalDbFallback(publishedCurriculum('AKU-EB',9,'Physics'), null);
+    const answerDecisions = legacyAnnual2025 ? await withOptionalDbFallback(publishedAnswerDecisions(), []) : [];
+    displayQuestions = sortedQuestions.map(q => {
+      if (legacyAnnual2025) {
+        return presentPaperQuestion({
+          ...q,
+          sourceRegion: applyAnswerDecision(
+            {
+              ...q.sourceRegion,
+              ...annualOriginalReference(q.questionNumber),
+              ...(useReviewedLegacy ? annualCurrentMapping(q.questionNumber, q.questionText) : {}),
+            },
+            q.questionNumber,
+            q.questionText,
+            q.sourceRegion?.choices || {},
+            answerDecisions
+          ),
+        });
+      }
+      if (legacyAnnual2024) {
+        return presentPaperQuestion({
+          ...q,
+          sourceRegion: {
             ...q.sourceRegion,
-            ...annualOriginalReference(q.questionNumber),
-            ...(useReviewedLegacy ? annualCurrentMapping(q.questionNumber, q.questionText) : {}),
+            ...annual2024OriginalReference(q.questionNumber),
+            ...(useReviewedLegacy ? annual2024CurrentMapping(q.questionNumber, q.questionText) : {}),
           },
-          q.questionNumber,
-          q.questionText,
-          q.sourceRegion?.choices || {},
-          answerDecisions
-        ),
-      });
-    }
-    if (legacyAnnual2024) {
-      return presentPaperQuestion({
-        ...q,
-        sourceRegion: {
-          ...q.sourceRegion,
-          ...annual2024OriginalReference(q.questionNumber),
-          ...(useReviewedLegacy ? annual2024CurrentMapping(q.questionNumber, q.questionText) : {}),
-        },
-      });
-    }
-    return presentPaperQuestion(q);
-  });
+        });
+      }
+      return presentPaperQuestion(q);
+    });
+  }
   const isGrade9 =
     paper.academicClass?.level === 9 ||
     paper.academicClass?.name?.includes("IX");
@@ -309,8 +373,42 @@ export default async function PastPaperDetailPage({ params }: PageProps) {
         : `Answer all ${isGrade9 ? 'eight' : 'seven'} questions. For each of Questions ${isGrade9 ? '7 and 8' : '6 and 7'}, attempt one alternative only.`;
     }
   }
+  const canonicalCode = paper.paperCode || paper.id;
+  const paperPath = `/past-papers/${encodeURIComponent(canonicalCode)}`;
+  const displayTitle = paperLabel(paper.paperCode, paper.title);
+  const jsonLd = [
+    breadcrumbJsonLd([
+      ...(scope
+        ? [
+            { name: scope.board.shortCode, path: `/${scope.board.id}` },
+            { name: scope.classDef.name, path: `/${scope.board.id}/${scope.classDef.roman}` },
+            { name: subjectName, path: scope.baseUrl },
+            {
+              name: isModelPaper ? "Model Papers" : "Past Papers",
+              path: `${scope.baseUrl}/${isModelPaper ? "model-papers" : "pastpapers"}`,
+            },
+          ]
+        : [{ name: isModelPaper ? "Model Papers" : "Past Papers", path: "/past-papers" }]),
+      { name: canonicalCode, path: paperPath },
+    ]),
+    learningResourceJsonLd({
+      name: `${scope ? `${scope.board.shortCode} ${scope.classDef.name} ${subjectName} — ` : ""}${displayTitle}`,
+      description: `${displayTitle} (${canonicalCode}) with digital questions, worked solutions, and original AKU-EB source PDF.`,
+      path: paperPath,
+      learningResourceType: isModelPaper ? "Model Examination Paper" : "Past Examination Paper",
+      educationalLevel: scope ? `${scope.classDef.stageLabel} (Class ${scope.classDef.level})` : undefined,
+      identifier: paper.printedCode || canonicalCode,
+      datePublished: paper.examYear ? String(paper.examYear) : undefined,
+      about: `${subjectName} ${isModelPaper ? "Model Paper" : "Past Paper"}`,
+    }),
+  ];
+
   return (
     <section className={styles.page}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+      />
       <Breadcrumbs
         items={[
           {
@@ -395,15 +493,79 @@ export default async function PastPaperDetailPage({ params }: PageProps) {
         <PaperResourceNav tabs={biologyIx2021 ? biologyIx2021Tabs : biologyX2021Archive} current={'/past-papers/' + paper.paperCode} />
         <p>100 minutes · 50 marks · 40 Theory MCQs and 10 Alternate to Practical (ATP) MCQs. The marks obtained on the 40 MCQs will be equated to the total marks of 65 for the theory examination results.</p>
       </>}
-      <Suspense fallback={<p>Loading paper…</p>}>
-        <PaperViewerClient
-          paper={paper}
-          questions={displayQuestions}
-          hideHeader
-          readOnly={pendingSeniorKey}
-          historical={!(hsscModel || biologyModel)}
-        />
-      </Suspense>
+      {renderOriginalOnly && originalPdf ? (
+        <>
+          <div
+            role="group"
+            aria-label="Document view"
+            data-paper-switch
+            style={{
+              background: '#151f32',
+              border: '1px solid #26334d',
+              borderRadius: '14px',
+              padding: '6px',
+              display: 'grid',
+              gridTemplateColumns: '1fr 1fr',
+              gap: '6px',
+              marginBottom: '1.5rem',
+              boxShadow: '0 4px 16px rgba(15, 23, 42, 0.18)',
+            }}
+          >
+            <Link
+              href={paperPath}
+              data-paper-switch-btn
+              style={{
+                padding: '11px 20px',
+                borderRadius: '10px',
+                fontSize: '0.95rem',
+                minHeight: '46px',
+                fontWeight: 800,
+                color: '#fff',
+                textDecoration: 'none',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '0.5rem',
+                background: 'transparent',
+              }}
+            >
+              <Sparkles size={18} aria-hidden="true" />
+              <span>Digital Paper</span>
+            </Link>
+            <span
+              data-paper-switch-btn
+              aria-current="page"
+              style={{
+                padding: '11px 20px',
+                borderRadius: '10px',
+                fontSize: '0.95rem',
+                minHeight: '46px',
+                fontWeight: 800,
+                color: '#fff',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '0.5rem',
+                background: '#066e4f',
+              }}
+            >
+              <FileText size={18} aria-hidden="true" />
+              <span>Original PDF</span>
+            </span>
+          </div>
+          <PaperPdfPanel url={originalPdf} title={displayTitle} />
+        </>
+      ) : (
+        <Suspense fallback={<p>Loading paper…</p>}>
+          <PaperViewerClient
+            paper={paper}
+            questions={displayQuestions}
+            hideHeader
+            readOnly={pendingSeniorKey}
+            historical={!(hsscModel || biologyModel)}
+          />
+        </Suspense>
+      )}
     </section>
   );
 }

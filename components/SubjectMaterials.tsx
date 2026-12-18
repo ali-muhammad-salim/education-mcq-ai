@@ -22,7 +22,7 @@ import { subjectMaterialTypes, subjectPaperListings } from "@/services/materials
 import { supportingMaterialLabels } from '@/lib/materialTypes';
 import { hsscBiologyStudyResources } from '@/lib/hsscBiologyStudyResources';
 import { mappedChapterGroups, mappedTheoryUnits } from '@/services/materials/practice';
-import { mathematicsStoreUnavailable } from '@/services/materials/mathematicsAvailability';
+import { withOptionalDbFallback } from '@/lib/db-fallback';
 import { hsscComputerScienceResources } from "@/lib/hsscComputerScienceResources";
 import { hsscComputerScienceSyllabus } from "@/lib/hsscComputerScienceSyllabus";
 import { hsscPhysicsSyllabus } from '@/lib/hsscPhysicsSyllabus';
@@ -97,26 +97,19 @@ export default async function SubjectMaterials({
   const mathematics = ssc && scope.meta.slug === "mathematics";
   const includeStandard = scope.board.id === "akueb";
   const [documents, chapters, models, pastPapers] = await Promise.all([
-    subjectMaterialTypes(params.board, params.class, params.subject).catch(error => {
-      if ((mathematics || seniorMathematics || seniorChemistry || seniorBiology) && mathematicsStoreUnavailable(error)) return new Set<string>();
-      if ((hssc || biology || seniorBiology) && error.name === "PrismaClientInitializationError") return new Set<string>();
-      throw error;
-    }),
-    studyChapters(scope),
-    subjectPaperListings(scope, 'MODEL_EXAM', includeStandard),
-    subjectPaperListings(scope, 'ANNUAL', includeStandard),
+    withOptionalDbFallback(subjectMaterialTypes(params.board, params.class, params.subject), () => new Set<string>()),
+    withOptionalDbFallback(studyChapters(scope), []),
+    withOptionalDbFallback(subjectPaperListings(scope, 'MODEL_EXAM', includeStandard), []),
+    withOptionalDbFallback(subjectPaperListings(scope, 'ANNUAL', includeStandard), []),
   ]);
   const [chapterMcqs, mappedTheory] = await Promise.all([
-    mathematics || computerScience || biology ? mappedChapterGroups(scope.board.shortCode, scope.classDef.level, scope.meta.title) : [],
+    mathematics || computerScience || biology ? withOptionalDbFallback(mappedChapterGroups(scope.board.shortCode, scope.classDef.level, scope.meta.title), []) : [],
     seniorChemistry ? hsscChemistryChapterTheory(scope.board.id, scope.classDef.level, scope.meta.slug) ?? []
       : seniorMathematics ? hsscMathematicsChapterTheory(scope.board.id, scope.classDef.level, scope.meta.slug) ?? []
       : seniorBiology ? hsscBiologyChapterTheory(scope.board.id, scope.classDef.level, scope.meta.slug) ?? []
       : sscComputerScience ? sscComputerScienceTheory(scope.classDef.level === 9 ? 9 : 10)
-      : mathematics || computerScience || biology || chemistry ? mappedTheoryUnits(scope.board.shortCode, scope.classDef.level, scope.meta.title) : [],
-  ]).catch(error => {
-    if (biology && error.name === "PrismaClientInitializationError") return [[], []] as const;
-    throw error;
-  });
+      : mathematics || computerScience || biology || chemistry ? withOptionalDbFallback(mappedTheoryUnits(scope.board.shortCode, scope.classDef.level, scope.meta.title), []) : [],
+  ]);
   const available = (kind: string) => documents.has(kind);
   const mathematicsMcqs = mathematics && [...models, ...pastPapers].some(paper => /-P1$/.test(paper.paperCode ?? '') && paper._count.questions > 0);
   const items: SubjectItem[] = [

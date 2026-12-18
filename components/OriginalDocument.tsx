@@ -50,8 +50,9 @@ export default function OriginalDocument({
           standardFontDataUrl: assets + "standard_fonts/",
           wasmUrl: assets + "wasm/",
           iccUrl: assets + "iccs/",
-          disableStream: true,
+          disableStream: false,
           disableAutoFetch: true,
+          rangeChunkSize: 65536,
         });
         const document = await loading.promise;
         if (disposed) return;
@@ -79,7 +80,7 @@ export default function OriginalDocument({
       .then(async (source) => {
         if (disposed || !canvas.current) return;
         const base = source.getViewport({ scale: 1 }),
-          ratio = Math.min(window.devicePixelRatio || 1, 2);
+          ratio = Math.min(window.devicePixelRatio || 1, zoom > 1.5 ? 1.5 : 2);
         const scale = (Math.min(width, 960) / base.width) * zoom;
         const viewport = source.getViewport({ scale: scale * ratio });
         const target = canvas.current;

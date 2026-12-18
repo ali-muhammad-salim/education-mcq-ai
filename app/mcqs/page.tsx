@@ -2,6 +2,7 @@ import { getFallbackPaper } from '@/lib/paperDataService';
 import { uniqueQuestions } from '@/lib/uniqueQuestions';
 import Link from 'next/link';
 import { prisma } from '../../lib/prisma';
+import { withOptionalDbFallback } from '@/lib/db-fallback';
 import { Award, CheckCircle2, Download, Sparkles, ArrowRight, HelpCircle } from 'lucide-react';
 import MathText from '@/components/MathText';
 import Breadcrumbs from '@/components/Breadcrumbs';
@@ -9,18 +10,21 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 export const dynamic = 'force-dynamic';
 
 export default async function McqBankPage() {
-  const sourceQuestions: any[] = await prisma.pastPaperQuestion.findMany({
-    where: { questionType: { in: ['MCQ_SINGLE', 'MULTIPLE_CHOICE'] } },
-    include: {
-      pastPaper: {
-        include: { academicClass: true }
-      }
-    },
-    orderBy: [
-      { pastPaper: { paperCode: 'asc' } },
-      { questionNumber: 'asc' }
-    ]
-  });
+  const sourceQuestions: any[] = await withOptionalDbFallback(
+    prisma.pastPaperQuestion.findMany({
+      where: { questionType: { in: ['MCQ_SINGLE', 'MULTIPLE_CHOICE'] } },
+      include: {
+        pastPaper: {
+          include: { academicClass: true }
+        }
+      },
+      orderBy: [
+        { pastPaper: { paperCode: 'asc' } },
+        { questionNumber: 'asc' }
+      ]
+    }),
+    [],
+  );
 
   if (!sourceQuestions.length) for (const code of ['PHY-IX-P1', 'PHY-X-P1']) { const paper = getFallbackPaper(code); if (paper) sourceQuestions.push(...paper.questions.map(q => ({ ...q, pastPaper: paper }))); }
   const mcqs = uniqueQuestions(sourceQuestions);

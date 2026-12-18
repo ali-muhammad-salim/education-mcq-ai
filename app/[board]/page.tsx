@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -8,6 +9,31 @@ import {
 } from "@/lib/boardHierarchy";
 import Trail from "@/components/rise/Trail";
 import styles from "@/components/rise/discovery.module.css";
+import {
+  breadcrumbJsonLd,
+  buildPublicMetadata,
+  collectionPageJsonLd,
+  serializeJsonLd,
+} from "@/lib/seo";
+
+export const revalidate = 3600;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ board: string }>;
+}): Promise<Metadata> {
+  const raw = await params;
+  const board = SUPPORTED_BOARDS.find(
+    (b) => b.id === normalizeBoardId(raw.board),
+  );
+  if (!board) return {};
+  return buildPublicMetadata({
+    title: `${board.shortCode} Past Papers, Syllabus & Study Portal (Classes 9–12)`,
+    description: `Study ${board.fullName} (${board.shortCode}) Classes IX–XII with past papers, solved MCQs, CRQs, ERQs, e-marking notes, and official syllabus SLOs.`,
+    path: `/${board.id}`,
+  });
+}
 
 export default async function Board({
   params,
@@ -21,9 +47,22 @@ export default async function Board({
   if (!board) notFound();
 
   const classes = Object.values(CLASS_DEFINITIONS);
+  const jsonLd = [
+    breadcrumbJsonLd([{ name: board.shortCode, path: `/${board.id}` }]),
+    collectionPageJsonLd({
+      name: `${board.fullName} Study Archive`,
+      description: board.description,
+      path: `/${board.id}`,
+      about: board.fullName,
+    }),
+  ];
 
   return (
     <div className="rise-ui">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+      />
       <section className={styles.shell}>
         <Trail items={[{ label: board.shortCode }]} />
 

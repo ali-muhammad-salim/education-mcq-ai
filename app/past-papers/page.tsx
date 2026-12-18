@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 import BrowseMaterials from "@/components/BrowseMaterials";
 import { normalizeClassRoman } from "@/lib/boardCatalog";
 import { studyScope } from "@/services/study/navigation";
@@ -12,6 +12,6 @@ export default async function Page({
     scope = grade
       ? studyScope(q.board || "akueb", grade, q.subject || "physics")
       : null;
-  if (scope) redirect(scope.baseUrl + "/pastpapers");
+  if (scope) permanentRedirect(scope.baseUrl + "/pastpapers");
   return <BrowseMaterials title="Past papers" />;
 }

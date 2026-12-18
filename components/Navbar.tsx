@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
@@ -10,9 +11,10 @@ import {
   User as UserIcon, LogOut, LayoutDashboard, Award, UploadCloud, ShieldCheck,
   Monitor, KeyRound, Play, AlertCircle, Loader2, Search as SearchIcon
 } from 'lucide-react';
-import AuthModal from '@/components/AuthModal';
 import { useDialog } from '@/lib/use-dialog';
-import TakeQuizModal from '@/components/TakeQuizModal';
+
+const AuthModal = dynamic(() => import('@/components/AuthModal'), { ssr: false });
+const TakeQuizModal = dynamic(() => import('@/components/TakeQuizModal'), { ssr: false });
 
 
 interface SubjectItem {
@@ -25,7 +27,7 @@ interface SubjectItem {
 }
 
 const BOARDS = [
-  { id: 'akueb', name: 'AKU-EB', fullName: 'Aga Khan University Examination Board', active: true, tag: 'Official Active' },
+  { id: 'akueb', name: 'AKU-EB', fullName: 'Aga Khan University Examination Board', active: true, tag: 'Archive Available (Independent)' },
   { id: 'bise-karachi', name: 'Sindh Board (BSEK/BIEK)', fullName: 'Board of Secondary & Intermediate Education Karachi', active: false, tag: 'Coming Soon' },
   { id: 'fbise', name: 'Federal Board (FBISE)', fullName: 'Federal Board of Intermediate & Secondary Education', active: false, tag: 'Coming Soon' },
   { id: 'bise-lahore', name: 'Punjab Board (BISE)', fullName: 'Board of Intermediate & Secondary Education Lahore', active: false, tag: 'Coming Soon' },
@@ -340,11 +342,22 @@ export default function Navbar() {
       .catch(() => {});
   }, []);
 
-  // Drop guest work whose retention window has elapsed, signed in or not.
+  // Drop guest work whose retention window has elapsed, deferred until idle so
+  // lib/exam-cache is not loaded or executed during initial page mount.
   useEffect(() => {
-    void import('@/lib/exam-cache')
-      .then(module => module.pruneExpiredLocalData())
-      .catch(() => undefined);
+    const run = () => {
+      void import('@/lib/exam-cache')
+        .then(module => module.pruneExpiredLocalData())
+        .catch(() => undefined);
+    };
+    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+      const idleId = (window as Window & { requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => number; cancelIdleCallback: (id: number) => void }).requestIdleCallback(run, { timeout: 3000 });
+      return () => {
+        (window as Window & { cancelIdleCallback: (id: number) => void }).cancelIdleCallback(idleId);
+      };
+    }
+    const timer = setTimeout(run, 1500);
+    return () => clearTimeout(timer);
   }, []);
 
   // Replay any attempts taken while signed out as soon as an account is available.
@@ -432,22 +445,23 @@ export default function Navbar() {
         style={{
           maxWidth: '1440px',
           margin: '0 auto',
-          padding: '0.75rem 2rem',
+          padding: '0.45rem 1.25rem',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          gap: '1rem',
-          flexWrap: 'wrap'
+          gap: '0.65rem',
+          flexWrap: 'nowrap'
         }}
       >
 
         {/* Left Section: Brand & Board Selector */}
-        <div className="site-nav-brand" style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
+        <div className="site-nav-brand" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexShrink: 0 }}>
           <Link
             href="/"
             style={{
-              display: 'flex',
+              display: 'inline-flex',
               alignItems: 'center',
+              minHeight: '44px',
               textDecoration: 'none',
               padding: isDarkEffective ? '3px 10px' : '2px 0',
               background: isDarkEffective ? '#ffffff' : 'transparent',
@@ -461,9 +475,9 @@ export default function Navbar() {
               src="/logo.png"
               alt="Rise Learner"
               style={{
-                height: isDarkEffective ? '38px' : '44px',
+                height: isDarkEffective ? '32px' : '36px',
                 width: 'auto',
-                maxWidth: '230px',
+                maxWidth: '185px',
                 objectFit: 'contain'
               }}
             />
@@ -479,15 +493,16 @@ export default function Navbar() {
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '0.45rem',
+                gap: '0.35rem',
                 background: '#f4f7f6',
                 border: '1px solid #dce5e1',
                 borderRadius: '8px',
-                padding: '6px 12px',
-                fontSize: '0.85rem',
+                padding: '6px 10px',
+                fontSize: '0.82rem',
                 fontWeight: 700,
                 color: '#0b5e4a',
                 cursor: 'pointer',
+                whiteSpace: 'nowrap',
                 transition: 'all 0.15s ease'
               }}
               aria-expanded={boardDropdownOpen} title="Select Examination Board"
@@ -569,11 +584,18 @@ export default function Navbar() {
           <button type="button" className="mobile-menu-button" aria-expanded={mobileMenuOpen} aria-controls="mobile-navigation" onClick={() => {setMobileMenuOpen(!mobileMenuOpen);setBoardDropdownOpen(false);setOpenClassDropdown(null);setProfileDropdownOpen(false);}}>{mobileMenuOpen ? <X size={21}/> : <Menu size={21}/>}<span>{mobileMenuOpen ? 'Close' : 'Menu'}</span></button>
         </div>
         {/* Center / Right Section: Class Options & Subject Dropdowns */}
-        <div id="mobile-navigation" className="site-nav-links" onClick={event => {if ((event.target as Element).closest('a')) {setMobileMenuOpen(false);setOpenClassDropdown(null);setProfileDropdownOpen(false);}}} ref={classDropdownRef} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+        <div id="mobile-navigation" className="site-nav-links" onClick={event => {if ((event.target as Element).closest('a')) {setMobileMenuOpen(false);setOpenClassDropdown(null);setProfileDropdownOpen(false);}}} ref={classDropdownRef} style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', flexWrap: 'nowrap', minWidth: 0 }}>
 
           <div className="mobile-menu-shortcuts">
-            <Link href="/">Home</Link><Link href="/quizzes">Practice quizzes</Link>
-            <Link href="/resources">Books & downloads</Link><Link href="/past-papers">Past papers</Link>
+            <Link href="/">Home</Link>
+            <Link href="/akueb">AKU-EB</Link>
+            <Link href="/akueb/IX">Class IX</Link>
+            <Link href="/akueb/X">Class X</Link>
+            <Link href="/akueb/XI">Class XI</Link>
+            <Link href="/akueb/XII">Class XII</Link>
+            <Link href="/quizzes">Practice quizzes</Link>
+            <Link href="/resources">Books & downloads</Link>
+            <Link href="/past-papers">Past papers</Link>
           </div>
           {Object.entries(navigationClasses).map(([classKey, classData]) => {
             const isOpen = openClassDropdown === classKey;
@@ -596,9 +618,10 @@ export default function Navbar() {
                     color: isOpen ? '#0b5e4a' : isClassReady ? '#2c3e38' : '#6b7280',
                     border: isOpen ? '1px solid #b7dfd2' : '1px solid transparent',
                     borderRadius: '8px',
-                    padding: '6px 11px',
-                    fontSize: '0.92rem',
+                    padding: '6px 8px',
+                    fontSize: '0.86rem',
                     fontWeight: 700,
+                    whiteSpace: 'nowrap',
                     cursor: isClassReady ? 'pointer' : 'not-allowed',
                     opacity: isClassReady ? 1 : 0.45,
                     transition: 'all 0.15s ease'
@@ -760,9 +783,10 @@ export default function Navbar() {
               border: isDarkEffective ? '1px solid #334155' : '1px solid #cbd5e1',
               color: isDarkEffective ? '#e2e8f0' : '#334155',
               borderRadius: '8px',
-              padding: '7px 12px',
-              fontSize: '0.85rem',
+              padding: '6px 10px',
+              fontSize: '0.82rem',
               fontWeight: 600,
+              whiteSpace: 'nowrap',
               cursor: 'pointer',
               transition: 'all 0.15s ease'
             }}
@@ -788,12 +812,13 @@ export default function Navbar() {
               border: isDarkEffective ? '1px solid #334155' : '1px solid #bbf7d0',
               color: isDarkEffective ? '#4ade80' : '#15803d',
               borderRadius: '8px',
-              padding: '7px 13px',
-              fontSize: '0.86rem',
+              padding: '6px 10px',
+              fontSize: '0.82rem',
               fontWeight: 700,
+              whiteSpace: 'nowrap',
               cursor: 'pointer',
               transition: 'all 0.15s ease',
-              marginLeft: '0.25rem'
+              marginLeft: '0.15rem'
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.transform = 'translateY(-1px)';
@@ -805,7 +830,7 @@ export default function Navbar() {
             }}
           >
             <KeyRound size={15} />
-            <span>Enter Quiz Code</span>
+            <span>Quiz Code</span>
           </button>
 
           {/* User Authentication / Profile Avatar Section */}
@@ -1272,16 +1297,18 @@ export default function Navbar() {
       )}
 
       {/* Authentication Modal */}
-      <AuthModal
-        isOpen={authModalOpen}
-        onClose={() => setAuthModalOpen(false)}
-        onSuccess={(user) => {
-          setAuthUser(user);
-          if (window.location.pathname.startsWith('/dashboard')) {
-            window.location.href = '/dashboard';
-          }
-        }}
-      />
+      {authModalOpen && (
+        <AuthModal
+          isOpen={authModalOpen}
+          onClose={() => setAuthModalOpen(false)}
+          onSuccess={(user) => {
+            setAuthUser(user);
+            if (window.location.pathname.startsWith('/dashboard')) {
+              window.location.href = '/dashboard';
+            }
+          }}
+        />
+      )}
 
       {/* 1. Enter Quiz Code Modal Dialog */}
       {quizCodeModalOpen && (

@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import EditorialCover from '@/components/EditorialCover';
+import { ProvenanceBadge, ProvenanceCallout } from '@/components/ProvenanceBadge';
 import StructuredContent from '@/components/StructuredContent';
 import SscEnglishQuiz from '@/components/SscEnglishQuiz';
 import SscEnglishPastPaper from '@/components/SscEnglishPastPaper';
@@ -86,6 +88,24 @@ export default function SscEnglishMaterials({ roman, section, sourceId, skill, p
       { label: 'English Compulsory', href: base },
       { label: title, active: true },
     ]} />
+    <div style={{ margin: '0.5rem 0 0.75rem' }}>
+      <ProvenanceBadge
+        tier={
+          section === 'mcqs' || section === 'crqs' || section === 'erqs'
+            ? 'rise-compilation'
+            : selected?.kind === 'marking' || selected?.kind === 'key'
+              ? 'official-marking'
+              : 'official-paper'
+        }
+        board="AKU-EB"
+        classLabel={`Class ${roman}`}
+        subject="English Compulsory"
+        yearSession={selected?.year}
+        paper={selected ? selected.label : title}
+        officialHref={selected ? selected.url : undefined}
+        officialLinkLabel={selected?.kind === 'audio' ? 'Original Recording' : 'Original Board PDF'}
+      />
+    </div>
     <h1>Class {roman} English · {subtitle}</h1>
     <nav className={styles.actions} aria-label="English resources">
       {sections.map(item => <Link key={item.id} href={`${base}/${item.id === 'mcqs' ? 'mcqs/chapter-wise' : item.id}`} className={styles.button}
@@ -144,14 +164,28 @@ export default function SscEnglishMaterials({ roman, section, sourceId, skill, p
         </div>}
         {Array.from(new Set(documents.map(item => item.year))).sort((a, b) => b - a).map(year => <section key={year}>
           <h2>{year}</h2>
-          <ul className={styles.list}>
-            {documents.filter(item => item.year === year).map(item => <li key={item.id}>
-              <Link className={styles.row} href={documentHref(item.id)}>
-                <span className={styles.label}>{item.model && section === 'resources/other' ? 'Model · ' : ''}{item.label}</span>
-                <span className={styles.muted}>{item.kind === 'audio' ? 'Audio' : 'PDF'}</span>
-              </Link>
-            </li>)}
-          </ul>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '0.9rem', marginTop: '0.65rem' }}>
+            {documents.filter(item => item.year === year).map(item => {
+              const variant = item.kind === 'marking' || item.kind === 'key'
+                ? 'official-marking'
+                : item.kind === 'transcript' || item.kind === 'instructions'
+                  ? 'rise-pack'
+                  : 'official-paper';
+              return (
+                <Link key={item.id} href={documentHref(item.id)} style={{ textDecoration: 'none', display: 'block', minWidth: 0 }}>
+                  <EditorialCover
+                    variant={variant}
+                    title={`${item.model && section === 'resources/other' ? 'Model · ' : ''}${item.label}`}
+                    subtitle={item.kind === 'audio' ? 'Audio Recording' : 'Original Board PDF'}
+                    board="AKU-EB"
+                    classLabel={`Class ${roman}`}
+                    subject="English"
+                    year={year}
+                  />
+                </Link>
+              );
+            })}
+          </div>
         </section>)}
       </>)}
 
@@ -188,15 +222,16 @@ export default function SscEnglishMaterials({ roman, section, sourceId, skill, p
     </ul>)}
 
     {(section === 'crqs' || section === 'erqs') && <>
-      <p className={styles.muted}>RiseLearner original practice</p>
-      {section === 'crqs' && <section><h2>Reading passage</h2><p className={styles.digital}>{bank.reading}</p></section>}
-      {englishWritten[roman][section].map((item, index) => <section key={item.title} className={styles.digital}>
-        <h2>{index + 1}. {item.title}</h2>
+      {section === 'crqs' && <section><h2>Reading passage</h2><p className={styles.digital} style={{ maxWidth: '68ch', fontFamily: "var(--font-booklet-serif, 'Source Serif 4', Georgia, serif)" }}>{bank.reading}</p></section>}
+      {englishWritten[roman][section].map((item, index) => <section key={item.title} className={styles.digital} style={{ maxWidth: '68ch', fontFamily: "var(--font-booklet-serif, 'Source Serif 4', Georgia, serif)" }}>
+        <h2>Q.{index + 1}. {item.title}</h2>
         <p className={styles.muted}>SLO {item.slo}</p>
         <p>{item.prompt}</p>
-        <details><summary>View worked response</summary>
-          {item.answer.split('\n\n').map(block => <p key={block} style={{ whiteSpace: 'pre-line' }}>{block}</p>)}
-          <p><strong>Review your answer</strong> {item.review}</p>
+        <details><summary style={{ minHeight: '44px', display: 'inline-flex', alignItems: 'center', cursor: 'pointer' }}>View worked response</summary>
+          <ProvenanceCallout tier="rise-explanation" style={{ marginTop: '0.5rem' }}>
+            {item.answer.split('\n\n').map(block => <p key={block} style={{ whiteSpace: 'pre-line' }}>{block}</p>)}
+            <p><strong>Review your answer:</strong> {item.review}</p>
+          </ProvenanceCallout>
         </details>
       </section>)}
       <h2>Past-paper prompts by year</h2>
@@ -211,5 +246,31 @@ export default function SscEnglishMaterials({ roman, section, sourceId, skill, p
         })}
       </ul>
     </>}
+    <section
+      aria-label="Continue studying"
+      style={{
+        marginTop: '1.75rem',
+        padding: '1rem 1.25rem',
+        background: 'var(--card-bg, #ffffff)',
+        border: '1px solid var(--border-color, #dce5e1)',
+        borderLeft: '4px solid #0b5e4a',
+        borderRadius: '10px',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '0.65rem',
+      }}
+    >
+      <h2 style={{ fontSize: '0.78rem', fontWeight: 800, letterSpacing: '0.05em', textTransform: 'uppercase', color: '#0b5e4a', margin: 0 }}>
+        Continue Studying
+      </h2>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
+        {section !== 'pastpapers' && <Link href={`${base}/pastpapers`} className={styles.button}>Past papers →</Link>}
+        {section !== 'mcqs' && <Link href={`${base}/mcqs/chapter-wise`} className={styles.button}>MCQs by skill →</Link>}
+        {section !== 'crqs' && <Link href={`${base}/crqs`} className={styles.button}>Reading CRQs →</Link>}
+        {section !== 'erqs' && <Link href={`${base}/erqs`} className={styles.button}>Writing ERQs →</Link>}
+        {section !== 'syllabus' && <Link href={`${base}/syllabus`} className={styles.button}>Syllabus →</Link>}
+        <Link href={base} className={styles.button}>Class {roman} English Hub →</Link>
+      </div>
+    </section>
   </div>;
 }

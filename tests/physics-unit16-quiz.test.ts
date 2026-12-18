@@ -7,6 +7,7 @@ import Unit16ResourcePage from '@/app/resources/physics-x-unit-16-dc-circuits/pa
 import modelQuestions from '@/data/physics/ssc2_model_mcqs.json';
 import { CLASS_DEFINITIONS, SUPPORTED_BOARDS } from '@/lib/boardCatalog';
 import { getSubjectMeta } from '@/lib/subjectMetadata';
+import { loadSscMcqDataForSubject } from '@/lib/server/sscMcqBankLoader';
 import { physicsUnit16Resource } from '@/lib/physicsUnit16Resource';
 import { physicsUnit16ChapterQuestions } from '@/lib/physicsUnit16Questions';
 import { resolveQuiz } from '@/services/assessment/service';
@@ -36,6 +37,7 @@ test('Unit 16 pages render chapter questions, worked numericals and document fil
     baseUrl: '/akueb/X/physics',
     questions: modelQuestions,
     annualQuestions: [],
+    preloadedData: loadSscMcqDataForSubject('X', 'physics', { boardId: 'akueb', modelQuestions, annualQuestions: [] }),
     initialCategory: 'chapter_wise' as const,
   };
   const directory = renderToStaticMarkup(createElement(McqsClient, props));

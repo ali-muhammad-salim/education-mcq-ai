@@ -15,6 +15,11 @@ import {
   studyContentSchema,
   studyPackSchema,
 } from "@/services/study/contracts";
+import {
+  contentTags,
+  revalidateContentImmediate,
+  revalidateContentPublished,
+} from "@/lib/cache-invalidation";
 
 export async function GET(req: NextRequest) {
   try {
@@ -301,6 +306,13 @@ export async function PATCH(req: NextRequest) {
         remainingParts: Math.max(0, original.partTotal - readyParts),
       };
     });
+    const tags = [
+      contentTags.study(result.id),
+      contentTags.board("akueb"),
+      contentTags.nav("akueb"),
+    ];
+    if (result.status === "PUBLISHED") revalidateContentPublished(tags);
+    else revalidateContentImmediate(tags);
     return NextResponse.json(result);
   } catch (error) {
     return apiError(error);

@@ -36,6 +36,7 @@ export default function ContinuousDocument({
   const [loadedPages, setLoadedPages] = useState<Set<number>>(new Set());
   const [failedPages, setFailedPages] = useState<Set<number>>(new Set());
   const host = useRef<HTMLDivElement>(null);
+  const pageSizesRef = useRef<PageSize[]>([]);
   const pageHosts = useRef(new Map<number, HTMLDivElement>());
   const canvases = useRef(new Map<number, HTMLCanvasElement>());
   const tasks = useRef(new Map<number, RenderTask>());
@@ -72,8 +73,9 @@ export default function ContinuousDocument({
           standardFontDataUrl: assets + "standard_fonts/",
           wasmUrl: assets + "wasm/",
           iccUrl: assets + "iccs/",
-          disableStream: true,
+          disableStream: false,
           disableAutoFetch: true,
+          rangeChunkSize: 65536,
         });
         const document = await loadingTask.promise;
         if (disposed) return;
@@ -99,12 +101,17 @@ export default function ContinuousDocument({
     let disposed = false;
     void (async () => {
       try {
-        const sizes: PageSize[] = [];
-        for (let n = firstPage; n <= endPage; n++) {
-          const viewport = (await pdf.getPage(n)).getViewport({ scale: 1 });
-          sizes.push({ width: viewport.width, height: viewport.height });
+        const firstViewport = (await pdf.getPage(firstPage)).getViewport({ scale: 1 });
+        const defaultSize: PageSize = {
+          width: firstViewport.width,
+          height: firstViewport.height,
+        };
+        const pageCount = Math.max(0, endPage - firstPage + 1);
+        const sizes: PageSize[] = Array.from({ length: pageCount }, () => defaultSize);
+        if (!disposed) {
+          pageSizesRef.current = sizes;
+          setPageSizes(sizes);
         }
-        if (!disposed) setPageSizes(sizes);
       } catch {
         if (!disposed) setError("Unable to read this PDF. Use Open PDF.");
       }
@@ -114,8 +121,10 @@ export default function ContinuousDocument({
     };
   }, [pdf, firstPage, endPage]);
 
+  const pageCount = pageSizes.length;
+
   useEffect(() => {
-    if (!pdf || width < 1 || pageSizes.length === 0) return;
+    if (!pdf || width < 1 || pageCount === 0) return;
     let disposed = false;
 
     for (let n = firstPage; n <= endPage; n++) {
@@ -159,7 +168,7 @@ export default function ContinuousDocument({
 
     const renderPage = async (n: number) => {
       const canvas = canvases.current.get(n);
-      const size = pageSizes[n - firstPage];
+      const size = pageSizesRef.current[n - firstPage];
       if (!canvas || !size || disposed) return;
       const token = (tokens.current.get(n) || 0) + 1;
       tokens.current.set(n, token);
@@ -178,16 +187,25 @@ export default function ContinuousDocument({
       try {
         const source = await pdf.getPage(n);
         if (disposed || tokens.current.get(n) !== token) return;
-        const ratio = width < 600 ? 2 : Math.min(window.devicePixelRatio || 1, 2);
+        const actual = source.getViewport({ scale: 1 });
+        const pageWidth = actual.width;
+        const pageHeight = actual.height;
+        if (Math.abs(pageWidth - size.width) > 1 || Math.abs(pageHeight - size.height) > 1) {
+          const updatedSize = { width: pageWidth, height: pageHeight };
+          const idx = n - firstPage;
+          pageSizesRef.current = pageSizesRef.current.map((entry, i) => (i === idx ? updatedSize : entry));
+          setPageSizes((prev) => prev.map((entry, i) => (i === idx ? updatedSize : entry)));
+        }
+        const ratio = Math.min(width < 600 ? 2 : window.devicePixelRatio || 1, zoom > 1.5 ? 1.5 : 2);
         const cssWidth = Math.min(width, 960) * zoom;
         const viewport = source.getViewport({
-          scale: (cssWidth / size.width) * ratio,
+          scale: (cssWidth / pageWidth) * ratio,
         });
         canvas.width = Math.ceil(viewport.width);
         canvas.height = Math.ceil(viewport.height);
         canvas.style.width = Math.ceil(cssWidth) + "px";
         canvas.style.height =
-          Math.ceil((cssWidth * size.height) / size.width) + "px";
+          Math.ceil((cssWidth * pageHeight) / pageWidth) + "px";
         const task = source.render({ canvas, viewport });
         tasks.current.set(n, task);
         await task.promise;
@@ -205,6 +223,7 @@ export default function ContinuousDocument({
       }
     };
 
+    const rootMargin = window.innerWidth < 700 ? "250px 0px" : "900px 0px";
     const renderObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -214,7 +233,7 @@ export default function ContinuousDocument({
           else clearPage(n);
         }
       },
-      { rootMargin: "900px 0px" },
+      { rootMargin },
     );
     for (const pageHost of pageHosts.current.values()) {
       renderObserver.observe(pageHost);
@@ -230,10 +249,10 @@ export default function ContinuousDocument({
       }
       tasks.current.clear();
     };
-  }, [pdf, width, zoom, pageSizes, firstPage, endPage]);
+  }, [pdf, width, zoom, pageCount, firstPage, endPage]);
 
   useEffect(() => {
-    if (!pdf || pageSizes.length === 0) return;
+    if (!pdf || pageCount === 0) return;
     let frame = 0;
     const update = () => {
       frame = 0;
@@ -257,7 +276,7 @@ export default function ContinuousDocument({
       window.removeEventListener("resize", onScroll);
       if (frame) cancelAnimationFrame(frame);
     };
-  }, [pdf, pageSizes, firstPage]);
+  }, [pdf, pageCount, firstPage]);
 
   const scrollToPage = (value: number) => {
     const target = Math.max(firstPage, Math.min(value, endPage));

@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 import { studyScope } from "@/services/study/navigation";
 import { studyKinds } from "@/services/study/contracts";
 
@@ -23,8 +23,8 @@ export default async function StudyDirectory({
         typeof q.kind === "string" && studyKinds.some((k) => k === q.kind)
           ? "?kind=" + q.kind
           : "";
-      redirect(scope.baseUrl + "/study" + chapter + kind);
+      permanentRedirect(scope.baseUrl + "/study" + chapter + kind);
     }
   }
-  redirect("/");
+  permanentRedirect("/");
 }

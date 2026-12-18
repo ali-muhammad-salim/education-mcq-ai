@@ -24,10 +24,19 @@
 }
 
 .trailLink {
+  display: inline-flex;
+  align-items: center;
   color: var(--r-ink-faint) !important;
   padding: var(--r-1) 0;
   border-bottom: 1px solid transparent;
   transition: color var(--r-fast) var(--r-ease), border-color var(--r-fast) var(--r-ease);
+}
+
+@media (max-width: 700px) {
+  .trailLink {
+    min-height: 44px;
+    padding: var(--r-2) var(--r-1);
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {

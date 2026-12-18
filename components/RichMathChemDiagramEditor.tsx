@@ -5,7 +5,7 @@ import {
   X, Check, Calculator, FlaskConical, PenTool, GitBranch, 
   Search, Undo2, Redo2, Trash2, Sparkles, Plus, Eye, HelpCircle
 } from 'lucide-react';
-import LatexRenderer from '@/components/LatexRenderer';
+import MathText from '@/components/MathText';
 
 interface RichEditorProps {
   isOpen: boolean;
@@ -363,7 +363,7 @@ export default function RichMathChemDiagramEditor({
                   justifyContent: 'center',
                   fontSize: '1.3rem'
                 }}>
-                  <LatexRenderer text={`$${latexInput || '\\text{Enter equation below}'}$`} />
+                  <MathText text={`$${latexInput || '\\text{Enter equation below}'}$`} />
                 </div>
               </div>
 
@@ -447,7 +447,7 @@ export default function RichMathChemDiagramEditor({
                   justifyContent: 'center',
                   fontSize: '1.3rem'
                 }}>
-                  <LatexRenderer text={`$${chemInput || '\\text{Enter chemical equation}'}$`} />
+                  <MathText text={`$${chemInput || '\\text{Enter chemical equation}'}$`} />
                 </div>
               </div>
 

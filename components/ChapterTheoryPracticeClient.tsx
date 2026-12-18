@@ -12,6 +12,7 @@ import {
 import type { BoardInfo, ClassDefinition } from '@/lib/boardCatalog';
 import type { SubjectMeta } from '@/lib/subjectMetadata';
 import MathText from '@/components/MathText';
+import { ProvenanceBadge } from '@/components/ProvenanceBadge';
 import { smartMatch } from '@/lib/smartSearch';
 import { physicsUnit16Resource } from '@/lib/physicsUnit16Resource';
 import { physicsUnit17Resource } from '@/lib/physicsUnit17Resources';
@@ -233,55 +234,53 @@ export default function ChapterTheoryPracticeClient({
           </div>
         </header>
       ) : (<>
-      {/* Hero Banner */}
-      <div
+      {/* Compact Ruled Exam Masthead (keeps chapter directory above the fold) */}
+      <header
         style={{
-          background: 'linear-gradient(135deg, #07382c 0%, #0b5e4a 60%, #157a62 100%)',
-          borderRadius: '20px',
-          padding: '2.25rem 2rem',
-          color: '#ffffff',
-          boxShadow: '0 12px 30px rgba(11, 94, 74, 0.18)',
-          marginBottom: '1.75rem',
+          background: 'var(--card-bg, #ffffff)',
+          border: '1px solid var(--border-color, #cbd5e1)',
+          borderTop: '3px solid #0b5e4a',
+          borderRadius: '10px',
+          padding: '1.1rem 1.35rem',
+          marginBottom: '1.25rem',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '0.75rem' }}>
-          <span style={{ background: '#c9a050', color: '#07382c', padding: '4px 12px', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 800 }}>
-            {board.name}
-          </span>
-          <span style={{ background: 'rgba(255, 255, 255, 0.2)', padding: '4px 10px', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 600 }}>
-            {classDef.name} ({classDef.stageLabel})
-          </span>
-          <span style={{ background: '#fef3c7', color: '#92400e', padding: '4px 10px', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 800 }}>
-            {sectionInfo.badge}
-          </span>
+        <div style={{ marginBottom: '0.5rem' }}>
+          <ProvenanceBadge
+            tier="rise-compilation"
+            board={board.shortCode}
+            classLabel={`${classDef.name} (${classDef.stageLabel})`}
+            subject={meta.title}
+          />
         </div>
 
-        <h1 style={{ fontSize: '2.1rem', fontWeight: 800, color: '#ffffff', margin: '0 0 0.5rem 0' }}>
+        <h1 style={{ fontSize: 'clamp(1.25rem, 3vw, 1.65rem)', fontWeight: 800, color: 'var(--text-color, #111827)', margin: '0 0 0.35rem 0', lineHeight: 1.25 }}>
           {meta.title} — {sectionInfo.title}
         </h1>
-        <p style={{ fontSize: '1rem', color: '#e6f0ed', margin: '0 0 1.35rem 0', maxWidth: '860px', lineHeight: 1.6 }}>
+        <p style={{ fontSize: '0.9rem', color: 'var(--text-light, #475569)', margin: '0 0 0.85rem 0', maxWidth: '68ch', lineHeight: 1.55 }}>
           {sectionInfo.subtitle}
         </p>
 
-        <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
           <Link
             href={baseUrl}
             style={{
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.4rem',
-              background: 'rgba(255, 255, 255, 0.15)',
-              color: '#ffffff',
-              border: '1px solid rgba(255, 255, 255, 0.35)',
-              padding: '0.6rem 1.2rem',
+              minHeight: '44px',
+              background: 'var(--bg-color, #f4f7f6)',
+              color: 'var(--text-color, #1f2937)',
+              border: '1px solid var(--border-color, #cbd5e1)',
+              padding: '0.5rem 0.95rem',
               borderRadius: '8px',
-              fontSize: '0.88rem',
+              fontSize: '0.85rem',
               fontWeight: 700,
               textDecoration: 'none',
             }}
           >
             <ArrowLeft size={16} />
-            <span>Back to {meta.title} Subject Hub</span>
+            <span>Back to {meta.title} Hub</span>
           </Link>
 
           <button
@@ -296,21 +295,22 @@ export default function ChapterTheoryPracticeClient({
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.4rem',
-              background: '#ffffff',
-              color: '#0b5e4a',
+              minHeight: '44px',
+              background: '#0b5e4a',
+              color: '#ffffff',
               border: 'none',
-              padding: '0.6rem 1.2rem',
+              padding: '0.5rem 1rem',
               borderRadius: '8px',
-              fontSize: '0.88rem',
-              fontWeight: 800,
+              fontSize: '0.85rem',
+              fontWeight: 700,
               cursor: 'pointer',
             }}
           >
-            <Sparkles size={16} />
-            <span>View All Chapters ({totalItemsCount} {sectionInfo.itemLabel})</span>
+            <Sparkles size={15} />
+            <span>All Chapters ({totalItemsCount} {sectionInfo.itemLabel})</span>
           </button>
         </div>
-      </div>
+      </header>
 
       {/* Cross-Section Navigation Bar */}
       <nav

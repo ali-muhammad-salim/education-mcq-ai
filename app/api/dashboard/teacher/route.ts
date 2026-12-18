@@ -1,7 +1,7 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import prisma from '@/lib/prisma';
 import { requireUser } from '@/lib/security';
-import { apiError } from '@/lib/api';
+import { apiError, privateJson } from '@/lib/api';
 import { snapshotSchema } from '@/services/assessment/scoring';
 import { getDoubtQueue } from '@/lib/aiDoubtStore';
 export async function GET(req: NextRequest) {
@@ -21,7 +21,7 @@ export async function GET(req: NextRequest) {
       prisma.classroom.count({ where: scope })
     ]);
     const flaggedAttempts = await prisma.quizAttempt.findMany({ where: { id: { in: flaggedRows.map(r => r.id) } }, include: { student: { select: { name: true, email: true } }, quiz: { select: { id: true, title: true } } }, orderBy: { startedAt: 'desc' } });
-    return NextResponse.json({ success: true, page, hasMore: { quizzes: totalQuizzes > page * 100, submissions: totalSubmissions > page * 25, classrooms: classroomsCount > page * 100 }, teacher: { id: user.id, name: user.name, email: user.email },
+    return privateJson({ success: true, page, hasMore: { quizzes: totalQuizzes > page * 100, submissions: totalSubmissions > page * 25, classrooms: classroomsCount > page * 100 }, teacher: { id: user.id, name: user.name, email: user.email },
       metrics: { totalQuizzes, totalSubmissions, pendingGrading: pendingGradingCount, flaggedEvents: flaggedRows[0]?.total ?? 0, classroomsCount, pendingDoubts: aiDoubts.filter(q => q.status === 'PENDING_REVIEW').length },
       quizzes: quizzes.map(q => ({ ...q, code: q.code || q.id, questionCount: q._count.questions, attemptCount: q._count.attempts })), recentSubmissions: recentSubmissions.map(a => { const frozen = snapshotSchema.safeParse(a.questionSnapshot); const maxMarks = frozen.success ? frozen.data.reduce((sum,q) => sum + q.marks, 0) : a.quiz.totalMarks; return { ...a, attemptId: a.id, studentName: a.student.name, studentEmail: a.student.email, quizTitle: a.quiz.title, score: a.status === 'GRADED' ? a.totalScore : null, maxMarks, percentage: a.totalScore == null || a.status !== 'GRADED' ? null : maxMarks ? Math.round(a.totalScore / maxMarks * 100) : 0 }; }), pendingGradingCount, flaggedAttempts,
       classrooms: classrooms.map(c => ({ ...c, gradeLevel: c.classLevel, academicYear: c.session, studentCount: c._count.memberships, assignmentCount: c._count.quizzes })), aiDoubtQueue: aiDoubts });

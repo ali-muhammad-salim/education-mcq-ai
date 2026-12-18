@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { normalizeQuestion, studentQuestion, gradeAnswer, FrozenQuestion } from '@/services/assessment/scoring';
+import { normalizeQuestion, shouldIncludeQuestionReveal, studentQuestion, gradeAnswer, FrozenQuestion } from '@/services/assessment/scoring';
 import { answerPayloadSchema, quizSchema } from '@/lib/validations/assessment';
 const question: FrozenQuestion = { id: 'q1', marks: 3, orderIndex: 1, content: normalizeQuestion({ questionType: 'MCQ_SINGLE', stemText: 'Which unit measures force?', options: [{ id: 'a', text: 'Newton', isCorrect: true }, { id: 'b', text: 'Watt', isCorrect: false }], explanation: 'A secret explanation', rubric: 'A secret rubric' }) };
 describe('Assessment boundaries', () => {
@@ -8,9 +8,22 @@ describe('Assessment boundaries', () => {
     expect(gradeAnswer(question, { selectedOptionId: 'b' })).toBe(0);
     expect(gradeAnswer(question, { selectedOptionId: 'a' })).toBe(3);
   });
-  it('student payloads contain no answer keys, explanations or rubrics', () => {
-    const payload = JSON.stringify(studentQuestion(question));
-    expect(payload).not.toContain('isCorrect'); expect(payload).not.toContain('secret'); expect(payload).not.toContain('rubric');
+  it('student payloads omit encryptedReveal by default and gate it to practice or immediate-feedback quizzes', () => {
+    const defaultPayload = studentQuestion(question);
+    expect(defaultPayload).not.toHaveProperty('encryptedReveal');
+    const serialized = JSON.stringify(defaultPayload);
+    expect(serialized).not.toContain('isCorrect'); expect(serialized).not.toContain('secret'); expect(serialized).not.toContain('rubric');
+
+    expect(shouldIncludeQuestionReveal({ id: 'quiz-held-1', settings: { immediateFeedback: false, showCorrectAnswers: false } })).toBe(false);
+    expect(shouldIncludeQuestionReveal({ id: 'quiz-held-2', settings: { immediateFeedback: true, showCorrectAnswers: false } })).toBe(false);
+    expect(shouldIncludeQuestionReveal({ id: 'quiz-held-3', settings: { immediateFeedback: false, showCorrectAnswers: true } })).toBe(false);
+    expect(shouldIncludeQuestionReveal({ id: 'quiz-held-4', settings: null })).toBe(false);
+    expect(shouldIncludeQuestionReveal({ id: 'practice-PHY-IX-2025-P1', settings: { immediateFeedback: false, showCorrectAnswers: false } })).toBe(true);
+    expect(shouldIncludeQuestionReveal({ id: 'quiz-open-1', settings: { immediateFeedback: true, showCorrectAnswers: true } })).toBe(true);
+
+    const practicePayload = studentQuestion(question, { includeReveal: true });
+    expect(typeof practicePayload.encryptedReveal).toBe('string');
+    expect(practicePayload.encryptedReveal?.startsWith('v1.')).toBe(true);
   });
   it('rejects missing answer keys and duplicated option IDs', () => {
     expect(() => normalizeQuestion({ ...question.content, options: question.content.options.map(o => ({ ...o, isCorrect: false })) })).toThrow();

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { hsscChemistrySyllabus } from '@/lib/hsscChemistrySyllabus';
 import { hsscComputerScienceResources } from "@/lib/hsscComputerScienceResources";
 import { hsscComputerScienceSyllabus } from "@/lib/hsscComputerScienceSyllabus";
@@ -22,7 +23,30 @@ import ssc1CsPracticals from '@/data/computer-science/ssc1_practicals.json';
 import ssc2CsPracticals from '@/data/computer-science/ssc2_practicals.json';
 import ssc1ChemPracticals from '@/data/chemistry/ssc1_practicals.json';
 import ssc2ChemPracticals from '@/data/chemistry/ssc2_practicals.json';
+import {
+  breadcrumbJsonLd,
+  buildPublicMetadata,
+  learningResourceJsonLd,
+  serializeJsonLd,
+} from '@/lib/seo';
+
 export const dynamic = 'force-dynamic';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ board: string; class: string; subject: string }>;
+}): Promise<Metadata> {
+  const raw = await params;
+  const scope = studyScope(raw.board, raw.class, raw.subject);
+  if (!scope) return {};
+  return buildPublicMetadata({
+    title: `${scope.board.shortCode} Class ${scope.classDef.level} ${scope.meta.title} Practicals (Paper III)`,
+    description: `Prepare for ${scope.board.shortCode} ${scope.classDef.name} (${scope.classDef.stageLabel}) ${scope.meta.title} Paper III practical examinations with sample lab tasks, apparatus lists, and original PDFs.`,
+    path: `${scope.baseUrl}/practicals`,
+  });
+}
+
 export default async function Page({
   params,
   searchParams,
@@ -92,8 +116,30 @@ export default async function Page({
           ? ssc2ChemPracticals
           : ssc1PhysicsPracticals;
 
+  const practicalPath = `${scope.baseUrl}/practicals`;
+  const jsonLd = [
+    breadcrumbJsonLd([
+      { name: scope.board.shortCode, path: `/${scope.board.id}` },
+      { name: scope.classDef.name, path: `/${scope.board.id}/${scope.classDef.roman}` },
+      { name: scope.meta.title, path: scope.baseUrl },
+      { name: "Practicals", path: practicalPath },
+    ]),
+    learningResourceJsonLd({
+      name: `${scope.board.shortCode} ${scope.classDef.name} ${scope.meta.title} Practicals (Paper III)`,
+      description: `Laboratory practical tasks, apparatus lists, and sample Paper III examination resources for ${scope.board.shortCode} ${scope.classDef.name} ${scope.meta.title}.`,
+      path: practicalPath,
+      learningResourceType: "Lab Practical Guide",
+      educationalLevel: `${scope.classDef.stageLabel} (Class ${scope.classDef.level})`,
+      about: `${scope.board.shortCode} ${scope.meta.title} Practicals`,
+    }),
+  ];
+
   return (
     <section className={styles.page}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+      />
       <Breadcrumbs
         items={[
           { label: scope.board.name, href: "/" + scope.board.id },

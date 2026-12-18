@@ -4,6 +4,10 @@ import { apiError } from '@/lib/api';
 
 export const dynamic = 'force-dynamic';
 
+const PUBLIC_CATALOG_CACHE_HEADERS = {
+  'Cache-Control': 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400',
+};
+
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
@@ -86,6 +90,7 @@ export async function GET(request: Request) {
         headers: {
           'Content-Type': 'text/csv; charset=utf-8',
           'Content-Disposition': `attachment; filename="${filename}"`,
+          ...PUBLIC_CATALOG_CACHE_HEADERS,
         },
       });
     }
@@ -97,15 +102,19 @@ export async function GET(request: Request) {
         headers: {
           'Content-Type': 'application/json',
           'Content-Disposition': `attachment; filename="${filename}"`,
+          ...PUBLIC_CATALOG_CACHE_HEADERS,
         },
       });
     }
 
     // Default JSON response for UI
-    return NextResponse.json({
-      success: true,
-      subjects: filteredSubjects,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        subjects: filteredSubjects,
+      },
+      { headers: PUBLIC_CATALOG_CACHE_HEADERS },
+    );
   } catch (error: unknown) {
     return apiError(error);
   }

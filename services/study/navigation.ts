@@ -67,7 +67,9 @@ function syllabusChapters(scope: NonNullable<ReturnType<typeof studyScope>>) {
 // Shared with the public list: navigation must never advertise withdrawn evidence,
 // incomplete editions, or resources belonging to an outdated curriculum.
 export {publishedStudyWhere} from './visibility';
-import { isBundledMathematics, mathematicsStoreUnavailable } from '@/services/materials/mathematicsAvailability';
+import { withOptionalDbFallback } from '@/lib/db-fallback';
+import { cachedClassSubjects } from '@/services/materials/catalog';
+import { isKnownSubjectSlug } from '@/lib/seo';
 export function studyScope(
   rawBoard: string,
   rawClass: string,
@@ -78,7 +80,7 @@ export function studyScope(
   );
   const roman = normalizeClassRoman(rawClass);
   const meta = getSubjectMeta(rawSubject);
-  if (!board || !roman || !meta.slug) return null;
+  if (!board || !roman || !meta.slug || !isKnownSubjectSlug(meta.slug)) return null;
   return {
     board,
     classDef: CLASS_DEFINITIONS[roman],
@@ -90,10 +92,7 @@ export function studyScope(
 export async function studyChapters(
   scope: NonNullable<ReturnType<typeof studyScope>>,
 ) {
-  return storedStudyChapters(scope).catch(error => {
-    if ((isBundledMathematics(scope.board.id, scope.classDef.level, scope.meta.slug) || hsscMathematicsSyllabus(scope.board.id, scope.classDef.level, scope.meta.slug) || hsscChemistrySyllabus(scope.board.id, scope.classDef.level, scope.meta.slug) || hsscBiologySyllabus(scope.board.id, scope.classDef.level, scope.meta.slug)) && mathematicsStoreUnavailable(error)) return syllabusChapters(scope);
-    throw error;
-  });
+  return withOptionalDbFallback(storedStudyChapters(scope), () => syllabusChapters(scope));
 }
 
 async function storedStudyChapters(
@@ -107,22 +106,10 @@ async function storedStudyChapters(
   const biology = sscBiologySyllabus(scope.board.id, scope.classDef.level, scope.meta.slug);
   // Resolve within the selected board AND class. The same subject name is not
   // sufficient to identify a curriculum.
-  const subjects = await prisma.subject.findMany({
-    where: {
-      academicClass: {
-        level: scope.classDef.level,
-        programme: {
-          board: {
-            shortCode: { equals: scope.board.shortCode, mode: "insensitive" },
-          },
-        },
-      },
-    },
-    select: { id: true, name: true },
-  }).catch(error => {
-    if ((hssc || biology) && error.name === "PrismaClientInitializationError") return [];
-    throw error;
-  });
+  const subjects = await cachedClassSubjects(
+    scope.board.shortCode,
+    scope.classDef.level,
+  );
   const ids = subjects
     .filter((s) => getSubjectMeta(s.name).slug === scope.meta.slug)
     .map((s) => s.id);

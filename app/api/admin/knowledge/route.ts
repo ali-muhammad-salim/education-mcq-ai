@@ -10,6 +10,7 @@ import { scheduleStudyPack } from '@/services/study/library';
 import {compileReviewedSyllabus} from '@/services/materials/compile-syllabus';
 import {scheduleMaterialCompilation} from '@/services/materials/schedule';
 import {learningTranscriptionConflicts} from '@/services/ingestion/learning-validation';
+import { contentTags, revalidateContentImmediate, revalidateContentPublished } from '@/lib/cache-invalidation';
 
 export async function GET(req: NextRequest) {
   try {
@@ -53,8 +54,10 @@ export async function PATCH(req: NextRequest) {
   try {
     const user = await requireUser(req, ['ADMIN']);
     const input = z.object({ id: z.string().min(1).max(80), contentHash: z.string().regex(/^[a-f0-9]{64}$/), status: z.enum(['PENDING_REVIEW', 'APPROVED', 'REJECTED']), note: z.string().trim().min(10).max(4000), extraction: pageExtraction.optional() }).parse(await req.json());
+    let documentId = '';
     const result = await prisma.$transaction(async tx => {
       const artifact = await tx.knowledgeArtifact.findUniqueOrThrow({ where: { id: input.id }, include: { document: true } });
+      documentId = artifact.documentId;
       const sourcePage = [artifact.document.sha256, artifact.document.subjectId, artifact.document.resourceType, artifact.document.syllabusVersionId, artifact.pageNumber].join(':');
       await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${sourcePage}))`;
       if (artifact.contentHash !== input.contentHash || artifact.status === input.status || (input.status === 'APPROVED' && artifact.status !== 'PENDING_REVIEW')) throw new ApiError(409, 'REVIEW_CHANGED', 'This item changed or was already reviewed. Refresh before continuing.');
@@ -96,6 +99,13 @@ export async function PATCH(req: NextRequest) {
       if(input.status==='APPROVED')await scheduleMaterialCompilation(tx,artifact.documentId);
       return { id: artifact.id, status: input.status,publication };
     },{timeout:60000});
+    const tags = [
+      ...(documentId ? [contentTags.material(documentId)] : []),
+      contentTags.board('akueb'),
+      contentTags.nav('akueb'),
+    ];
+    if (result.status === 'APPROVED') revalidateContentPublished(tags);
+    else revalidateContentImmediate(tags);
     return NextResponse.json(result);
   } catch (error) { return apiError(error); }
 }

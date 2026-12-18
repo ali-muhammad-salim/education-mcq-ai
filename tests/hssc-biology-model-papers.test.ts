@@ -204,7 +204,7 @@ test.each([
     for (const selectedOptionId of ['A', 'B', 'C', 'D']) {
       expect(gradeAnswer(frozen, { selectedOptionId })).toBe(keys.includes(selectedOptionId) ? 1 : 0);
     }
-    if (keys.length > 1) expect(decryptQuestionReveal(frozen.id, studentQuestion(frozen).encryptedReveal)?.correctLetters).toEqual(keys);
+    if (keys.length > 1) expect(decryptQuestionReveal(frozen.id, studentQuestion(frozen, { includeReveal: true }).encryptedReveal)?.correctLetters).toEqual(keys);
   }
   if (code.startsWith('BIO-XI-')) {
     expect(paper.questions[0].sourceRegion.choices.B).toContain('α-helix');

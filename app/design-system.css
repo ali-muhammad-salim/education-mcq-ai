@@ -11,8 +11,6 @@
  * `html.dark [class*="card"] { background: #111827 !important }`.
  */
 
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap');
-
 .rise-ui {
   /* Surfaces — warm paper, not clinical white */
   --r-paper: #fbfaf7;
@@ -47,10 +45,11 @@
   --r-flag-wash: #fdf2e0;
   --r-right-wash: #e3f3ec;
 
-  /* Type */
-  --r-font-display: 'Bricolage Grotesque', 'Outfit', sans-serif;
-  --r-font-body: 'Inter', sans-serif;
-  --r-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  /* Type — wired to self-hosted next/font/google variables from app/layout.tsx */
+  --r-font-display: var(--font-sans, 'Inter', system-ui, sans-serif);
+  --r-font-body: var(--font-sans, 'Inter', system-ui, sans-serif);
+  --r-font-serif: var(--font-serif, 'Source Serif 4', Georgia, serif);
+  --r-font-mono: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
 
   --r-text-xs: 0.75rem;
   --r-text-sm: 0.8125rem;
