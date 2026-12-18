@@ -1421,7 +1421,7 @@
     "officialAnswer": "B",
     "originalSlo": "7.1.6",
     "level": "U",
-    "slo": "11.11.1",
+    "slo": "11.11.2",
     "grade": 12,
     "explanation": "Data Control Language (DCL) commands (`GRANT` and `REVOKE`) control security and user privileges over database objects. Inserting (I) and deleting records (III) are DML; deleting objects (II) is DDL.",
     "feedback": [
@@ -1603,7 +1603,7 @@
     "officialAnswer": "A",
     "originalSlo": "8.2.6",
     "level": "A",
-    "slo": "11.11.2",
+    "slo": "11.11.4",
     "grade": 12,
     "explanation": "Sorting Country descending gives: Sri Lanka (WeightedMatches = 22), South Africa (24), Pakistan (31), Ireland (22), Bangladesh (29). Thus, WeightedMatches values appear in the order: 22, 24, 31, 22, 29.",
     "feedback": [
@@ -1711,7 +1711,7 @@
     "officialAnswer": "A",
     "originalSlo": "8.5.1",
     "level": "A",
-    "slo": "11.11.2",
+    "slo": "11.11.4",
     "grade": 12,
     "explanation": "In MS Access SQL, date literals must be enclosed with hash symbols (`#`). To retrieve records for the first six months (January 1 through June 30), the criteria is `OrderDate >= #1/1/2019# AND OrderDate <= #6/30/2019#`.",
     "feedback": [
@@ -1891,7 +1891,7 @@
     "officialAnswer": "D",
     "originalSlo": "8.4.2",
     "level": "A",
-    "slo": "11.11.2",
+    "slo": "11.11.4",
     "grade": 12,
     "explanation": "Checking each record for both Country = 'Pakistan' AND Salary = 15000: Record 1 (Ali, Pakistan, 15000) matches; Record 5 (Adnan) has Salary 22000 (no); Record 6 (Kinza, Pakistan, 15000) matches. Thus, Ali and Kinza are returned.",
     "feedback": [
@@ -1927,7 +1927,7 @@
     "officialAnswer": "B",
     "originalSlo": "8.4.2",
     "level": "U",
-    "slo": "11.11.2",
+    "slo": "11.11.4",
     "grade": 12,
     "explanation": "In SQL and query criteria, numeric and currency comparisons use plain integer/decimal constants without commas or quotation marks (`Salary > 20000`).",
     "feedback": [
@@ -1963,7 +1963,7 @@
     "officialAnswer": "B",
     "originalSlo": "8.4.2",
     "level": "A",
-    "slo": "11.11.2",
+    "slo": "11.11.4",
     "grade": 12,
     "explanation": "Checking the records: Employee 5 (Adnan: Pakistan, 4/8/2019) matches; Employee 6 (Kinza: Pakistan, 4/8/2019) matches. Rahul is from India but joined on 1/10/2022. Exactly 2 records match.",
     "feedback": [
@@ -2217,7 +2217,7 @@
     "officialAnswer": "A",
     "originalSlo": "8.5.2",
     "level": "A",
-    "slo": "11.11.3",
+    "slo": "11.9.5",
     "grade": 12,
     "explanation": "Option A defines `Std_ID int PRIMARY KEY`, `Std_Name text(50) NOT NULL`, `Total_CreditHours numeric` (matching numeric specification), `DateofAdmission date`, and `Email_Address text(50) NOT NULL` as published in the official key.",
     "feedback": [
@@ -2253,7 +2253,7 @@
     "officialAnswer": "B",
     "originalSlo": "8.5.2",
     "level": "A",
-    "slo": "11.9.5",
+    "slo": "11.11.2",
     "grade": 12,
     "explanation": "Adding a new attribute to an existing table alters the table schema, requiring the `ALTER TABLE` DDL command: `ALTER TABLE Student ADD COLUMN CourseDescription varchar(50);`.",
     "feedback": [
@@ -2289,7 +2289,7 @@
     "officialAnswer": "A",
     "originalSlo": "8.5.1",
     "level": "A",
-    "slo": "11.11.4",
+    "slo": "11.11.3",
     "grade": 12,
     "explanation": "SQL UPDATE syntax is `UPDATE table_name SET col1 = val1, col2 = val2 WHERE condition;`. Multiple assignment clauses are separated by commas, not `AND` or `&&`, and the keyword `TABLE` is not used after `UPDATE`.",
     "feedback": [
@@ -2325,7 +2325,7 @@
     "officialAnswer": "A",
     "originalSlo": "8.5.1",
     "level": "A",
-    "slo": "11.11.4",
+    "slo": "11.11.3",
     "grade": 12,
     "explanation": "The standard SQL syntax to remove records matching a predicate is `DELETE FROM table_name WHERE condition;`. For a numeric primary key ID, `WHERE ID=1;` is the correct condition.",
     "feedback": [

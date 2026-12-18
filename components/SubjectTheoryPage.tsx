@@ -1,3 +1,4 @@
+import CoreMaterials, { coreSubject } from '@/components/CoreMaterials';
 import { hsscChemistryChapterTheory } from '@/lib/hsscChemistryPapers';
 import React from 'react';
 import { notFound } from 'next/navigation';
@@ -39,6 +40,8 @@ export default async function SubjectTheoryPage({ params, mode }: PageProps) {
 
   const classDef = CLASS_DEFINITIONS[classRoman];
   const meta = getSubjectMeta(rawSubject);
+  const core = coreSubject(board.id, classDef.level, meta.slug);
+  if (core) return <CoreMaterials subject={core} section={mode === 'crqs' || mode === 'erqs' ? mode : 'syllabus'} />;
   const english = sscEnglishRoman(board.id, classDef.level, meta.slug);
   if (english && (mode === 'crqs' || mode === 'erqs' || mode === 'notes')) {
     return <SscEnglishMaterials roman={english} section={mode === 'notes' ? 'syllabus' : mode} />;

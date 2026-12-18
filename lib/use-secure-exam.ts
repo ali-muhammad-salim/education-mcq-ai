@@ -47,6 +47,7 @@ async function request(url: string, body: unknown): Promise<unknown> {
   for (let attempt = 0; attempt < 4; attempt++) {
     const response = await fetch(url, {
       method: 'POST',
+      keepalive: url.endsWith('/attempt/answer'),
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(15000),
@@ -273,7 +274,8 @@ export function useSecureExam({
         persist({
           ...data,
           answers,
-          currentIndex: cached?.id === data.id ? cached.currentIndex : 0,
+          currentIndex: cached?.id === data.id ? cached.currentIndex :
+            Math.max(0, data.questions.findIndex(question => !answers[question.id])),
           questionTimes: cached?.id === data.id ? cached.questionTimes : {},
           bookmarkedQuestions: cached?.id === data.id ? cached.bookmarkedQuestions : [],
           startedAtMs: cached?.id === data.id && cached.startedAtMs ? cached.startedAtMs : Date.now(),
@@ -423,7 +425,7 @@ export function useSecureExam({
       void flush().catch(failure =>
         setError(failure instanceof Error ? failure.message : 'Your answer is stored locally and will retry.')
       );
-    }, 1200);
+    }, 350);
   }
 
   const pending = Object.values(exam?.answers || {}).filter(a => a.dirty).length;

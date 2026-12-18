@@ -6,7 +6,7 @@
     "unitName": "Atomic Structure",
     "chapter": "Atomic Structure",
     "slo": "2.1.2",
-    "current_slo": "3.1.2",
+    "current_slo": "3.1.3",
     "cognitiveLevel": "A",
     "marks": 3,
     "isDiagram": false,
@@ -23,8 +23,8 @@
     },
     "current_mapping": [
       {
-        "code": "3.1.2",
-        "description": "calculate the mass number, number of electrons, protons, and neutrons in atoms and ions.",
+        "code": "3.1.3",
+        "description": "calculate the atomic number, mass number, number of electrons and neutrons of atoms and ions;",
         "topic": "Atomic Structure"
       }
     ],
@@ -52,7 +52,7 @@
     "unitName": "Periodic Table and Periodicity",
     "chapter": "Periodic Table and Periodicity",
     "slo": "3.2.3",
-    "current_slo": "4.3.4",
+    "current_slo": "4.2.2",
     "cognitiveLevel": "U",
     "marks": 3,
     "isDiagram": false,
@@ -69,8 +69,13 @@
     },
     "current_mapping": [
       {
-        "code": "4.3.4",
-        "description": "explain the periodic trend of electron affinity within a group and a period.",
+        "code": "4.2.2",
+        "description": "explain the periodic trend of the following within a group and a period of the periodic table:\na. shielding effect,\nb. electronegativity,\nc. atomic radii,\nd. electron affinity,\ne. ionisation energy (1st and 2nd);",
+        "topic": "Periodic Table and Periodicity"
+      },
+      {
+        "code": "4.2.1",
+        "description": "define the following terms:\na. shielding effect,\nb. electronegativity,\nc. atomic radii,\nd. electron affinity,\ne. ionisation energy (1st and 2nd);",
         "topic": "Periodic Table and Periodicity"
       }
     ],
@@ -94,11 +99,11 @@
   {
     "questionNumber": "Q.3",
     "pageNumber": 3,
-    "unitNumber": 6,
-    "unitName": "States of Matter",
-    "chapter": "States of Matter",
+    "unitNumber": 5,
+    "unitName": "Structure of Molecules",
+    "chapter": "Structure of Molecules",
     "slo": "5.4.1",
-    "current_slo": "6.2.3",
+    "current_slo": "5.6.1",
     "cognitiveLevel": "U",
     "marks": 3,
     "isDiagram": false,
@@ -115,9 +120,9 @@
     },
     "current_mapping": [
       {
-        "code": "6.2.3",
-        "description": "relate boiling point and vapour pressure of liquids to intermolecular forces.",
-        "topic": "States of Matter"
+        "code": "5.6.1",
+        "description": "illustrate weak intermolecular forces, including Van der Waals forces (London dispersion forces and dipole-dipole interactions) and hydrogen bonding, and their effects on the melting and boiling points of compounds.",
+        "topic": "Structure of Molecules"
       }
     ],
     "stem": "a. Which has a higher boiling point, oxygen gas or liquid water? (1 Mark)\nb. Give reasons with reference to both oxygen gas and liquid water to support your answer to part a. (2 Marks)",
@@ -144,7 +149,7 @@
     "unitName": "Periodic Table and Periodicity",
     "chapter": "Periodic Table and Periodicity",
     "slo": "8.2.3",
-    "current_slo": "4.3.2",
+    "current_slo": "4.2.2",
     "cognitiveLevel": "U",
     "marks": 4,
     "isDiagram": false,
@@ -161,8 +166,8 @@
     },
     "current_mapping": [
       {
-        "code": "4.3.2",
-        "description": "differentiate between first and second ionisation energies of alkali and alkaline earth metals.",
+        "code": "4.2.2",
+        "description": "explain the periodic trend of the following within a group and a period of the periodic table:\na. shielding effect,\nb. electronegativity,\nc. atomic radii,\nd. electron affinity,\ne. ionisation energy (1st and 2nd);",
         "topic": "Periodic Table and Periodicity"
       }
     ],
@@ -194,7 +199,7 @@
     "unitName": "Stoichiometry",
     "chapter": "Stoichiometry",
     "slo": "1.5.2",
-    "current_slo": "2.3.1",
+    "current_slo": "2.3.5",
     "cognitiveLevel": "U",
     "marks": 6,
     "isDiagram": false,
@@ -211,8 +216,13 @@
     },
     "current_mapping": [
       {
-        "code": "2.3.1",
-        "description": "write balanced chemical equations and describe observable characteristics of chemical reactions.",
+        "code": "2.3.5",
+        "description": "balance chemical equations by inspection or trial and error method;",
+        "topic": "Stoichiometry"
+      },
+      {
+        "code": "2.3.3",
+        "description": "evaluate the effectiveness of chemical reactions based on the following characteristics:\na. change of state,\nb. change in colour,\nc. evolution of gas,\nd. change in temperature,\ne. formation of a precipitate,\nf. occurrence of sound;",
         "topic": "Stoichiometry"
       }
     ],
@@ -262,7 +272,7 @@
     "current_mapping": [
       {
         "code": "7.7.1",
-        "description": "describe the process of crystallisation to obtain pure solid solutes from solutions.",
+        "description": "explain the following methods of separation and purification:\na. evaporation,\nb. decantation,\nc. filtration,\nd. crystallisation,\ne. distillation,\nf. fractional distillation;",
         "topic": "Solutions"
       }
     ],
@@ -312,7 +322,7 @@
     "current_mapping": [
       {
         "code": "5.4.1",
-        "description": "compare coordinate covalent bonds with covalent bonds and describe the formation of ammonium chloride.",
+        "description": "explain the formation of coordinate covalent bond;",
         "topic": "Structure of Molecules"
       }
     ],
@@ -344,7 +354,7 @@
     "unitName": "Electrochemistry",
     "chapter": "Electrochemistry",
     "slo": "7.4.13",
-    "current_slo": "8.2.3",
+    "current_slo": "8.4.3",
     "cognitiveLevel": "U",
     "marks": 6,
     "isDiagram": false,
@@ -361,8 +371,13 @@
     },
     "current_mapping": [
       {
-        "code": "8.2.3",
-        "description": "describe features and operation of voltaic (Galvanic) cells.",
+        "code": "8.4.3",
+        "description": "distinguish between Galvanic (voltaic) cell and electrolytic cell based on their parts, working and examples;",
+        "topic": "Electrochemistry"
+      },
+      {
+        "code": "8.4.2",
+        "description": "describe an electrochemical cell and its two types;",
         "topic": "Electrochemistry"
       }
     ],

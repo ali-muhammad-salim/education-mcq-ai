@@ -8,11 +8,16 @@ import { questionSyllabus } from '@/lib/questionSyllabus';
 import { getAllStandardPapers, getFallbackPaper } from '@/lib/paperDataService';
 import chemistryIX from '@/data/chemistry/ssc1_exact_syllabus.json';
 import chemistryX from '@/data/chemistry/ssc2_exact_syllabus.json';
+import { hsscChemistrySyllabus } from '@/lib/hsscChemistrySyllabus';
 import { mcqCategories } from '@/lib/mcqCategories';
 
 describe('Source completeness and historical references',()=>{
   it('never publishes nonexistent Chemistry outcomes and retains the previous claims for provenance',()=>{
     const codes = new Map([[9,new Set(chemistryIX.flatMap(u=>u.subtopics.flatMap(s=>s.slos.map(o=>o.code))))],[10,new Set(chemistryX.flatMap(u=>u.subtopics.flatMap(s=>s.slos.map(o=>o.code))))]]);
+    for (const grade of [11, 12]) {
+      const { units } = hsscChemistrySyllabus('akueb', grade, 'chemistry')!;
+      codes.set(grade, new Set(units.flatMap(u => u.subtopics.flatMap(s => s.slos.map(o => o.code)))));
+    }
     for (const summary of getAllStandardPapers().filter(p=>p.paperCode.startsWith('CHM-'))) {
       const paper=getFallbackPaper(summary.paperCode)!;
       for (const q of paper.questions) {

@@ -53,7 +53,7 @@ describe('Mathematics IX annual 2017 source import', () => {
 
     // P1 Q1: Complex numbers real part moved to Grade X Unit 17
     const q1 = papers[0].questions[0].sourceRegion;
-    expect(q1.current_slo).toBe('17.1.5');
+    expect(q1.current_slo).toBe('17.1.2');
     expect(q1.mapping_scope?.grade).toBe(10);
     expect(q1.in_syllabus).toBe(false);
 
@@ -74,12 +74,12 @@ describe('Mathematics IX annual 2017 source import', () => {
 
     // P2 Q1a: Complex numbers quotient moved to Grade X Unit 17
     const q1a = papers[1].questions.find(q => q.questionNumber === '1a')?.sourceRegion;
-    expect(q1a?.current_slo).toBe('17.1.5');
+    expect(q1a?.current_slo).toBe('17.1.6');
     expect(q1a?.mapping_scope?.grade).toBe(10);
 
     // P2 Q7: Matrices equation moved to Grade X Unit 18
     const q7 = papers[1].questions.find(q => q.questionNumber === '7')?.sourceRegion;
-    expect(q7?.current_slo).toBe('18.3.1');
+    expect(q7?.current_slo).toBe('18.6.1');
     expect(q7?.mapping_scope?.grade).toBe(10);
 
     // P2 Q8: Cumulative frequency curve (ogive) moved to Grade X Unit 22

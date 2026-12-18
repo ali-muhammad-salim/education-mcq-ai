@@ -60,12 +60,12 @@
     "sourceSha256": "bdfcf9716f701c440743dd693d22565d6287a7b51fb15694061aa5d58b8beb8c",
     "betterResponseImage": "/paper-crops/MTH-IX-2018-EMARKING/q1b_better.png",
     "weakerResponseImage": "/paper-crops/MTH-IX-2018-EMARKING/q1b_weaker.png",
-    "current_slo": "17.1.5",
-    "currentSlo": "17.1.5",
+    "current_slo": "17.1.2",
+    "currentSlo": "17.1.2",
     "current_mapping": [
       {
-        "code": "17.1.5",
-        "description": "apply the condition for equality of complex numbers;",
+        "code": "17.1.2",
+        "description": "identify a as real part and b as imaginary part of z = a + ib;",
         "topic": "Complex Numbers",
         "grade": 10
       }
@@ -83,7 +83,7 @@
     "syllabusEdition": "2025; latest revision July 2026; first examined 2027",
     "unitNumber": 17,
     "unitName": "Complex Numbers",
-    "sloText": "apply the condition for equality of complex numbers;"
+    "sloText": "identify a as real part and b as imaginary part of z = a + ib;"
   },
   {
     "questionNumber": "2a",
@@ -483,12 +483,12 @@
     "sourceSha256": "bdfcf9716f701c440743dd693d22565d6287a7b51fb15694061aa5d58b8beb8c",
     "betterResponseImage": "/paper-crops/MTH-IX-2018-EMARKING/q7_better.png",
     "weakerResponseImage": "/paper-crops/MTH-IX-2018-EMARKING/q7_weaker.png",
-    "current_slo": "18.3.1",
-    "currentSlo": "18.3.1",
+    "current_slo": "18.6.1",
+    "currentSlo": "18.6.1",
     "current_mapping": [
       {
-        "code": "18.3.1",
-        "description": "explain that the given matrices are conformable for addition/ subtraction;",
+        "code": "18.6.1",
+        "description": "solve matrix equations (e.g. Find A, if A + [[2, 1], [0, 3]] [[1], [0]] = 5 [[3], [2]]);",
         "topic": "Matrices and Determinants",
         "grade": 10
       }
@@ -506,7 +506,7 @@
     "syllabusEdition": "2025; latest revision July 2026; first examined 2027",
     "unitNumber": 18,
     "unitName": "Matrices and Determinants",
-    "sloText": "explain that the given matrices are conformable for addition/ subtraction;"
+    "sloText": "solve matrix equations (e.g. Find A, if A + [[2, 1], [0, 3]] [[1], [0]] = 5 [[3], [2]]);"
   },
   {
     "questionNumber": "8",

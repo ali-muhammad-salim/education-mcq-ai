@@ -59,7 +59,7 @@ describe('Mathematics X (SSC-II) annual 2021 source import', () => {
 
     // Q18 (Linear equation in 1 variable) is Grade 9 Unit 7
     const q18 = paper.questions[17].sourceRegion;
-    expect(q18.current_slo).toBe('7.1.1');
+    expect(q18.current_slo).toBe('7.1.2');
     expect(q18.mapping_scope?.grade).toBe(9);
 
     // Q26 (Cartesian coordinates) is Grade 9 Unit 9

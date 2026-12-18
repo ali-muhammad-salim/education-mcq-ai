@@ -890,12 +890,12 @@
     "diagramUrl": null,
     "isDiagram": false,
     "sourceSha256": "2a59909c4e494166dddc7e00e5a599ccf350c537bbdb2bdf7e12a66f6b94fce2",
-    "current_slo": "7.1.1",
+    "current_slo": "7.1.2",
     "current_mapping": [
       {
-        "code": "7.1.1",
+        "code": "7.1.2",
         "topic": "Linear Equations and Inequalities",
-        "description": "define linear equation in one variable;"
+        "description": "solve linear equation with real coefficients;"
       }
     ],
     "mapping_scope": {
@@ -909,7 +909,7 @@
     "in_syllabus": true,
     "out_of_syllabus": false,
     "unitNumber": 7,
-    "sloText": "define linear equation in one variable;"
+    "sloText": "solve linear equation with real coefficients;"
   },
   {
     "id": "mth-x-2022-p1-q20",
@@ -986,12 +986,12 @@
     "diagramUrl": null,
     "isDiagram": false,
     "sourceSha256": "2a59909c4e494166dddc7e00e5a599ccf350c537bbdb2bdf7e12a66f6b94fce2",
-    "current_slo": "7.1.1",
+    "current_slo": "7.1.3",
     "current_mapping": [
       {
-        "code": "7.1.1",
+        "code": "7.1.3",
         "topic": "Linear Equations and Inequalities",
-        "description": "define linear equation in one variable;"
+        "description": "solve problems based on linear equations;"
       }
     ],
     "mapping_scope": {
@@ -1005,7 +1005,7 @@
     "in_syllabus": true,
     "out_of_syllabus": false,
     "unitNumber": 7,
-    "sloText": "define linear equation in one variable;"
+    "sloText": "solve problems based on linear equations;"
   },
   {
     "id": "mth-x-2022-p1-q22",
@@ -1082,12 +1082,12 @@
     "diagramUrl": null,
     "isDiagram": false,
     "sourceSha256": "2a59909c4e494166dddc7e00e5a599ccf350c537bbdb2bdf7e12a66f6b94fce2",
-    "current_slo": "7.3.1",
+    "current_slo": "7.3.2",
     "current_mapping": [
       {
-        "code": "7.3.1",
+        "code": "7.3.2",
         "topic": "Linear Equations and Inequalities",
-        "description": "define inequalities:\na. less than (<),\nb. greater than (>),\nc. less than or equal (≤),\nd. greater than or equal (≥);"
+        "description": "solve linear inequalities with real coefficients in one variable and represent the solution on the number line;"
       }
     ],
     "mapping_scope": {
@@ -1101,7 +1101,7 @@
     "in_syllabus": true,
     "out_of_syllabus": false,
     "unitNumber": 7,
-    "sloText": "define inequalities:\na. less than (<),\nb. greater than (>),\nc. less than or equal (≤),\nd. greater than or equal (≥);"
+    "sloText": "solve linear inequalities with real coefficients in one variable and represent the solution on the number line;"
   },
   {
     "id": "mth-x-2022-p1-q24",
@@ -1130,12 +1130,12 @@
     "diagramUrl": null,
     "isDiagram": false,
     "sourceSha256": "2a59909c4e494166dddc7e00e5a599ccf350c537bbdb2bdf7e12a66f6b94fce2",
-    "current_slo": "7.1.1",
+    "current_slo": "7.1.3",
     "current_mapping": [
       {
-        "code": "7.1.1",
+        "code": "7.1.3",
         "topic": "Linear Equations and Inequalities",
-        "description": "define linear equation in one variable;"
+        "description": "solve problems based on linear equations;"
       }
     ],
     "mapping_scope": {
@@ -1149,7 +1149,7 @@
     "in_syllabus": true,
     "out_of_syllabus": false,
     "unitNumber": 7,
-    "sloText": "define linear equation in one variable;"
+    "sloText": "solve problems based on linear equations;"
   },
   {
     "id": "mth-x-2022-p1-q25",
@@ -1658,12 +1658,12 @@
     "diagramUrl": null,
     "isDiagram": false,
     "sourceSha256": "2a59909c4e494166dddc7e00e5a599ccf350c537bbdb2bdf7e12a66f6b94fce2",
-    "current_slo": "14.1.2",
+    "current_slo": "14.1.4",
     "current_mapping": [
       {
-        "code": "14.1.2",
+        "code": "14.1.4",
         "topic": "Introduction to Trigonometry",
-        "description": "convert an angle from D°M'S\" to decimal form or vice versa;"
+        "description": "convert an angle from degree to radian and vice versa;"
       }
     ],
     "mapping_scope": {
@@ -1677,7 +1677,7 @@
     "in_syllabus": true,
     "out_of_syllabus": false,
     "unitNumber": 14,
-    "sloText": "convert an angle from D°M'S\" to decimal form or vice versa;"
+    "sloText": "convert an angle from degree to radian and vice versa;"
   },
   {
     "id": "mth-x-2022-p1-q36",
@@ -1802,12 +1802,12 @@
     "diagramUrl": null,
     "isDiagram": false,
     "sourceSha256": "2a59909c4e494166dddc7e00e5a599ccf350c537bbdb2bdf7e12a66f6b94fce2",
-    "current_slo": "14.1.2",
+    "current_slo": "14.1.4",
     "current_mapping": [
       {
-        "code": "14.1.2",
+        "code": "14.1.4",
         "topic": "Introduction to Trigonometry",
-        "description": "convert an angle from D°M'S\" to decimal form or vice versa;"
+        "description": "convert an angle from degree to radian and vice versa;"
       }
     ],
     "mapping_scope": {
@@ -1821,7 +1821,7 @@
     "in_syllabus": true,
     "out_of_syllabus": false,
     "unitNumber": 14,
-    "sloText": "convert an angle from D°M'S\" to decimal form or vice versa;"
+    "sloText": "convert an angle from degree to radian and vice versa;"
   },
   {
     "id": "mth-x-2022-p1-q39",

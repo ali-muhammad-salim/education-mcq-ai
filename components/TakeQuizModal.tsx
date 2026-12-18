@@ -203,6 +203,7 @@ export default function TakeQuizModal({
     guestTitle: initialPaperTitle,
   });
   const [preview, setPreview] = useState<{ title: string; count: number; practice: boolean } | null>(null);
+  const displayCode = paperCode.startsWith('SSC~') ? initialPaperTitle.split(' · ')[0] : paperCode;
   const paperTitle = engine.exam?.quizTitle || preview?.title || initialPaperTitle;
   // Chapter and past-paper launches use locally built quiz codes the server has no
   // record of, so the preview never resolves; their preloaded questions are still
@@ -264,7 +265,7 @@ export default function TakeQuizModal({
           const cached = await readExam(key).catch(() => undefined);
           if (cached && !cached.submitted && cached.questions?.length) {
             const answeredCount = Object.keys(cached.answers || {}).length;
-            if (answeredCount > 0 && answeredCount < cached.questions.length) {
+            if (answeredCount > 0 && Date.parse(cached.deadline) > Date.now()) {
               const remMin = Math.max(1, Math.ceil((Date.parse(cached.deadline) - Date.now()) / 60000));
               if (active) {
                 setSavedResumeInfo({
@@ -286,12 +287,13 @@ export default function TakeQuizModal({
             const rec = await res.json();
             if (rec?.hasActiveAttempt && rec.attempt?.questions?.length) {
               const ansCount = Object.keys(rec.attempt.answers || {}).length;
-              if (ansCount > 0 && ansCount < rec.attempt.questions.length && active) {
+              if (ansCount > 0 && rec.attempt.remainingSeconds > 0 && active) {
+                const next = rec.attempt.questions.findIndex((q: {id: string}) => !rec.attempt.answers[q.id]);
                 setSavedResumeInfo({
                   attemptId: rec.attempt.id,
                   answeredCount: ansCount,
                   totalCount: rec.attempt.questions.length,
-                  lastQuestionNum: Math.min(rec.attempt.questions.length, ansCount + 1),
+                  lastQuestionNum: Math.max(0, next) + 1,
                   remainingMinutes: Math.max(1, Math.ceil((rec.attempt.remainingSeconds || 1800) / 60)),
                 });
               }
@@ -1422,7 +1424,7 @@ export default function TakeQuizModal({
                       : engine.guest
                         ? 'Guest attempt · saved on this device'
                         : engine.exam || isRetrySubsetMode
-                          ? 'All answers saved locally & encrypted'
+                          ? isRetrySubsetMode ? 'Retry practice' : 'Answers synced to your account'
                           : 'Loading saved assessment…')}
                 {engine.error && (
                   <button onClick={engine.reload} className={styles.textButton} style={{ marginLeft: 12 }}>
@@ -1474,7 +1476,7 @@ export default function TakeQuizModal({
           {phase === 'setup' && (
             <div className={`exam-phase-panel ${styles.setup}`} data-quiz-setup>
               <div className={styles.setupHead}>
-                <span className={styles.stamp}>{paperCode} · Quiz setup</span>
+                <span className={styles.stamp}>{displayCode} · Quiz setup</span>
                 <h2 className={styles.setupTitle}>{paperTitle}</h2>
               </div>
 
@@ -1482,7 +1484,7 @@ export default function TakeQuizModal({
               {savedResumeInfo && savedResumeInfo.answeredCount > 0 && (
                 <div className={styles.resume}>
                   <div>
-                    <span className={styles.label}>Unfinished attempt saved on this device</span>
+                    <span className={styles.label}>Resume unfinished attempt</span>
                     <p className={styles.resumeLine}>
                       Question {savedResumeInfo.lastQuestionNum} of {savedResumeInfo.totalCount} · {savedResumeInfo.answeredCount} answered · {savedResumeInfo.remainingMinutes}m left
                     </p>
@@ -1512,7 +1514,7 @@ export default function TakeQuizModal({
                   <div className={styles.panelHead}>
                     <div className={styles.panelTitle}>
                       <Trophy aria-hidden="true" size={15} />
-                      <span>Your {attemptHistory.length} attempts on {paperCode} — tap one to inspect</span>
+                      <span>Your {attemptHistory.length} attempts on {displayCode} — tap one to inspect</span>
                     </div>
                     {selectedHistoryAttempt && (
                       <button
@@ -1845,7 +1847,7 @@ export default function TakeQuizModal({
               <div className={`exam-header ${styles.bar}`}>
                 <div>
                   <span className={styles.stamp}>
-                    {paperCode}{isRetrySubsetMode ? ' · smart retry' : ''} · item {currentIndex + 1} of {activeQuestions.length}
+                    {displayCode}{isRetrySubsetMode ? ' · smart retry' : ''} · item {currentIndex + 1} of {activeQuestions.length}
                   </span>
                   <h2 className={styles.barTitle}>
                     <span>Question {currentQ.displayNumber}</span>
@@ -2262,7 +2264,7 @@ export default function TakeQuizModal({
               {/* Top Score & Percentile Banner */}
               <div className={styles.reportHead}>
                 <span className={styles.stamp}>
-                  {paperCode} · Attempt {completionData.attemptNumber || attemptHistory.length || 1} report
+                  {displayCode} · Attempt {completionData.attemptNumber || attemptHistory.length || 1} report
                 </span>
                 <h2 className={styles.reportTitle}>{paperTitle}</h2>
 
@@ -2327,7 +2329,7 @@ export default function TakeQuizModal({
               {attemptHistory.length > 0 && (
                 <div className={styles.panel} style={{ marginBottom: '1.5rem' }}>
                   <div className={styles.panelHead}>
-                    <span className={styles.panelTitle}>All attempts for {paperCode}</span>
+                    <span className={styles.panelTitle}>All attempts for {displayCode}</span>
                     <span className={styles.meta}>Select one to view its report</span>
                   </div>
                   <div className={`no-scrollbar ${styles.attemptRow}`}>
@@ -2428,7 +2430,7 @@ export default function TakeQuizModal({
                 <div className={styles.board}>
                   <div className={styles.boardHead}>
                     <div>
-                      <h3 className={styles.boardTitle}>{paperCode} leaderboard</h3>
+                      <h3 className={styles.boardTitle}>{displayCode} leaderboard</h3>
                       <p className={styles.boardNote}>
                         Ranked by total marks, with faster completion time breaking ties ·{' '}
                         {paperAnalytics?.totalParticipants ?? 0}{' '}

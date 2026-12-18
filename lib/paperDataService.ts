@@ -120,10 +120,13 @@ import { physicsIx2022Paper } from '@/lib/physicsIx2022Paper';
 import { physicsIx2021Paper } from '@/lib/physicsIx2021Paper';
 import chemistryIXSyllabus from '@/data/chemistry/ssc1_exact_syllabus.json';
 import chemistryXSyllabus from '@/data/chemistry/ssc2_exact_syllabus.json';
+import chemistryHsscSyllabus from '@/data/chemistry/hssc_syllabus_2025.json';
 
 const chemistryOutcomeCodes = new Map([
   [9, new Set(chemistryIXSyllabus.flatMap(u => u.subtopics.flatMap(s => s.slos.map(o => o.code))))],
   [10, new Set(chemistryXSyllabus.flatMap(u => u.subtopics.flatMap(s => s.slos.map(o => o.code))))],
+  [11, new Set(chemistryHsscSyllabus[11].units.flatMap(u => u.subtopics.flatMap(s => s.slos.map(o => o.code))))],
+  [12, new Set(chemistryHsscSyllabus[12].units.flatMap(u => u.subtopics.flatMap(s => s.slos.map(o => o.code))))],
 ]);
 
 export interface QuestionData {
@@ -3131,6 +3134,7 @@ function computeFallbackPaper(code: string): PaperData | null {
       const qNum = (item.questionNumber || idx + 1).toString();
       const topicName = item.unitName || item.chapter || 'SSC-I Physics (Class IX)';
       const topicNum = item.unitNumber ? String(item.unitNumber) : '1';
+      const effectiveSlo = item.current_slo || item.slo;
       const mappedSloDesc = item.current_mapping?.[0]?.description || item.stem;
       return {
         id: `phy-ix-p1-q${qNum}`,
@@ -3153,7 +3157,7 @@ function computeFallbackPaper(code: string): PaperData | null {
           current_syllabus_reviewed: true,
           mapping_scope: item.mapping_scope || { board: 'AKU-EB', grade: 9, subject: 'Physics' },
           current_mapping: item.current_mapping || undefined,
-          current_slo: item.current_slo || item.slo || undefined,
+          current_slo: effectiveSlo || undefined,
           diagramUrl: item.diagramUrl || undefined,
           pageNumber: item.pageNumber || undefined,
           pageScanUrl: item.pageScanUrl || undefined,
@@ -3164,7 +3168,7 @@ function computeFallbackPaper(code: string): PaperData | null {
           }
         },
         topics: [{ topic: { name: topicName, topicNumber: topicNum } }],
-        slos: item.slo ? [{ slo: { code: item.slo, description: mappedSloDesc } }] : []
+        slos: effectiveSlo ? [{ slo: { code: effectiveSlo, description: mappedSloDesc } }] : []
       };
     });
 

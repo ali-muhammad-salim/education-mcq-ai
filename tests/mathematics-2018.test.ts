@@ -65,12 +65,12 @@ describe('Mathematics IX annual 2018 source import', () => {
 
     // P2 Q1b: Complex numbers moved to Grade X Unit 17
     const q1b = papers[1].questions.find(q => q.questionNumber === '1b')?.sourceRegion;
-    expect(q1b?.current_slo).toBe('17.1.5');
+    expect(q1b?.current_slo).toBe('17.1.2');
     expect(q1b?.mapping_scope?.grade).toBe(10);
 
     // P2 Q7: Matrices equation and conformability moved to Grade X Unit 18
     const q7 = papers[1].questions.find(q => q.questionNumber === '7')?.sourceRegion;
-    expect(q7?.current_slo).toBe('18.3.1');
+    expect(q7?.current_slo).toBe('18.6.1');
     expect(q7?.mapping_scope?.grade).toBe(10);
 
     // P2 Q11: Medians construction moved to Grade X Unit 21

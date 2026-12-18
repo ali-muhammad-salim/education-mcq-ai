@@ -1,3 +1,4 @@
+import reviewedData from '../data/hsscMTHReviewedSlos.json';
 import type { PaperData, QuestionData } from '@/lib/paperDataService';
 import type { HsscMcqsData } from '@/lib/hsscMcqsData';
 import type { ChapterUnitData } from '@/components/ChapterTheoryPracticeClient';
@@ -7,9 +8,13 @@ import annual from '@/data/mathematics/hssc_annual_papers.json';
 import mathematicsXi2026Review from '@/data/mathematics/hssc_xi_2026_answer_review.json';
 import mathematicsXii2026Review from '@/data/mathematics/hssc_xii_2026_answer_review.json';
 
+const reviewedSlos: Record<string, Record<string, string>> = reviewedData;
+
 type SourceQuestion = {
   number: string;
   unit: number;
+  outOfSyllabus?: boolean;
+  prompt?: string;
   page: number;
   originalPage?: number;
   image: string;
@@ -78,17 +83,17 @@ export const hsscMathematicsPapers: PaperData[] = sources.map(source => {
   const questions: QuestionData[] = source.questions.map(question => {
     const id = source.code + '-q' + question.number;
     const review = workedAnswers[source.code]?.get(question.number);
-    const chapter = chapters.get(source.code === 'MTH-XI-2026-P1' && question.number === '41' ? 9 : question.unit);
-    const slo = source.grade === 11 && source.year === 2026
-      ? chapter?.subtopics.flatMap(subtopic => subtopic.slos).find(outcome => outcome.code === question.slo)
-      : undefined;
+    const chapter = question.outOfSyllabus ? undefined : chapters.get(source.code === 'MTH-XI-2026-P1' && question.number === '41' ? 9 : question.unit);
+    const currentCode = reviewedSlos[source.code]?.[question.number]
+      ?? (source.grade === 11 && source.year === 2026 ? question.slo : undefined);
+    const slo = chapter?.subtopics.flatMap(subtopic => subtopic.slos).find(outcome => outcome.code === currentCode);
     const answer = question.answer ?? review?.answer;
     const accepted = question.accepted ?? review?.accepted;
     const noteHref = source.marking ? source.marking + '#page=' + question.page : undefined;
     return {
       id,
       questionNumber: question.number,
-      questionText: first ? 'Choose the correct option from the printed question.' : 'Solve the printed question below.',
+      questionText: question.prompt ?? (first ? 'Choose the correct option from the printed question.' : 'Solve the printed question below.'),
       questionType: first ? 'MULTIPLE_CHOICE' : 'CONSTRUCTED_RESPONSE',
       marks: question.marks ?? 1,
       difficulty: question.level === 'K' ? 'R' : question.level,
@@ -97,6 +102,7 @@ export const hsscMathematicsPapers: PaperData[] = sources.map(source => {
       sourceRegion: {
         diagramUrl: question.image,
         current_slo: slo?.code,
+        current_mapping: chapter && slo ? [{ code: slo.code, description: slo.description, topic: chapter.name, grade: chapter.grade }] : undefined,
         current_syllabus_reviewed: true,
         reviewed_duplicate_key: repeatedMcqs.get(id),
         ...(chapter ? {

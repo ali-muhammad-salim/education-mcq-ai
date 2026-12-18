@@ -34,12 +34,12 @@
     "diagramUrl": null,
     "isDiagram": false,
     "sourceSha256": "e6c5ead8cb91c966fd3fc90e8619132a324e245cac5531898fccf7c9e3a5832b",
-    "current_slo": "17.1.5",
-    "currentSlo": "17.1.5",
+    "current_slo": "17.1.2",
+    "currentSlo": "17.1.2",
     "current_mapping": [
       {
-        "code": "17.1.5",
-        "description": "apply the condition for equality of complex numbers;",
+        "code": "17.1.2",
+        "description": "identify a as real part and b as imaginary part of z = a + ib;",
         "topic": "Complex Numbers",
         "grade": 10
       }
@@ -57,7 +57,7 @@
     "syllabusEdition": "2025; latest revision July 2026; first examined 2027",
     "unitNumber": 17,
     "unitName": "Complex Numbers",
-    "sloText": "apply the condition for equality of complex numbers;"
+    "sloText": "identify a as real part and b as imaginary part of z = a + ib;"
   },
   {
     "questionNumber": 2,
@@ -94,12 +94,12 @@
     "diagramUrl": null,
     "isDiagram": false,
     "sourceSha256": "e6c5ead8cb91c966fd3fc90e8619132a324e245cac5531898fccf7c9e3a5832b",
-    "current_slo": "17.1.5",
-    "currentSlo": "17.1.5",
+    "current_slo": "17.1.6",
+    "currentSlo": "17.1.6",
     "current_mapping": [
       {
-        "code": "17.1.5",
-        "description": "apply the condition for equality of complex numbers;",
+        "code": "17.1.6",
+        "description": "solve problems based on the conjugate of a complex number; where i^n, n = 2;",
         "topic": "Complex Numbers",
         "grade": 10
       }
@@ -117,7 +117,7 @@
     "syllabusEdition": "2025; latest revision July 2026; first examined 2027",
     "unitNumber": 17,
     "unitName": "Complex Numbers",
-    "sloText": "apply the condition for equality of complex numbers;"
+    "sloText": "solve problems based on the conjugate of a complex number; where i^n, n = 2;"
   },
   {
     "questionNumber": 3,
@@ -1220,12 +1220,12 @@
     "diagramUrl": null,
     "isDiagram": false,
     "sourceSha256": "e6c5ead8cb91c966fd3fc90e8619132a324e245cac5531898fccf7c9e3a5832b",
-    "current_slo": "18.3.1",
-    "currentSlo": "18.3.1",
+    "current_slo": "18.3.7",
+    "currentSlo": "18.3.7",
     "current_mapping": [
       {
-        "code": "18.3.1",
-        "description": "explain that the given matrices are conformable for addition/ subtraction;",
+        "code": "18.3.7",
+        "description": "determine the additive inverse of a matrix;",
         "topic": "Matrices and Determinants",
         "grade": 10
       }
@@ -1243,7 +1243,7 @@
     "syllabusEdition": "2025; latest revision July 2026; first examined 2027",
     "unitNumber": 18,
     "unitName": "Matrices and Determinants",
-    "sloText": "explain that the given matrices are conformable for addition/ subtraction;"
+    "sloText": "determine the additive inverse of a matrix;"
   },
   {
     "questionNumber": 22,

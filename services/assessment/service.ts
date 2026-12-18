@@ -90,6 +90,32 @@ export async function resolveQuiz(identifier: string): Promise<LoadedQuiz> {
     const hit = practiceQuizCache.get(cacheKey);
     if (hit && hit.expiresAt > Date.now()) return hit.quiz;
   }
+  if (cacheKey.startsWith('SSC~')) {
+    const core = await (await import('./coreAssessment')).coreAssessment(identifier);
+    if (!core) throw new ApiError(404,'QUIZ_NOT_FOUND','No scored questions match this selection.');
+    const id = 'practice-ssc-' + createHash('sha256').update(JSON.stringify(core)).digest('hex').slice(0,24);
+    const existing = await prisma.quiz.findUnique({where:{id},include:quizInclude});
+    if (existing) return existing;
+    return lockedTransaction(async tx => {
+      // Setup, preview and recovery may all request the first copy concurrently.
+      await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtextextended(${id}, 0))::text`;
+      const ready = await tx.quiz.findUnique({where:{id},include:quizInclude});
+      if (ready) return ready;
+      const owner = await tx.user.upsert({
+        where:{email:'practice-content@system.invalid'},update:{name:'Practice Library'},
+        create:{email:'practice-content@system.invalid',name:'Practice Library',role:'TEACHER',status:'SUSPENDED'},
+      });
+      return tx.quiz.create({
+        include:quizInclude,
+        data:{
+          id,code:id,teacherId:owner.id,title:core.title,status:'PUBLISHED',visibility:'PUBLIC',
+          durationMin:50,totalMarks:core.questions.length,
+          questions:{create:core.questions.map((questionData,i)=>({orderIndex:i+1,marks:1,questionData}))},
+          settings:{create:{maxAttempts:100,allowRetries:true,showCorrectAnswers:true,immediateFeedback:true,tabMonitoringEnabled:false}},
+        },
+      });
+    });
+  }
   const chapter=/^CURRICULUM:([^:]{1,100}):(ALL|R|U|A|DIAGRAM)$/i.exec(identifier);
   if(chapter){
     const {topic,questions}=await mappedChapterQuestions(chapter[1],chapter[2].toUpperCase());

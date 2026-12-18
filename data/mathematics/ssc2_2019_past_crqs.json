@@ -376,12 +376,12 @@
     "originalSlo": "21.3.1",
     "section": "CRQ",
     "sourceSha256": "bf7b510cc716bcfc76582ecb1d4a09c5356551279ed4064eb55d431f2e3010ae",
-    "current_slo": "14.5.1",
+    "current_slo": "14.5.2",
     "current_mapping": [
       {
-        "code": "14.5.1",
+        "code": "14.5.2",
         "topic": "Introduction to Trigonometry",
-        "description": "describe the angle of elevation and depression;"
+        "description": "solve word problems involving angle of elevation and depression in a right-angled triangle."
       }
     ],
     "mapping_scope": {
@@ -395,7 +395,7 @@
     "in_syllabus": true,
     "out_of_syllabus": false,
     "unitNumber": 14,
-    "sloText": "describe the angle of elevation and depression;",
+    "sloText": "solve word problems involving angle of elevation and depression in a right-angled triangle.",
     "betterResponseImage": "/paper-crops/MTH-X-2019-EMARKING/q7a_better.png",
     "weakerResponseImage": "/paper-crops/MTH-X-2019-EMARKING/q7a_weaker.png"
   },

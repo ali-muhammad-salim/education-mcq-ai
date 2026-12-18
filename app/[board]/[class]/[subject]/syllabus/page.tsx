@@ -1,3 +1,4 @@
+import CoreMaterials, { coreSubject } from '@/components/CoreMaterials';
 import { hsscChemistrySyllabus } from '@/lib/hsscChemistrySyllabus';
 import SscEnglishMaterials from '@/components/SscEnglishMaterials';
 import { sscEnglishRoman } from '@/lib/sscEnglish';
@@ -38,6 +39,8 @@ export default async function Page({
   const raw = await params,
     scope = studyScope(raw.board, raw.class, raw.subject);
   if (!scope) notFound();
+  const core = coreSubject(scope.board.id, scope.classDef.level, scope.meta.slug);
+  if (core) return <CoreMaterials subject={core} section="syllabus" />;
   const english = sscEnglishRoman(scope.board.id, scope.classDef.level, scope.meta.slug);
   if (english) return <SscEnglishMaterials roman={english} section="syllabus" />;
   const urdu = sscUrduRoman(scope.board.id, scope.classDef.level, scope.meta.slug);

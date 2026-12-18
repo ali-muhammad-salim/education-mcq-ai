@@ -9,6 +9,7 @@ import { ChevronLeft, ChevronRight, Minus, Plus } from "lucide-react";
 import styles from "./MaterialLayout.module.css";
 
 type PageSize = { width: number; height: number };
+const pagePadding = 10;
 
 export default function ContinuousDocument({
   url,
@@ -43,7 +44,7 @@ export default function ContinuousDocument({
   useEffect(() => {
     if (!host.current) return;
     const observer = new ResizeObserver((entries) =>
-      setWidth(Math.floor(entries[0].contentRect.width)),
+      setWidth(Math.max(0, Math.floor(entries[0].contentRect.width) - 2 * (pagePadding + 1))),
     );
     observer.observe(host.current);
     return () => observer.disconnect();
@@ -81,7 +82,7 @@ export default function ContinuousDocument({
       })
       .catch(() => {
         if (!disposed) {
-          setError("Unable to display this PDF here. Use Open PDF.");
+          setError("Unable to display this PDF here.");
           setLoading(false);
         }
       });
@@ -177,7 +178,7 @@ export default function ContinuousDocument({
       try {
         const source = await pdf.getPage(n);
         if (disposed || tokens.current.get(n) !== token) return;
-        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        const ratio = width < 600 ? 2 : Math.min(window.devicePixelRatio || 1, 2);
         const cssWidth = Math.min(width, 960) * zoom;
         const viewport = source.getViewport({
           scale: (cssWidth / size.width) * ratio,
@@ -329,7 +330,7 @@ export default function ContinuousDocument({
           Loading original…
         </p>
       )}
-      {error && <p role="alert">{error}</p>}
+      {error && <p role="alert">{error} <a href={url} target="_blank" rel="noreferrer">Open PDF</a></p>}
       {pdf && pageSizes.length > 0 && (
         <div
           aria-label={title + " — continuous pages"}
@@ -340,7 +341,7 @@ export default function ContinuousDocument({
             gap: "14px",
             maxWidth: "100%",
             overflowX: "auto",
-            padding: "10px",
+            padding: pagePadding,
             background: "#e9edf1",
             border: "1px solid var(--border-color)",
             borderRadius: "8px",
@@ -368,7 +369,8 @@ export default function ContinuousDocument({
                   marginInline: "auto",
                   background: "#ffffff",
                   boxShadow: "0 1px 3px rgba(15, 23, 42, 0.16)",
-                  scrollMarginTop: "96px",
+                  // The site already reserves space for the sticky header via scroll-padding.
+                  scrollMarginTop: "12px",
                 }}
               >
                 <canvas

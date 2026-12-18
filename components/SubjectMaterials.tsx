@@ -1,3 +1,4 @@
+import { coreSubject } from '@/components/CoreMaterials';
 import { hsscChemistryChapterTheory } from '@/lib/hsscChemistryPapers';
 import { hsscChemistrySyllabus } from '@/lib/hsscChemistrySyllabus';
 import { notFound } from "next/navigation";
@@ -54,6 +55,19 @@ export default async function SubjectMaterials({
 }) {
   const scope = studyScope(params.board, params.class, params.subject);
   if (!scope) notFound();
+  const core = coreSubject(scope.board.id, scope.classDef.level, scope.meta.slug);
+  if (core) {
+    const base = scope.baseUrl;
+    return <SubjectHub scope={scope} items={[
+      { label: "Syllabus", href: base + "/syllabus", group: "papers" },
+      { label: "Model papers", href: base + "/model-papers", group: "papers" },
+      { label: "Past papers", href: base + "/pastpapers", group: "papers" },
+      { label: "Chapter-wise MCQs", href: base + "/mcqs/chapter-wise", group: "practice" },
+      { label: "Chapter-wise CRQs", href: base + "/crqs", group: "practice" },
+      { label: "Chapter-wise ERQs", href: base + "/erqs", group: "practice" },
+      { label: "Keys & marking notes", href: base + "/resources/other", group: "support" },
+    ]} />;
+  }
   const english = sscEnglishRoman(scope.board.id, scope.classDef.level, scope.meta.slug);
   const urdu = sscUrduRoman(scope.board.id, scope.classDef.level, scope.meta.slug);
   if (english || urdu) {

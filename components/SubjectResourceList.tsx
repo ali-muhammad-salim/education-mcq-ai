@@ -1,3 +1,4 @@
+import CoreMaterials, { coreSubject } from '@/components/CoreMaterials';
 import { hsscChemistryAnnualReferences } from '@/lib/hsscChemistryPapers';
 import { hsscChemistrySyllabus } from '@/lib/hsscChemistrySyllabus';
 import { physicsX2017References } from '@/lib/physicsX2017Papers';
@@ -81,6 +82,8 @@ export default async function SubjectResourceList({
 }) {
   const scope = studyScope(params.board, params.class, params.subject);
   if (!scope) notFound();
+  const core = coreSubject(scope.board.id, scope.classDef.level, scope.meta.slug);
+  if (core) return <CoreMaterials subject={core} section={type === 'model_paper' ? 'model' : type === 'past_paper' ? 'past' : 'support'} source={source} />;
   const english = sscEnglishRoman(scope.board.id, scope.classDef.level, scope.meta.slug);
   if (english) return <SscEnglishMaterials roman={english} sourceId={source} practice={practice}
     section={type === 'model_paper' ? 'model-papers' : type === 'past_paper' ? 'pastpapers' : 'resources/other'} />;

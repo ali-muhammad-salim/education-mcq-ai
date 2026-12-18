@@ -73,7 +73,7 @@ describe('Mathematics X (SSC-II) annual 2024 source import', () => {
 
     // Q14 (Linear equations) is Grade 9 Unit 7
     const q14 = papers[0].questions[13].sourceRegion;
-    expect(q14.current_slo).toBe('7.1.1');
+    expect(q14.current_slo).toBe('7.1.2');
     expect(q14.mapping_scope?.grade).toBe(9);
 
     // Q21 (Slope & intercept) is Grade 9 Unit 9

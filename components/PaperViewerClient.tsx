@@ -628,7 +628,7 @@ export default function PaperViewerClient({ paper, questions: sourceQuestions, b
                 const mappingLevel = historical && meta.current_syllabus_reviewed && [9, 10, 11, 12].includes(meta.mapping_scope?.grade)
                   ? meta.mapping_scope.grade : paper.academicClass?.level || 9;
                 const mapping = questionSyllabus(meta,q.slos,mappingLevel,paper.subject?.name || 'Physics',paper.boardCode || 'AKU-EB',historical);
-                const verifiedChapter = meta.chapter_mapping_verified === true && meta.chapter_name && meta.chapter_href;
+                const verifiedChapter = !meta.out_of_syllabus && mapping.status !== 'mapped' && meta.chapter_mapping_verified === true && meta.chapter_name && meta.chapter_href;
                 const sscComputerScience = /^CS-(IX|X)-/.test(paper.paperCode || '');
                 const sloCode = mapping.code;
                 const topicName = mapping.topic;
@@ -719,7 +719,7 @@ export default function PaperViewerClient({ paper, questions: sourceQuestions, b
                     </div>
 
                     {/* Current 2025 Syllabus SLO Badge (or Out of 2025 Syllabus Badge) */}
-                    {(!readOnly || verifiedChapter || mapping.status === 'mapped') && <div data-question-block data-slo-badge style={{
+                    {(!readOnly || verifiedChapter || mapping.status === 'mapped' || mapping.status === 'outside') && <div data-question-block data-slo-badge style={{
                       marginLeft: '2.5rem',
                       marginBottom: '1rem',
                       padding: '0.6rem 0.9rem',
@@ -757,7 +757,7 @@ export default function PaperViewerClient({ paper, questions: sourceQuestions, b
                             fontSize: '0.8rem',
                             fontWeight: 800
                           }}>
-                            {meta.mapping_status === 'NO_DIRECT_OUTCOME' ? 'No direct match in the current syllabus' : mapping.status === 'outside' ? 'Out of 2025 Syllabus' : 'SLO mapping awaiting review'}
+                            {meta.mapping_status === 'NO_DIRECT_OUTCOME' ? 'No direct match in the current syllabus' : mapping.status === 'outside' ? 'Out of syllabus' : 'SLO mapping awaiting review'}
                           </span>
                         )}
                         {(hsscPhysics || sscComputerScience || hsscBiologyAnnual) && mapping.status === 'mapped' && Array.isArray(meta.current_mapping) &&

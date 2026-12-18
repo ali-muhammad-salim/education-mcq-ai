@@ -12,6 +12,7 @@ import { sscComputerScienceTheory } from '@/lib/sscComputerScienceTheory';
 import { hsscMathematicsChapterTheory } from '@/lib/hsscMathematicsAnnual';
 import { hsscBiologyChapterTheory } from '@/lib/hsscBiologyChapterQuestions';
 import { mappedChapterGroups, mappedTheoryUnits } from '@/services/materials/practice';
+import CoreMaterials, { coreSubject } from '@/components/CoreMaterials';
 
 interface PageProps {
   params: Promise<{ board: string; class: string; subject: string; unit: string }>;
@@ -35,6 +36,10 @@ export default async function ChapterTheoryUnitPage({ params, mode }: PageProps)
 
   const classDef = CLASS_DEFINITIONS[classRoman];
   const meta = getSubjectMeta(rawSubject);
+  const core = coreSubject(board.id, classDef.level, meta.slug);
+  if (core && (mode === 'crqs' || mode === 'erqs')) {
+    return <CoreMaterials subject={core} section={mode} chapter={rawUnit} />;
+  }
   const baseUrl = `/${board.id}/${classRoman}/${meta.slug}`;
 
   const seniorBiology = mode === 'numericals' ? null : hsscBiologyChapterTheory(boardId, classDef.level, meta.slug);

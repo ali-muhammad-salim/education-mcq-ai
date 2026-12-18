@@ -410,12 +410,12 @@
     "diagramUrl": null,
     "isDiagram": false,
     "sourceSha256": "5db44f37b67040de6bfa68ce13d1250df10634b173baba85aece67359fe7f955",
-    "current_slo": "6.1.1",
+    "current_slo": "6.1.2",
     "current_mapping": [
       {
-        "code": "6.1.1",
+        "code": "6.1.2",
         "topic": "Algebraic Manipulation",
-        "description": "determine the highest common factor (H.C.F.) and the least common multiple (L.C.M.) of algebraic expressions using factorisation;"
+        "description": "apply H.C.F., L.C.M. and their relationship in solving problems;"
       }
     ],
     "mapping_scope": {
@@ -429,7 +429,7 @@
     "in_syllabus": true,
     "out_of_syllabus": false,
     "unitNumber": 6,
-    "sloText": "determine the highest common factor (H.C.F.) and the least common multiple (L.C.M.) of algebraic expressions using factorisation;"
+    "sloText": "apply H.C.F., L.C.M. and their relationship in solving problems;"
   },
   {
     "id": "mth-x-2023-p1-q10",
@@ -650,12 +650,12 @@
     "diagramUrl": null,
     "isDiagram": false,
     "sourceSha256": "5db44f37b67040de6bfa68ce13d1250df10634b173baba85aece67359fe7f955",
-    "current_slo": "7.1.1",
+    "current_slo": "7.1.2",
     "current_mapping": [
       {
-        "code": "7.1.1",
+        "code": "7.1.2",
         "topic": "Linear Equations and Inequalities",
-        "description": "define linear equation in one variable;"
+        "description": "solve linear equation with real coefficients;"
       }
     ],
     "mapping_scope": {
@@ -669,7 +669,7 @@
     "in_syllabus": true,
     "out_of_syllabus": false,
     "unitNumber": 7,
-    "sloText": "define linear equation in one variable;"
+    "sloText": "solve linear equation with real coefficients;"
   },
   {
     "id": "mth-x-2023-p1-q15",
@@ -842,12 +842,12 @@
     "diagramUrl": "/paper-crops/MTH-X-2023-P1/q18.png",
     "isDiagram": true,
     "sourceSha256": "5db44f37b67040de6bfa68ce13d1250df10634b173baba85aece67359fe7f955",
-    "current_slo": "7.3.1",
+    "current_slo": "7.3.2",
     "current_mapping": [
       {
-        "code": "7.3.1",
+        "code": "7.3.2",
         "topic": "Linear Equations and Inequalities",
-        "description": "define inequalities:\na. less than (<),\nb. greater than (>),\nc. less than or equal (≤),\nd. greater than or equal (≥);"
+        "description": "solve linear inequalities with real coefficients in one variable and represent the solution on the number line;"
       }
     ],
     "mapping_scope": {
@@ -861,7 +861,7 @@
     "in_syllabus": true,
     "out_of_syllabus": false,
     "unitNumber": 7,
-    "sloText": "define inequalities:\na. less than (<),\nb. greater than (>),\nc. less than or equal (≤),\nd. greater than or equal (≥);"
+    "sloText": "solve linear inequalities with real coefficients in one variable and represent the solution on the number line;"
   },
   {
     "id": "mth-x-2023-p1-q19",
@@ -890,12 +890,12 @@
     "diagramUrl": "/paper-crops/MTH-X-2023-P1/q19.png",
     "isDiagram": true,
     "sourceSha256": "5db44f37b67040de6bfa68ce13d1250df10634b173baba85aece67359fe7f955",
-    "current_slo": "7.3.1",
+    "current_slo": "7.3.2",
     "current_mapping": [
       {
-        "code": "7.3.1",
+        "code": "7.3.2",
         "topic": "Linear Equations and Inequalities",
-        "description": "define inequalities:\na. less than (<),\nb. greater than (>),\nc. less than or equal (≤),\nd. greater than or equal (≥);"
+        "description": "solve linear inequalities with real coefficients in one variable and represent the solution on the number line;"
       }
     ],
     "mapping_scope": {
@@ -909,7 +909,7 @@
     "in_syllabus": true,
     "out_of_syllabus": false,
     "unitNumber": 7,
-    "sloText": "define inequalities:\na. less than (<),\nb. greater than (>),\nc. less than or equal (≤),\nd. greater than or equal (≥);"
+    "sloText": "solve linear inequalities with real coefficients in one variable and represent the solution on the number line;"
   },
   {
     "id": "mth-x-2023-p1-q20",
@@ -1034,12 +1034,12 @@
     "diagramUrl": null,
     "isDiagram": false,
     "sourceSha256": "5db44f37b67040de6bfa68ce13d1250df10634b173baba85aece67359fe7f955",
-    "current_slo": "7.1.1",
+    "current_slo": "7.1.3",
     "current_mapping": [
       {
-        "code": "7.1.1",
+        "code": "7.1.3",
         "topic": "Linear Equations and Inequalities",
-        "description": "define linear equation in one variable;"
+        "description": "solve problems based on linear equations;"
       }
     ],
     "mapping_scope": {
@@ -1053,7 +1053,7 @@
     "in_syllabus": true,
     "out_of_syllabus": false,
     "unitNumber": 7,
-    "sloText": "define linear equation in one variable;"
+    "sloText": "solve problems based on linear equations;"
   },
   {
     "id": "mth-x-2023-p1-q23",
@@ -1274,12 +1274,12 @@
     "diagramUrl": null,
     "isDiagram": false,
     "sourceSha256": "5db44f37b67040de6bfa68ce13d1250df10634b173baba85aece67359fe7f955",
-    "current_slo": "9.1.1",
+    "current_slo": "9.1.3",
     "current_mapping": [
       {
-        "code": "9.1.1",
+        "code": "9.1.3",
         "topic": "Introduction to Coordinate Geometry",
-        "description": "describe coordinate geometry;"
+        "description": "determine the distance between two given points;"
       }
     ],
     "mapping_scope": {
@@ -1293,7 +1293,7 @@
     "in_syllabus": true,
     "out_of_syllabus": false,
     "unitNumber": 9,
-    "sloText": "describe coordinate geometry;"
+    "sloText": "determine the distance between two given points;"
   },
   {
     "id": "mth-x-2023-p1-q28",
@@ -1418,12 +1418,12 @@
     "diagramUrl": null,
     "isDiagram": false,
     "sourceSha256": "5db44f37b67040de6bfa68ce13d1250df10634b173baba85aece67359fe7f955",
-    "current_slo": "14.1.1",
+    "current_slo": "14.2.1",
     "current_mapping": [
       {
-        "code": "14.1.1",
+        "code": "14.2.1",
         "topic": "Introduction to Trigonometry",
-        "description": "describe the sexagesimal system (degree, minute and second);"
+        "description": "identify quadrants and quadrantal angles (0, ±90°, ±180°, ±270°, ±360°);"
       }
     ],
     "mapping_scope": {
@@ -1437,7 +1437,7 @@
     "in_syllabus": true,
     "out_of_syllabus": false,
     "unitNumber": 14,
-    "sloText": "describe the sexagesimal system (degree, minute and second);"
+    "sloText": "identify quadrants and quadrantal angles (0, ±90°, ±180°, ±270°, ±360°);"
   },
   {
     "id": "mth-x-2023-p1-q31",
@@ -1754,12 +1754,12 @@
     "diagramUrl": "/paper-crops/MTH-X-2023-P1/q37.png",
     "isDiagram": true,
     "sourceSha256": "5db44f37b67040de6bfa68ce13d1250df10634b173baba85aece67359fe7f955",
-    "current_slo": "14.5.1",
+    "current_slo": "14.3.1",
     "current_mapping": [
       {
-        "code": "14.5.1",
+        "code": "14.3.1",
         "topic": "Introduction to Trigonometry",
-        "description": "describe the angle of elevation and depression;"
+        "description": "determine the unknown sides or angles in a right-angled triangle by applying Pythagoras' theorem and the sine, cosine and tangent ratios for acute angles (30°, 45°, and 60°);"
       }
     ],
     "mapping_scope": {
@@ -1773,7 +1773,7 @@
     "in_syllabus": true,
     "out_of_syllabus": false,
     "unitNumber": 14,
-    "sloText": "describe the angle of elevation and depression;"
+    "sloText": "determine the unknown sides or angles in a right-angled triangle by applying Pythagoras' theorem and the sine, cosine and tangent ratios for acute angles (30°, 45°, and 60°);"
   },
   {
     "id": "mth-x-2023-p1-q38",

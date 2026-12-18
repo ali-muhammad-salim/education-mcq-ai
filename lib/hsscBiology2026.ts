@@ -1,3 +1,4 @@
+import reviewedData from '../data/hsscBIOReviewedSlos.json';
 import xiMcqs from '@/data/biology/hssc_xi_2026_mcqs.json';
 import xiiMcqs from '@/data/biology/hssc_xii_2026_mcqs.json';
 import xiWritten from '@/data/biology/hssc_xi_2026_written.json';
@@ -6,6 +7,8 @@ import { biologyAnnualFile, biology2026Notes } from '@/lib/hsscBiologyAnnualReso
 import { hsscBiologySyllabus } from '@/lib/hsscBiologySyllabus';
 import { biologyXiAnnual2026Review } from '@/lib/hsscXiAnnualBiology';
 import type { PaperData, QuestionData } from '@/lib/paperDataService';
+
+const reviewedSlos: Record<string, Record<string, string>> = reviewedData;
 
 const units = ([11, 12] as const).flatMap(grade =>
   hsscBiologySyllabus('akueb', grade, 'biology')!.units.map(unit => ({ ...unit, grade })));
@@ -86,14 +89,17 @@ function buildPaper(grade: 11 | 12, part: 1 | 2): PaperData {
       ? 'Answer all nine questions. Attempt one alternative each for Questions 8 and 9.'
       : 'Answer all eleven questions. Attempt one alternative each for Questions 10 and 11.',
     questions: first
-      ? mcqs.map(row => question(row, row.unit, 1, {
-        choices: row.choices,
-        correct_answer: row.answer ?? undefined,
-        answer_origin: row.answer ? 'PROJECT_SOLVED' : undefined,
-        explanation: row.explanation,
-        single_answer_review_required: !row.answer,
-        answer_review_note: row.answer ? undefined : row.explanation,
-      }))
+      ? mcqs.map(row => {
+        const code = reviewedSlos[paperCode]?.[row.number];
+        return question(row, row.unit, 1, {
+          choices: row.choices,
+          correct_answer: row.answer ?? undefined,
+          answer_origin: row.answer ? 'PROJECT_SOLVED' : undefined,
+          explanation: row.explanation,
+          single_answer_review_required: !row.answer,
+          answer_review_note: row.answer ? undefined : row.explanation,
+        }, code ? [code] : []);
+      })
       : written.map(row => question(row, Number(row.slos[0].split('.')[0]), row.marks, {
         model_answer: row.solution,
         model_answer_origin: 'RiseLearner worked solution',

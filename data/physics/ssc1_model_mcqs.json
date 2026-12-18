@@ -428,10 +428,11 @@
       "grade": 9,
       "subject": "Physics"
     },
+    "current_slo": "2.4.1",
     "current_mapping": [
       {
-        "code": "2.4.3",
-        "description": "infer the following states of a body based on the given graph: a. at rest, b. moving with constant speed, c. moving with positive acceleration, d. moving with negative acceleration;",
+        "code": "2.4.1",
+        "description": "interpret distance-time graph and speed-time graph;",
         "topic": "Kinematics"
       }
     ],
@@ -480,10 +481,11 @@
       "grade": 9,
       "subject": "Physics"
     },
+    "current_slo": "3.3.1",
     "current_mapping": [
       {
-        "code": "3.3.3",
-        "description": "identify the effect of force on velocity of a body acting in the:\na. same direction,\nb. opposite direction,\nc. perpendicular direction;",
+        "code": "3.3.1",
+        "description": "explain Newton’s laws of motion;",
         "topic": "Dynamics"
       }
     ],
@@ -680,10 +682,11 @@
       "grade": 9,
       "subject": "Physics"
     },
+    "current_slo": "3.5.3",
     "current_mapping": [
       {
-        "code": "3.5.1",
-        "description": "define friction;",
+        "code": "3.5.3",
+        "description": "list various methods to reduce friction;",
         "topic": "Dynamics"
       }
     ],
@@ -782,10 +785,11 @@
       "grade": 9,
       "subject": "Physics"
     },
+    "current_slo": "4.3.2",
     "current_mapping": [
       {
-        "code": "4.4.5",
-        "description": "describe the states of equilibrium and classify them with common examples.",
+        "code": "4.3.2",
+        "description": "explain effects of position of the centre of gravity on the stability of simple objects;",
         "topic": "Turning Effect of Forces"
       }
     ],
@@ -882,10 +886,11 @@
       "grade": 9,
       "subject": "Physics"
     },
+    "current_slo": "4.4.5",
     "current_mapping": [
       {
-        "code": "4.4.4",
-        "description": "explain different conditions of equilibrium with examples;",
+        "code": "4.4.5",
+        "description": "describe the states of equilibrium and classify them with common examples.",
         "topic": "Turning Effect of Forces"
       }
     ],
@@ -1217,10 +1222,11 @@
       "grade": 9,
       "subject": "Physics"
     },
+    "current_slo": "6.5.2",
     "current_mapping": [
       {
-        "code": "6.5.3",
-        "description": "explain that a system cannot have an efficiency of 100%;",
+        "code": "6.5.2",
+        "description": "calculate the efficiency of an energy conversion system using the formula: Efficiency (%) = energy converted into the required form / total energy input;",
         "topic": "Work, Energy and Power"
       }
     ],
@@ -1317,10 +1323,11 @@
       "grade": 9,
       "subject": "Physics"
     },
+    "current_slo": "6.6.2",
     "current_mapping": [
       {
-        "code": "6.6.3",
-        "description": "explore different innovative energy transfer devices used in transportation and communication.",
+        "code": "6.6.2",
+        "description": "solve word problems related to the concept of power;",
         "topic": "Work, Energy and Power"
       }
     ],
@@ -1367,10 +1374,11 @@
       "grade": 9,
       "subject": "Physics"
     },
+    "current_slo": "7.3.3",
     "current_mapping": [
       {
-        "code": "7.3.2",
-        "description": "describe the use of the height of a liquid column to measure the atmospheric pressure (barometer);",
+        "code": "7.3.3",
+        "description": "describe that atmospheric pressure decreases with the increase \nin height above the earth’s surface;",
         "topic": "Pressure"
       }
     ],
@@ -1567,10 +1575,11 @@
       "grade": 9,
       "subject": "Physics"
     },
+    "current_slo": "7.2.2",
     "current_mapping": [
       {
-        "code": "7.2.1",
-        "description": "define the term \u2018pressure\u2019;",
+        "code": "7.2.2",
+        "description": "explain that pressure varies with force and area with the help of real-life examples;",
         "topic": "Pressure"
       }
     ],
@@ -1667,10 +1676,11 @@
       "grade": 9,
       "subject": "Physics"
     },
+    "current_slo": "8.2.8",
     "current_mapping": [
       {
-        "code": "8.2.7",
-        "description": "solve word problems involving the concept of specific heat capacity, latent heat of fusion and vaporisation;",
+        "code": "8.2.8",
+        "description": "describe the process of evaporation and how it is different from boiling;",
         "topic": "Thermal Physics"
       }
     ],
@@ -1717,10 +1727,11 @@
       "grade": 9,
       "subject": "Physics"
     },
+    "current_slo": "8.1.4",
     "current_mapping": [
       {
-        "code": "8.1.3",
-        "description": "describe plasma as the fourth state of matter;",
+        "code": "8.1.4",
+        "description": "state the relationship between the motion of particles and temperature;",
         "topic": "Thermal Physics"
       }
     ],
@@ -1767,10 +1778,11 @@
       "grade": 9,
       "subject": "Physics"
     },
+    "current_slo": "8.3.2",
     "current_mapping": [
       {
-        "code": "8.3.3",
-        "description": "explain that a physical property that varies with temperature can be used as a criteria to measure temperature;",
+        "code": "8.3.2",
+        "description": "convert temperature from one scale to another (Fahrenheit, Celsius and Kelvin scales);",
         "topic": "Thermal Physics"
       }
     ],
@@ -1817,10 +1829,11 @@
       "grade": 9,
       "subject": "Physics"
     },
+    "current_slo": "9.1.5",
     "current_mapping": [
       {
-        "code": "9.1.2",
-        "description": "define the term \u2018thermal conductivity\u2019;",
+        "code": "9.1.5",
+        "description": "describe good and bad conductors of heat with examples;",
         "topic": "Transfer of Thermal Energy"
       }
     ],
@@ -1967,10 +1980,11 @@
       "grade": 9,
       "subject": "Physics"
     },
+    "current_slo": "9.1.6",
     "current_mapping": [
       {
-        "code": "9.1.3",
-        "description": "describe the factors affecting the transfer of heat through solid conductors;",
+        "code": "9.1.6",
+        "description": "list the uses of good and bad conductors;",
         "topic": "Transfer of Thermal Energy"
       }
     ],

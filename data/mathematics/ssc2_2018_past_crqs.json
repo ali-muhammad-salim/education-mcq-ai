@@ -344,12 +344,12 @@
     "originalSlo": "9.4.1",
     "section": "CRQ",
     "sourceSha256": "354ae18e2f5c55eb675bde1f0e30c813cd7c177e0437452c59f03732c351486e",
-    "current_slo": "9.4.1",
+    "current_slo": "4.4.1",
     "current_mapping": [
       {
-        "code": "9.4.1",
-        "topic": "Introduction to Coordinate Geometry",
-        "description": "describe equation of a straight line in:\na. slope-intercept form,\nb. point-slope form;"
+        "code": "4.4.1",
+        "topic": "Functions and Graphs",
+        "description": "plot graphs of a constant function, identity function, linear function and absolute valued functions;"
       }
     ],
     "mapping_scope": {
@@ -362,8 +362,8 @@
     "syllabusEdition": "2025 Revised (First Exam 2027)",
     "in_syllabus": true,
     "out_of_syllabus": false,
-    "unitNumber": 9,
-    "sloText": "describe equation of a straight line in:\na. slope-intercept form,\nb. point-slope form;",
+    "unitNumber": 4,
+    "sloText": "plot graphs of a constant function, identity function, linear function and absolute valued functions;",
     "emarkingAnalysis": {
       "betterResponses": [
         "/paper-crops/MTH-X-2018-EMARKING/q4_better_1.png"

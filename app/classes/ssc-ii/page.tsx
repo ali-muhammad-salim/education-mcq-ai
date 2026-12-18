@@ -109,7 +109,8 @@ export default function SSC2Page() {
           { name: 'Computer Science', code: 'CSC-X', desc: 'C / Python Programming, Algorithms, Database Systems', ready: false, href: '/akueb/X/computer-science' },
           { name: 'English Compulsory', code: 'ENG-X', desc: 'Listening, critical reading and argumentative writing', ready: true, href: '/akueb/X/english-compulsory' },
           { name: 'Urdu Compulsory', code: 'URD-X', desc: 'Literature Comprehension, Grammar & Essays', ready: true, href: '/akueb/X/urdu-compulsory' },
-          { name: 'Pakistan Studies', code: 'PKS-X', desc: 'Ideology of Pakistan, History, Geography & Economy', ready: false, href: '/akueb/X/pakistan-studies' },
+          { name: 'Islamiyat', code: 'ISL-X', desc: 'Qur’an, Hadith, Islamic teachings & history', ready: true, href: '/akueb/X/islamiyat' },
+          { name: 'Pakistan Studies', code: 'PKS-X', desc: 'Ideology, history, geography & economy', ready: true, href: '/akueb/X/pakistan-studies' },
         ].map((sub, idx) => (
           <div key={idx} className="card" style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.75rem' }}>

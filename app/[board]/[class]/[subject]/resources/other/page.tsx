@@ -1,3 +1,4 @@
+import CoreMaterials, { coreSubject } from '@/components/CoreMaterials';
 import { notFound } from 'next/navigation';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import MaterialList from '@/components/MaterialList';
@@ -20,6 +21,8 @@ export default async function Page({ params, searchParams }: {
   const resolved = studyScope(scope.board, scope.class, scope.subject);
   const grade = resolved?.classDef.level;
   if (resolved) {
+    const core = coreSubject(resolved.board.id, resolved.classDef.level, resolved.meta.slug);
+    if (core) return <CoreMaterials subject={core} section="support" />;
     const english = sscEnglishRoman(resolved.board.id, resolved.classDef.level, resolved.meta.slug);
     if (english) return <SscEnglishMaterials roman={english} section="resources/other" sourceId={(await searchParams).source} />;
     const urdu = sscUrduRoman(resolved.board.id, resolved.classDef.level, resolved.meta.slug);

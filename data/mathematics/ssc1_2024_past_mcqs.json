@@ -1660,12 +1660,12 @@
     "diagramUrl": null,
     "isDiagram": false,
     "sourceSha256": "e469d5b75c7298234b2840a3cafdf5f470fd164f03870fee9b24c102abfd3b6f",
-    "current_slo": "18.3.1",
-    "currentSlo": "18.3.1",
+    "current_slo": "18.3.5",
+    "currentSlo": "18.3.5",
     "current_mapping": [
       {
-        "code": "18.3.1",
-        "description": "explain that the given matrices are conformable for addition/ subtraction;",
+        "code": "18.3.5",
+        "description": "determine the additive identity of a matrix;",
         "topic": "Matrices and Determinants",
         "grade": 10
       }
@@ -1683,7 +1683,7 @@
     "syllabusEdition": "2025; latest revision July 2026; first examined 2027",
     "unitNumber": 18,
     "unitName": "Matrices and Determinants",
-    "sloText": "explain that the given matrices are conformable for addition/ subtraction;"
+    "sloText": "determine the additive identity of a matrix;"
   },
   {
     "questionNumber": 35,
@@ -1860,12 +1860,12 @@
     "diagramUrl": null,
     "isDiagram": false,
     "sourceSha256": "e469d5b75c7298234b2840a3cafdf5f470fd164f03870fee9b24c102abfd3b6f",
-    "current_slo": "18.5.3",
-    "currentSlo": "18.5.3",
+    "current_slo": "18.5.2",
+    "currentSlo": "18.5.2",
     "current_mapping": [
       {
-        "code": "18.5.3",
-        "description": "define singular and non-singular matrix;",
+        "code": "18.5.2",
+        "description": "calculate the determinant of a matrix;",
         "topic": "Matrices and Determinants",
         "grade": 10
       }
@@ -1883,7 +1883,7 @@
     "syllabusEdition": "2025; latest revision July 2026; first examined 2027",
     "unitNumber": 18,
     "unitName": "Matrices and Determinants",
-    "sloText": "define singular and non-singular matrix;"
+    "sloText": "calculate the determinant of a matrix;"
   },
   {
     "questionNumber": 39,

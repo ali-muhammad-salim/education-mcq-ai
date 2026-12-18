@@ -54,7 +54,7 @@ describe('Mathematics IX annual 2024 source import', () => {
     expect(q9.in_syllabus).toBe(false);
 
     const q6 = papers[1].questions.find(q => q.questionNumber === '6')?.sourceRegion;
-    expect(q6?.current_slo).toBe('18.5.8');
+    expect(q6?.current_slo).toBe('18.5.9');
     expect(q6?.mapping_scope?.grade).toBe(10);
   });
 

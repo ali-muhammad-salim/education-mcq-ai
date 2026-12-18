@@ -777,12 +777,12 @@
     "diagramUrl": "/paper-crops/MTH-X-2025-P1/q17.png",
     "isDiagram": true,
     "sourceSha256": "cff4ad1c1cf9bf599ff9f422c16da919dab0fc8699ff41f25424229a58911ac2",
-    "current_slo": "7.3.1",
+    "current_slo": "7.3.2",
     "current_mapping": [
       {
-        "code": "7.3.1",
+        "code": "7.3.2",
         "topic": "Linear Equations and Inequalities",
-        "description": "define inequalities:\na. less than (<),\nb. greater than (>),\nc. less than or equal (≤),\nd. greater than or equal (≥);"
+        "description": "solve linear inequalities with real coefficients in one variable and represent the solution on the number line;"
       }
     ],
     "mapping_scope": {
@@ -796,7 +796,7 @@
     "in_syllabus": true,
     "out_of_syllabus": false,
     "unitNumber": 7,
-    "sloText": "define inequalities:\na. less than (<),\nb. greater than (>),\nc. less than or equal (≤),\nd. greater than or equal (≥);"
+    "sloText": "solve linear inequalities with real coefficients in one variable and represent the solution on the number line;"
   },
   {
     "id": "mth-x-2025-p1-q18",
@@ -1012,12 +1012,12 @@
     "diagramUrl": null,
     "isDiagram": false,
     "sourceSha256": "cff4ad1c1cf9bf599ff9f422c16da919dab0fc8699ff41f25424229a58911ac2",
-    "current_slo": "7.1.1",
+    "current_slo": "7.1.3",
     "current_mapping": [
       {
-        "code": "7.1.1",
+        "code": "7.1.3",
         "topic": "Linear Equations and Inequalities",
-        "description": "define linear equation in one variable;"
+        "description": "solve problems based on linear equations;"
       }
     ],
     "mapping_scope": {
@@ -1031,7 +1031,7 @@
     "in_syllabus": true,
     "out_of_syllabus": false,
     "unitNumber": 7,
-    "sloText": "define linear equation in one variable;"
+    "sloText": "solve problems based on linear equations;"
   },
   {
     "id": "mth-x-2025-p1-q23",
@@ -1529,12 +1529,12 @@
     "diagramUrl": null,
     "isDiagram": false,
     "sourceSha256": "cff4ad1c1cf9bf599ff9f422c16da919dab0fc8699ff41f25424229a58911ac2",
-    "current_slo": "14.5.1",
+    "current_slo": "14.5.2",
     "current_mapping": [
       {
-        "code": "14.5.1",
+        "code": "14.5.2",
         "topic": "Introduction to Trigonometry",
-        "description": "describe the angle of elevation and depression;"
+        "description": "solve word problems involving angle of elevation and depression in a right-angled triangle."
       }
     ],
     "mapping_scope": {
@@ -1548,7 +1548,7 @@
     "in_syllabus": true,
     "out_of_syllabus": false,
     "unitNumber": 14,
-    "sloText": "describe the angle of elevation and depression;"
+    "sloText": "solve word problems involving angle of elevation and depression in a right-angled triangle."
   },
   {
     "id": "mth-x-2025-p1-q34",

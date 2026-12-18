@@ -1,3 +1,4 @@
+import reviewedData from '../data/hsscCHMReviewedSlos.json';
 import type { PaperData, QuestionData } from '@/lib/paperDataService';
 import type { HsscMcqsData } from '@/lib/hsscMcqsData';
 import type { ChapterUnitData } from '@/components/ChapterTheoryPracticeClient';
@@ -8,6 +9,8 @@ import writtenSolutions from '@/data/chemistry/hssc_written_solutions.json';
 import bundledTranscripts from '@/data/chemistry/hssc_question_transcripts.json';
 import bundledOptionReasons from '@/data/chemistry/hssc_mcq_option_feedback.json';
 import { hsscOptionFeedback } from '@/lib/hsscOptionFeedback';
+
+const reviewedSlos: Record<string, Record<string, string>> = reviewedData;
 
 const reviewedAnswers: Record<string, Record<string, { answer: string | null; explanation: string }>> = answerReviews;
 const workedSolutions: Record<string, Record<string, string>> = writtenSolutions;
@@ -77,9 +80,12 @@ export const hsscChemistryPapers: PaperData[] = sources.map(source => {
   const longQuestions = nineQuestions ? /^[89][ab]$/ : /^[78][ab]$/;
   const questions: QuestionData[] = source.questions.map(question => {
     const id = `${source.code}-q${question.number}`;
-    const chapter = units.find(unit => unit.unitNumber === question.unit);
+    const reviewedCode = reviewedSlos[source.code]?.[question.number];
+    const unitNumber = reviewedCode ? Number(reviewedCode.split('.')[0]) : question.unit;
+    const chapter = units.find(unit => unit.unitNumber === unitNumber);
     const newEdition = source.grade === 11 ? source.year >= 2026 : source.year >= 2027;
-    const currentSlo = newEdition ? chapter?.subtopics.flatMap(topic => topic.slos).find(slo => slo.code === question.slo) : undefined;
+    const currentCode = reviewedCode ?? (newEdition ? question.slo : undefined);
+    const currentSlo = chapter?.subtopics.flatMap(topic => topic.slos).find(slo => slo.code === currentCode);
     const marking = source.marking ? `${source.marking}#page=${question.page}` : undefined;
     const difficulty = question.level === 'K' ? 'R' : question.level;
     const review = reviewedAnswers[source.code]?.[question.number];
@@ -105,6 +111,7 @@ export const hsscChemistryPapers: PaperData[] = sources.map(source => {
       topics: chapter ? [{ topic: { name: chapter.name, topicNumber: chapter.unitNumber } }] : [],
       sourceRegion: {
         current_slo: currentSlo?.code,
+        current_mapping: chapter && currentSlo ? [{ code: currentSlo.code, description: currentSlo.description, topic: chapter.name, grade: source.grade }] : undefined,
         current_syllabus_reviewed: true,
         reviewed_duplicate_key: question.duplicateOf,
         ...(chapter ? {

@@ -263,12 +263,12 @@
     "diagramUrl": null,
     "pageNumber": 3,
     "sourceSha256": "b1ffb2858f05c0afd505f08a07a04d1474e6341dcddac9fb2ef7b8fd46d271a5",
-    "current_slo": "7.1.1",
+    "current_slo": "7.1.3",
     "current_mapping": [
       {
-        "code": "7.1.1",
+        "code": "7.1.3",
         "topic": "Linear Equations and Inequalities",
-        "description": "define linear equation in one variable;"
+        "description": "solve problems based on linear equations;"
       }
     ],
     "mapping_scope": {
@@ -282,7 +282,7 @@
     "in_syllabus": true,
     "out_of_syllabus": false,
     "unitNumber": 7,
-    "sloText": "define linear equation in one variable;"
+    "sloText": "solve problems based on linear equations;"
   },
   {
     "id": "mth-x-2018-p1-q6",

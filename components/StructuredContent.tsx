@@ -41,7 +41,7 @@ function tableCells(line: string): string[] {
   return cells;
 }
 
-const imageLine = /^\s*!\[([^\]]*)\]\((\/(?:paper-crops\/|materials\/hssc\/biology\/(?:model-paper-questions|study-resources)\/)[^\s)]+)\)\s*$/;
+const imageLine = /^\s*!\[([^\]]*)\]\((\/(?:ssc-core\/|paper-crops\/|materials\/hssc\/biology\/(?:model-paper-questions|study-resources)\/)[^\s)]+)\)\s*$/;
 
 export function QuestionOptionContent({ text, letter, children }: {
   text: string;

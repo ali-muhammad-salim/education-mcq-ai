@@ -1,3 +1,4 @@
+import CoreMaterials, { coreSubject } from '@/components/CoreMaterials';
 import { hsscChemistryChapterMcqs } from '@/lib/hsscChemistryPapers';
 import ContentUnavailable from '@/components/ContentUnavailable';
 import React from 'react';
@@ -78,6 +79,8 @@ export default async function SubjectMcqsPage({ params, category, chapter }: Pag
   if (!board) notFound();
   const classDef = CLASS_DEFINITIONS[classRoman];
   const meta = getSubjectMeta(rawSubject);
+  const core = coreSubject(board.id, classDef.level, meta.slug);
+  if (core) return <CoreMaterials subject={core} section="mcqs" chapter={chapter} />;
   const english = sscEnglishRoman(board.id, classDef.level, meta.slug);
   if (english) return <SscEnglishMaterials roman={english} section="mcqs" skill={chapter} />;
   const urdu = sscUrduRoman(board.id, classDef.level, meta.slug);

@@ -1417,7 +1417,7 @@
     "officialAnswer": "D",
     "originalSlo": "7.1.2",
     "level": "U",
-    "slo": "11.9.3",
+    "slo": "11.9.1",
     "grade": 12,
     "explanation": "Implementing a professional enterprise DBMS entails substantial capital costs for database server hardware, software licenses, ongoing maintenance, and skilled database administrator staff.",
     "feedback": [
@@ -1489,7 +1489,7 @@
     "officialAnswer": "C",
     "originalSlo": "7.1.4",
     "level": "U",
-    "slo": "11.9.5",
+    "slo": "11.9.4",
     "grade": 12,
     "explanation": "In relational databases, a foreign key is a column or set of columns in one table that references the primary key of another table, establishing a verified relational link.",
     "feedback": [
