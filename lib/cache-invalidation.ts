@@ -1,4 +1,4 @@
-import { revalidateTag } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 
 function normalizeSegment(value: string): string {
   return value
@@ -18,6 +18,29 @@ export const contentTags = {
   nav: (board: string) => `content:nav:${normalizeSegment(board)}`,
 } as const;
 
+// Public pages also read Prisma directly, so tag invalidation alone is insufficient.
+const subjectRoot = '/[board]/[class]/[subject]';
+const publicSections = [
+  '', '/digital/[source]', '/syllabus', '/chapter-notes',
+  '/mcqs/[category]', '/mcqs/[category]/[chapter]',
+  '/crqs', '/crqs/[unit]', '/erqs', '/erqs/[unit]', '/numericals', '/numericals/[unit]',
+];
+
+// Throw on failure in the dashboard so the admin never sees a false success.
+export function refreshPublicPages() {
+  revalidatePath('/', 'page');
+  revalidatePath('/past-papers/[id]/digital', 'page');
+  for (const section of publicSections) revalidatePath(subjectRoot + section, 'page');
+}
+
+function refreshAfterUpdate() {
+  try {
+    refreshPublicPages();
+  } catch (error) {
+    console.warn('Public cache invalidation unavailable', error);
+  }
+}
+
 function uniqueValidTags(tags: Iterable<string>): string[] {
   const out = new Set<string>();
   for (const raw of tags) {
@@ -32,6 +55,7 @@ function uniqueValidTags(tags: Iterable<string>): string[] {
  * Uses Next.js 16 recommended `'max'` profile.
  */
 export function revalidateContentPublished(tags: Iterable<string>): void {
+  refreshAfterUpdate();
   for (const tag of uniqueValidTags(tags)) {
     try {
       revalidateTag(tag, 'max');
@@ -46,6 +70,7 @@ export function revalidateContentPublished(tags: Iterable<string>): void {
  * Uses Next.js 16 `{ expire: 0 }` profile so stale content is never served.
  */
 export function revalidateContentImmediate(tags: Iterable<string>): void {
+  refreshAfterUpdate();
   for (const tag of uniqueValidTags(tags)) {
     try {
       revalidateTag(tag, { expire: 0 });

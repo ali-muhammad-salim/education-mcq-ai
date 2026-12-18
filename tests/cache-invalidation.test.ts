@@ -1,8 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+const revalidatePathMock = vi.hoisted(() => vi.fn());
 const revalidateTagMock = vi.hoisted(() => vi.fn());
 
 vi.mock('next/cache', () => ({
+  revalidatePath: revalidatePathMock,
   revalidateTag: revalidateTagMock,
 }));
 
@@ -14,6 +16,7 @@ import {
 
 describe('Next.js 16 tag-based cache invalidation', () => {
   beforeEach(() => {
+    revalidatePathMock.mockReset();
     revalidateTagMock.mockReset();
   });
 
@@ -38,6 +41,8 @@ describe('Next.js 16 tag-based cache invalidation', () => {
       '   ',
     ]);
 
+    expect(revalidatePathMock).toHaveBeenCalledWith('/past-papers/[id]/digital', 'page');
+    expect(revalidatePathMock).toHaveBeenCalledWith('/[board]/[class]/[subject]', 'page');
     expect(revalidateTagMock).toHaveBeenCalledTimes(2);
     expect(revalidateTagMock).toHaveBeenNthCalledWith(1, 'content:board:akueb', 'max');
     expect(revalidateTagMock).toHaveBeenNthCalledWith(2, 'content:nav:akueb', 'max');
@@ -50,6 +55,8 @@ describe('Next.js 16 tag-based cache invalidation', () => {
       contentTags.paper('PHY-IX-2025-P1'),
     ]);
 
+    expect(revalidatePathMock).toHaveBeenCalledWith('/past-papers/[id]/digital', 'page');
+    expect(revalidatePathMock).toHaveBeenCalledWith('/[board]/[class]/[subject]', 'page');
     expect(revalidateTagMock).toHaveBeenCalledTimes(2);
     expect(revalidateTagMock).toHaveBeenNthCalledWith(1, 'content:paper:phy-ix-2025-p1', {
       expire: 0,

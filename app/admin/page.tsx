@@ -56,6 +56,26 @@ export default function AdminHomePage() {
   const [overview, setOverview] = useState<Overview | null>(null);
   const [health, setHealth] = useState<Health | null>(null);
   const [loading, setLoading] = useState(true);
+  const [clearing, setClearing] = useState(false);
+  const [cacheMessage, setCacheMessage] = useState('');
+  async function refreshCache() {
+    setClearing(true);
+    setCacheMessage('');
+    try {
+      const response = await fetch('/api/admin/cache', { method: 'POST', cache: 'no-store' });
+      if (response.status === 429) {
+        setCacheMessage('Please wait a minute before refreshing the cache again.');
+      } else if (response.ok && (await response.json()).success) {
+        setCacheMessage('Public cache cleared. Popular pages are rebuilding. Other pages rebuild on their next visit.');
+      } else {
+        setCacheMessage('Cache refresh failed. Check your admin session and try again.');
+      }
+    } catch {
+      setCacheMessage('Could not confirm the refresh. Check your connection and try again.');
+    } finally {
+      setClearing(false);
+    }
+  }
   const [refreshing, setRefreshing] = useState(false);
   const [denied, setDenied] = useState(false);
   const [error, setError] = useState('');
@@ -239,10 +259,15 @@ export default function AdminHomePage() {
             <span className={styles.stamp}>{updatedAt ? `Updated ${formatTime(updatedAt)}` : 'Not synced yet'}</span>
             <button type="button" className={styles.refresh} onClick={() => void load(true)} disabled={refreshing}>
               <RefreshCw size={15} className={refreshing ? styles.spinning : undefined} aria-hidden />
-              {refreshing ? 'Refreshing' : 'Refresh'}
+              {refreshing ? 'Refreshing' : 'Refresh stats'}
+          </button>
+          <button type="button" className={styles.refresh} onClick={refreshCache} disabled={clearing}>
+              <Database size={15} aria-hidden />
+              {clearing ? 'Refreshing cache...' : 'Refresh Cache'}
             </button>
           </div>
         </header>
+        <div role="status" className={styles.subtitle}>{cacheMessage}</div>
 
         {alerts.length > 0 ? (
           <div className={styles.alerts} role="status" aria-live="polite">

@@ -10,7 +10,8 @@ import {
   serializeJsonLd,
 } from '@/lib/seo';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = false;
+export function generateStaticParams() { return []; }
 
 type PageProps = {
   params: Promise<{ board: string; class: string; subject: string; category: string; chapter: string }>;

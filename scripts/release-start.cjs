@@ -20,10 +20,40 @@ async function main(){
   if(process.argv.includes('--migrate-only'))return;
   const port=process.env.PORT||'3000';
   if(!/^\d+$/.test(port)||Number(port)<1||Number(port)>65535)throw new Error('Invalid application port.');
+  let redis;
+  if (process.env.RISE_REDIS_SOCKET && process.env.RISE_REDIS_DISABLED !== '1') {
+    redis = spawn('redis-server', [
+      '--port', '0', '--unixsocket', process.env.RISE_REDIS_SOCKET, '--unixsocketperm', '700',
+      '--maxmemory', '512mb', '--maxmemory-policy', 'allkeys-lru',
+      '--save', '', '--appendonly', 'no', '--dir', '/app/.redis',
+    ], { stdio: 'inherit', windowsHide: true });
+    redis.on('error', () => console.warn('Redis unavailable. Using local Next.js cache.'));
+    redis.on('exit', () => console.warn('Redis stopped. Using local Next.js cache.'));
+  }
   const child=spawn(process.execPath,['node_modules/next/dist/bin/next','start','-H','0.0.0.0','-p',port],{stdio:'inherit',windowsHide:true,env:process.env});
+  // Only warm fixed public URLs on this instance, after startup.
+  child.once('spawn', async () => {
+    const base = 'http://127.0.0.1:' + port;
+    for (let attempt = 0; attempt < 30 && child.exitCode === null; attempt++) {
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      try {
+        const health = await fetch(base + '/api/health', { signal: AbortSignal.timeout(3000) });
+        await health.body?.cancel();
+        if (health.ok) break;
+      } catch { /* Server is still starting. */ }
+    }
+    for (const path of require('./public-warm-paths.json')) {
+      if (child.exitCode !== null) return;
+      try {
+        const response = await fetch(base + path, { redirect: 'error', signal: AbortSignal.timeout(10000) });
+        await response.arrayBuffer();
+        if (!response.ok) console.warn('Cache warm failed', path, response.status);
+      } catch { console.warn('Cache warm failed', path); }
+    }
+  });
   for(const signal of ['SIGTERM','SIGINT'])process.on(signal,()=>child.kill(signal));
-  child.once('error',()=>{console.error('Application startup failed.');process.exitCode=1;});
-  child.once('exit',code=>{process.exitCode=code??1;});
+  child.once('error',()=>{redis?.kill();console.error('Application startup failed.');process.exitCode=1;});
+  child.once('exit',code=>{redis?.kill();process.exitCode=code??1;});
 }
 module.exports={migrate};
 if(require.main===module)main().catch(error=>{console.error(error.message);process.exitCode=1;});

@@ -10,7 +10,8 @@ import {
   serializeJsonLd,
 } from "@/lib/seo";
 
-export const revalidate = 3600;
+export const revalidate = false;
+export function generateStaticParams() { return []; }
 
 type PageProps = {
   params: Promise<{ board: string; class: string; subject: string }>;

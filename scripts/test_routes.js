@@ -29,6 +29,63 @@ async function main() {
   const login = await call('/api/auth/login', 'POST', { email: student.email, password });
   assert.equal(login.status, 200);
   const studentToken = login.response.headers.get('set-cookie').match(/mcqs_session=([^;]+)/)[1];
+  if (process.env.TEST_PUBLIC_CACHE === '1') {
+    const endpoint = '/api/admin/cache';
+    assert.equal((await call(endpoint, 'POST')).status, 401);
+    assert.equal((await call(endpoint, 'POST', {}, studentToken)).status, 403);
+    assert.equal((await call(endpoint, 'POST', {}, teacherToken)).status, 403);
+    const admin = await db.user.create({ data: { email: randomBytes(12).toString('hex') + '@example.test', name: 'Cache Test', role: 'ADMIN' } });
+    const adminToken = await token(admin);
+    const crossOrigin = await fetch(base + endpoint, { method: 'POST', headers: { Origin: 'https://example.invalid', Authorization: 'Bearer ' + adminToken } });
+    assert.equal(crossOrigin.status, 403);
+    const signed = { Cookie: 'mcqs_session=' + studentToken };
+    for (const headers of [signed, {}]) {
+      const me = await fetch(base + '/api/auth/me', { headers });
+      assert.match(me.headers.get('cache-control') || '', /no-store/);
+      assert.equal((await me.text()).includes(student.email), headers === signed);
+    }
+    for (const route of [
+      '/akueb/IX/physics/syllabus', '/akueb/IX/islamiyat/mcqs/chapter-wise',
+      '/akueb/IX/islamiyat/crqs', '/akueb/IX/islamiyat/erqs',
+      '/akueb/IX/islamiyat', '/akueb/IX/physics', '/past-papers/PHY-IX-2026-P1',
+      '/akueb/IX/islamiyat/pastpapers?source=iIX-past-2022-1',
+      '/akueb/IX/islamiyat/pastpapers?source=iIX-past-2022-1-ur',
+      '/akueb/X/pakistan-studies/model-papers?source=pX-model-2023-1',
+    ]) {
+      for (const headers of [signed, {}]) {
+        const start = Date.now();
+        const page = await fetch(base + route, { headers });
+        const html = await page.text();
+        const cache = page.headers.get('x-nextjs-cache');
+        console.log(route, page.status, cache, Date.now() - start, 'ms');
+        assert.equal(page.status, 200);
+        assert.equal(page.headers.has('set-cookie'), false);
+        assert.ok(!html.includes(student.email) && !html.includes(studentToken));
+        if (headers !== signed) assert.equal(cache, 'HIT', route);
+        const source = new URL(base + route).searchParams.get('source');
+        if (source) assert.ok(html.includes(source), route);
+      }
+    }
+    const documentHeaders = { 'Sec-Fetch-Dest': 'document', Accept: 'text/html' };
+    for (const [path, age] of [['/', 300], ['/akueb/IX/physics', 900], ['/past-papers/PHY-IX-2026-P1', 3600], ['/akueb/IX/islamiyat/mcqs/chapter-wise', 3600]]) {
+      const page = await fetch(base + path, { headers: documentHeaders });
+      await page.text();
+      console.log('Browser policy', path, page.headers.get('cache-control'));
+      assert.equal(page.headers.get('cache-control'), 'private, max-age=' + age + ', must-revalidate');
+    }
+    const cleared = await call(endpoint, 'POST', {}, adminToken);
+    assert.equal(cleared.status, 200, JSON.stringify(cleared.data));
+    assert.match(cleared.response.headers.get('cache-control'), /no-store/);
+    for (const path of ['/akueb/IX/physics/syllabus', '/akueb/IX/islamiyat/crqs', '/akueb/IX/islamiyat/pastpapers?source=iIX-past-2022-1-ur']) {
+      const response = await fetch(base + path);
+      await response.text();
+      console.log('After refresh', path, response.headers.get('x-nextjs-cache'));
+      assert.equal(response.headers.get('x-nextjs-cache'), 'MISS', path);
+    }
+    assert.equal((await call('/api/auth/me', 'GET', undefined, studentToken)).data.user.email, student.email);
+    await db.userSession.deleteMany({ where: { userId: admin.id } });
+    await db.user.delete({ where: { id: admin.id } });
+  }
   assert.equal((await call('/api/quizzes', 'POST', { title: 'Unauthorized' }, studentToken)).status, 403);
   assert.equal((await call('/api/ingest/run', 'POST', { resourceType: 'all_defaults' })).status, 401);
   const created = await call('/api/quizzes', 'POST', { title: 'Secure HTTP Exam', status: 'PUBLISHED', visibility: 'PUBLIC', durationMin: 15,

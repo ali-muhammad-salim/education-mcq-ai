@@ -26,6 +26,9 @@ RUN npm run build
 
 # Production runner
 FROM base AS runner
+# Private, disposable page cache. No Redis listener on the container network.
+RUN apt-get update && apt-get install -y --no-install-recommends redis-server && rm -rf /var/lib/apt/lists/*
+ENV RISE_REDIS_SOCKET=/app/.redis/public.sock
 WORKDIR /app
 
 ENV NODE_ENV=production
@@ -37,7 +40,7 @@ RUN groupadd --system --gid 1001 nodejs && \
     useradd --system --uid 1001 -g nodejs nextjs
 
 # Pre-create data and upload directories and grant full permissions to nextjs user
-RUN mkdir -p /app/data/uploads /app/data/assets /app/data/jobs /app/public/uploads /app/media /app/data/downloads && \
+RUN mkdir -p /app/.redis && chmod 700 /app/.redis && mkdir -p /app/data/uploads /app/data/assets /app/data/jobs /app/public/uploads /app/media /app/data/downloads && \
     chown -R nextjs:nodejs /app
 
 COPY --from=builder --chown=nextjs:nodejs /app/public ./public

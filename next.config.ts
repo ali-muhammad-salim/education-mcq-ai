@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next';
 import { physicsUnit17Resource } from './lib/physicsUnit17Resources';
 const config: NextConfig = {
+  cacheHandler: require.resolve('./scripts/public-cache.cjs'),
   distDir: process.env.NEXT_BUILD_DIR || '.next',
   images: {
     formats: ['image/avif', 'image/webp'],
@@ -37,25 +38,25 @@ const config: NextConfig = {
       {
         source: '/',
         headers: [
-          { key: 'CDN-Cache-Control', value: 'public, s-maxage=3600, stale-while-revalidate=86400, stale-if-error=86400' },
+          { key: 'CDN-Cache-Control', value: 'no-store' },
         ],
       },
       {
         source: '/akueb',
         headers: [
-          { key: 'CDN-Cache-Control', value: 'public, s-maxage=3600, stale-while-revalidate=86400, stale-if-error=86400' },
+          { key: 'CDN-Cache-Control', value: 'no-store' },
         ],
       },
       {
         source: '/akueb/:path*',
         headers: [
-          { key: 'CDN-Cache-Control', value: 'public, s-maxage=3600, stale-while-revalidate=86400, stale-if-error=86400' },
+          { key: 'CDN-Cache-Control', value: 'no-store' },
         ],
       },
       {
         source: '/past-papers/:path*',
         headers: [
-          { key: 'CDN-Cache-Control', value: 'public, s-maxage=3600, stale-while-revalidate=86400, stale-if-error=86400' },
+          { key: 'CDN-Cache-Control', value: 'no-store' },
         ],
       },
     ];

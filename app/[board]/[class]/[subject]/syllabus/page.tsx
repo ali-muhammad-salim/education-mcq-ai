@@ -37,7 +37,8 @@ import { hsscBiologySyllabus } from "@/lib/hsscBiologySyllabus";
 import { sscBiologySyllabus } from "@/lib/sscBiologySyllabus";
 import { sscChemistryIxSections } from "@/lib/sscChemistrySyllabus";
 import { hsscMathematicsSyllabus } from "@/lib/hsscMathematicsSyllabus";
-export const dynamic = "force-dynamic";
+export const revalidate = false;
+export function generateStaticParams() { return []; }
 
 export async function generateMetadata({
   params,
@@ -55,10 +56,9 @@ export async function generateMetadata({
 }
 
 export default async function Page({
-  params, searchParams,
+  params,
 }: {
   params: Promise<{ board: string; class: string; subject: string }>;
-  searchParams?: Promise<{ source?: string }>;
 }) {
   const raw = await params,
     scope = studyScope(raw.board, raw.class, raw.subject);
@@ -68,7 +68,7 @@ export default async function Page({
   const english = sscEnglishRoman(scope.board.id, scope.classDef.level, scope.meta.slug);
   if (english) return <SscEnglishMaterials roman={english} section="syllabus" />;
   const urdu = sscUrduRoman(scope.board.id, scope.classDef.level, scope.meta.slug);
-  if (urdu) return <SscUrduMaterials roman={urdu} section="syllabus" sourceId={(await searchParams)?.source} />;
+  if (urdu) return <SscUrduMaterials roman={urdu} section="syllabus" />;
   const hssc = hsscPhysicsSyllabus(scope.board.id, scope.classDef.level, scope.meta.slug);
   const computerScience = hsscComputerScienceSyllabus(scope.board.id, scope.classDef.level, scope.meta.slug);
   const biology = sscBiologySyllabus(scope.board.id, scope.classDef.level, scope.meta.slug);
